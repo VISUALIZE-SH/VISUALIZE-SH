@@ -11,8 +11,8 @@ test('approved illustrations and explicit gaps cover the exact device-version in
   const devices = data.versions.filter((version: { kind: string }) => version.kind === 'device').map((version: { id: string }) => version.id)
   const illustrated = registry.illustrations.map(item => item.versionId)
   const all = [...illustrated, ...registry.heldVersionIds]
-  assert.equal(illustrated.length, 103)
-  assert.equal(registry.heldVersionIds.length, 110)
+  assert.equal(illustrated.length, 112)
+  assert.equal(registry.heldVersionIds.length, 101)
   assert.equal(new Set(all).size, all.length, 'held and illustrated identities must be disjoint and unique')
   assert.deepEqual([...all].sort(), [...devices].sort())
   for (const id of registry.heldVersionIds) assert.equal(deviceIllustrationFor(id), undefined, `${id} must use a placeholder, even if legacy media exists`)
@@ -43,10 +43,10 @@ test('thumbnail SVGs match the published digests and visible illustration labels
   }
 })
 
-test('the 24 sketch sets retain all 72 original drawing geometries and contain only public-facing labels', () => {
+test('the 33 sketch sets retain all 99 original drawing geometries and contain only public-facing labels', () => {
   const devices = registry.illustrations.filter(item => item.views)
   const therapies = therapyRegistry.illustrations.filter(item => item.views)
-  assert.equal(devices.length, 8)
+  assert.equal(devices.length, 17)
   assert.equal(therapies.length, 16)
   const paths = new Set<string>()
   const labels = { oblique: 'OBLIQUE', front: 'FRONT / PROFILE', top: 'TOP / +Z REFERENCE' }
@@ -70,12 +70,12 @@ test('the 24 sketch sets retain all 72 original drawing geometries and contain o
       paths.add(view.assetPath)
     }
   }
-  assert.equal(paths.size, 72)
+  assert.equal(paths.size, 99)
 })
 
-test('profile artwork has three distinct assets for all 137 registered identities', () => {
+test('profile artwork has three distinct assets for all 146 registered identities', () => {
   const records = [...registry.illustrations, ...therapyRegistry.illustrations]
-  assert.equal(records.length, 137)
+  assert.equal(records.length, 146)
   const allPaths = new Set<string>()
   const alternatePaths = new Set<string>()
   for (const item of records) {
@@ -98,6 +98,6 @@ test('profile artwork has three distinct assets for all 137 registered identitie
       alternatePaths.add(view.assetPath)
     }
   }
-  assert.equal(allPaths.size, 411)
+  assert.equal(allPaths.size, 438)
   assert.equal(alternatePaths.size, 226)
 })
