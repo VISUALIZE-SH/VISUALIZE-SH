@@ -161,3 +161,18 @@ filing.
   Branch `codex/wor-pending-london-valves-nov-20-26`; rename with the issue number
   once filed. Linear did not expose team `WOR` from the connected workspace on
   2026-11-27.
+- **2026-11-28, visualize-sh-webapp (`P-WOR-1`), Data, Medium: add sketch sets for
+  the nine Data versions published on 2026-11-27.** Owner request. Adds
+  original oblique, front and top SVGs for Cephea (EFS
+  versions), SATURN TA and TS, LuX-Valve Plus, DurAVR (small), the Myval series,
+  and the Navitor, Evolut FX and SAPIEN 3 study arms; pooled arms show each member
+  side by side. Paths: `public/evidence/schematics/ver-*-{orthographic,front,top}.svg`,
+  `data/illustrations/device-schematics.json`,
+  `data/illustrations/device-thumbnail-index.json`,
+  `scripts/device-illustrations.test.ts`, `data/illustrations/README.md`.
+  Acceptance: each set cites documentary sources with locators and states its
+  configuration and limits; registry SVG and drawing digests match the files;
+  `npm run validate:local` and `VITE_BASE=/ npm run build` pass. Depends on the
+  November 20–26 entry above. Branch `codex/wor-pending-new-data-sketches`;
+  rename with the issue number once filed. Linear did not expose team `WOR` from
+  the connected workspace on 2026-11-28.
