@@ -176,3 +176,17 @@ filing.
   November 20–26 entry above. Branch `codex/wor-pending-new-data-sketches`;
   rename with the issue number once filed. Linear did not expose team `WOR` from
   the connected workspace on 2026-11-28.
+- **2026-11-29, visualize-sh-webapp (`P-WOR-1`), Atlas and Data, Medium: update
+  OMEGA LAA records and add Append Medical.** Owner request. Makes the OMEGA
+  occluder, family, company and study records precise (2024 recall reason and
+  scope; no unsupported "historical" label), adds 2021 first-in-human evidence and
+  six spec values to the OMEGA Data version, and adds Append Medical, the Append
+  System and its two early feasibility studies. Paths: `data/therapies.yaml`,
+  `data/companies.yaml`, `data/trials.yaml`,
+  `data/intelligence/catalog/laao-spectrum.yaml`,
+  `data/intelligence/catalog/omega-first-in-human-2021.yaml`. Acceptance: every
+  value cites an eligible documentary source with a locator and stated scope;
+  unknowns stay explicit; `npm run validate:local` and `VITE_BASE=/ npm run build`
+  pass. Branch `codex/wor-pending-omega-append-laa`; rename with the issue number
+  once filed. Linear did not expose team `WOR` from the connected workspace on
+  2026-11-29.

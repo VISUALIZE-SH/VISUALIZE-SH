@@ -556,13 +556,11 @@
   name: "Omega LAA Occluder"
   treats: [cond-af]
   regulatoryStatus: unknown
-  regulatoryDetail: "November 2024 all-stock recall: unused units were quarantined and returned; the notice advised no extra action for implanted units at that time. Current availability unverified."
+  regulatoryDetail: "Manufacturer notice EM-FSN-24001 (26 November 2024) recalled all OMEGA catalogue and lot numbers after testing to support EU MDR certification found excessive nickel leaching caused by corrosion, and wire breakage; the root cause investigation was ongoing. Unused devices were to be quarantined and returned; the notice advised no extra action for implanted devices at that time. Current availability unverified."
   mechanism: "Cup-and-disc endocardial LAA occluder."
   materials:
     - { name: "Platinum-coated nitinol", role: "Dual-layer implant frame", category: frame, source: "https://assets.hpra.ie/data/docs/default-source/product-updates/fsn/field-safety-notices/november-2024/omega-left-atrial-appendage-%28laa%29-occluder-device_eclipse-medical_-advice-regarding-a-device-removal.pdf?sfvrsn=a200dad9_1" }
-  description: >-
-    Eclipse Medical was manufacturer of the OMEGA LAA Occluder; a November 2024 notice called for removal of unused stock and
-    quarantine/return.
+  description: Self-expanding, dual-layer cup-and-disc LAA occluder of platinum-coated nitinol wire mesh. The 2024 notice names Eclipse Medical Co. Ltd (Thailand) as legal manufacturer and recalled all devices distributed since 2019.
   company: co-eclipse-medical
   links:
     - label: Primary evidence / product information
@@ -570,13 +568,10 @@
         https://assets.hpra.ie/data/docs/default-source/product-updates/fsn/field-safety-notices/november-2024/omega-left-atrial-appendage-%28laa%29-occluder-device_eclipse-medical_-advice-regarding-a-device-removal.pdf?sfvrsn=a200dad9_1
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-11-29"
     sources:
-      - >-
-        https://assets.hpra.ie/data/docs/default-source/product-updates/fsn/field-safety-notices/november-2024/omega-left-atrial-appendage-%28laa%29-occluder-device_eclipse-medical_-advice-regarding-a-device-removal.pdf?sfvrsn=a200dad9_1
-    notes: >-
-      2026-10-03 audit: Field notice does not establish current corporate status or all-country authorization status. Graph context and
-      primary evidence links aligned with version records.
+      - https://assets.hpra.ie/data/docs/default-source/product-updates/fsn/field-safety-notices/november-2024/omega-left-atrial-appendage-%28laa%29-occluder-device_eclipse-medical_-advice-regarding-a-device-removal.pdf?sfvrsn=a200dad9_1
+    notes: "2026-10-03 audit: Field notice does not establish current corporate status or all-country authorization status. Graph context and primary evidence links aligned with version records."
 
 - id: dev-lacbes
   type: therapy
@@ -8931,3 +8926,46 @@
     notes: >-
       Sponsor claim from a single company release; materials not established (materialsStatus not_established). Early
       feasibility data and the VOYAGER CE registry record were not opened.
+
+- id: dev-append-system
+  type: therapy
+  therapyType: device
+  subtype: Transcatheter LAA invagination and ligation
+  name: Append System
+  company: co-append-medical
+  treats:
+    - cond-af
+  regulatoryStatus: investigational
+  regulatoryDetail: >-
+    NCT07278869 (revision posted May 27, 2026) registers the Append System as an unapproved FDA-regulated device in a US
+    early feasibility study. No authorization outside the US was found; status there is unknown.
+  mechanism: >-
+    Transfemoral, transseptal catheter procedure that invaginates the left atrial appendage into the left atrium and
+    ligates it with a standard surgical suture, without a permanent metallic implant (registry descriptions). In a
+    canine study, a vacuum-assisted tissue grabber inverted the appendage into a ligation assembly, delivered through a
+    steerable 19 Fr guide, and a pre-loaded nonabsorbable polyester suture was tightened at its base.
+  materials: []
+  materialsStatus: not_established
+  description: >-
+    Append Medical's investigational system for eliminating the left atrial appendage in non-valvular atrial
+    fibrillation by inverting it and tying it off from inside the heart. Early feasibility studies are recruiting in the
+    US and Prague; a 2026 canine study (n=6) described the approach. No human results were found in a published document
+    as of November 29, 2026.
+  links:
+    - label: US early feasibility registry (NCT07278869)
+      url: https://clinicaltrials.gov/api/v2/studies/NCT07278869
+    - label: Prague study registry (NCT07816029)
+      url: https://clinicaltrials.gov/api/v2/studies/NCT07816029
+    - label: Canine study (PubMed)
+      url: https://pubmed.ncbi.nlm.nih.gov/42203571/
+  curation:
+    status: curated
+    lastUpdated: "2026-11-29"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07278869
+      - https://clinicaltrials.gov/api/v2/studies/NCT07816029
+      - https://pubmed.ncbi.nlm.nih.gov/42203571/
+      - https://appendmedical.com/
+    notes: >-
+      Registry and preclinical evidence only. The canine study is sponsor-supported; continuity between its device and
+      the clinical device is not documented. Company claims such as implant-free closure are not adopted.

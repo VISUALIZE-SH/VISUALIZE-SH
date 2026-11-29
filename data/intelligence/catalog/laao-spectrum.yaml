@@ -400,7 +400,7 @@ families:
     manufacturer: Eclipse Medical
     entityIds: [dev-omega-laa]
     conditionIds: [cond-af]
-    description: Historical LAA occluder; manufacturer recalled all unused stock in November 2024.
+    description: Cup-and-disc LAA occluder; the manufacturer recalled all devices in November 2024. Current availability unverified.
   - id: family-lacbes
     name: LACbes
     manufacturer: Push Medical
@@ -583,7 +583,7 @@ versions:
     name: OMEGA LAA Occluder
     kind: device
     clinicalRole: treats
-    summary: Historical device; a November 2024 manufacturer field notice recalled all inventory over material degradation concerns.
+    summary: Cup-and-disc LAA occluder; a November 2024 manufacturer field notice recalled all devices after testing for EU MDR certification found excessive nickel leaching from corrosion, and wire breakage. Current availability unverified.
     sourceRefs:
       - { sourceId: src-omega-field-notice, locator: "Field Safety Notice, reason and affected product" }
     reviewStatus: reviewed
@@ -836,14 +836,59 @@ specs:
     category: laao-occluders
     source: src-omega-field-notice
     values:
-      device-design: { reviewStatus: reviewed, value: Cup-and-disc LAA occluder, loc: Affected device description }
-      frame-material: { reviewStatus: reviewed, value: Platinum-coated nitinol, loc: Affected device description }
-      available-sizes: { reviewStatus: reviewed, value: '14–30 mm', loc: Affected device sizes }
+      device-design:
+        reviewStatus: reviewed
+        value: Cup-and-disc LAA occluder
+        loc: Affected device description
+      frame-material:
+        reviewStatus: reviewed
+        value: Platinum-coated nitinol
+        loc: Affected device description
+      available-sizes:
+        reviewStatus: reviewed
+        value: 14–30 mm
+        loc: Affected device sizes
       indication-scope:
         reviewStatus: reviewed
         availability: not_applicable
         loc: Reason for Field Safety Notice
         context: November 2024 notice directed removal of all stock over corrosion, nickel leaching, and wire-breakage concerns; it is not a current indication statement.
+      fabric-cover:
+        reviewStatus: draft
+        value: Polypropylene fabric sewn inside the disc
+        source: src-omega-fih-2021
+        loc: Introduction, device description
+        context: As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.
+      anchoring-mechanism:
+        reviewStatus: draft
+        value: 6–10 anchoring hooks on the cup
+        source: src-omega-fih-2021
+        loc: Introduction, device description
+        context: As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.
+      access-route:
+        reviewStatus: draft
+        value: Transfemoral venous, transseptal
+        source: src-omega-fih-2021
+        loc: Methods, device implantation
+        context: As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.
+      delivery-sheath:
+        reviewStatus: draft
+        value: 14 Fr double-curve delivery catheter
+        source: src-omega-fih-2021
+        loc: Methods, device implantation
+        context: As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.
+      anatomy-range-summary:
+        reviewStatus: draft
+        value: Landing zone 10.5–25.5 mm; LAA depth at least 10 mm (14–22 mm sizes) or 15 mm (24–30 mm)
+        source: src-omega-fih-2021
+        loc: Methods, device implantation
+        context: As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.
+      post-implant-therapy:
+        reviewStatus: draft
+        value: Dual antiplatelet for 3 months, then single antiplatelet for at least 6 months (first-in-human protocol)
+        source: src-omega-fih-2021
+        loc: Methods, device implantation and medical therapy
+        context: As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.
   - version: ver-lacbes
     category: laao-occluders
     source: src-lacbes-first-clinical
