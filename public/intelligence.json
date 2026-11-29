@@ -1101,6 +1101,52 @@
     },
     {
       "entityIds": [
+        "dev-append-system"
+      ],
+      "id": "bib-graph-dev-append-system",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "Therapy information links",
+          "sourceId": "src-graph-91b0a24ac807d448"
+        },
+        {
+          "locator": "Therapy information links",
+          "sourceId": "src-graph-5767f20cb2d614ad"
+        },
+        {
+          "locator": "Therapy information links",
+          "sourceId": "src-graph-8731598374c4b5ec"
+        },
+        {
+          "locator": "Therapy research sources",
+          "sourceId": "src-graph-91b0a24ac807d448"
+        },
+        {
+          "locator": "Therapy research sources",
+          "sourceId": "src-graph-5767f20cb2d614ad"
+        },
+        {
+          "locator": "Therapy research sources",
+          "sourceId": "src-graph-8731598374c4b5ec"
+        },
+        {
+          "locator": "Therapy research sources",
+          "sourceId": "src-graph-7e00a21ce27c275a"
+        },
+        {
+          "locator": "Related trial: Applause Study I: Append System Early Feasibility Study (NCT07278869)",
+          "sourceId": "src-graph-91b0a24ac807d448"
+        },
+        {
+          "locator": "Related trial: Append Prague Study (NCT07816029)",
+          "sourceId": "src-graph-5767f20cb2d614ad"
+        }
+      ],
+      "versionIds": []
+    },
+    {
+      "entityIds": [
         "dev-approxima-tricuspid-reshaping"
       ],
       "id": "bib-graph-dev-approxima-tricuspid-reshaping",
@@ -13805,6 +13851,22 @@
       "versionIds": [
         "ver-watchman-flx",
         "ver-watchman-flx-pro"
+      ]
+    },
+    {
+      "entityIds": [
+        "dev-omega-laa"
+      ],
+      "id": "bib-omega-fih-2021",
+      "reviewStatus": "reviewed",
+      "sourceRefs": [
+        {
+          "locator": "Full text: device description, methods, results",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "versionIds": [
+        "ver-omega-laa"
       ]
     },
     {
@@ -39439,6 +39501,86 @@
     {
       "availability": "reported",
       "basis": "directly_reported",
+      "category": "evidence",
+      "context": "Wilkins et al., EuroIntervention 2021;17(5):e376-e379: single-centre, open-label first-in-human study in Bangkok (implants February to October 2019); the report names the manufacturer as Vascular Innovations Co., Ltd. (Thailand) and does not name a device generation.",
+      "id": "claim-omega-fih-2021-1",
+      "key": "omega-fih-2021-1",
+      "label": "First-in-human results",
+      "limitation": "Thirteen patients at one centre with short follow-up; funded by Eclipse Medical and Vascular Innovations. Results predate the November 2024 recall of all OMEGA devices.",
+      "observedAt": "2026-11-29",
+      "reviewStatus": "reviewed",
+      "sourceRefs": [
+        {
+          "locator": "Results; Table 2",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "value": "13 of 18 screened patients with non-valvular AF and high bleeding risk received the device. LAA closure (complete seal or leak under 5 mm) by TEE at 30-90 days: 13/13 (complete 11, leak under 3 mm in 2). Technical success 12/13, procedural success 11/13; one pericardial effusion was drained at six weeks. No embolization, device-related thrombus, stroke or systemic embolism during follow-up.",
+      "versionId": "ver-omega-laa"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
+      "category": "fit",
+      "comparisonAttributeId": "access-route",
+      "context": "As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.",
+      "id": "claim-omega-laa-access-route",
+      "key": "access-route",
+      "label": "Access",
+      "observedAt": "2026-10-03",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "Methods, device implantation",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "value": "Transfemoral venous, transseptal",
+      "versionId": "ver-omega-laa"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
+      "category": "fit",
+      "comparisonAttributeId": "anatomy-range-summary",
+      "context": "As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.",
+      "id": "claim-omega-laa-anatomy-range-summary",
+      "key": "anatomy-range-summary",
+      "label": "Treatable anatomy",
+      "observedAt": "2026-10-03",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "Methods, device implantation",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "value": "Landing zone 10.5–25.5 mm; LAA depth at least 10 mm (14–22 mm sizes) or 15 mm (24–30 mm)",
+      "versionId": "ver-omega-laa"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
+      "category": "design",
+      "comparisonAttributeId": "anchoring-mechanism",
+      "context": "As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.",
+      "id": "claim-omega-laa-anchoring-mechanism",
+      "key": "anchoring-mechanism",
+      "label": "Anchoring",
+      "observedAt": "2026-10-03",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "Introduction, device description",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "value": "6–10 anchoring hooks on the cup",
+      "versionId": "ver-omega-laa"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
       "category": "fit",
       "comparisonAttributeId": "available-sizes",
       "id": "claim-omega-laa-available-sizes",
@@ -39458,6 +39600,26 @@
     {
       "availability": "reported",
       "basis": "directly_reported",
+      "category": "fit",
+      "comparisonAttributeId": "delivery-sheath",
+      "context": "As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.",
+      "id": "claim-omega-laa-delivery-sheath",
+      "key": "delivery-sheath",
+      "label": "Delivery system",
+      "observedAt": "2026-10-03",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "Methods, device implantation",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "value": "14 Fr double-curve delivery catheter",
+      "versionId": "ver-omega-laa"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
       "category": "design",
       "comparisonAttributeId": "device-design",
       "id": "claim-omega-laa-device-design",
@@ -39472,6 +39634,26 @@
         }
       ],
       "value": "Cup-and-disc LAA occluder",
+      "versionId": "ver-omega-laa"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
+      "category": "design",
+      "comparisonAttributeId": "fabric-cover",
+      "context": "As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.",
+      "id": "claim-omega-laa-fabric-cover",
+      "key": "fabric-cover",
+      "label": "Fabric / cover",
+      "observedAt": "2026-10-03",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "Introduction, device description",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "value": "Polypropylene fabric sewn inside the disc",
       "versionId": "ver-omega-laa"
     },
     {
@@ -39510,6 +39692,26 @@
           "sourceId": "src-omega-field-notice"
         }
       ],
+      "versionId": "ver-omega-laa"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
+      "category": "fit",
+      "comparisonAttributeId": "post-implant-therapy",
+      "context": "As described in the 2021 first-in-human report (2019 implants); device generation not named; predates the 2024 recall.",
+      "id": "claim-omega-laa-post-implant-therapy",
+      "key": "post-implant-therapy",
+      "label": "Post-implant antithrombotic",
+      "observedAt": "2026-10-03",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "Methods, device implantation and medical therapy",
+          "sourceId": "src-omega-fih-2021"
+        }
+      ],
+      "value": "Dual antiplatelet for 3 months, then single antiplatelet for at least 6 months (first-in-human protocol)",
       "versionId": "ver-omega-laa"
     },
     {
@@ -55391,7 +55593,7 @@
       "conditionIds": [
         "cond-af"
       ],
-      "description": "Historical LAA occluder; manufacturer recalled all unused stock in November 2024.",
+      "description": "Cup-and-disc LAA occluder; the manufacturer recalled all devices in November 2024. Current availability unverified.",
       "entityIds": [
         "dev-omega-laa"
       ],
@@ -68766,6 +68968,15 @@
     },
     {
       "access": "public",
+      "id": "src-graph-5767f20cb2d614ad",
+      "kind": "registry",
+      "publisher": "ClinicalTrials.gov",
+      "retrievedAt": "2026-11-29",
+      "title": "Append System: Prague study registry (NCT07816029)",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07816029"
+    },
+    {
+      "access": "public",
       "id": "src-graph-58026e9c215a3f87",
       "kind": "other",
       "publisher": "globenewswire.com",
@@ -69676,6 +69887,15 @@
     },
     {
       "access": "public",
+      "id": "src-graph-7e00a21ce27c275a",
+      "kind": "other",
+      "publisher": "appendmedical.com",
+      "retrievedAt": "2026-11-29",
+      "title": "[Source document: appendmedical.com]",
+      "url": "https://appendmedical.com/"
+    },
+    {
+      "access": "public",
       "id": "src-graph-7e87244a566b472c",
       "kind": "registry",
       "publisher": "ClinicalTrials.gov",
@@ -69924,6 +70144,15 @@
     },
     {
       "access": "public",
+      "id": "src-graph-8731598374c4b5ec",
+      "kind": "publication",
+      "publisher": "Append Medical",
+      "retrievedAt": "2026-11-29",
+      "title": "Append System: Canine study (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42203571/"
+    },
+    {
+      "access": "public",
       "id": "src-graph-88021bc9f7eb1b0a",
       "kind": "manufacturer",
       "publisher": "pfm medical",
@@ -70082,6 +70311,15 @@
       "retrievedAt": "2026-10-03",
       "title": "[Source document: atricure.com, atriclip-flex-device]",
       "url": "https://www.atricure.com/healthcare-professionals/therapies/LAAM/atriclip-exclusion-system/atriclip-flex-device"
+    },
+    {
+      "access": "public",
+      "id": "src-graph-91b0a24ac807d448",
+      "kind": "registry",
+      "publisher": "ClinicalTrials.gov",
+      "retrievedAt": "2026-11-29",
+      "title": "Append System: US early feasibility registry (NCT07278869)",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07278869"
     },
     {
       "access": "public",
@@ -76510,6 +76748,19 @@
       "retrievedAt": "2026-09-27",
       "title": "OMEGA LAA Occluder Field Safety Notice",
       "url": "https://assets.hpra.ie/data/docs/default-source/product-updates/fsn/field-safety-notices/november-2024/omega-left-atrial-appendage-%28laa%29-occluder-device_eclipse-medical_-advice-regarding-a-device-removal.pdf?sfvrsn=a200dad9_1"
+    },
+    {
+      "access": "licensed",
+      "id": "src-omega-fih-2021",
+      "kind": "publication",
+      "publishedAt": {
+        "precision": "month",
+        "value": "2021-08"
+      },
+      "publisher": "EuroIntervention",
+      "retrievedAt": "2026-11-29",
+      "title": "First-in-human results of the Omega left atrial appendage occluder for patients with non-valvular atrial fibrillation",
+      "url": "https://doi.org/10.4244/EIJ-D-20-00552"
     },
     {
       "access": "public",
@@ -90028,7 +90279,7 @@
           "sourceId": "src-omega-field-notice"
         }
       ],
-      "summary": "Historical device; a November 2024 manufacturer field notice recalled all inventory over material degradation concerns."
+      "summary": "Cup-and-disc LAA occluder; a November 2024 manufacturer field notice recalled all devices after testing for EU MDR certification found excessive nickel leaching from corrosion, and wire breakage. Current availability unverified."
     },
     {
       "clinicalRole": "treats",

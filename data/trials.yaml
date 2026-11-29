@@ -4264,9 +4264,7 @@
     lastUpdated: "2026-10-24"
     sources:
       - https://clinicaltrials.gov/study/NCT04829929
-    notes: >-
-      Registry status only; results analysis not inferred. Exact registry NCT04829929; status as last updated
-      2025-12-03. Historical design does not establish current availability or enrollment since that update.
+    notes: "Registry status only; results not inferred. As last updated December 3, 2025: primary completion February 19, 2025 (actual), study completion January 7, 2027 (estimated), 13 sites in Denmark, Germany, Ireland, Italy, Spain and the UK. Registration does not establish current device availability."
   enrollmentCounts:
     - count: 200
       basis: actual
@@ -7369,3 +7367,68 @@
       Sponsor release only; no registry record was opened, so no nctId or registry status is set. The release states the
       first enrollment occurred at Macquarie University, Sydney, and the study is planned to support CE Mark approval;
       the count is a planned maximum, not enrollment.
+
+- id: trial-nct07278869
+  type: trial
+  name: "Applause Study I: Append System Early Feasibility Study (NCT07278869)"
+  nctId: NCT07278869
+  phase: Early feasibility study
+  status: recruiting
+  conditions:
+    - cond-af
+  therapies:
+    - dev-append-system
+  enrollmentCounts:
+    - count: 15
+      basis: estimated
+      asOf: "2026-05-27"
+      scope: Planned enrollment in the May 27, 2026 registry revision; not treated or analyzed patients.
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07278869
+  primaryEndpoint: Composite device- or procedure-related major adverse events at 30 days
+  outcomeSummary: >-
+    No results posted. Single-group, open-label US study at three listed sites; started April 29, 2026; estimated
+    primary completion September 2027 and study completion March 2033. Secondary endpoints include 6-month safety and
+    30-day procedure and technical success by transesophageal echocardiography.
+  references:
+    - https://clinicaltrials.gov/api/v2/studies/NCT07278869
+  curation:
+    status: curated
+    lastUpdated: "2026-11-29"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07278869
+    notes: >-
+      Registry status as last updated May 27, 2026 (recruiting); recruitment activity not independently verified.
+      Eligibility: non-valvular AF with CHA2DS2-VASc of at least 2 (men) or 3 (women) and suitability for LAA ligation.
+  resultStatus: ongoing
+- id: trial-nct07816029
+  type: trial
+  name: Append Prague Study (NCT07816029)
+  nctId: NCT07816029
+  phase: Early feasibility study
+  status: recruiting
+  conditions:
+    - cond-af
+  therapies:
+    - dev-append-system
+  enrollmentCounts:
+    - count: 75
+      basis: estimated
+      asOf: "2026-09-11"
+      scope: Planned enrollment in the September 11, 2026 registry revision; not treated or analyzed patients.
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07816029
+  primaryEndpoint: Composite device- or procedure-related major adverse events at 30 days
+  outcomeSummary: >-
+    No results posted. Single-centre open-label study in Prague with two cohorts: the Append System with concomitant
+    atrial fibrillation ablation, or the Append System alone. Started July 16, 2025; first submitted to the registry
+    September 7, 2026; estimated primary completion December 2027 and study completion June 2033.
+  references:
+    - https://clinicaltrials.gov/api/v2/studies/NCT07816029
+  curation:
+    status: curated
+    lastUpdated: "2026-11-29"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07816029
+    notes: >-
+      Registry status as last updated September 11, 2026 (recruiting); recruitment activity not independently verified.
+      Not an FDA-regulated device study per the registry; Czech or EU authorization status not documented.
+  resultStatus: ongoing
