@@ -726,7 +726,7 @@
   name: "Laminar LAA Closure Device"
   treats: [cond-af]
   regulatoryStatus: investigational
-  regulatoryDetail: "IDE clinical investigation; pivotal trial NCT06168942 is suspended on ClinicalTrials.gov (registry reason: potential unwrapping of the LAA with clinically significant leaks). No marketing authorization established."
+  regulatoryDetail: "IDE clinical investigation; pivotal trial NCT06168942 is listed as active, not recruiting on ClinicalTrials.gov (record updated 2026-11-27; no stop reason). Registry versions from 2025-07-03 listed it as suspended (registry reason: potential unwrapping of the LAA with clinically significant leaks). No marketing authorization established."
   mechanism: "Expandable ball and petal-shaped lock compress tissue around the LAA opening."
   materials:
     - { name: "Nitinol", role: "Self-expanding ball structure", category: frame, source: "https://www.jacc.org/doi/10.1016/j.jcin.2023.04.028", note: "Lock composition not reported in this source." }
@@ -739,20 +739,14 @@
       url: https://www.jacc.org/doi/10.1016/j.jcin.2023.04.028
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-02"
     sources:
       - https://www.jacc.org/doi/10.1016/j.jcin.2023.04.028
       - https://clinicaltrials.gov/study/NCT06168942
       - https://clinicaltrials.jnj.com/en/study-detail/NCT06168942?tab=eligibility
       - https://www.cms.gov/medicare/coverage/evidence/left-atrial-closure
       - https://www.investor.jnj.com/investor-news/news-details/2023/Johnson--Johnson-MedTech-Acquires-Laminar-Inc/default.aspx
-    notes: >-
-      2026-09-30 correction : trial status corrected from 'on hold' to SUSPENDED. ClinicalTrials.gov NCT06168942 first shows
-      SUSPENDED in the record version of 2025-07-03 (last RECRUITING version 2025-06-19); why-stopped text: potential unwrapping of the LAA
-      post implant with clinically significant leaks. The registry gives no suspension date beyond those version dates. Verified against the
-      registry record on 2026-09-30 . 2026-10-03 audit: The
-      pivotal trial is suspended; later divestment/current owner claims need primary-source confirmation as of the audit date. Graph context
-      and primary evidence links aligned with version records.
+    notes: "2026-09-30 correction : trial status corrected from 'on hold' to SUSPENDED. ClinicalTrials.gov NCT06168942 first shows SUSPENDED in the record version of 2025-07-03 (last RECRUITING version 2025-06-19); why-stopped text: potential unwrapping of the LAA post implant with clinically significant leaks. The registry gives no suspension date beyond those version dates. Verified against the registry record on 2026-09-30 . 2026-10-03 audit: The pivotal trial is suspended; later divestment/current owner claims need primary-source confirmation as of the audit date. Graph context and primary evidence links aligned with version records. 2026-12-02 update: the registry record (last update posted 2026-11-27) lists the pivotal trial as active, not recruiting, with no why-stopped text; it does not say when the suspension ended. The registry lists Jaguar LAA, Inc. as lead sponsor."
 
 - id: dev-watchman-flx
   type: therapy
@@ -8969,3 +8963,178 @@
     notes: >-
       Registry and preclinical evidence only. The canine study is sponsor-supported; continuity between its device and
       the clinical device is not documented. Company claims such as implant-free closure are not adopted.
+
+- id: dev-lux-valve
+  type: therapy
+  therapyType: device
+  name: LuX-Valve Transcatheter Tricuspid Valve Replacement System
+  subtype: Transcatheter tricuspid valve replacement (transatrial)
+  company: co-jenscare-scientific
+  treats:
+    - cond-tr
+  regulatoryStatus: investigational
+  regulatoryDetail: >-
+    No authorization was found in the documents reviewed (company filings and papers); no regulator database record is
+    cited. Jenscare reports that China's NMPA did not approve the LuX-Valve registration application in April 2024 and,
+    as of August 2026, says it expects to submit an application in due course. Jenscare's 2022 prospectus also reports
+    NMPA innovative-device (Green Path) admission in January 2019 and an FDA Breakthrough Device designation in November
+    2021 for LuX-Valve as it defines it (first generation); neither was confirmed in a regulator document. No CE
+    certificate was found. These are sponsor statements and are separate from LuX-Valve Plus.
+  description: >-
+    The first-generation LuX-Valve is a transcatheter tricuspid valve implanted through a small right chest incision
+    into the right atrium (transatrial) with a 32 Fr delivery catheter. It is held in place by an atrial disc, two
+    graspers on the anterior leaflet and a tongue-shaped anchor pinned to the septum; its developers describe this
+    fixation as radial-force independent. In the single-arm TRAVEL study of 126 patients, 1-year all-cause mortality was
+    10.3%. Among patients with paired 1-year echocardiography (about 106 of 126), 95.2% had TR mild or less by the
+    paper's abstract and text; its Table 4 labels the same figure moderate or less. The second-generation LuX-Valve Plus
+    is delivered through the jugular vein.
+  mechanism: >-
+    Transatrial orthotopic tricuspid valve replacement with fixation that the developers call radial-force independent
+    (atrial disc, anterior-leaflet graspers and an interventricular septal anchor).
+  materials:
+    - name: Nitinol
+      role: Self-expanding valve stent and atrial disc
+      category: frame
+      source: https://doi.org/10.1016/j.jcin.2024.12.030
+    - name: Bovine pericardium
+      role: Trileaflet valve
+      category: leaflet
+      source: https://doi.org/10.1016/j.jcin.2024.12.030
+      note: Sponsor reports JeniGal anti-calcification pretreatment (2022 prospectus).
+  links:
+    - label: TRAVEL registry record (NCT04436653)
+      url: https://clinicaltrials.gov/study/NCT04436653
+    - label: TRAVEL 1-year results (JACC Cardiovasc Interv 2025)
+      url: https://doi.org/10.1016/j.jcin.2024.12.030
+    - label: Sponsor NMPA announcement (April 2024)
+      url: https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500147.pdf
+  curation:
+    status: curated
+    lastUpdated: "2026-12-02"
+    sources:
+      - https://doi.org/10.1016/j.jcin.2024.12.030
+      - https://doi.org/10.1016/j.jcin.2020.03.026
+      - https://doi.org/10.3389/fcvm.2024.1417757
+      - https://clinicaltrials.gov/study/NCT04436653
+      - https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0923/2022092300017.pdf
+      - https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500147.pdf
+      - https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102191.pdf
+    notes: >-
+      First-generation (transatrial) LuX-Valve only; no LuX-Valve Plus facts transferred. Regulatory statements are
+      Jenscare filings, not regulator documents. Size range and stent covering material conflict between sources and are
+      left out. TRAVEL's 95.2% TR figure is from patients with paired 1-year echo (about 106); the paper labels it mild
+      or less in the text and moderate or less in Table 4; the sponsor reported 94.4%.
+- id: dev-myval-octacor
+  type: therapy
+  therapyType: device
+  name: Myval Octacor
+  subtype: Balloon-expandable transcatheter heart valve (TAVR)
+  company: co-meril-life-sciences
+  treats:
+    - cond-as
+  regulatoryStatus: unknown
+  regulatoryDetail: >-
+    No regulator document was read, so this date is unconfirmed. The authors of the OCTACOR-EU registry paper
+    (Catheterization and Cardiovascular Interventions, 2025), who declare no conflicts of interest, state that Octacor
+    received a CE mark in 2022 and has been used in Europe since January 2023. A Danish trial (COMPARE-TAVI 1) was
+    already implanting Octacor from August 2022. No U.S. approval record was found. European availability may differ by
+    country. Each jurisdiction is separate.
+  description: >-
+    Second-generation Myval balloon-expandable transcatheter aortic valve by Meril Life Sciences (per papers). It keeps
+    the first generation's frame height (17.35 to 21.14 mm) and its nine sizes (20, 21.5, 23, 24.5, 26, 27.5, 29, 30.5
+    and 32 mm). It differs in using two rows of octagonal cells, inner and outer PET skirts over about half the frame,
+    and the Navigator Inception delivery system through a 14 Fr Python sheath. OCTACOR-EU was a retrospective,
+    single-arm registry with site-reported events: 252 patients at 15 European centres in 2023. Technical success was
+    98.8%. At 30 days, 1.2% had died, 3.2% had a stroke and 16.3% needed a new permanent pacemaker (percentages as
+    reported for the 252-patient cohort).
+  mechanism: >-
+    Balloon expansion of a two-row octagonal-cell frame, open at the outflow and closed at the inflow; authors report
+    19-20% foreshortening (first generation 21-24%) and a delivery-catheter marker for positioning.
+  materials:
+    - name: Nickel-cobalt alloy
+      role: Balloon-expandable frame
+      category: frame
+      source: https://doi.org/10.1002/ccd.31563
+      note: Alloy grade not stated for Octacor in the text read.
+    - name: Bovine pericardium
+      role: Three leaflets (decellularized; AntiCa treatment)
+      category: leaflet
+      source: https://doi.org/10.1002/ccd.31563
+    - name: Polyethylene terephthalate (PET)
+      role: Inner and outer skirts over about half the frame height
+      category: fabric
+      source: https://doi.org/10.1002/ccd.31563
+  links:
+    - label: OCTACOR-EU registry (Catheter Cardiovasc Interv 2025)
+      url: https://doi.org/10.1002/ccd.31563
+    - label: OCTACOR India registry (Cardiovasc Revasc Med 2024)
+      url: https://doi.org/10.1016/j.carrev.2024.01.016
+  curation:
+    status: curated
+    lastUpdated: "2026-12-02"
+    sources:
+      - https://doi.org/10.1002/ccd.31563
+      - https://doi.org/10.1016/j.jcin.2023.11.011
+      - https://doi.org/10.3390/bioengineering13090957
+      - https://doi.org/10.1016/j.carrev.2024.01.016
+      - https://doi.org/10.1016/S0140-6736(25)00106-0
+    notes: >-
+      Design from trial and review papers, not a manufacturer specification. The CE year is an authors' statement, not a
+      regulator document. Pooled-generation trial results are not assigned to Octacor. Five OCTACOR India authors report
+      consulting or advisory ties to Meril.
+- id: dev-myval-thv
+  type: therapy
+  therapyType: device
+  name: Myval THV (first generation)
+  subtype: Balloon-expandable transcatheter heart valve (TAVR)
+  company: co-meril-life-sciences
+  treats:
+    - cond-as
+  regulatoryStatus: unknown
+  regulatoryDetail: >-
+    No regulator document was read, so these dates are unconfirmed. The authors of a 2023 review (Interventional
+    Cardiology), whose corresponding author advises Meril, say India's CDSCO approved Myval in October 2018 and that it
+    was CE marked in April 2019. The authors of a 2026 case series also say it had a CE mark from 2019. No U.S. approval
+    record was found. Each jurisdiction is separate, and later generations (Octacor, Octapro) have their own status.
+  description: >-
+    First Myval balloon-expandable transcatheter aortic valve by Meril Life Sciences (per papers). It has three
+    bovine-pericardial leaflets in an MP35N nickel-cobalt frame with a hybrid honeycomb of hexagonal cells, internal and
+    external PET skirts, and nine sizes: 20, 21.5, 23, 24.5, 26, 27.5, 29, 30.5 and 32 mm. It is crimped directly onto
+    the Navigator balloon and passed through a 14 Fr expandable Python sheath. The MyVal-1 first-in-human study treated
+    30 patients in India. Two randomized trials did not report results by generation: COMPARE-TAVI 1 (183
+    first-generation Myval, 324 Octacor) and LANDMARK (about 4% Octacor, per the OCTACOR-EU authors).
+  mechanism: >-
+    Balloon expansion of a hybrid honeycomb frame: one row of open hexagonal cells at the outflow end and two rows of
+    closed cells at the inflow end. Authors report 21-24% foreshortening on deployment and no recapture once inflation
+    starts.
+  materials:
+    - name: MP35N nickel-cobalt alloy
+      role: Balloon-expandable frame
+      category: frame
+      source: https://doi.org/10.3390/bioengineering13090957
+    - name: Bovine pericardium
+      role: Three leaflets (decellularized; AntiCa anti-calcification treatment per a 2023 review)
+      category: leaflet
+      source: https://doi.org/10.15420/icr.2020.32
+    - name: Polyethylene terephthalate (PET)
+      role: Internal sealing cuff and external skirt around the lowest cell row
+      category: fabric
+      source: https://doi.org/10.3390/bioengineering13090957
+  links:
+    - label: MyVal-1 first-in-human study (EuroIntervention 2020)
+      url: https://doi.org/10.4244/EIJ-D-19-00413
+    - label: Myval design review (Interventional Cardiology 2023)
+      url: https://doi.org/10.15420/icr.2020.32
+  curation:
+    status: curated
+    lastUpdated: "2026-12-02"
+    sources:
+      - https://doi.org/10.3390/bioengineering13090957
+      - https://doi.org/10.15420/icr.2020.32
+      - https://doi.org/10.4244/EIJ-D-19-00413
+      - https://doi.org/10.1002/ccd.31563
+      - https://doi.org/10.1016/S0140-6736(25)00106-0
+    notes: >-
+      Design from reviews and trial papers, not a manufacturer specification. Regulatory dates are authors' statements,
+      not regulator documents. Pooled-generation trial results are not assigned to this valve. "First generation" is the
+      label used by later papers.
