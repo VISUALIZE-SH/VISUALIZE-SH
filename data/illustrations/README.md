@@ -50,6 +50,17 @@ two-circle question mark. Existing documentary figures remain in Figures.
 
 ## Atlas Profiles
 
+A family card with several illustrated versions opens on one of them.
+`family-default-versions.json` maps a family ID to the version its card pictures
+first; a family without an entry opens on its first illustrated device version
+in version-ID order. Add an entry when that first version is a poor picture of
+the family, such as a study configuration or an earlier, different product. The
+version selector, captions and sources are unaffected. An entry must name an
+illustrated device version of the same family: `scripts/device-illustrations.test.ts`
+fails otherwise, and `scripts/therapy-snapshots.test.ts` checks the rendered
+cards. Current entries: ACURATE opens on ACURATE neo2, Trilogy on Trilogy, and
+Myval on the LANDMARK series sketch, which shows both generations side by side.
+
 Schematic cards show one registered projection at a time. The additional
 `profileViews` are used in Profiles. Sources label the axial projection as Top,
 Distal, or Reference according to the original artwork. Therapy snapshots

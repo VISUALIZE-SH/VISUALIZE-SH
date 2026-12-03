@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { GraphNodeData } from '../../types/entities'
 import type { IntelligenceData, ProductFamily, ProductVersion } from '../../types/intelligence'
-import { deviceIllustrationFor, therapyIllustrationFor } from '../../data/device-illustrations'
+import { defaultIllustratedVersion, deviceIllustrationFor, therapyIllustrationFor } from '../../data/device-illustrations'
 import ProfileSchematic from './ProfileSchematic'
 import EvidenceReferences from './EvidenceReferences'
 import './profile-catalog.css'
@@ -41,8 +41,8 @@ function FamilyProfileCard({ family, versions, data, onOpenVersion }: {
   onOpenVersion: ProfileCatalogProps['onOpenVersion']
 }) {
   const [selectedVersionId, setSelectedVersionId] = useState<string>()
-  const firstIllustrated = versions.find(version => version.kind === 'device' && deviceIllustrationFor(version.id))
-  const version = versions.find(item => item.id === selectedVersionId) ?? firstIllustrated ?? versions[0]
+  const defaultIllustrated = defaultIllustratedVersion(family.id, versions)
+  const version = versions.find(item => item.id === selectedVersionId) ?? defaultIllustrated ?? versions[0]
   const illustration = version?.kind === 'device' ? deviceIllustrationFor(version.id) : undefined
 
   return <article className="profile-catalog-card" id={`profile-${family.id}`} tabIndex={-1}>
@@ -58,7 +58,7 @@ function FamilyProfileCard({ family, versions, data, onOpenVersion }: {
     </label>}
     {version && illustration
       ? <ProfileSchematic illustration={illustration} name={version.name} notes={illustration.notes} catalog />
-      : firstIllustrated && <p className="profile-card-unavailable">No schematic for this version.</p>}
+      : defaultIllustrated && <p className="profile-card-unavailable">No schematic for this version.</p>}
     {family.description && <ProfileDescription description={family.description} />}
     {version && <footer className="profile-card-footer">
       <button type="button" className="profile-card-open" onClick={() => onOpenVersion(version.id)} aria-label={`View ${version.name} profile`}>View profile <span aria-hidden="true">→</span></button>

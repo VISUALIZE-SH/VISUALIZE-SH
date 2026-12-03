@@ -4,7 +4,48 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import registry from '../data/illustrations/device-schematics.json'
 import therapyRegistry from '../data/illustrations/therapy-schematics.json'
-import { deviceIllustrationFor } from '../src/data/device-illustrations'
+import familyDefaults from '../data/illustrations/family-default-versions.json'
+import { defaultIllustratedVersion, deviceIllustrationFor } from '../src/data/device-illustrations'
+
+type FamilyVersion = { id: string; familyId: string; kind: string }
+
+/** A family card default must name an illustrated device version of that family. */
+function familyDefaultErrors(defaults: Record<string, string>, versions: FamilyVersion[]): string[] {
+  return Object.entries(defaults).flatMap(([familyId, versionId]) => {
+    const version = versions.find(item => item.id === versionId)
+    if (!version) return [`${familyId}: ${versionId} is not a Data version`]
+    if (version.familyId !== familyId) return [`${familyId}: ${versionId} belongs to ${version.familyId}`]
+    if (version.kind !== 'device' || !deviceIllustrationFor(versionId)) return [`${familyId}: ${versionId} is not an illustrated device version`]
+    return []
+  })
+}
+
+test('family card defaults name an illustrated device version of the same family', () => {
+  const versions: FamilyVersion[] = JSON.parse(readFileSync(new URL('../public/intelligence.json', import.meta.url), 'utf8')).versions
+  const inFamily = (familyId: string) => versions.filter(version => version.familyId === familyId)
+  assert.deepEqual(familyDefaultErrors(familyDefaults, versions), [])
+  for (const [familyId, versionId] of Object.entries(familyDefaults)) {
+    assert.equal(defaultIllustratedVersion(familyId, inFamily(familyId))?.id, versionId)
+  }
+
+  for (const [familyId, versionId, problem] of [
+    ['family-acurate', 'ver-no-such-version', /is not a Data version/],
+    ['family-acurate', 'ver-trilogy', /belongs to family-trilogy/],
+    ['family-no-such-family', 'ver-trilogy', /belongs to family-trilogy/],
+    ['family-evolut', 'ver-evolut-r', /is not an illustrated device version/],
+    ['family-acoramidis', 'ver-attruby', /is not an illustrated device version/],
+  ] as const) {
+    const errors = familyDefaultErrors({ [familyId]: versionId }, versions)
+    assert.equal(errors.length, 1, `${familyId} → ${versionId} must be rejected`)
+    assert.match(errors[0], problem)
+  }
+
+  // Without an authored entry, or when the authored version is not in the list
+  // shown, the card keeps the first illustrated device version in list order.
+  assert.equal(defaultIllustratedVersion('family-evolut', inFamily('family-evolut'))?.id, 'ver-evolut-fx')
+  assert.equal(defaultIllustratedVersion('family-acurate', inFamily('family-acurate').filter(version => version.id !== 'ver-acurate-neo2'))?.id, 'ver-acurate-neo-ta')
+  assert.equal(defaultIllustratedVersion('family-acoramidis', inFamily('family-acoramidis')), undefined)
+})
 
 test('approved illustrations and explicit gaps cover the exact device-version inventory', () => {
   const data = JSON.parse(readFileSync(new URL('../public/intelligence.json', import.meta.url), 'utf8'))
