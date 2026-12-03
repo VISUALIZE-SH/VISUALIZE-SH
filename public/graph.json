@@ -1,23 +1,272 @@
 {
   "meta": {
-    "generatedAt": "2026-11-29T22:43:33.071Z",
-    "lastUpdated": "2026-11-29",
+    "generatedAt": "2026-12-03T03:59:56.271Z",
+    "lastUpdated": "2026-12-02",
     "counts": {
       "condition": 23,
-      "device": 233,
+      "device": 236,
       "pharmaceutical": 23,
       "procedure": 15,
       "digital": 19,
       "company": 169,
-      "trial": 246
+      "trial": 252
     },
     "draftCount": 143,
-    "total": 728,
-    "newsCount": 319,
-    "latestNewsDate": "2026-11-25",
-    "newsArchiveCount": 19
+    "total": 737,
+    "newsCount": 328,
+    "latestNewsDate": "2026-12-01",
+    "newsArchiveCount": 28
   },
   "news": [
+    {
+      "id": "news-2026-12-01-abbott-amulet-360-fda-approval",
+      "publishedAt": "2026-12-01",
+      "title": "Abbott receives FDA approval for next-generation Amulet 360 device to treat people with atrial fibrillation at risk of stroke",
+      "summary": "Abbott announced that the FDA has approved its Amulet 360 left atrial appendage occluder, which Abbott describes as designed to reduce stroke risk in atrial fibrillation not caused by a heart valve problem. It follows CE Mark earlier this year; Abbott expects first US procedures in the coming weeks. Abbott says approval was supported by the VERITAS pivotal study (more than 450 patients) and cites 96.3% complete closure on TEE. The published one-year paper, a single-arm study, reports 96.3% by TEE alone and 91.1% by TEE or cardiac CT. The release gives no indication wording or approval pathway, and no FDA record was read.",
+      "sourceName": "Abbott",
+      "sourceUrl": "https://abbott.mediaroom.com/2026-12-01-Abbott-receives-FDA-approval-for-next-generation-Amulet-TM-360-device-to-treat-people-with-atrial-fibrillation-at-risk-of-stroke",
+      "additionalSources": [
+        {
+          "label": "VERITAS one-year paper, JACC: Cardiovascular Interventions",
+          "url": "https://www.jacc.org/doi/10.1016/j.jcin.2026.10.023"
+        },
+        {
+          "label": "PubMed record 42969901 (VERITAS one-year abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42969901/"
+        }
+      ],
+      "topicTags": [
+        "LAAO",
+        "FDA approval",
+        "regulatory",
+        "sponsor-reported results"
+      ],
+      "relevantNodeIds": [
+        "dev-amulet-360",
+        "co-abbott",
+        "cond-af",
+        "trial-veritas-amulet-360"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-01-sequential-vs-concomitant-ablation-laac",
+      "publishedAt": "2026-12-01",
+      "title": "Comparison of Sequential Versus Concomitant Catheter Ablation and Left Atrial Appendage Closure in Non-Valvular Atrial Fibrillation: A Prospective Propensity Score Matched Study",
+      "summary": "A single-centre prospective study from Wenzhou (July 2021 to September 2025) of 342 patients scheduled for radiofrequency ablation plus Watchman closure: 44 of 160 in the sequential group never had the planned closure. Among 298 treated, matching gave 112 per group (Watchman 2.5 in 98%). Over a median 469 days a composite of thromboembolism, bleeding, death and procedural or device complications occurred in 17.0% of both groups (HR 1.03, 95% CI 0.54-1.96); peridevice leak (13.7% sequential vs 12.5% concomitant) and device-related thrombus (2.9% vs 0%) did not differ significantly. Non-randomized, with few events and a wide interval.",
+      "sourceName": "Clinical Cardiology",
+      "sourceUrl": "https://doi.org/10.1002/clc.70553",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43116479",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43116479/"
+        }
+      ],
+      "topicTags": [
+        "LAAO",
+        "atrial fibrillation",
+        "clinical evidence"
+      ],
+      "relevantNodeIds": [
+        "proc-laac",
+        "cond-af",
+        "dev-watchman-original",
+        "co-boston-scientific"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-30-evoque-4d-tte-annular-screening-vs-ct",
+      "publishedAt": "2026-11-30",
+      "title": "Four-Dimensional Transthoracic Echocardiography for Annular Screening Before EVOQUE Transcatheter Tricuspid Valve Replacement: Comparison With Cardiac Computed Tomography",
+      "summary": "A prospective single-centre study in Rome (January to October 2025) compared dedicated four-dimensional transthoracic echocardiography with contrast CT for tricuspid annular measurement in 37 patients with symptomatic moderate-to-torrential tricuspid regurgitation. Agreement was high (ICC 0.972 to 0.990). As a preliminary EVOQUE screen, a study-specific annular perimeter range (not manufacturer guidance) was met in 31/37 by CT and 32/37 by 4D-TTE (97.3% agreement); exploratory size agreement across the 44 to 56 mm valves was 83.9%, with every discordance one size larger by echo. No patient outcomes after implantation were available.",
+      "sourceName": "Echocardiography",
+      "sourceUrl": "https://doi.org/10.1111/echo.70673",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43112155",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43112155/"
+        }
+      ],
+      "topicTags": [
+        "tricuspid regurgitation",
+        "TTVR",
+        "procedural-imaging"
+      ],
+      "relevantNodeIds": [
+        "dev-evoque",
+        "proc-ttvr",
+        "cond-tr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-30-heartmate-3-device-related-infection-risk-factors",
+      "publishedAt": "2026-11-30",
+      "title": "Risk Factors for Device-Related Infections in Patients with Centrifugal-Flow Fully Magnetically Levitated Left Ventricular Assist Devices",
+      "summary": "A retrospective Cleveland Clinic analysis of 591 consecutive HeartMate 3 implants in 580 patients (October 2015 to January 2025) counted 196 device-related infections, 131 of them isolated driveline infections, and 136 deaths from any cause. Modelled freedom from device-related infection was 77% at one year and 42% at five years. Anchoring sutures at the exit site, a rifampin-coated driveline and externalized velour ranked highest for driveline infection in random-forest and unadjusted analyses; no hazard ratios are reported. MRSA and Pseudomonas driveline infections had lower survival. The authors caution about confounding.",
+      "sourceName": "The Journal of Thoracic and Cardiovascular Surgery",
+      "sourceUrl": "https://doi.org/10.1016/j.jtcvs.2026.10.027",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43113015",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43113015/"
+        }
+      ],
+      "topicTags": [
+        "heart failure",
+        "LVAD",
+        "durable MCS",
+        "device design"
+      ],
+      "relevantNodeIds": [
+        "dev-heartmate-3",
+        "co-abbott",
+        "cond-hf"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-30-landmark-women-myval-sapien-evolut",
+      "publishedAt": "2026-11-30",
+      "title": "Clinical and haemodynamic outcomes of contemporary transcatheter heart valves in women: a subanalysis of a randomised controlled trial",
+      "summary": "An exploratory post hoc subgroup analysis of 369 women in the randomized, Meril-sponsored LANDMARK TAVI trial (193 Myval or Myval Octacor, 86 SAPIEN 3 series, 90 Evolut series). The 30-day composite safety endpoint occurred in 19%, 20% and 30% (Myval vs Evolut risk difference -10.9%, 95% CI -22.9 to 0.9), with more moderate or severe prosthetic valve regurgitation (9% vs 2%) and major vascular complications (7% vs 2%) with Evolut. One-year composite efficacy was 9.5%, 9.6% and 10.1%; median effective orifice area was 1.92, 1.68 and 2.23 cm2. Not powered; no interaction test or multiplicity adjustment.",
+      "sourceName": "Heart",
+      "sourceUrl": "https://doi.org/10.1136/heartjnl-2026-327990",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43113385",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43113385/"
+        },
+        {
+          "label": "LANDMARK trial NCT04275726",
+          "url": "https://clinicaltrials.gov/study/NCT04275726"
+        }
+      ],
+      "topicTags": [
+        "TAVR",
+        "aortic stenosis",
+        "randomized trial",
+        "clinical evidence"
+      ],
+      "relevantNodeIds": [
+        "trial-landmark-myval",
+        "co-meril-life-sciences",
+        "dev-sapien-3",
+        "dev-evolut",
+        "proc-tavi",
+        "cond-as",
+        "dev-myval-thv",
+        "dev-myval-octacor"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-30-lux-valve-ttvr-rv-remodeling-48-weeks",
+      "publishedAt": "2026-11-30",
+      "title": "Temporal trajectory of right ventricular morphological remodeling and myocardial strain after LuX-Valve transcatheter tricuspid valve replacement: A serial 3D echocardiographic study",
+      "summary": "At one centre in Xi'an, 30 consecutive patients with severe, mostly secondary tricuspid regurgitation (14 first-generation LuX-Valve, 16 LuX-Valve Plus; Jenscare) had serial 3D echocardiography to 48 weeks after transcatheter replacement. Mean RV end-diastolic volume fell from 138.8 to 110.0 ml; RVEF dipped from 43.7% to 37.0% at 4 weeks and returned to 44.8% at 48 weeks, while TAPSE stayed below baseline (13.0 vs 15.5 mm). No deaths or major cardiovascular events occurred; two patients had thickened leaflets with moderate regurgitation at 48 weeks. No core laboratory; results are not split by generation and partly overlap earlier cohorts.",
+      "sourceName": "International Journal of Cardiology",
+      "sourceUrl": "https://doi.org/10.1016/j.ijcard.2026.135101",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43109989",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43109989/"
+        }
+      ],
+      "topicTags": [
+        "tricuspid regurgitation",
+        "TTVR",
+        "clinical evidence"
+      ],
+      "relevantNodeIds": [
+        "proc-ttvr",
+        "cond-tr",
+        "co-jenscare-scientific",
+        "dev-lux-valve"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-30-popular-laao-thrombogenicity-assays",
+      "publishedAt": "2026-11-30",
+      "title": "Thrombogenicity in Left Atrial Appendage Occlusion: Total Thrombus Formation Analysis System and Thromboelastography results of the prospective POPular LAAO cohort study",
+      "summary": "In the prospective POPular LAAO cohort, 58 of 67 enrolled patients with atrial fibrillation had successful percutaneous LAAO, with blood sampled before and 1, 14, 90 and 180 days after. Two global haemostasis assays (T-TAS and thromboelastography) showed a transient rise in thrombogenicity at day 1; in a non-randomized comparison, patients on oral anticoagulation (53%) had less thrombogenic profiles than those on antiplatelets (44%). During 393-day follow-up there were 7 thromboembolic events and 6 major bleeds; no assay parameter independently predicted events, and the authors judge both assays of limited value for risk stratification.",
+      "sourceName": "Cardiology",
+      "sourceUrl": "https://doi.org/10.1159/crd/absag033",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43111899",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43111899/"
+        }
+      ],
+      "topicTags": [
+        "LAAO",
+        "atrial fibrillation",
+        "clinical evidence"
+      ],
+      "relevantNodeIds": [
+        "proc-laac",
+        "cond-af"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-27-intra-vs-supra-annular-self-expanding-tavr",
+      "publishedAt": "2026-11-27",
+      "title": "Midterm Outcomes of Intra-Annular Versus Supra-Annular Self-Expanding Transcatheter Aortic Valves",
+      "summary": "A single-institution retrospective registry study (2014 to 2024) compared intra-annular Portico or Navitor valves (356 patients) with supra-annular CoreValve or Evolut valves (1,938) in 354 propensity-matched pairs. In-hospital new pacemaker implantation was more frequent with intra-annular valves (11.9% vs 3.4%), which the authors suggest may relate to their use in higher-risk patients; mild paravalvular regurgitation was more frequent on the immediate echocardiogram (22.0% vs 11.9%) but not at 1 year. Two-year survival did not differ significantly (82.0% vs 83.5%; HR 1.06, 95% CI 0.72-1.57). Valve models and generations are not reported.",
+      "sourceName": "Journal of the American Heart Association",
+      "sourceUrl": "https://doi.org/10.1161/JAHA.126.050799",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43101995",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43101995/"
+        }
+      ],
+      "topicTags": [
+        "TAVR",
+        "aortic stenosis",
+        "registry",
+        "real-world evidence"
+      ],
+      "relevantNodeIds": [
+        "proc-tavi",
+        "cond-as",
+        "dev-evolut",
+        "co-abbott",
+        "co-medtronic"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-27-watchman-flx-pro-european-registry-terminated",
+      "publishedAt": "2026-11-27",
+      "title": "WATCHMAN FLX Pro European Registry listed as terminated after the sponsor reprioritized research investments",
+      "summary": "ClinicalTrials.gov now lists Boston Scientific's observational WATCHMAN FLX Pro European Registry as terminated with 199 participants enrolled. The record, last updated November 27, says the registry closed early after the sponsor decided to reprioritize research investments and that the decision was not related to any safety or device performance concerns. The registry started in December 2025, planned a sub-registry of about 300 patients using the VersaCross Connect access system, and lists sites in six European countries; its actual completion date is October 23, 2026. No results are posted and no sponsor release was read.",
+      "sourceName": "ClinicalTrials.gov",
+      "sourceUrl": "https://clinicaltrials.gov/study/NCT07262255",
+      "additionalSources": [
+        {
+          "label": "ClinicalTrials.gov API record",
+          "url": "https://clinicaltrials.gov/api/v2/studies/NCT07262255"
+        }
+      ],
+      "topicTags": [
+        "LAAO",
+        "WATCHMAN FLX Pro",
+        "trial status",
+        "registry"
+      ],
+      "relevantNodeIds": [
+        "dev-watchman-flx",
+        "co-boston-scientific",
+        "proc-laac",
+        "cond-af",
+        "trial-watchman-flx-pro-european-registry"
+      ],
+      "reviewStatus": "reviewed"
+    },
     {
       "id": "news-2026-11-25-ocean-laac-watchman-flx-pro-vs-flx-one-year",
       "publishedAt": "2026-11-25",
@@ -7009,7 +7258,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 51,
+          "degree": 53,
           "pulse": 7,
           "entity": {
             "id": "cond-af",
@@ -7337,7 +7586,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 111,
+          "degree": 116,
           "pulse": 9,
           "entity": {
             "id": "cond-as",
@@ -7478,7 +7727,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 62,
+          "degree": 64,
           "pulse": 9,
           "entity": {
             "id": "cond-tr",
@@ -9054,7 +9303,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 2,
+          "degree": 3,
           "pulse": 0,
           "entity": {
             "id": "dev-laminar-laa",
@@ -9109,7 +9358,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 8,
+          "degree": 9,
           "pulse": 6,
           "timelineDate": "2020-07-21",
           "entity": {
@@ -11037,7 +11286,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 11,
+          "degree": 12,
           "pulse": 9,
           "timelineDate": "2014-01-01",
           "entity": {
@@ -12238,7 +12487,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 9,
+          "degree": 11,
           "pulse": 6,
           "entity": {
             "id": "proc-tavi",
@@ -12281,7 +12530,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 5,
+          "degree": 6,
           "pulse": 4,
           "entity": {
             "id": "proc-savr",
@@ -15076,7 +15325,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 4,
+          "degree": 5,
           "pulse": 5,
           "entity": {
             "id": "proc-laac",
@@ -21874,6 +22123,218 @@
       },
       {
         "data": {
+          "id": "dev-lux-valve",
+          "label": "LuX-Valve Transcatheter Tricuspid Valve Replacement System",
+          "group": "device",
+          "category": "Transcatheter tricuspid valve replacement (transatrial)",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 3,
+          "pulse": 0,
+          "entity": {
+            "id": "dev-lux-valve",
+            "type": "therapy",
+            "therapyType": "device",
+            "name": "LuX-Valve Transcatheter Tricuspid Valve Replacement System",
+            "subtype": "Transcatheter tricuspid valve replacement (transatrial)",
+            "company": "co-jenscare-scientific",
+            "treats": [
+              "cond-tr"
+            ],
+            "regulatoryStatus": "investigational",
+            "regulatoryDetail": "No authorization was found in the documents reviewed (company filings and papers); no regulator database was searched successfully. Jenscare reports that China's NMPA did not approve the LuX-Valve registration application in April 2024 and, as of August 2026, says it expects to submit an application in due course. Jenscare's 2022 prospectus also reports NMPA innovative-device (Green Path) admission in January 2019 and an FDA Breakthrough Device designation in November 2021 for LuX-Valve as it defines it (first generation); neither was confirmed in a regulator document. No CE certificate was found. These are sponsor statements and are separate from LuX-Valve Plus.",
+            "description": "The first-generation LuX-Valve is a transcatheter tricuspid valve implanted through a small right chest incision into the right atrium (transatrial) with a 32 Fr delivery catheter. It is held in place by an atrial disc, two graspers on the anterior leaflet and a tongue-shaped anchor pinned to the septum; its developers describe this fixation as radial-force independent. In the single-arm TRAVEL study of 126 patients, 1-year all-cause mortality was 10.3%. Among patients with paired 1-year echocardiography (about 106 of 126), 95.2% had TR mild or less. The second-generation LuX-Valve Plus is delivered through the jugular vein.",
+            "mechanism": "Transatrial orthotopic tricuspid valve replacement with fixation that the developers call radial-force independent (atrial disc, anterior-leaflet graspers and an interventricular septal anchor).",
+            "materials": [
+              {
+                "name": "Nitinol",
+                "role": "Self-expanding valve stent and atrial disc",
+                "category": "frame",
+                "source": "https://doi.org/10.1016/j.jcin.2024.12.030"
+              },
+              {
+                "name": "Bovine pericardium",
+                "role": "Trileaflet valve",
+                "category": "leaflet",
+                "source": "https://doi.org/10.1016/j.jcin.2024.12.030",
+                "note": "Sponsor reports JeniGal anti-calcification pretreatment (2022 prospectus)."
+              }
+            ],
+            "links": [
+              {
+                "label": "TRAVEL registry record (NCT04436653)",
+                "url": "https://clinicaltrials.gov/study/NCT04436653"
+              },
+              {
+                "label": "TRAVEL 1-year results (JACC Cardiovasc Interv 2025)",
+                "url": "https://doi.org/10.1016/j.jcin.2024.12.030"
+              },
+              {
+                "label": "Sponsor NMPA announcement (April 2024)",
+                "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500147.pdf"
+              }
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://doi.org/10.1016/j.jcin.2024.12.030",
+                "https://doi.org/10.1016/j.jcin.2020.03.026",
+                "https://doi.org/10.3389/fcvm.2024.1417757",
+                "https://clinicaltrials.gov/study/NCT04436653",
+                "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0923/2022092300017.pdf",
+                "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500147.pdf",
+                "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102191.pdf"
+              ],
+              "notes": "First-generation (transatrial) LuX-Valve only; no LuX-Valve Plus facts transferred. Regulatory statements are Jenscare filings, not regulator documents. Size range and stent covering material conflict between sources and are left out. TRAVEL's 95.2% TR figure is from patients with paired 1-year echo (about 106); the paper labels it mild or less in the text and moderate or less in Table 4; the sponsor reported 94.4%."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "dev-myval-octacor",
+          "label": "Myval Octacor",
+          "group": "device",
+          "category": "Balloon-expandable transcatheter heart valve (TAVR)",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 3,
+          "pulse": 0,
+          "entity": {
+            "id": "dev-myval-octacor",
+            "type": "therapy",
+            "therapyType": "device",
+            "name": "Myval Octacor",
+            "subtype": "Balloon-expandable transcatheter heart valve (TAVR)",
+            "company": "co-meril-life-sciences",
+            "treats": [
+              "cond-as"
+            ],
+            "regulatoryStatus": "unknown",
+            "regulatoryDetail": "No regulator document was read, so this date is unconfirmed. The authors of the OCTACOR-EU registry paper (Catheterization and Cardiovascular Interventions, 2025), who declare no conflicts of interest, state that Octacor received a CE mark in 2022 and has been used in Europe since January 2023. A Danish trial (COMPARE-TAVI 1) was already implanting Octacor from August 2022. No U.S. approval record was found. European availability may differ by country. Each jurisdiction is separate.",
+            "description": "Second-generation Myval balloon-expandable transcatheter aortic valve by Meril Life Sciences (per papers). It keeps the first generation's frame height (17.35 to 21.14 mm) and its nine sizes (20, 21.5, 23, 24.5, 26, 27.5, 29, 30.5 and 32 mm). It differs in using two rows of octagonal cells, inner and outer PET skirts over about half the frame, and the Navigator Inception delivery system through a 14 Fr Python sheath. OCTACOR-EU was a retrospective, single-arm registry with site-reported events: 252 patients at 15 European centres in 2023. Technical success was 98.8%. At 30 days, 1.2% had died, 3.2% had a stroke and 16.3% needed a new permanent pacemaker (percentages as reported for the 252-patient cohort).",
+            "mechanism": "Balloon expansion of a two-row octagonal-cell frame, open at the outflow and closed at the inflow; authors report 19-20% foreshortening (first generation 21-24%) and a delivery-catheter marker for positioning.",
+            "materials": [
+              {
+                "name": "Nickel-cobalt alloy",
+                "role": "Balloon-expandable frame",
+                "category": "frame",
+                "source": "https://doi.org/10.1002/ccd.31563",
+                "note": "Alloy grade not stated for Octacor in the text read."
+              },
+              {
+                "name": "Bovine pericardium",
+                "role": "Three leaflets (decellularized; AntiCa treatment)",
+                "category": "leaflet",
+                "source": "https://doi.org/10.1002/ccd.31563"
+              },
+              {
+                "name": "Polyethylene terephthalate (PET)",
+                "role": "Inner and outer skirts over about half the frame height",
+                "category": "fabric",
+                "source": "https://doi.org/10.1002/ccd.31563"
+              }
+            ],
+            "links": [
+              {
+                "label": "OCTACOR-EU registry (Catheter Cardiovasc Interv 2025)",
+                "url": "https://doi.org/10.1002/ccd.31563"
+              },
+              {
+                "label": "OCTACOR India registry (Cardiovasc Revasc Med 2024)",
+                "url": "https://doi.org/10.1016/j.carrev.2024.01.016"
+              }
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://doi.org/10.1002/ccd.31563",
+                "https://doi.org/10.1016/j.jcin.2023.11.011",
+                "https://doi.org/10.3390/bioengineering13090957",
+                "https://doi.org/10.1016/j.carrev.2024.01.016",
+                "https://doi.org/10.1016/S0140-6736(25)00106-0"
+              ],
+              "notes": "Design from trial and review papers, not a manufacturer specification. The CE year is an authors' statement, not a regulator document. Pooled-generation trial results are not assigned to Octacor. Five OCTACOR India authors report consulting or advisory ties to Meril."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "dev-myval-thv",
+          "label": "Myval THV (first generation)",
+          "group": "device",
+          "category": "Balloon-expandable transcatheter heart valve (TAVR)",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 3,
+          "pulse": 0,
+          "entity": {
+            "id": "dev-myval-thv",
+            "type": "therapy",
+            "therapyType": "device",
+            "name": "Myval THV (first generation)",
+            "subtype": "Balloon-expandable transcatheter heart valve (TAVR)",
+            "company": "co-meril-life-sciences",
+            "treats": [
+              "cond-as"
+            ],
+            "regulatoryStatus": "unknown",
+            "regulatoryDetail": "No regulator document was read, so these dates are unconfirmed. The authors of a 2023 review (Interventional Cardiology), whose corresponding author advises Meril, say India's CDSCO approved Myval in October 2018 and that it was CE marked in April 2019. The authors of a 2026 case series also say it had a CE mark from 2019. No U.S. approval record was found. Each jurisdiction is separate, and later generations (Octacor, Octapro) have their own status.",
+            "description": "First Myval balloon-expandable transcatheter aortic valve by Meril Life Sciences (per papers). It has three bovine-pericardial leaflets in an MP35N nickel-cobalt frame with a hybrid honeycomb of hexagonal cells, internal and external PET skirts, and nine sizes: 20, 21.5, 23, 24.5, 26, 27.5, 29, 30.5 and 32 mm. It is crimped directly onto the Navigator balloon and passed through a 14 Fr expandable Python sheath. The MyVal-1 first-in-human study treated 30 patients in India. Two randomized trials did not report results by generation: COMPARE-TAVI 1 (183 first-generation Myval, 324 Octacor) and LANDMARK (about 4% Octacor, per the OCTACOR-EU authors).",
+            "mechanism": "Balloon expansion of a hybrid honeycomb frame: one row of open hexagonal cells at the outflow end and two rows of closed cells at the inflow end. Authors report 21-24% foreshortening on deployment and no recapture once inflation starts.",
+            "materials": [
+              {
+                "name": "MP35N nickel-cobalt alloy",
+                "role": "Balloon-expandable frame",
+                "category": "frame",
+                "source": "https://doi.org/10.3390/bioengineering13090957"
+              },
+              {
+                "name": "Bovine pericardium",
+                "role": "Three leaflets (decellularized; AntiCa anti-calcification treatment per a 2023 review)",
+                "category": "leaflet",
+                "source": "https://doi.org/10.15420/icr.2020.32"
+              },
+              {
+                "name": "Polyethylene terephthalate (PET)",
+                "role": "Internal sealing cuff and external skirt around the lowest cell row",
+                "category": "fabric",
+                "source": "https://doi.org/10.3390/bioengineering13090957"
+              }
+            ],
+            "links": [
+              {
+                "label": "MyVal-1 first-in-human study (EuroIntervention 2020)",
+                "url": "https://doi.org/10.4244/EIJ-D-19-00413"
+              },
+              {
+                "label": "Myval design review (Interventional Cardiology 2023)",
+                "url": "https://doi.org/10.15420/icr.2020.32"
+              }
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://doi.org/10.3390/bioengineering13090957",
+                "https://doi.org/10.15420/icr.2020.32",
+                "https://doi.org/10.4244/EIJ-D-19-00413",
+                "https://doi.org/10.1002/ccd.31563",
+                "https://doi.org/10.1016/S0140-6736(25)00106-0"
+              ],
+              "notes": "Design from reviews and trial papers, not a manufacturer specification. Regulatory dates are authors' statements, not regulator documents. Pooled-generation trial results are not assigned to this valve. \"First generation\" is the label used by later papers."
+            }
+          }
+        }
+      },
+      {
+        "data": {
           "id": "co-mirus",
           "label": "MiRus LLC",
           "group": "company",
@@ -25800,7 +26261,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 2,
+          "degree": 3,
           "pulse": 0,
           "entity": {
             "id": "co-jenscare-scientific",
@@ -26113,7 +26574,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 1,
+          "degree": 3,
           "pulse": 0,
           "entity": {
             "id": "co-meril-life-sciences",
@@ -39203,6 +39664,338 @@
             "resultStatus": "ongoing"
           }
         }
+      },
+      {
+        "data": {
+          "id": "trial-laminar-pivotal-ide",
+          "label": "Laminar LAAX Pivotal IDE Study",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "entity": {
+            "id": "trial-laminar-pivotal-ide",
+            "type": "trial",
+            "name": "Laminar LAAX Pivotal IDE Study",
+            "nctId": "NCT06168942",
+            "phase": "Pivotal randomized controlled IDE trial (registry phase: not applicable)",
+            "status": "active",
+            "primaryAnalysis": {
+              "status": "not-reported"
+            },
+            "conditions": [
+              "cond-af"
+            ],
+            "therapies": [
+              "dev-laminar-laa"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 1500,
+                "basis": "estimated",
+                "asOf": "2026-11-27",
+                "scope": "Whole registry record, planned target",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT06168942"
+              }
+            ],
+            "primaryEndpoint": "Registered primary outcome measures (as registered; analysis plan not stated): all-cause mortality, BARC type III or V bleeding, pericardial effusion requiring drainage, device embolization, device or procedure related events requiring open cardiac surgery or major endovascular intervention (up to 12 months), and ischemic stroke or systemic embolism (up to 18 months), compared with a commercially available LAAC device (WATCHMAN or Amulet).",
+            "outcomeSummary": "No results are posted in the registry record. The record lists the study as active, not recruiting as of its 2026-11-27 update.",
+            "resultStatus": "ongoing",
+            "references": [
+              "https://clinicaltrials.gov/study/NCT06168942"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT06168942"
+              ],
+              "notes": "Registry record last updated 2026-11-27 (start 2024-02-19 actual; primary completion 2028-12-01 estimated). The registry lists Jaguar LAA, Inc. as lead sponsor, with Biosense Webster and Laminar, Inc. identifiers among the secondary IDs; the record does not state how these relate. The public dev-laminar-laa entry says the pivotal trial is suspended (registry reason: potential unwrapping of the LAA with clinically significant leaks, from the 2025-07-03 registry version). The current registry record (updated 2026-11-27) shows active, not recruiting with no stop reason, so the public entry needs an update record. The comparator is whichever commercial device (WATCHMAN or Amulet) is used; generations are not specified in the registry. Phase and primary-outcome wording follow the registry; no analysis hierarchy or margin is stated."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-travel-lux-valve",
+          "label": "TRAVEL (LuX-Valve, transatrial)",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "timelineDate": "2020-06-16",
+          "entity": {
+            "id": "trial-travel-lux-valve",
+            "type": "trial",
+            "name": "TRAVEL (LuX-Valve, transatrial)",
+            "nctId": "NCT04436653",
+            "phase": "Registered single-arm multicentre study (the sponsor calls it confirmatory; registry phase not applicable)",
+            "status": "unknown",
+            "timeline": {
+              "date": "2020-06-16",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Trial start",
+              "source": "https://clinicaltrials.gov/study/NCT04436653"
+            },
+            "conditions": [
+              "cond-tr"
+            ],
+            "therapies": [
+              "dev-lux-valve"
+            ],
+            "primaryEndpoint": "Paper: all-cause mortality and heart-failure hospitalization at 1 year. Registry: all-cause death and core-lab TR reduction of at least 2 grades at 1 year. Sponsor (2023): cumulative all-cause mortality at 1 year.",
+            "enrollmentCounts": [
+              {
+                "count": 150,
+                "basis": "estimated",
+                "asOf": "2020-11-17",
+                "scope": "Registry record (not updated since 2020)",
+                "source": "https://clinicaltrials.gov/study/NCT04436653"
+              },
+              {
+                "count": 126,
+                "basis": "actual",
+                "asOf": "2025-04-09",
+                "scope": "Patients enrolled June 2020 to August 2021 (1-year paper); 1-year evaluable counts vary by measure (for example 99 for NYHA, 79 for the 6-minute walk, about 106 for paired TR)",
+                "source": "https://doi.org/10.1016/j.jcin.2024.12.030"
+              }
+            ],
+            "resultStatus": "not-assessed",
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2025-04-09",
+              "precision": "day",
+              "source": "https://doi.org/10.1016/j.jcin.2024.12.030"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT04436653",
+              "https://doi.org/10.1016/j.jcin.2024.12.030"
+            ],
+            "outcomeSummary": "Single-arm study of the first-generation, transatrial LuX-Valve in 126 patients. At 1 year, all-cause mortality was 10.3% and HF hospitalization 4.0%. Among patients with paired 1-year echocardiography (about 106 of 126), 95.2% had TR mild or less. There was no control group.",
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://clinicaltrials.gov/study/NCT04436653",
+                "https://doi.org/10.1016/j.jcin.2024.12.030"
+              ],
+              "notes": "China, eight sites. First-generation transatrial LuX-Valve only; TRAVEL II (NCT05194423) is the transjugular LuX-Valve Plus study. Registry status UNKNOWN since 2020. The primary endpoint differs between registry, paper and sponsor. The registry's second endpoint uses a core lab, but the paper says there was no independent blinded echo core lab. Primary-analysis date is the online publication date (issue date 26 May 2025). The 95.2% TR figure covers patients with paired 1-year echo only; the paper labels it mild or less in the text and moderate or less (2+) in Table 4."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-compare-tavi-1",
+          "label": "COMPARE-TAVI 1",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 4,
+          "pulse": 0,
+          "entity": {
+            "id": "trial-compare-tavi-1",
+            "type": "trial",
+            "name": "COMPARE-TAVI 1",
+            "nctId": "NCT04443023",
+            "phase": "Randomized non-inferiority trial (device)",
+            "status": "completed",
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2025-04-02",
+              "precision": "day",
+              "source": "https://doi.org/10.1016/S0140-6736(25)00106-0"
+            },
+            "conditions": [
+              "cond-as"
+            ],
+            "therapies": [
+              "dev-myval-thv",
+              "dev-myval-octacor",
+              "dev-sapien-3"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 1031,
+                "basis": "actual",
+                "asOf": "2026-04-23",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT04443023"
+              }
+            ],
+            "primaryEndpoint": "1-year composite of death, stroke, moderate or severe aortic regurgitation, or moderate or severe haemodynamic valve deterioration (VARC-3).",
+            "outcomeSummary": "Myval THVs (514 randomized: 183 got first-generation Myval, 324 Octacor and 7 SAPIEN 3) were non-inferior to SAPIEN 3 THVs for the 1-year composite: 70 of 514 (14%) vs 64 of 517 (12%) with SAPIEN 3, risk difference -1.2% (lower 95% bound -4.7%; margin 5.3%). Figures are from the article as corrected. Results are pooled across the two Myval generations. Three Danish university hospitals. Funded in part by Meril Life Sciences (the valve maker).",
+            "resultStatus": "positive",
+            "references": [
+              "PMID:40187364",
+              "PMID:38729550"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT04443023",
+                "https://doi.org/10.1016/S0140-6736(25)00106-0"
+              ],
+              "notes": "Registry record (completed, no results posted) and the Lancet report as corrected in June 2025 and February 2026. The generation split comes from the full text (licensed read). Enrolment paused twice for patent-related legal proceedings. The comparator arm included SAPIEN 3 Ultra in smaller sizes."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-myval-global",
+          "label": "Myval Global Study",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "entity": {
+            "id": "trial-myval-global",
+            "type": "trial",
+            "name": "Myval Global Study",
+            "nctId": "NCT04703699",
+            "phase": "Retrospective observational study (device)",
+            "status": "recruiting",
+            "conditions": [
+              "cond-as"
+            ],
+            "therapies": [
+              "proc-tavi"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 200,
+                "basis": "estimated",
+                "asOf": "2024-03-04",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT04703699"
+              }
+            ],
+            "primaryEndpoint": "VARC-3 safety and effectiveness at 30 days.",
+            "outcomeSummary": "Retrospective real-world study of the Myval THV series at European and Turkish sites. No results posted; the registry was last updated in March 2024.",
+            "resultStatus": "ongoing",
+            "references": [
+              "https://clinicaltrials.gov/study/NCT04703699"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT04703699"
+              ],
+              "notes": "Registered by the valve maker (Meril Life Sciences), so not independent. The registry names the Myval THV series without generations. The status is as the registry states it and may be out of date."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-start-young",
+          "label": "START YOUNG",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 3,
+          "pulse": 0,
+          "entity": {
+            "id": "trial-start-young",
+            "type": "trial",
+            "name": "START YOUNG",
+            "nctId": "NCT06861361",
+            "phase": "Randomized non-inferiority trial (TAVR vs SAVR)",
+            "status": "recruiting",
+            "conditions": [
+              "cond-as"
+            ],
+            "therapies": [
+              "proc-tavi",
+              "proc-savr"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 1180,
+                "basis": "estimated",
+                "asOf": "2026-05-12",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT06861361"
+              }
+            ],
+            "primaryEndpoint": "1-month safety composite (death, stroke, bleeding, acute kidney injury stage 2-4, procedure-related rehospitalization or valve reintervention) and 1-year efficacy composite (death, stroke or valve-related rehospitalization), both non-inferiority.",
+            "outcomeSummary": "Recruiting. Patients aged 65 to 75 are randomized to TAVR with the Myval balloon-expandable THV series or to surgery with any commercial bioprosthesis; no results yet.",
+            "resultStatus": "ongoing",
+            "references": [
+              "https://clinicaltrials.gov/study/NCT06861361"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT06861361"
+              ],
+              "notes": "Registry record only (last update 2026-05-12). Myval generation not named in the registry."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-watchman-flx-pro-european-registry",
+          "label": "WATCHMAN FLX Pro European Registry",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": true,
+          "isRetired": false,
+          "degree": 3,
+          "pulse": 0,
+          "entity": {
+            "id": "trial-watchman-flx-pro-european-registry",
+            "type": "trial",
+            "name": "WATCHMAN FLX Pro European Registry",
+            "nctId": "NCT07262255",
+            "phase": "Observational patient registry (registry phase: not applicable)",
+            "status": "terminated",
+            "primaryAnalysis": {
+              "status": "not-reported"
+            },
+            "conditions": [
+              "cond-af"
+            ],
+            "therapies": [
+              "dev-watchman-flx",
+              "proc-laac"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 199,
+                "basis": "actual",
+                "asOf": "2026-11-27",
+                "scope": "Whole registry record at termination",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT07262255"
+              }
+            ],
+            "primaryEndpoint": "Proportion of participants with a safety event from procedure to 7 days or discharge after WATCHMAN FLX Pro implantation; VersaCross Connect access safety and acute procedural success.",
+            "outcomeSummary": "ClinicalTrials.gov lists the registry as terminated; the sponsor states it closed early after a decision to reprioritize research investments, not related to safety or device performance concerns. No results are posted in the registry record.",
+            "resultStatus": "terminated",
+            "references": [
+              "https://clinicaltrials.gov/study/NCT07262255"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-02",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT07262255"
+              ],
+              "notes": "Registry record last updated 2026-11-27 (start 2025-12-17, completion 2026-10-23, both actual). Observational patient registry sponsored by Boston Scientific with European sites. Studies the WATCHMAN FLX Pro only; the public dev-watchman-flx entry covers the FLX and FLX Pro configurations. A planned VersaCross Connect access subregistry (approximately 300 patients) is described; its actual enrollment is not given. Termination is a sponsor business decision stated in the registry and does not establish anything about device safety or performance."
+            }
+          }
+        }
       }
     ],
     "edges": [
@@ -43968,6 +44761,54 @@
       },
       {
         "data": {
+          "id": "dev-lux-valve__made_by__co-jenscare-scientific",
+          "source": "dev-lux-valve",
+          "target": "co-jenscare-scientific",
+          "relationship": "made_by"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-lux-valve__treats__cond-tr",
+          "source": "dev-lux-valve",
+          "target": "cond-tr",
+          "relationship": "treats"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-myval-octacor__made_by__co-meril-life-sciences",
+          "source": "dev-myval-octacor",
+          "target": "co-meril-life-sciences",
+          "relationship": "made_by"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-myval-octacor__treats__cond-as",
+          "source": "dev-myval-octacor",
+          "target": "cond-as",
+          "relationship": "treats"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-myval-thv__made_by__co-meril-life-sciences",
+          "source": "dev-myval-thv",
+          "target": "co-meril-life-sciences",
+          "relationship": "made_by"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-myval-thv__treats__cond-as",
+          "source": "dev-myval-thv",
+          "target": "cond-as",
+          "relationship": "treats"
+        }
+      },
+      {
+        "data": {
           "id": "trial-siegel-star__evaluates__dev-siegel-tavr",
           "source": "trial-siegel-star",
           "target": "dev-siegel-tavr",
@@ -48202,6 +49043,134 @@
         "data": {
           "id": "trial-nct07816029__studies__cond-af",
           "source": "trial-nct07816029",
+          "target": "cond-af",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-laminar-pivotal-ide__evaluates__dev-laminar-laa",
+          "source": "trial-laminar-pivotal-ide",
+          "target": "dev-laminar-laa",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-laminar-pivotal-ide__studies__cond-af",
+          "source": "trial-laminar-pivotal-ide",
+          "target": "cond-af",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-travel-lux-valve__evaluates__dev-lux-valve",
+          "source": "trial-travel-lux-valve",
+          "target": "dev-lux-valve",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-travel-lux-valve__studies__cond-tr",
+          "source": "trial-travel-lux-valve",
+          "target": "cond-tr",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-compare-tavi-1__evaluates__dev-myval-thv",
+          "source": "trial-compare-tavi-1",
+          "target": "dev-myval-thv",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-compare-tavi-1__evaluates__dev-myval-octacor",
+          "source": "trial-compare-tavi-1",
+          "target": "dev-myval-octacor",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-compare-tavi-1__evaluates__dev-sapien-3",
+          "source": "trial-compare-tavi-1",
+          "target": "dev-sapien-3",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-compare-tavi-1__studies__cond-as",
+          "source": "trial-compare-tavi-1",
+          "target": "cond-as",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-myval-global__evaluates__proc-tavi",
+          "source": "trial-myval-global",
+          "target": "proc-tavi",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-myval-global__studies__cond-as",
+          "source": "trial-myval-global",
+          "target": "cond-as",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-start-young__evaluates__proc-tavi",
+          "source": "trial-start-young",
+          "target": "proc-tavi",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-start-young__evaluates__proc-savr",
+          "source": "trial-start-young",
+          "target": "proc-savr",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-start-young__studies__cond-as",
+          "source": "trial-start-young",
+          "target": "cond-as",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-watchman-flx-pro-european-registry__evaluates__dev-watchman-flx",
+          "source": "trial-watchman-flx-pro-european-registry",
+          "target": "dev-watchman-flx",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-watchman-flx-pro-european-registry__evaluates__proc-laac",
+          "source": "trial-watchman-flx-pro-european-registry",
+          "target": "proc-laac",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-watchman-flx-pro-european-registry__studies__cond-af",
+          "source": "trial-watchman-flx-pro-european-registry",
           "target": "cond-af",
           "relationship": "studies"
         }

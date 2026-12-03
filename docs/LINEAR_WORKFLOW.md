@@ -190,3 +190,26 @@ filing.
   pass. Branch `codex/wor-pending-omega-append-laa`; rename with the issue number
   once filed. Linear did not expose team `WOR` from the connected workspace on
   2026-11-29.
+- **2026-12-02, visualize-sh-webapp (`P-WOR-1`), News, Atlas and Data, Medium:
+  publish November 27 to December 1 News, the LuX-Valve and Myval nodes and Data
+  cards, and sketch sets for 37 Data versions.** Owner request. Adds nine News
+  items; device nodes for the first-generation LuX-Valve, Myval and Myval Octacor;
+  six study nodes (TRAVEL, COMPARE-TAVI 1, Myval Global, START-YOUNG, the Laminar
+  pivotal IDE and the WATCHMAN FLX Pro European registry); two Data fragments with
+  three new versions; and original oblique, front and top SVGs for those three
+  versions and 34 versions that had no illustration. Paths: `data/news.yaml`,
+  `data/therapies.yaml`, `data/trials.yaml`,
+  `data/intelligence/catalog/lux-valve-first-generation-2026.yaml`,
+  `data/intelligence/catalog/myval-thv-and-octacor-2026.yaml`,
+  `data/intelligence/catalog/landmark-myval-one-year-2025.yaml` (Myval family
+  links), `public/evidence/schematics/ver-*-{orthographic,front,top}.svg`,
+  `data/illustrations/device-schematics.json`,
+  `data/illustrations/device-thumbnail-index.json`,
+  `scripts/device-illustrations.test.ts`, `data/illustrations/README.md`.
+  Acceptance: every value cites an eligible documentary source with a locator and
+  stated scope; unknowns stay explicit; each sketch set states its configuration,
+  limits and sources; registry SVG and drawing digests match the files;
+  `npm run validate:local` and `VITE_BASE=/ npm run build` pass. Branch
+  `codex/wor-pending-news-nov27-dec1-devices-sketches`; rename with the issue
+  number once filed. Linear did not expose team `WOR` from the connected workspace
+  on 2026-12-02.

@@ -134,7 +134,7 @@ test('Profiles displays exact sketches and keeps illustrated therapy snapshots s
     }
     const artworkFamilies = new Set(data.versions.filter(version => deviceIllustrationFor(version.id)).map(version => version.familyId))
     assert.equal((profile.match(/class="profile-card-schematic"/g) ?? []).length, artworkFamilies.size + 34)
-    for (const [family, image] of [['family-accucinch', 'ver-accucinch'], ['family-acurate', 'ver-acurate-neo2'], ['family-adaptr', 'ver-adaptr']]) {
+    for (const [family, image] of [['family-accucinch', 'ver-accucinch'], ['family-acurate', 'ver-acurate-neo-ta'], ['family-adaptr', 'ver-adaptr']]) {
       assert.ok(card(family).includes(`${image}-orthographic.svg`))
       assert.ok(card(family).indexOf('profile-card-schematic') < card(family).indexOf('profile-card-description'))
     }

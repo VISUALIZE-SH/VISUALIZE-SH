@@ -1,0 +1,324 @@
+# lux-valve-first-generation-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-01"
+sources:
+  - id: src-luxv1-pan-jcin-2025
+    title: "Transcatheter Tricuspid Valve Replacement With the Novel System: 1-Year Outcomes From the TRAVEL Study"
+    url: https://doi.org/10.1016/j.jcin.2024.12.030
+    kind: publication
+    publisher: "JACC: Cardiovascular Interventions (Elsevier)"
+    publishedAt:
+      value: "2025-04-09"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: public
+  - id: src-luxv1-lu-jcin-2020
+    title: >-
+      First-in-Man Experience of Transcatheter Tricuspid Valve Replacement With LuX-Valve in High-Risk Tricuspid
+      Regurgitation Patients
+    url: https://doi.org/10.1016/j.jcin.2020.03.026
+    kind: publication
+    publisher: "JACC: Cardiovascular Interventions (Elsevier)"
+    publishedAt:
+      value: "2020-07-13"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: licensed
+  - id: src-luxv1-huang-fcvm-2024
+    title: >-
+      Comparison of clinical and echocardiographic outcomes between mini-thoracotomy transatrial LuX-Valve transcatheter
+      and surgical tricuspid valve replacement
+    url: https://doi.org/10.3389/fcvm.2024.1417757
+    kind: publication
+    publisher: Frontiers in Cardiovascular Medicine
+    publishedAt:
+      value: "2024-08-05"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: public
+  - id: src-luxv1-ning-jcdd-2022
+    title: 4-Year Follow-Up after Transatrial Transcatheter Tricuspid Valve Replacement with the LuX-Valve
+    url: https://doi.org/10.3390/jcdd9120435
+    kind: publication
+    publisher: Journal of Cardiovascular Development and Disease (MDPI)
+    publishedAt:
+      value: "2022-12-04"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: public
+  - id: src-luxv1-zhao-jcdd-2026
+    title: "Mid-Term Outcomes and Echocardiographic Predictors of TTVR: Insights from the TRAVEL Study"
+    url: https://doi.org/10.3390/jcdd13080381
+    kind: publication
+    publisher: Journal of Cardiovascular Development and Disease (MDPI)
+    publishedAt:
+      value: "2026-08-11"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: public
+  - id: src-luxv1-xijing-zju-2025
+    title: >-
+      Efficacy of the transcatheter tricuspid valve replacement for patients with severe tricuspid regurgitation:
+      Lux-Valve versus Lux-Valve Plus
+    url: https://doi.org/10.3724/zdxbyxb-2024-0365
+    kind: publication
+    publisher: Journal of Zhejiang University (Medical Sciences)
+    publishedAt:
+      value: "2025-03-01"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: public
+  - id: src-luxv1-prospectus-2022
+    title: Jenscare Scientific Co., Ltd. global offering prospectus
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0923/2022092300017.pdf
+    kind: manufacturer
+    publisher: Jenscare Scientific Co., Ltd. (HKEXnews)
+    publishedAt:
+      value: "2022-09-23"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: public
+  - id: src-luxv1-nmpa-announcement-2024
+    title: "Inside information: LuX-Valve registration application not approved by the NMPA"
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0425/2024042500147.pdf
+    kind: manufacturer
+    publisher: Jenscare Scientific Co., Ltd. (HKEXnews)
+    publishedAt:
+      value: "2024-04-25"
+      precision: day
+    retrievedAt: "2026-12-01"
+    access: public
+  - id: src-luxv1-travel-registry
+    title: "THE TRAVEL TRIAL: Transcatheter Right Atrial-ventricular Valve rEplacement With LuX-Valve (NCT04436653)"
+    url: https://clinicaltrials.gov/study/NCT04436653
+    kind: registry
+    publisher: ClinicalTrials.gov
+    retrievedAt: "2026-12-01"
+    access: public
+families:
+  - id: family-lux-valve
+    name: LuX-Valve (first generation)
+    manufacturer: Jenscare Scientific
+    entityIds:
+      - dev-lux-valve
+    conditionIds:
+      - cond-tr
+    description: >-
+      Transatrial transcatheter tricuspid valve replacement system, implanted through a small right chest incision. It
+      is the first generation of the LuX-Valve platform; LuX-Valve Plus, delivered through the jugular vein, is a
+      separate family.
+versions:
+  - id: ver-lux-valve
+    familyId: family-lux-valve
+    graphEntityId: dev-lux-valve
+    name: LuX-Valve (transatrial)
+    kind: device
+    clinicalRole: treats
+    summary: >-
+      Jenscare's first-generation TTVR system, implanted through the right atrium, with an atrial disc, two
+      anterior-leaflet graspers and a septal anchor. Studied in a first-in-man series and the single-arm TRAVEL study in
+      China. Values are for the first generation only; LuX-Valve Plus data are excluded.
+    sourceRefs:
+      - sourceId: src-luxv1-pan-jcin-2025
+        locator: Methods, "LuX-Valve TTVR system"
+      - sourceId: src-luxv1-lu-jcin-2020
+        locator: Research letter, device paragraph
+    reviewStatus: reviewed
+specs:
+  - version: ver-lux-valve
+    category: tricuspid-replacement
+    values:
+      expansion-mechanism:
+        value: Self-expanding
+        loc: Methods, "LuX-Valve TTVR system"
+        source: src-luxv1-pan-jcin-2025
+      frame-material:
+        value: Nitinol stent with a self-expanding atrial disc
+        loc: Methods, "LuX-Valve TTVR system"
+        source: src-luxv1-pan-jcin-2025
+        limitation: "Covering is conflicting: PET (sponsor 2022) vs PTFE fabric (Huang 2024) vs PTFE-coated discs (Zhao 2026)."
+      leaflet-material:
+        value: Bovine pericardium, trileaflet
+        loc: Methods, "LuX-Valve TTVR system"
+        source: src-luxv1-pan-jcin-2025
+      tissue-treatment:
+        value: JeniGal anti-calcification pretreatment (sponsor, 2022)
+        loc: PDF p. 230 (printed p. 221), bovine pericardium bullet
+        source: src-luxv1-prospectus-2022
+        limitation: Sponsor statement; no independent description of the treatment found.
+      sealing-design:
+        value: Soft self-adaptive sealing ring, a part separate from the atrial disc (sponsor)
+        loc: PDF p. 230 (printed p. 221), PTV paragraph; PDF p. 231 feature list
+        source: src-luxv1-prospectus-2022
+        context: The TRAVEL authors describe the sealing as supra-annular (Pan 2025, Study limitations).
+      anchoring-mechanism:
+        value: Septal tongue pinned by a nitinol needle plus two anterior-leaflet graspers
+        loc: Research letter, device paragraph and Figure 1 legend
+        source: src-luxv1-lu-jcin-2020
+        context: >-
+          Sponsor adds a three-pronged needle and that the anterior leaflet is held between disc and clips (prospectus
+          PDF pp. 230 and 233).
+      repositionable:
+        value: Can be retrieved and re-released before septal anchoring (sponsor)
+        loc: PDF pp. 231-232 (printed pp. 222-223), DCS bullets
+        source: src-luxv1-prospectus-2022
+        limitation: Sponsor design description, not a labeled feature.
+      access-route:
+        value: Transatrial, through a right mini-thoracotomy
+        loc: Research letter, device paragraph
+        source: src-luxv1-lu-jcin-2020
+        context: Same route in TRAVEL (Pan 2025, Abstract Methods).
+      delivery-sheath:
+        value: 32 Fr transatrial delivery catheter
+        loc: Operative techniques, paragraph 2
+        source: src-luxv1-huang-fcvm-2024
+        context: Also 32-F in the first-in-man letter and in Ning 2022.
+      available-sizes:
+        value: 4 sizes, 30-55 mm, with 8 skirt models (one centre)
+        loc: Operative techniques, paragraph 2
+        source: src-luxv1-huang-fcvm-2024
+        limitation: >-
+          Conflicting: the 2022 prospectus says six models were in development, each with its own valve size and frame
+          height (PDF p. 231).
+      anatomy-range-summary:
+        value: Tricuspid annulus 25-50 mm (one centre)
+        loc: Operative techniques, paragraph 2
+        source: src-luxv1-huang-fcvm-2024
+        limitation: "Conflicting: Ning 2022 states a maximal annulus diameter of 6.5 cm."
+      imaging-guidance:
+        value: TEE and fluoroscopy during implant; CT for device sizing
+        loc: Research letter, device paragraph
+        source: src-luxv1-lu-jcin-2020
+        context: CT-based device sizing is from Pan 2025 (Methods, "LuX-Valve TTVR system").
+      indication-scope:
+        value: Not approved; NMPA declined registration (sponsor, Apr 2024)
+        loc: PDF p. 1, paragraphs 2-3
+        source: src-luxv1-nmpa-announcement-2024
+        limitation: >-
+          Sponsor filing; no NMPA, FDA or CE document opened. No FDA authorization was found in the documents opened.
+          The 2022 prospectus reports an FDA Breakthrough Device designation (Nov 2021) for LuX-Valve.
+      pivotal-trials:
+        value: "TRAVEL (NCT04436653): registered single-arm multicentre study, 126 patients"
+        loc: Abstract, Methods
+        source: src-luxv1-pan-jcin-2025
+        context: >-
+          The sponsor calls it confirmatory; registry phase is not applicable. Registry lists 150 estimated and status
+          unknown since 2020.
+bibliography:
+  - id: bib-luxv1-specs-2026
+    entityIds:
+      - dev-lux-valve
+    versionIds:
+      - ver-lux-valve
+    sourceRefs:
+      - sourceId: src-luxv1-pan-jcin-2025
+        locator: Methods; Results; Table 3
+      - sourceId: src-luxv1-lu-jcin-2020
+        locator: Research letter
+      - sourceId: src-luxv1-huang-fcvm-2024
+        locator: Operative techniques
+    reviewStatus: reviewed
+claims:
+  - id: claim-luxv1-travel-1y-eff
+    versionId: ver-lux-valve
+    category: evidence
+    key: luxv1-travel-1y-eff
+    label: TRAVEL 1 year, efficacy
+    value: TR mild or less 95.2% (paired echo, about 106 of 126); NYHA I/II 79/99; walk +71.3 m (n=79)
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Pan et al. 2025: single-arm, 126 patients enrolled June 2020 to August 2021, all transatrial; mean age 65.8, mean
+      STS score 9.2%. Jenscare reported 94.4% for TR mild or less in 2023 (conflicting).
+    limitation: >-
+      No control group; no independent blinded echo core lab (authors). The paper calls the TR result "mild or less" in
+      the abstract and text but "moderate or less (2+)" in Table 4. Table 4 prints a 103.3 m walk change against 71.3 m
+      in the abstract.
+    observedAt: "2026-12-01"
+    sourceRefs:
+      - sourceId: src-luxv1-pan-jcin-2025
+        locator: Abstract, Results; Results "Echocardiographic outcomes"; Table 4
+    reviewStatus: reviewed
+  - id: claim-luxv1-travel-1y-safety
+    versionId: ver-lux-valve
+    category: evidence
+    key: luxv1-travel-1y-safety
+    label: TRAVEL 1 year, safety
+    value: All-cause death 13/126 (10.3%); major adverse events 24/126 (19.0%); new pacemaker 2/126
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Pan et al. 2025: events screened by the Clinical Events Committee; major adverse events count patients with at
+      least one event, 1-year counts cumulative; 30-day 19/126 (15.1%); severe bleeding 18 (14.3%) by 1 year; procedural
+      success 97.6% (98.4% in the Discussion).
+    limitation: >-
+      Death is an observed count of all enrolled; Kaplan-Meier time-to-first-event estimates are also reported.
+      Single-arm study.
+    observedAt: "2026-12-01"
+    sourceRefs:
+      - sourceId: src-luxv1-pan-jcin-2025
+        locator: Results, "Clinical outcomes"; Table 3
+    reviewStatus: reviewed
+  - id: claim-luxv1-fim-30d
+    versionId: ver-lux-valve
+    category: evidence
+    key: luxv1-fim-30d
+    label: First-in-man, 30 days
+    value: Procedural success 12/12; 1 death (day 18); none-to-mild TR in 10/11
+    availability: reported
+    basis: directly_reported
+    context: "Lu et al. 2020: compassionate use at Changhai Hospital, September 2018 to March 2019."
+    limitation: Single centre, 12 patients, 30-day follow-up.
+    observedAt: "2026-12-01"
+    sourceRefs:
+      - sourceId: src-luxv1-lu-jcin-2020
+        locator: Research letter, results paragraphs
+    reviewStatus: reviewed
+  - id: claim-luxv1-feasibility-30d
+    versionId: ver-lux-valve
+    category: evidence
+    key: luxv1-feasibility-30d
+    label: China feasibility trial (sponsor)
+    value: 30-day death 0/31; procedure success 30/31 (96.77%); interim 6-month death 1/31
+    availability: reported
+    basis: directly_reported
+    context: "Jenscare 2022 prospectus: multi-center feasibility trial in China, June to September 2020, 31 subjects."
+    limitation: Sponsor filing; no registry record or paper found for this trial.
+    observedAt: "2026-12-01"
+    sourceRefs:
+      - sourceId: src-luxv1-prospectus-2022
+        locator: PDF pp. 233-234 (printed pp. 224-225), results text and safety table
+    reviewStatus: reviewed
+  - id: claim-luxv1-travel-midterm
+    versionId: ver-lux-valve
+    category: evidence
+    key: luxv1-travel-midterm
+    label: TRAVEL subset, mid-term
+    value: Deaths 7/62 (printed 11.2%) over mean 46.2 months; 30-day major adverse events 14/62 (22.6%)
+    availability: reported
+    basis: directly_reported
+    context: "Zhao et al. 2026: retrospective analysis of 3 of the 8 TRAVEL centres."
+    limitation: Subset with a different major-adverse-event definition from the main TRAVEL paper; not comparable to its 15.1%.
+    observedAt: "2026-12-01"
+    sourceRefs:
+      - sourceId: src-luxv1-zhao-jcdd-2026
+        locator: Abstract; Section 2.3 Endpoints
+    reviewStatus: reviewed
+  - id: claim-luxv1-vs-plus-pvl
+    versionId: ver-lux-valve
+    category: evidence
+    key: luxv1-vs-plus-pvl
+    label: Paravalvular leak vs LuX-Valve Plus (one centre)
+    value: "Paravalvular leak at 6 months: 9/14 (LuX-Valve) vs 2/14 (LuX-Valve Plus)"
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Xijing Hospital, August 2019 to November 2023; 28 consecutive patients, 14 per generation. One Plus patient had
+      grasper-leaflet separation with a larger leak.
+    limitation: >-
+      Small retrospective single-centre comparison; not randomized. The leak grade counted in 9/14 is not stated in the
+      abstract.
+    observedAt: "2026-12-01"
+    sourceRefs:
+      - sourceId: src-luxv1-xijing-zju-2025
+        locator: English Abstract, Results
+    reviewStatus: reviewed
