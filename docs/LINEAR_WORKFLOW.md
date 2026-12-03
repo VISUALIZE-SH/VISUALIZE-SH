@@ -197,7 +197,8 @@ filing.
   six study nodes (TRAVEL, COMPARE-TAVI 1, Myval Global, START-YOUNG, the Laminar
   pivotal IDE and the WATCHMAN FLX Pro European registry); two Data fragments with
   three new versions; and original oblique, front and top SVGs for those three
-  versions and 34 versions that had no illustration. Paths: `data/news.yaml`,
+  versions and 34 versions that had no illustration. Corrects the Laminar device
+  entry's pivotal-trial registry status (active, not recruiting). Paths: `data/news.yaml`,
   `data/therapies.yaml`, `data/trials.yaml`,
   `data/intelligence/catalog/lux-valve-first-generation-2026.yaml`,
   `data/intelligence/catalog/myval-thv-and-octacor-2026.yaml`,

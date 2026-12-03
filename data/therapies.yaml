@@ -726,7 +726,7 @@
   name: "Laminar LAA Closure Device"
   treats: [cond-af]
   regulatoryStatus: investigational
-  regulatoryDetail: "IDE clinical investigation; pivotal trial NCT06168942 is suspended on ClinicalTrials.gov (registry reason: potential unwrapping of the LAA with clinically significant leaks). No marketing authorization established."
+  regulatoryDetail: "IDE clinical investigation; pivotal trial NCT06168942 is listed as active, not recruiting on ClinicalTrials.gov (record updated 2026-11-27; no stop reason). Registry versions from 2025-07-03 listed it as suspended (registry reason: potential unwrapping of the LAA with clinically significant leaks). No marketing authorization established."
   mechanism: "Expandable ball and petal-shaped lock compress tissue around the LAA opening."
   materials:
     - { name: "Nitinol", role: "Self-expanding ball structure", category: frame, source: "https://www.jacc.org/doi/10.1016/j.jcin.2023.04.028", note: "Lock composition not reported in this source." }
@@ -739,20 +739,14 @@
       url: https://www.jacc.org/doi/10.1016/j.jcin.2023.04.028
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-02"
     sources:
       - https://www.jacc.org/doi/10.1016/j.jcin.2023.04.028
       - https://clinicaltrials.gov/study/NCT06168942
       - https://clinicaltrials.jnj.com/en/study-detail/NCT06168942?tab=eligibility
       - https://www.cms.gov/medicare/coverage/evidence/left-atrial-closure
       - https://www.investor.jnj.com/investor-news/news-details/2023/Johnson--Johnson-MedTech-Acquires-Laminar-Inc/default.aspx
-    notes: >-
-      2026-09-30 correction : trial status corrected from 'on hold' to SUSPENDED. ClinicalTrials.gov NCT06168942 first shows
-      SUSPENDED in the record version of 2025-07-03 (last RECRUITING version 2025-06-19); why-stopped text: potential unwrapping of the LAA
-      post implant with clinically significant leaks. The registry gives no suspension date beyond those version dates. Verified against the
-      registry record on 2026-09-30 . 2026-10-03 audit: The
-      pivotal trial is suspended; later divestment/current owner claims need primary-source confirmation as of the audit date. Graph context
-      and primary evidence links aligned with version records.
+    notes: "2026-09-30 correction : trial status corrected from 'on hold' to SUSPENDED. ClinicalTrials.gov NCT06168942 first shows SUSPENDED in the record version of 2025-07-03 (last RECRUITING version 2025-06-19); why-stopped text: potential unwrapping of the LAA post implant with clinically significant leaks. The registry gives no suspension date beyond those version dates. Verified against the registry record on 2026-09-30 . 2026-10-03 audit: The pivotal trial is suspended; later divestment/current owner claims need primary-source confirmation as of the audit date. Graph context and primary evidence links aligned with version records. 2026-12-02 update: the registry record (last update posted 2026-11-27) lists the pivotal trial as active, not recruiting, with no why-stopped text; it does not say when the suspension ended. The registry lists Jaguar LAA, Inc. as lead sponsor."
 
 - id: dev-watchman-flx
   type: therapy
@@ -8980,19 +8974,20 @@
     - cond-tr
   regulatoryStatus: investigational
   regulatoryDetail: >-
-    No authorization was found in the documents reviewed (company filings and papers); no regulator database was
-    searched successfully. Jenscare reports that China's NMPA did not approve the LuX-Valve registration application in
-    April 2024 and, as of August 2026, says it expects to submit an application in due course. Jenscare's 2022
-    prospectus also reports NMPA innovative-device (Green Path) admission in January 2019 and an FDA Breakthrough Device
-    designation in November 2021 for LuX-Valve as it defines it (first generation); neither was confirmed in a regulator
-    document. No CE certificate was found. These are sponsor statements and are separate from LuX-Valve Plus.
+    No authorization was found in the documents reviewed (company filings and papers); no regulator database record is
+    cited. Jenscare reports that China's NMPA did not approve the LuX-Valve registration application in April 2024 and,
+    as of August 2026, says it expects to submit an application in due course. Jenscare's 2022 prospectus also reports
+    NMPA innovative-device (Green Path) admission in January 2019 and an FDA Breakthrough Device designation in November
+    2021 for LuX-Valve as it defines it (first generation); neither was confirmed in a regulator document. No CE
+    certificate was found. These are sponsor statements and are separate from LuX-Valve Plus.
   description: >-
     The first-generation LuX-Valve is a transcatheter tricuspid valve implanted through a small right chest incision
     into the right atrium (transatrial) with a 32 Fr delivery catheter. It is held in place by an atrial disc, two
     graspers on the anterior leaflet and a tongue-shaped anchor pinned to the septum; its developers describe this
     fixation as radial-force independent. In the single-arm TRAVEL study of 126 patients, 1-year all-cause mortality was
-    10.3%. Among patients with paired 1-year echocardiography (about 106 of 126), 95.2% had TR mild or less. The
-    second-generation LuX-Valve Plus is delivered through the jugular vein.
+    10.3%. Among patients with paired 1-year echocardiography (about 106 of 126), 95.2% had TR mild or less by the
+    paper's abstract and text; its Table 4 labels the same figure moderate or less. The second-generation LuX-Valve Plus
+    is delivered through the jugular vein.
   mechanism: >-
     Transatrial orthotopic tricuspid valve replacement with fixation that the developers call radial-force independent
     (atrial disc, anterior-leaflet graspers and an interventricular septal anchor).

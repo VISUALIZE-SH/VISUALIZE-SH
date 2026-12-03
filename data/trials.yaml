@@ -7470,12 +7470,12 @@
     notes: >-
       Registry record last updated 2026-11-27 (start 2024-02-19 actual; primary completion 2028-12-01 estimated). The
       registry lists Jaguar LAA, Inc. as lead sponsor, with Biosense Webster and Laminar, Inc. identifiers among the
-      secondary IDs; the record does not state how these relate. The public dev-laminar-laa entry says the pivotal trial
-      is suspended (registry reason: potential unwrapping of the LAA with clinically significant leaks, from the
-      2025-07-03 registry version). The current registry record (updated 2026-11-27) shows active, not recruiting with
-      no stop reason, so the public entry needs an update record. The comparator is whichever commercial device
-      (WATCHMAN or Amulet) is used; generations are not specified in the registry. Phase and primary-outcome wording
-      follow the registry; no analysis hierarchy or margin is stated.
+      secondary IDs; the record does not state how these relate. Registry versions from 2025-07-03 listed the trial as
+      suspended (registry reason: potential unwrapping of the LAA with clinically significant leaks). The current
+      registry record (updated 2026-11-27) shows active, not recruiting with no stop reason; it does not say when the
+      suspension ended. The comparator is whichever commercial device (WATCHMAN or Amulet) is used; generations are not
+      specified in the registry. Phase and primary-outcome wording follow the registry; no analysis hierarchy or margin
+      is stated.
 - id: trial-travel-lux-valve
   type: trial
   name: TRAVEL (LuX-Valve, transatrial)
@@ -7520,7 +7520,8 @@
   outcomeSummary: >-
     Single-arm study of the first-generation, transatrial LuX-Valve in 126 patients. At 1 year, all-cause mortality was
     10.3% and HF hospitalization 4.0%. Among patients with paired 1-year echocardiography (about 106 of 126), 95.2% had
-    TR mild or less. There was no control group.
+    TR mild or less by the paper's abstract and text; its Table 4 labels the same figure moderate or less. There was no
+    control group.
   curation:
     status: curated
     lastUpdated: "2026-12-02"
@@ -7561,9 +7562,9 @@
     deterioration (VARC-3).
   outcomeSummary: >-
     Myval THVs (514 randomized: 183 got first-generation Myval, 324 Octacor and 7 SAPIEN 3) were non-inferior to SAPIEN
-    3 THVs for the 1-year composite: 70 of 514 (14%) vs 64 of 517 (12%) with SAPIEN 3, risk difference -1.2% (lower 95%
-    bound -4.7%; margin 5.3%). Figures are from the article as corrected. Results are pooled across the two Myval
-    generations. Three Danish university hospitals. Funded in part by Meril Life Sciences (the valve maker).
+    3 THVs for the 1-year composite: 70 of 514 (14%) vs 64 of 517 (12%) with SAPIEN 3, reported risk difference -1.2%
+    (lower 95% bound -4.7%; margin 5.3%). Figures are from the article as corrected. Results are pooled across the two
+    Myval generations. Three Danish university hospitals. Funded in part by Meril Life Sciences (the valve maker).
   resultStatus: positive
   references:
     - PMID:40187364
@@ -7576,8 +7577,8 @@
       - https://doi.org/10.1016/S0140-6736(25)00106-0
     notes: >-
       Registry record (completed, no results posted) and the Lancet report as corrected in June 2025 and February 2026.
-      The generation split comes from the full text (licensed read). Enrolment paused twice for patent-related legal
-      proceedings. The comparator arm included SAPIEN 3 Ultra in smaller sizes.
+      The generation split comes from the full text. Enrolment paused twice for patent-related legal proceedings. The
+      comparator arm included SAPIEN 3 Ultra in smaller sizes.
 - id: trial-myval-global
   type: trial
   name: Myval Global Study
