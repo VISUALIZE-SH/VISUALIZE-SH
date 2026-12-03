@@ -134,9 +134,19 @@ test('Profiles displays exact sketches and keeps illustrated therapy snapshots s
     }
     const artworkFamilies = new Set(data.versions.filter(version => deviceIllustrationFor(version.id)).map(version => version.familyId))
     assert.equal((profile.match(/class="profile-card-schematic"/g) ?? []).length, artworkFamilies.size + 34)
-    for (const [family, image] of [['family-accucinch', 'ver-accucinch'], ['family-acurate', 'ver-acurate-neo-ta'], ['family-adaptr', 'ver-adaptr']]) {
+    for (const [family, image] of [['family-accucinch', 'ver-accucinch'], ['family-acurate', 'ver-acurate-neo2'], ['family-adaptr', 'ver-adaptr']]) {
       assert.ok(card(family).includes(`${image}-orthographic.svg`))
       assert.ok(card(family).indexOf('profile-card-schematic') < card(family).indexOf('profile-card-description'))
+    }
+    // Authored family defaults select and picture the chosen version, not the first illustrated one.
+    for (const [family, chosen, firstIllustrated] of [
+      ['family-acurate', 'ver-acurate-neo2', 'ver-acurate-neo-ta'],
+      ['family-myval', 'ver-myval-thv-series', 'ver-myval-octacor'],
+      ['family-trilogy', 'ver-trilogy', 'ver-jenavalve-transapical'],
+    ]) {
+      assert.ok(card(family).includes(`value="${chosen}" selected=""`), `${family} selects ${chosen}`)
+      assert.ok(card(family).includes(`${chosen}-orthographic.svg`), `${family} pictures ${chosen}`)
+      assert.ok(!card(family).includes(`${firstIllustrated}-orthographic.svg`), `${family} does not picture ${firstIllustrated}`)
     }
     assert.doesNotMatch(card('family-acoramidis'), /class="profile-card-schematic"/)
     assert.match(card('family-xeltis-xplore2'), /value="ver-xplore2-current".*value="ver-xpv-initial-2021" selected="".*ver-xpv-initial-2021-orthographic\.svg/)

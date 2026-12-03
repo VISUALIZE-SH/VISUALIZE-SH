@@ -214,3 +214,21 @@ filing.
   `codex/wor-pending-news-nov27-dec1-devices-sketches`; rename with the issue
   number once filed. Linear did not expose team `WOR` from the connected workspace
   on 2026-12-02.
+- **2026-12-02, visualize-sh-webapp (`P-WOR-1`), Atlas, Low: let a family
+  profile card open on a chosen version.** Owner request. A family card pictured
+  its first illustrated version in ID order, so three cards changed to a poor
+  default when more versions gained sketches. Adds an optional authored map from
+  family ID to the version the card opens on, with the first-illustrated rule as
+  the fallback; sets ACURATE to ACURATE neo2, Trilogy to Trilogy and Myval to the
+  LANDMARK series sketch. No factual record changes. Paths:
+  `data/illustrations/family-default-versions.json`,
+  `src/data/device-illustrations.ts`,
+  `src/components/intelligence/ProfileCatalog.tsx`,
+  `scripts/device-illustrations.test.ts`, `scripts/therapy-snapshots.test.ts`,
+  `data/illustrations/README.md`. Acceptance: each entry names an illustrated
+  device version of the same family and a test fails otherwise; the three cards
+  open on the chosen versions; families without an entry are unchanged;
+  `npm run validate:local` and `VITE_BASE=/ npm run build` pass. Branch
+  `codex/wor-pending-family-card-default-version`; rename with the issue number
+  once filed. Linear did not expose team `WOR` from the connected workspace on
+  2026-12-02.
