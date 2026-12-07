@@ -9138,3 +9138,102 @@
       Design from reviews and trial papers, not a manufacturer specification. Regulatory dates are authors' statements,
       not regulator documents. Pooled-generation trial results are not assigned to this valve. "First generation" is the
       label used by later papers.
+
+- id: dev-contraband
+  type: therapy
+  therapyType: device
+  name: ContraBand System
+  subtype: Transcatheter bilateral pulmonary artery implant
+  company: co-restore-medical
+  treats:
+    - cond-hfpef
+  regulatoryStatus: investigational
+  description: The EASE-HFpEF protocol specifies two catheter-delivered implants, one in each main pulmonary artery.
+  regulatoryDetail: Study configuration in the cited registry. Marketing authorization is not established.
+  materialsStatus: not_established
+  links:
+    - label: ClinicalTrials.gov API record
+      url: https://clinicaltrials.gov/api/v2/studies/NCT07974668
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07974668
+    notes: >-
+      ClinicalTrials.gov NCT07974668, armsInterventionsModule. Investigational HFpEF protocol configuration; dimensions,
+      implant materials and marketing authorization are not established.
+  materials: []
+- id: dig-coredio-cpse
+  type: therapy
+  therapyType: digital
+  name: CoreDio Cardiac Performance Simulation Engine
+  subtype: Noninvasive hemodynamic estimation
+  company: co-coredio
+  treats:
+    - cond-hf
+  regulatoryStatus: investigational
+  description: >-
+    The WRIST study uses wrist biosignals to estimate hemodynamics, with invasive left ventricular end-diastolic
+    pressure as the primary comparison.
+  regulatoryDetail: Study configuration in the cited registry. Marketing authorization is not established.
+  links:
+    - label: ClinicalTrials.gov API record
+      url: https://clinicaltrials.gov/api/v2/studies/NCT07974148
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07974148
+    notes: >-
+      ClinicalTrials.gov NCT07974148, identificationModule.officialTitle, descriptionModule.briefSummary and
+      primaryOutcomes. Build, wrist device model and accuracy are not established.
+- id: dev-duocor-2-rvad
+  type: therapy
+  therapyType: device
+  name: DuoCor 2 RVAD
+  subtype: Implantable right ventricular assist device
+  treats:
+    - cond-hf
+  regulatoryStatus: unknown
+  description: >-
+    An implantable continuous-flow device designed for durable right ventricular support. The original abstract
+    describes its compassionate use alongside a HeartMate 3 LVAD.
+  materials: []
+  materialsStatus: not_established
+  links:
+    - label: Original case abstract
+      url: https://pubmed.ncbi.nlm.nih.gov/43140281/
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/43140281/
+    notes: >-
+      Artificial Organs, PMID 43140281, original abstract: documented device name, intended support role and
+      compassionate-use pairing. Manufacturer, exact specifications, outcomes and marketing status are unestablished.
+- id: dev-pulnovo-cdss
+  type: therapy
+  therapyType: device
+  name: Circulatory Decongestion Support System (CDSS)
+  subtype: Catheter decongestion support
+  company: co-pulnovo-medical
+  treats:
+    - cond-hf
+  regulatoryStatus: investigational
+  description: >-
+    The study describes a catheter-based balloon occlusion system intended to assist decongestion in acute decompensated
+    heart failure.
+  regulatoryDetail: Study configuration in the cited registry. Marketing authorization is not established.
+  materialsStatus: not_established
+  links:
+    - label: ClinicalTrials.gov API record
+      url: https://clinicaltrials.gov/api/v2/studies/NCT07974642
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07974642
+    notes: >-
+      ClinicalTrials.gov NCT07974642, armsInterventionsModule and outcomesModule. Study-specific device; the record does
+      not identify a model, material or marketing authorization.
+  materials: []

@@ -1,0 +1,88 @@
+# pulnovo-cdss-nct07974642: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-06"
+sources:
+  - id: src-pulnovo-cdss-nct07974642
+    title: A First-in-Human Study of Circulatory Decongestion Support System for Acute Decompensated Heart Failure
+    url: https://clinicaltrials.gov/api/v2/studies/NCT07974642
+    kind: registry
+    publisher: ClinicalTrials.gov
+    publishedAt:
+      value: "2026-12-04"
+      precision: day
+    retrievedAt: "2026-12-06"
+    access: public
+    identifier: NCT07974642
+families:
+  - id: family-pulnovo-cdss
+    name: Circulatory Decongestion Support System (CDSS)
+    manufacturer: Not established in the registry
+    entityIds:
+      - dev-pulnovo-cdss
+    conditionIds:
+      - cond-hf
+    description: >-
+      The study describes a catheter-based balloon occlusion system intended to assist decongestion in acute
+      decompensated heart failure.
+versions:
+  - id: ver-pulnovo-cdss-nct07974642
+    familyId: family-pulnovo-cdss
+    graphEntityId: dev-pulnovo-cdss
+    name: CDSS (Georgia first-in-human study)
+    kind: device
+    clinicalRole: treats
+    summary: >-
+      The study describes a catheter-based balloon occlusion system intended to assist decongestion in acute
+      decompensated heart failure.
+    sourceRefs:
+      - sourceId: src-pulnovo-cdss-nct07974642
+        locator: Registry descriptionModule and armsInterventionsModule
+    reviewStatus: reviewed
+bibliography:
+  - id: bib-pulnovo-cdss-nct07974642
+    entityIds:
+      - dev-pulnovo-cdss
+    versionIds:
+      - ver-pulnovo-cdss-nct07974642
+    sourceRefs:
+      - sourceId: src-pulnovo-cdss-nct07974642
+        locator: >-
+          protocolSection.descriptionModule.briefSummary, statusModule, designModule.enrollmentInfo,
+          sponsorCollaboratorsModule, armsInterventionsModule and outcomesModule.primaryOutcomes
+    reviewStatus: reviewed
+claims:
+  - id: claim-pulnovo-cdss-nct07974642-design
+    versionId: ver-pulnovo-cdss-nct07974642
+    category: design
+    key: pulnovo-cdss-nct07974642-design
+    label: Studied configuration
+    value: >-
+      The study describes a catheter-based balloon occlusion system intended to assist decongestion in acute
+      decompensated heart failure.
+    availability: reported
+    basis: directly_reported
+    observedAt: "2026-12-06"
+    sourceRefs:
+      - sourceId: src-pulnovo-cdss-nct07974642
+        locator: Registry descriptionModule.briefSummary and armsInterventionsModule
+    limitation: >-
+      Registry design; device model and materials are not reported, and there are no posted outcomes. Scope is separate
+      from pulmonary artery denervation.
+    reviewStatus: reviewed
+  - id: claim-pulnovo-cdss-nct07974642-protocol
+    versionId: ver-pulnovo-cdss-nct07974642
+    category: evidence
+    key: pulnovo-cdss-nct07974642-protocol
+    label: Registered study design
+    value: >-
+      The single-arm first-in-human trial plans 10 participants, with immediate device and procedure success outcomes
+      and follow-up through 180 days.
+    availability: reported
+    basis: directly_reported
+    observedAt: "2026-12-06"
+    sourceRefs:
+      - sourceId: src-pulnovo-cdss-nct07974642
+        locator: Registry designModule.enrollmentInfo and outcomesModule.primaryOutcomes
+    limitation: >-
+      Registry design; device model and materials are not reported, and there are no posted outcomes. Scope is separate
+      from pulmonary artery denervation.
+    reviewStatus: reviewed
