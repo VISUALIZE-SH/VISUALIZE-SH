@@ -1,0 +1,56 @@
+# duocor-2-heartmate-3-case-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-06"
+sources:
+  - id: src-duocor-2-heartmate-3-biventricular-case
+    title: A Novel Biventricular Continuous-Flow Assist Device Combination Using the HeartMate 3 LVAD and DuoCor 2 RVAD
+    kind: publication
+    url: https://pubmed.ncbi.nlm.nih.gov/43140281/
+    publisher: Artificial Organs
+    publishedAt:
+      value: "2026-12-04"
+      precision: day
+    retrievedAt: "2026-12-06"
+    access: public
+    citation:
+      doi: 10.1111/aor.70295
+      containerTitle: Artificial Organs
+families:
+  - id: family-duocor-2-rvad
+    name: DuoCor 2 RVAD
+    manufacturer: Not established in the original abstract
+    entityIds:
+      - dev-duocor-2-rvad
+    conditionIds:
+      - cond-hf
+    description: >-
+      An implantable continuous-flow device designed for durable right ventricular support. The original abstract
+      describes its compassionate use alongside a HeartMate 3 LVAD.
+versions:
+  - id: ver-duocor-2-rvad
+    familyId: family-duocor-2-rvad
+    graphEntityId: dev-duocor-2-rvad
+    name: DuoCor 2 RVAD (reported compassionate use)
+    kind: device
+    clinicalRole: treats
+    summary: >-
+      An implantable continuous-flow device designed for durable right ventricular support. The original abstract
+      describes its compassionate use alongside a HeartMate 3 LVAD.
+    sourceRefs:
+      - sourceId: src-duocor-2-heartmate-3-biventricular-case
+        locator: "Original abstract: named devices and intended support role"
+    reviewStatus: reviewed
+bibliography:
+  - id: bib-duocor-2-heartmate-3-biventricular-case
+    entityIds:
+      - dev-heartmate-3
+      - dev-duocor-2-rvad
+    versionIds:
+      - ver-duocor-2-rvad
+      - ver-heartmate-3
+    sourceRefs:
+      - sourceId: src-duocor-2-heartmate-3-biventricular-case
+        locator: >-
+          Original abstract: case description and author-stated uncertainties; electronic ArticleDate. Original
+          abstract; one named biventricular pairing in compassionate use. Outcomes, device geometry, regulatory
+          jurisdiction and marketing status are unestablished.
+    reviewStatus: reviewed

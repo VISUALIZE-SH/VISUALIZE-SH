@@ -1282,7 +1282,7 @@
   name: "SMART"
   nctId: NCT04722250
   phase: "RCT"
-  status: completed
+  status: active
   timeline:
     date: "2021-04-02"
     precision: day
@@ -1298,11 +1298,29 @@
   resultStatus: mixed
   references: ["https://clinicaltrials.gov/search?term=SMART+trial+small+annulus+TAVR"]
   pulse: 6
+  enrollmentCounts:
+    - count: 1103
+      basis: actual
+      asOf: "2026-12-02"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04722250
+      scope: Whole registry study; consented participants as described in participant flow.
+    - count: 737
+      basis: randomized
+      asOf: "2026-12-02"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04722250
+      scope: Registry ITT population; one additional inadvertent randomization was withdrawn after screening disapproval.
+    - count: 716
+      basis: analyzed
+      asOf: "2026-12-02"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04722250
+      scope: Registry as-treated analysis set, defined by attempted procedure; includes crossovers.
   curation:
     status: curated
     lastUpdated: "2026-10-03"
     sources:
-      - "https://clinicaltrials.gov/study/NCT04722250"
+      - https://clinicaltrials.gov/study/NCT04722250
+      - https://clinicaltrials.gov/api/v2/studies/NCT04722250
+    notes: "Registry revision 2026-12-02, statusModule and participantFlowModule.preAssignmentDetails: active, not recruiting. Registry separately reports 1,103 consented, 737 in the randomized ITT set and 716 in the attempted-procedure/as-treated analysis. Published results predate this revision."
 - id: trial-acurate-ide
   type: trial
   name: "ACURATE IDE"
@@ -2808,7 +2826,7 @@
   name: EMBRACE European HighLife post-market registry
   nctId: NCT07409285
   phase: Prospective observational registry
-  status: unknown
+  status: not-yet-recruiting
   conditions:
     - cond-mr
   therapies:
@@ -2826,7 +2844,8 @@
     lastUpdated: "2026-10-12"
     sources:
       - https://clinicaltrials.gov/study/NCT07409285
-    notes: Registry last posted 2026-02-13; 150 estimated overall participants, not a numerical efficacy result. Commercial registry describes a 28 mm bioprosthesis; exact marketed generation unresolved. Estimated start is not verified initiation. No posted results extracted.
+      - https://clinicaltrials.gov/api/v2/studies/NCT07409285
+    notes: "Registry last posted 2026-02-13; 150 estimated overall participants, not a numerical efficacy result. Commercial registry describes a 28 mm bioprosthesis; exact marketed generation unresolved. Estimated start is not verified initiation. No posted results extracted. Registry revision 2026-12-03, statusModule: not yet recruiting, with 150 participants estimated. Start remains estimated. The protocol names HighLife, without establishing the exact valve generation."
 
 # --- Original publication-backed early-feasibility context ---
 - id: trial-clasp-tr-efs
@@ -3102,7 +3121,7 @@
   name: CorWave LVAS first-in-human study
   nctId: NCT06907017
   phase: Device study (not applicable phase)
-  status: recruiting
+  status: active
   primaryAnalysis:
     status: not-reported
   conditions:
@@ -3110,11 +3129,11 @@
   therapies:
     - dev-corwave-lvas
   enrollmentCounts:
-    - count: 20
-      basis: estimated
-      asOf: "2026-08-03"
-      source: https://clinicaltrials.gov/study/NCT06907017
-      scope: Whole registry study; not necessarily randomized, treated or analyzed.
+    - count: 5
+      basis: actual
+      asOf: "2026-12-02"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT06907017
+      scope: Whole registry study; actual enrollment as reported in the registry.
   primaryEndpoint: Survival post-implant and freedom from adverse events associated with the CorWave LVAD, each at 30 days.
   resultStatus: ongoing
   curation:
@@ -3122,9 +3141,7 @@
     lastUpdated: "2026-10-21"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT06907017
-    notes: >-
-      Registry status Recruiting as last verified 2026-02; the estimated primary completion (2026-08) has passed and
-      current status is not verified.
+    notes: "Registry revision 2026-12-02, statusModule and designModule.enrollmentInfo: active, not recruiting; five actual participants. Registry primary completion 2026-11-05 actual. No registry results posted."
 - id: trial-duravr-efs
   type: trial
   name: DurAVR THV Early Feasibility Study
@@ -3258,7 +3275,7 @@
   name: HATS-OFF (HEMOTAG Assessment for Short-term Outcomes of Heart Failure)
   nctId: NCT04149743
   phase: Not applicable (diagnostic test study)
-  status: unknown
+  status: completed
   primaryAnalysis:
     status: not-reported
   conditions:
@@ -3266,10 +3283,11 @@
   therapies:
     - dev-hemotag
   enrollmentCounts:
-    - count: 420
-      basis: estimated
-      asOf: "2024-08-21"
+    - count: 95
+      basis: actual
+      asOf: "2026-12-03"
       source: https://clinicaltrials.gov/api/v2/studies/NCT04149743
+      scope: Whole registry study; actual enrollment as reported in the registry.
   primaryEndpoint: Number of recurrent heart failure readmissions (30-day monitoring period).
   resultStatus: ongoing
   curation:
@@ -3277,10 +3295,7 @@
     lastUpdated: "2026-10-21"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT04149743
-    notes: >-
-      Registry status Unknown (last verified 2024-08); the estimated completion date has passed. Randomized,
-      participant-masked diagnostic study of standard care with versus without HEMOTAG. No results document was
-      retained.
+    notes: "Registry status Unknown (last verified 2024-08); the estimated completion date has passed. Randomized, participant-masked diagnostic study of standard care with versus without HEMOTAG. No results document was retained. Registry revision 2026-12-03, statusModule and designModule.enrollmentInfo: completed; 95 actual participants. Study completion 2026-09-23 actual. No registry results posted."
 - id: trial-cassini-eu
   type: trial
   name: CASSINI-EU
@@ -5453,9 +5468,7 @@
     lastUpdated: "2026-11-09"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT07917208
-    notes: >-
-      Registry record revision 2026-11-04, retrieved 2026-11-08. Registration only; start and completion dates are
-      estimates; no results.
+    notes: Registry revision 2026-12-03. Start 2026-11-09 is recorded as actual. Primary completion (2027-04) and study completion (2032-03) remain estimated. No registry results posted.
 - id: trial-duotap
   type: trial
   name: DUOTAP — routine post-dilation in balloon-expandable TAVI (NCT07477002)
@@ -7681,3 +7694,155 @@
       dev-watchman-flx entry covers the FLX and FLX Pro configurations. A planned VersaCross Connect access subregistry
       (approximately 300 patients) is described; its actual enrollment is not given. Termination is a sponsor business
       decision stated in the registry and does not establish anything about device safety or performance.
+
+- id: trial-coredio-wrist
+  type: trial
+  name: WRIST — CoreDio hemodynamics validation
+  nctId: NCT07974148
+  phase: Cross-sectional observational validation
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hf
+  therapies:
+    - dig-coredio-cpse
+  enrollmentCounts:
+    - count: 250
+      basis: estimated
+      asOf: "2026-12-03"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07974148
+      scope: Whole study target.
+  primaryEndpoint: Noninvasive estimate versus invasive left ventricular end-diastolic pressure.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07974148
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07974148
+    notes: >-
+      First posted 2026-12-03. The registry condition is heart failure; eligibility is tied to clinically indicated
+      cardiac catheterization. No validation results posted.
+- id: trial-ease-hfpef
+  type: trial
+  name: EASE-HFpEF — ContraBand
+  nctId: NCT07974668
+  phase: Early feasibility, single-arm
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hfpef
+  therapies:
+    - dev-contraband
+  enrollmentCounts:
+    - count: 15
+      basis: estimated
+      asOf: "2026-12-04"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07974668
+      scope: Whole study target.
+  primaryEndpoint: 30-day incidence of adjudicated device- or procedure-related serious major adverse events.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07974668
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07974668
+    notes: First posted 2026-12-04. Start in 2027-01 remains estimated. Registry lists five years of planned follow-up.
+- id: trial-empavr
+  type: trial
+  name: EMPAVR — empagliflozin after TAVI
+  nctId: NCT06171802
+  phase: Phase 4, placebo-controlled randomized trial
+  status: completed
+  primaryAnalysis:
+    status: reported
+    date: "2026-12-02"
+    precision: day
+    source: https://pubmed.ncbi.nlm.nih.gov/43123573/
+  conditions:
+    - cond-as
+  therapies:
+    - rx-empagliflozin
+    - proc-tavi
+  enrollmentCounts:
+    - count: 206
+      basis: actual
+      asOf: "2026-05-22"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT06171802
+      scope: Whole registry study.
+    - count: 206
+      basis: randomized
+      asOf: "2026-12-02"
+      source: https://pubmed.ncbi.nlm.nih.gov/43123573/
+      scope: Published randomized TAVI population.
+    - count: 191
+      basis: analyzed
+      asOf: "2026-12-02"
+      source: https://pubmed.ncbi.nlm.nih.gov/43123573/
+      scope: TAVI participants with evaluable six-month CT in the published primary analysis.
+  primaryEndpoint: Six-month change in left ventricular mass indexed to body surface area by cardiac CT.
+  resultStatus: negative
+  timeline:
+    date: "2024-02-14"
+    precision: day
+    dateBasis: trial-start
+    event: Trial start (actual)
+    source: https://clinicaltrials.gov/api/v2/studies/NCT06171802
+  outcomeSummary: >-
+    The original abstract reports a between-group difference of 2.03 g/m² in indexed left ventricular mass change at six
+    months (95% CI −1.61 to 5.67; P=.27). It reports no statistically significant difference on the primary outcome or
+    key secondary measures.
+  year: 2026
+  references:
+    - https://clinicaltrials.gov/study/NCT06171802
+    - https://pubmed.ncbi.nlm.nih.gov/43123573/
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT06171802
+      - https://pubmed.ncbi.nlm.nih.gov/43123573/
+    notes: >-
+      ClinicalTrials.gov revision 2026-05-22; status and actual enrollment from registry. The reported analysis is
+      limited to TAVI and the primary analysis is supported by the original abstract (PMID 43123573).
+- id: trial-pulnovo-cdss-fih
+  type: trial
+  name: Pulnovo CDSS first-in-human study
+  nctId: NCT07974642
+  phase: First-in-human, single-arm
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hf
+  therapies:
+    - dev-pulnovo-cdss
+  enrollmentCounts:
+    - count: 10
+      basis: estimated
+      asOf: "2026-12-04"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07974642
+      scope: Whole study target.
+  primaryEndpoint: Device success and procedural success immediately after the procedure.
+  resultStatus: ongoing
+  timeline:
+    date: "2026-10-17"
+    precision: day
+    dateBasis: trial-start
+    event: Trial start (actual)
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07974642
+  references:
+    - https://clinicaltrials.gov/study/NCT07974642
+  curation:
+    status: curated
+    lastUpdated: "2026-12-07"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07974642
+    notes: >-
+      First posted 2026-12-04. Actual registry start 2026-10-17. Recruitment status and enrollment goal are registry
+      fields; follow-up is planned for 180 days.

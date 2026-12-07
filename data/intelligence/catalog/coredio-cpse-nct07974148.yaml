@@ -1,0 +1,89 @@
+# coredio-cpse-nct07974148: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-06"
+sources:
+  - id: src-coredio-cpse-nct07974148
+    title: Wearable Recognition of Invasive Hemodynamic Status Trial (WRIST)
+    url: https://clinicaltrials.gov/api/v2/studies/NCT07974148
+    kind: registry
+    publisher: ClinicalTrials.gov
+    publishedAt:
+      value: "2026-12-03"
+      precision: day
+    retrievedAt: "2026-12-06"
+    access: public
+    identifier: NCT07974148
+families:
+  - id: family-coredio-cpse
+    name: CoreDio Cardiac Performance Simulation Engine
+    manufacturer: Not established in the registry
+    entityIds:
+      - dig-coredio-cpse
+    conditionIds:
+      - cond-hf
+    description: >-
+      The WRIST study uses wrist biosignals to estimate hemodynamics, with invasive left ventricular end-diastolic
+      pressure as the primary comparison.
+versions:
+  - id: ver-coredio-cpse-nct07974148
+    familyId: family-coredio-cpse
+    graphEntityId: dig-coredio-cpse
+    name: CPSE (WRIST study configuration)
+    kind: digital
+    clinicalRole: monitors
+    digitalSubtype: monitoring
+    summary: >-
+      The WRIST study uses wrist biosignals to estimate hemodynamics, with invasive left ventricular end-diastolic
+      pressure as the primary comparison.
+    sourceRefs:
+      - sourceId: src-coredio-cpse-nct07974148
+        locator: Registry descriptionModule and armsInterventionsModule
+    reviewStatus: reviewed
+bibliography:
+  - id: bib-coredio-cpse-nct07974148
+    entityIds:
+      - dig-coredio-cpse
+    versionIds:
+      - ver-coredio-cpse-nct07974148
+    sourceRefs:
+      - sourceId: src-coredio-cpse-nct07974148
+        locator: >-
+          protocolSection.identificationModule (officialTitle and acronym), statusModule, designModule,
+          descriptionModule.briefSummary and outcomesModule.primaryOutcomes[0]
+    reviewStatus: reviewed
+claims:
+  - id: claim-coredio-cpse-nct07974148-design
+    versionId: ver-coredio-cpse-nct07974148
+    category: digital
+    key: coredio-cpse-nct07974148-design
+    label: Studied configuration
+    value: >-
+      The WRIST study uses wrist biosignals to estimate hemodynamics, with invasive left ventricular end-diastolic
+      pressure as the primary comparison.
+    availability: reported
+    basis: directly_reported
+    observedAt: "2026-12-06"
+    sourceRefs:
+      - sourceId: src-coredio-cpse-nct07974148
+        locator: Registry descriptionModule.briefSummary and armsInterventionsModule
+    limitation: >-
+      Registry design; the software build and wrist hardware model are not named. Accuracy and clinical utility have not
+      been established in this study.
+    reviewStatus: reviewed
+  - id: claim-coredio-cpse-nct07974148-protocol
+    versionId: ver-coredio-cpse-nct07974148
+    category: evidence
+    key: coredio-cpse-nct07974148-protocol
+    label: Registered study design
+    value: >-
+      WRIST plans a cross-sectional comparison in 250 participants; the primary comparison is wrist-derived versus
+      invasively measured LVEDP.
+    availability: reported
+    basis: directly_reported
+    observedAt: "2026-12-06"
+    sourceRefs:
+      - sourceId: src-coredio-cpse-nct07974148
+        locator: Registry designModule.enrollmentInfo and outcomesModule.primaryOutcomes
+    limitation: >-
+      Registry design; the software build and wrist hardware model are not named. Accuracy and clinical utility have not
+      been established in this study.
+    reviewStatus: reviewed

@@ -1,0 +1,88 @@
+# mitria-svs-27mm-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-06"
+sources:
+  - id: src-mitria-svs-compassionate-use-2026
+    title: >-
+      Novel Transcatheter Mitral Repair With a Subvalvular Spacer Device After Failed Transcatheter Mitral Edge-to-Edge
+      Repair
+    url: https://doi.org/10.1016/j.jcin.2026.09.023
+    kind: publication
+    publisher: "JACC: Cardiovascular Interventions"
+    publishedAt:
+      value: "2026-12-02"
+      precision: day
+    retrievedAt: "2026-12-06"
+    access: licensed
+    identifier: DOI 10.1016/j.jcin.2026.09.023
+versions:
+  - id: ver-mitria-svs-27-mm-compassionate-use
+    familyId: family-mitria-svs
+    graphEntityId: dev-mitria-svs
+    name: MITRIA SVS (27-mm compassionate-use implant)
+    kind: device
+    clinicalRole: treats
+    summary: Case-documented 27-mm partially covered nitinol-braid transcatheter spacer with atrial and ventricular components.
+    sourceRefs:
+      - sourceId: src-mitria-svs-compassionate-use-2026
+        locator: "Case narrative: 27-mm implant; Figure 2 and caption"
+    reviewStatus: reviewed
+bibliography:
+  - id: bib-mitria-svs-compassionate-use-2026
+    entityIds:
+      - dev-mitria-svs
+    versionIds:
+      - ver-mitria-svs-27-mm-compassionate-use
+    sourceRefs:
+      - sourceId: src-mitria-svs-compassionate-use-2026
+        locator: >-
+          Images in Intervention: case narrative; Figure 2 caption (device configuration), Figure 3 G–I (postimplant
+          echo), Figure 4 A–D (90-day CT and echo)
+    reviewStatus: reviewed
+specs:
+  - version: ver-mitria-svs-27-mm-compassionate-use
+    category: mitral-subvalvular-repair
+    source: src-mitria-svs-compassionate-use-2026
+    values:
+      device-design:
+        value: Partially covered braided spacer with atrial and ventricular components
+        loc: Figure 2 and caption
+        limitation: >-
+          Configuration observed in one compassionate-use case; commercial size range, covering composition and any
+          relationship to earlier surgical builds remain unverified.
+        reviewStatus: reviewed
+      implant-material:
+        value: Nitinol braid; covering composition unspecified
+        loc: Figure 2 and caption
+        limitation: >-
+          Configuration observed in one compassionate-use case; commercial size range, covering composition and any
+          relationship to earlier surgical builds remain unverified.
+        reviewStatus: reviewed
+      access-route:
+        value: Transseptal delivery in the reported case
+        loc: Implantation narrative and Figure 3
+        limitation: Route observed in one procedure.
+        reviewStatus: reviewed
+      available-sizes:
+        value: 27 mm in the reported case
+        loc: Compassionate-use case narrative and implantation narrative
+        limitation: A case size only. The commercial size range is unverified.
+        reviewStatus: reviewed
+claims:
+  - id: claim-mitria-svs-case-follow-up
+    versionId: ver-mitria-svs-27-mm-compassionate-use
+    category: evidence
+    key: mitria-svs-case-follow-up
+    label: US compassionate-use case
+    value: >-
+      Mild residual MR and a mean transmitral gradient of 4 mm Hg immediately after implantation; mild MR and stable
+      implant position at 90 days. CT at 90 days described the implant as thrombosed.
+    availability: reported
+    basis: directly_reported
+    observedAt: "2026-12-06"
+    sourceRefs:
+      - sourceId: src-mitria-svs-compassionate-use-2026
+        locator: Figures 3 G–I and 4 A–D and corresponding narrative
+    limitation: >-
+      One patient; no comparator or longer follow-up. Clinical significance of the CT description is not established by
+      this case.
+    reviewStatus: reviewed

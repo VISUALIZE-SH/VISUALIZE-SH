@@ -1,0 +1,80 @@
+# contraband-nct07974668: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-06"
+sources:
+  - id: src-contraband-nct07974668
+    title: >-
+      Early Assessment of the Safety and Feasibility of ContraBandTM in Subjects With Heart Failure With Preserved
+      Ejection Fraction (HFpEF)
+    url: https://clinicaltrials.gov/api/v2/studies/NCT07974668
+    kind: registry
+    publisher: ClinicalTrials.gov
+    publishedAt:
+      value: "2026-12-04"
+      precision: day
+    retrievedAt: "2026-12-06"
+    access: public
+    identifier: NCT07974668
+families:
+  - id: family-contraband
+    name: ContraBand System
+    manufacturer: Not established in the registry
+    entityIds:
+      - dev-contraband
+    conditionIds:
+      - cond-hfpef
+    description: The EASE-HFpEF protocol specifies two catheter-delivered implants, one in each main pulmonary artery.
+versions:
+  - id: ver-contraband-nct07974668
+    familyId: family-contraband
+    graphEntityId: dev-contraband
+    name: ContraBand (EASE-HFpEF bilateral configuration)
+    kind: device
+    clinicalRole: treats
+    summary: The EASE-HFpEF protocol specifies two catheter-delivered implants, one in each main pulmonary artery.
+    sourceRefs:
+      - sourceId: src-contraband-nct07974668
+        locator: Registry descriptionModule and armsInterventionsModule
+    reviewStatus: reviewed
+bibliography:
+  - id: bib-contraband-nct07974668
+    entityIds:
+      - dev-contraband
+    versionIds:
+      - ver-contraband-nct07974668
+    sourceRefs:
+      - sourceId: src-contraband-nct07974668
+        locator: >-
+          protocolSection.statusModule, descriptionModule.briefSummary, sponsorCollaboratorsModule,
+          designModule.enrollmentInfo, armsInterventionsModule.interventions[0] and outcomesModule.primaryOutcomes[0]
+    reviewStatus: reviewed
+claims:
+  - id: claim-contraband-nct07974668-design
+    versionId: ver-contraband-nct07974668
+    category: design
+    key: contraband-nct07974668-design
+    label: Studied configuration
+    value: The EASE-HFpEF protocol specifies two catheter-delivered implants, one in each main pulmonary artery.
+    availability: reported
+    basis: directly_reported
+    observedAt: "2026-12-06"
+    sourceRefs:
+      - sourceId: src-contraband-nct07974668
+        locator: Registry descriptionModule.briefSummary and armsInterventionsModule
+    limitation: Registry design; implant materials, sizes and clinical performance are unspecified.
+    reviewStatus: reviewed
+  - id: claim-contraband-nct07974668-protocol
+    versionId: ver-contraband-nct07974668
+    category: evidence
+    key: contraband-nct07974668-protocol
+    label: Registered study design
+    value: >-
+      The planned 15-participant feasibility study measures adjudicated serious device- or procedure-related events
+      through 30 days.
+    availability: reported
+    basis: directly_reported
+    observedAt: "2026-12-06"
+    sourceRefs:
+      - sourceId: src-contraband-nct07974668
+        locator: Registry designModule.enrollmentInfo and outcomesModule.primaryOutcomes
+    limitation: Registry design; implant materials, sizes and clinical performance are unspecified.
+    reviewStatus: reviewed
