@@ -694,12 +694,12 @@
   company: co-abbott
   treats: [cond-af]
   regulatoryStatus: approved
-  regulatoryDetail: "CE Mark announced August 2026; commercialized in selected international markets, with US use investigational."
+  regulatoryDetail: "CE Mark announced August 2026; commercialized in selected international markets. FDA approved the Amulet 360 as a design-change supplement to the Amulet PMA (P200049 S019) on November 30, 2026."
   timeline: { date: "2026-08-27", precision: day, dateBasis: ce-mark, event: "Amulet 360 CE Mark announced", source: "https://abbott.mediaroom.com/2026-08-27-Abbotts-next-generation-Amulet-360-TM-device-receives-CE-Mark-to-treat-people-with-atrial-fibrillation-at-risk-of-stroke" }
   mechanism: "Dual-seal endocardial LAA occluder with a redesigned lobe and anchor layout."
   materials: []
   materialsStatus: not_established
-  description: Next-generation Amulet received CE Mark August 2026; Abbott states US investigational status at retrieval.
+  description: Next-generation Amulet received CE Mark August 2026 and FDA approval (PMA supplement P200049 S019) on November 30, 2026.
   links:
     - label: Primary evidence / product information
       url: >-
@@ -6654,12 +6654,7 @@
   treats:
     - cond-hf
   regulatoryStatus: approved
-  regulatoryDetail: >-
-    FDA PMA P180036 approved 2019-03-21 for the OPTIMIZER Smart System, with supplements through 2026-10-14 in the
-    openFDA record; indication per the approval-order statement: NYHA class III heart failure, symptomatic on GDMT,
-    normal sinus rhythm, not indicated for CRT, LVEF 25 to 45%. Other jurisdictions not_yet_reviewed; the
-    investigational CCM-D system is not covered. Supplements in the openFDA record list a 2-lead configuration (S006,
-    2020), the Smart Mini (S007, 2021) and Smart Mini and Lite (S030, 2024); their labeling content was not read.
+  regulatoryDetail: "FDA PMA P180036 approved 2019-03-21 for the OPTIMIZER Smart System, with supplements through 2026-10-14 in the openFDA record; indication per the approval-order statement: NYHA class III heart failure, symptomatic on GDMT, normal sinus rhythm, not indicated for CRT, LVEF 25 to 45%. Other jurisdictions not_yet_reviewed; the separate OPTIMIZER CCM-D System has its own FDA PMA, P260018, approved 2026-11-17 in the openFDA record, and is not covered by this record. Supplements in the openFDA record list a 2-lead configuration (S006, 2020), the Smart Mini (S007, 2021) and Smart Mini and Lite (S030, 2024); their labeling content was not read."
   timeline:
     date: "2019-03-21"
     event: FDA PMA approval of the OPTIMIZER Smart System (P180036)
@@ -6684,17 +6679,14 @@
       url: https://api.fda.gov/device/pma.json?search=trade_name:optimizer&limit=50
   curation:
     status: curated
-    lastUpdated: "2026-11-10"
+    lastUpdated: "2026-12-14"
     sources:
       - https://api.fda.gov/device/pma.json?search=trade_name:optimizer&limit=50
       - https://impulse-dynamics.com/
-      - >-
-        https://news.impulse-dynamics.com/impulse-dynamics-presented-real-world-late-breaking-data-revealing-heart-failure-hospitalization-reduction-and-sustained-clinical-benefits-of-ccm-therapy-at-one-year/
+      - https://news.impulse-dynamics.com/impulse-dynamics-presented-real-world-late-breaking-data-revealing-heart-failure-hospitalization-reduction-and-sustained-clinical-benefits-of-ccm-therapy-at-one-year/
       - https://api.fda.gov/device/pma.json?search=applicant:%22impulse%20dynamics%22&limit=100
       - https://europepmc.org/article/MED/37769793
-    notes: >-
-      openFDA PMA records, company site and company release retrieved 2026-11-10. Scope for cardiac contractility
-      modulation not yet ruled on by the owner.
+    notes: openFDA PMA records, company site and company release retrieved 2026-11-10. Scope for cardiac contractility modulation not yet ruled on by the owner.
 - id: dev-microport-cardioflow-tmvr
   type: therapy
   therapyType: device
@@ -9237,3 +9229,47 @@
       ClinicalTrials.gov NCT07974642, armsInterventionsModule and outcomesModule. Study-specific device; the record does
       not identify a model, material or marketing authorization.
   materials: []
+
+- id: dev-impulse-optimizer-ccm-d
+  type: therapy
+  therapyType: device
+  name: Impulse Dynamics OPTIMIZER CCM-D System
+  subtype: Implantable pulse generator
+  company: co-impulse-dynamics
+  treats:
+    - cond-hf
+  regulatoryStatus: approved
+  regulatoryDetail: >-
+    FDA PMA P260018 approved 2026-11-17 for the OPTIMIZER CCM-D System in the openFDA record (original PMA, received
+    2026-04-29). The openFDA approval-order statement describes automated treatment of life-threatening ventricular
+    arrhythmias and heart failure symptoms in adults on GDMT without symptomatic bradycardia, with Stage C or D heart
+    failure, HFrEF (EF 40% or less) and a Class I or II indication for ICD implantation. The approval order itself was
+    not read. Separate from the OPTIMIZER Smart System (P180036). Other jurisdictions not_yet_reviewed.
+  timeline:
+    date: "2026-11-17"
+    precision: day
+    dateBasis: fda-approval
+    event: FDA PMA approval of the OPTIMIZER CCM-D System (P260018)
+    source: https://api.fda.gov/device/pma.json?search=pma_number:%22P260018%22&limit=100&sort=decision_date:desc
+  description: >-
+    Implantable pulse generator listed by FDA as the OPTIMIZER CCM-D System. Device specifications, leads and mechanism
+    are not established from the openFDA record.
+  mechanism: Not established from the openFDA record; approval order and labeling not read.
+  materials: []
+  materialsStatus: not_established
+  links:
+    - label: openFDA PMA record P260018
+      url: https://api.fda.gov/device/pma.json?search=pma_number:%22P260018%22&limit=100&sort=decision_date:desc
+    - label: FDA PMA database record P260018
+      url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P260018
+  curation:
+    status: curated
+    lastUpdated: "2026-12-14"
+    sources:
+      - https://api.fda.gov/device/pma.json?search=pma_number:%22P260018%22&limit=100&sort=decision_date:desc
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P260018
+    notes: >-
+      openFDA record retrieved 2026-12-14 (meta.last_updated 2026-11-30). The FDA PMA database page was read in the
+      owner's browser on 2026-12-14: same decision date, approval-order statement and product codes (LWS, QFV), and it
+      lists clinical trial NCT05855135. No approval order PDF, SSED or labeling was linked on the record that day. No
+      company release was found. Scope for cardiac contractility modulation not yet ruled on by the owner.
