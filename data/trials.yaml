@@ -416,7 +416,7 @@
   name: "ACACIA-HCM"
   nctId: "NCT06081894"
   phase: "Phase 3 RCT"
-  status: active
+  status: completed
   timeline:
     date: "2023-08-31"
     precision: day
@@ -425,7 +425,7 @@
     source: https://clinicaltrials.gov/study/NCT06081894
   conditions: [cond-hcm]
   therapies: [rx-aficamten]
-  enrollment: 500
+  enrollment: 548
   year: 2026
   primaryEndpoint: "Change in KCCQ Clinical Summary Score and change in predicted peak VO2 from baseline to week 36"
   outcomeSummary: "Topline results (announced 2026-05-05) showed aficamten met both dual primary endpoints (KCCQ-CSS and pVO2) at week 36 vs placebo in symptomatic non-obstructive HCM; full data (plus a MAPLE-HCM subgroup analysis) presented as late-breakers at ESC Congress 2026 (announced 2026-07-07)."
@@ -997,7 +997,7 @@
   name: "COSIRA-II"
   nctId: NCT05102019
   phase: "Pivotal RCT (sham-controlled)"
-  status: recruiting
+  status: suspended
   timeline:
     date: "2022-01-04"
     precision: day
@@ -1008,7 +1008,7 @@
   therapies: [dev-coronary-sinus-reducer]
   enrollment: 380
   primaryEndpoint: "Angina and ischemia endpoints"
-  outcomeSummary: "US pivotal sham-controlled trial of the coronary sinus Reducer; ongoing."
+  outcomeSummary: "US pivotal sham-controlled trial of the coronary sinus Reducer. Registry lists enrollment as paused (suspended) since the 24 November 2026 update; no results posted."
   resultStatus: ongoing
   references: ["https://clinicaltrials.gov/search?term=COSIRA-II"]
   curation:
@@ -2600,7 +2600,7 @@
   name: CLASP II TR
   nctId: NCT04097145
   phase: Pivotal RCT
-  status: recruiting
+  status: active
   conditions:
     - cond-tr
   therapies:
@@ -2621,18 +2621,11 @@
     - https://www.sciencedirect.com/science/article/pii/S0002870326002899
   curation:
     status: curated
-    lastUpdated: '2026-10-12'
+    lastUpdated: "2026-10-12"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT04097145
       - https://www.sciencedirect.com/science/article/pii/S0002870326002899
-    notes: >-
-      Official registry last posted 2026-09-14, status verified 2026-08; RECRUITING with 1270 ESTIMATED across
-      four listed arms (randomized device/control, single-arm registry, continued access). Actual start
-      2019-12-11; primary completion 2027-12-31 and completion 2031-12-31 ESTIMATED. October 9 primary design
-      abstract describes 450 randomized participants in 2:1 allocation and says enrollment completed for the
-      randomized trial, results expected. Preserve registry aggregate versus randomized-cohort scope; no
-      inferred actual aggregate count or clinical result. Exact PASCAL/PASCAL Ace configurations and
-      generation mapping unresolved.
+    notes: Official registry last posted 2026-11-16, status verified 2026-11; ACTIVE_NOT_RECRUITING with 1270 ESTIMATED across four listed arms (randomized device/control, single-arm registry, continued access). Actual start 2019-12-11; primary completion 2027-12-31 and completion 2031-12-31 ESTIMATED. October 9 primary design abstract describes 450 randomized participants in 2:1 allocation and says enrollment completed for the randomized trial, results expected. Preserve registry aggregate versus randomized-cohort scope; no inferred actual aggregate count or clinical result. Exact PASCAL/PASCAL Ace configurations and generation mapping unresolved.
 
 - id: trial-reveal-i124
   type: trial
@@ -2685,22 +2678,30 @@
   name: HighLife US early feasibility (28 mm)
   nctId: NCT04029337
   phase: Feasibility study
-  status: recruiting
+  status: terminated
   conditions:
     - cond-mr
   therapies:
     - dev-highlife-tmvr
-  enrollment: 30
+  enrollment: 26
   primaryEndpoint: Freedom from major adverse events and continued intended valve performance at 30 days.
-  resultStatus: ongoing
+  resultStatus: terminated
   references:
     - https://clinicaltrials.gov/study/NCT04029337
+  enrollmentCounts:
+    - count: 26
+      basis: actual
+      asOf: "2026-12-07"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04029337
+      scope: Whole registry study; registry actual enrollment, not a treated or analyzed denominator.
+  primaryAnalysis:
+    status: not-reported
   curation:
     status: curated
-    lastUpdated: "2026-10-12"
+    lastUpdated: "2026-12-14"
     sources:
       - https://clinicaltrials.gov/study/NCT04029337
-    notes: Registry last update posted 2025-03-17; 30 estimated participants; this count is not a treated or analyzed cohort. No results posted in the API record.
+    notes: "Registry revision posted 2026-12-07 (status verified 2026-12): terminated; 26 actual participants; primary completion 2026-02-15 and study completion 2026-07-15, both actual. The sponsor's registry reason: \"HighLife transitioned toward the global pivotal trial, so stopped enrollment in this US EFS Study. All treated subjects will continue to be followed per the protocol.\" That wording names no safety cause and no specific trial. This is the 28 mm HighLife system named in the registry title; Clarity is a separate device. No results posted."
   timeline:
     date: '2020-07-14'
     precision: day
@@ -2743,22 +2744,30 @@
   name: HighFLO Clarity feasibility
   nctId: NCT04888247
   phase: Feasibility study
-  status: recruiting
+  status: terminated
   conditions:
     - cond-mr
   therapies:
     - dev-highlife-clarity
-  enrollment: 30
+  enrollment: 15
   primaryEndpoint: Technical success at 24 hours.
-  resultStatus: ongoing
+  resultStatus: terminated
   references:
     - https://clinicaltrials.gov/study/NCT04888247
+  enrollmentCounts:
+    - count: 15
+      basis: actual
+      asOf: "2026-12-07"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04888247
+      scope: Whole registry study; registry actual enrollment, not a treated or analyzed denominator.
+  primaryAnalysis:
+    status: not-reported
   curation:
     status: curated
-    lastUpdated: "2026-10-12"
+    lastUpdated: "2026-12-14"
     sources:
       - https://clinicaltrials.gov/study/NCT04888247
-    notes: Registry last update posted 2024-10-03; 30 estimated participants; this count is not a treated or analyzed cohort. Recruitment record last verified October 2024; current recruitment may be stale. No results posted in the API record.
+    notes: "Registry revision posted 2026-12-07 (status verified 2026-12): terminated; 15 actual participants; primary completion 2026-09-30 and study completion 2026-10-30, both actual. The sponsor's registry reason: \"The HighLife Clarity system used in the HighFLO Study obtained CE marking on 31 July 2026, so HighLife is transitioning device commercialization.\" The CE date is the sponsor's statement in a registry field, not an inspected certificate. No results posted."
   timeline:
     date: '2021-07-01'
     precision: day
@@ -2772,7 +2781,7 @@
   name: HIGHFIVE Clarity pivotal
   nctId: NCT06683729
   phase: Pivotal single-arm study
-  status: unknown
+  status: recruiting
   conditions:
     - cond-mr
   therapies:
@@ -2782,12 +2791,26 @@
   resultStatus: ongoing
   references:
     - https://clinicaltrials.gov/study/NCT06683729
+  timeline:
+    date: "2026-11-04"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT06683729
+  primaryAnalysis:
+    status: not-reported
+  enrollmentCounts:
+    - count: 240
+      basis: estimated
+      asOf: "2026-12-09"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT06683729
+      scope: Whole study target; registry estimate, not an enrolled, treated or analyzed count.
   curation:
     status: curated
-    lastUpdated: "2026-10-12"
+    lastUpdated: "2026-12-14"
     sources:
       - https://clinicaltrials.gov/study/NCT06683729
-    notes: Registry last update posted 2025-09-15; 240 estimated participants; this count is not a treated or analyzed cohort. Registry estimated start is not verified initiation. September 2026 company disclosures describe the pivotal program advancing, but this registry remains NOT_YET_RECRUITING. Do not silently reconcile the conflict. No results posted in the API record.
+    notes: "Registry revision posted 2026-12-09 (status verified 2026-12): recruiting, with an actual start of 2026-11-04 and 240 estimated participants (not an enrolled, treated or analyzed count). Primary completion 2028-06 and study completion 2034-06 are estimates. No results posted. The registry record names the HighLife trans-septal mitral valve replacement system; the link to the Clarity generation rests on the registry title. This registry revision resolves the earlier conflict in which the registry showed NOT_YET_RECRUITING."
   pulse: 5
 
 - id: trial-highlife-31mm-feasibility
@@ -7846,3 +7869,42 @@
     notes: >-
       First posted 2026-12-04. Actual registry start 2026-10-17. Recruitment status and enrollment goal are registry
       fields; follow-up is planned for 180 days.
+
+- id: trial-spacer-japan-pivot-extend
+  type: trial
+  name: SPACER Japan (Pivot Extend)
+  nctId: NCT07989436
+  phase: "Early feasibility study (registry phase: not applicable)"
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-tr
+  therapies:
+    - dev-tau-pivot-extend
+  enrollmentCounts:
+    - count: 20
+      basis: estimated
+      asOf: "2026-12-11"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07989436
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: Incidence of device- or procedure-related major adverse cardiovascular events (MACE) at 1 month.
+  resultStatus: ongoing
+  timeline:
+    date: "2026-08-04"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07989436
+  references:
+    - https://clinicaltrials.gov/study/NCT07989436
+  curation:
+    status: curated
+    lastUpdated: "2026-12-14"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07989436
+    notes: >-
+      First posted 2026-12-11 (submitted 2026-12-02), about four months after the registry actual start. Sponsor
+      Tau-MEDICAL Co., Ltd.; five sites, all in Japan, all recruiting per the registry. Primary completion 2027-08-01
+      and completion 2028-08-01 are estimates. No enrolled or treated count is given. Separate registration from the
+      Georgia SPACER study (NCT06877520) and the Australian SPACER study; counts are not combined. No results posted.
