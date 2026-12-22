@@ -703,11 +703,22 @@
   outcomeSummary: "Finerenone reduced worsening-HF events in HF with mildly reduced or preserved ejection fraction."
   resultStatus: positive
   references: ["https://clinicaltrials.gov/search?term=FINEARTS-HF"]
+  enrollmentCounts:
+    - count: 6016
+      basis: randomized
+      asOf: "2025-08-26"
+      scope: All randomized participants
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04435626
+    - count: 6001
+      basis: analyzed
+      asOf: "2025-08-26"
+      scope: Full analysis set; 15 excluded for major Good Clinical Practice violations
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04435626
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT04435626"
+      - https://clinicaltrials.gov/study/NCT04435626
 - id: trial-galactic-hf
   type: trial
   name: "GALACTIC-HF"
@@ -845,7 +856,7 @@
   name: "RELIEVE-HF"
   nctId: NCT03499236
   phase: "Pivotal RCT (sham-controlled)"
-  status: completed
+  status: active
   timeline:
     date: "2018-09-19"
     precision: day
@@ -862,9 +873,9 @@
   references: ["https://clinicaltrials.gov/search?term=RELIEVE-HF"]
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT03499236"
+      - https://clinicaltrials.gov/study/NCT03499236
     notes: "Reviewing these RELIEVE-HF data, the FDA Circulatory System Devices Panel voted 15-0 against recommending approval on effectiveness/benefit-risk grounds (2025-12-03); no final FDA decision found as of 2026-07-08. See dev-vwave-ventura notes. Source: https://www.tctmd.com/news/fda-panel-declines-endorse-ventura-interatrial-shunt-hfref."
 - id: trial-alt-flow-ii
   type: trial
@@ -937,17 +948,33 @@
   outcomeSummary: "Primary endpoint neutral overall; a pre-COVID-19 sensitivity analysis suggested benefit."
   resultStatus: mixed
   references: ["https://clinicaltrials.gov/search?term=GUIDE-HF"]
+  enrollmentCounts:
+    - count: 2358
+      basis: actual
+      asOf: "2025-08-07"
+      scope: Registry study total; equals the implanted, endpoint-contributing randomized (1000) plus single-arm (1358) patients
+      source: https://clinicaltrials.gov/api/v2/studies/NCT03387813
+    - count: 1000
+      basis: randomized
+      asOf: "2025-08-07"
+      scope: Randomized arm, successfully implanted and randomized (1022 enrolled)
+      source: https://clinicaltrials.gov/api/v2/studies/NCT03387813
+    - count: 1358
+      basis: treated
+      asOf: "2025-08-07"
+      scope: Single arm, successfully implanted, not randomized (1401 enrolled)
+      source: https://clinicaltrials.gov/api/v2/studies/NCT03387813
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT03387813"
+      - https://clinicaltrials.gov/study/NCT03387813
 - id: trial-proactive-hf
   type: trial
   name: "PROACTIVE-HF"
   nctId: NCT04089059
   phase: "Single-arm pivotal"
-  status: completed
+  status: active
   timeline:
     date: "2020-01-10"
     precision: day
@@ -962,11 +989,27 @@
   outcomeSummary: "Met prespecified safety and efficacy goals, supporting FDA approval of the Cordella sensor."
   resultStatus: positive
   references: ["https://clinicaltrials.gov/search?term=PROACTIVE-HF+Cordella"]
+  enrollmentCounts:
+    - count: 738
+      basis: actual
+      asOf: "2026-07-24"
+      scope: All enrolled subjects, including screen failures and withdrawals before implant
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04089059
+    - count: 528
+      basis: treated
+      asOf: "2026-07-24"
+      scope: Received an implant, including 72 former control-arm subjects dropped in the trial redesign
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04089059
+    - count: 456
+      basis: analyzed
+      asOf: "2026-07-24"
+      scope: mITT population used for all efficacy analyses
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04089059
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT04089059"
+      - https://clinicaltrials.gov/study/NCT04089059
 - id: trial-cosira
   type: trial
   name: "COSIRA"
@@ -1137,7 +1180,7 @@
   name: "PARTNER 3"
   nctId: NCT02675114
   phase: "Pivotal RCT"
-  status: completed
+  status: active
   timeline:
     date: "2016-03-01"
     precision: month
@@ -1155,9 +1198,9 @@
   pulse: 8
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT02675114"
+      - https://clinicaltrials.gov/study/NCT02675114
     notes: "New York Valves 2026 (Jun 24-26): 7-year PARTNER 3 valve durability/outcomes presented — SAPIEN 3 durability comparable to surgery in low-risk patients, supporting TAVR in lifetime management. Human curator: consider folding the 7-year readout into outcomeSummary."
 - id: trial-evolut-low-risk
   type: trial
@@ -1193,7 +1236,7 @@
   name: "EARLY TAVR"
   nctId: NCT03042104
   phase: "RCT"
-  status: completed
+  status: active
   timeline:
     date: "2017-07-12"
     precision: day
@@ -1211,10 +1254,10 @@
   pulse: 9
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT03042104"
-    notes: "Updated EARLY TAVR efficacy results presented at New York Valves 2026 (Jun 24-26); human curator may refresh outcomeSummary with the longer-term data."
+      - https://clinicaltrials.gov/study/NCT03042104
+    notes: Updated EARLY TAVR efficacy results presented at New York Valves 2026 (Jun 24-26); human curator may refresh outcomeSummary with the longer-term data.
 - id: trial-progress
   type: trial
   name: "PROGRESS"
@@ -1344,17 +1387,17 @@
   pulse: 6
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT03735667"
-      - "https://pubmed.ncbi.nlm.nih.gov/40412426/"
-    notes: "Enrollment is the 1,500-participant randomized main comparison reported in the primary paper. A secondary reproduction of the registry listed 1,948 total participants, but the accessible primary registry record could not be inspected to verify that wider program total; it is not substituted here. The main cohort did not meet its prespecified noninferiority criterion."
+      - https://clinicaltrials.gov/study/NCT03735667
+      - https://pubmed.ncbi.nlm.nih.gov/40412426/
+    notes: "Enrollment of 1,500 is the randomized main comparison (posted participant flow: 752 ACURATE neo2, 748 commercial valve). The ClinicalTrials.gov record (last update posted 2026-09-16) gives 1,948 actual enrollment for the wider study, which also has roll-in (148 in the posted flow) and other cohorts whose counts are not posted there; 1,948 is not substituted. The main cohort did not meet its prespecified noninferiority criterion."
 - id: trial-align-ar
   type: trial
   name: "ALIGN-AR"
   nctId: NCT04415047
   phase: "Pivotal (single-arm)"
-  status: completed
+  status: active
   timeline:
     date: "2020-05-22"
     precision: day
@@ -1372,9 +1415,9 @@
   pulse: 8
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT04415047"
+      - https://clinicaltrials.gov/study/NCT04415047
     notes: "A new sub-analysis (presented at New York Valves 2026, recapped in a JenaValve release 2026-07-01) examined predictors of pacemaker implantation after Trilogy in AR, finding a mechanism distinct from the annular-oversizing driver seen in AS. Source: https://www.globenewswire.com/news-release/2026/07/01/3320637/0/en/jenavalve-recaps-key-highlights-including-late-breaking-clinical-data-from-new-york-valves-2026.html."
 - id: trial-everest-2
   type: trial
@@ -1485,7 +1528,7 @@
   name: "TRILUMINATE Pivotal"
   nctId: NCT03904147
   phase: "Pivotal RCT"
-  status: completed
+  status: active
   timeline:
     date: "2019-08-21"
     precision: day
@@ -1503,9 +1546,9 @@
   pulse: 7
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT03904147"
+      - https://clinicaltrials.gov/study/NCT03904147
 - id: trial-triscend-2
   type: trial
   name: "TRISCEND II"
@@ -1560,12 +1603,12 @@
   pulse: 8
   curation:
     status: curated
-    lastUpdated: 2026-08-15
+    lastUpdated: "2026-12-22"
     sources:
-      - "https://clinicaltrials.gov/study/NCT06368401"
-      - "https://www.jacc.org/doi/10.1016/j.jaccas.2025.106051"
-      - "https://www.tctmd.com/slide/case-presentation-99"
-    notes: "ClinicalTrials.gov still lists the study as active, not recruiting, but the record was last updated 2024-12-05 and gives an estimated completion date of 2025-10-02. Human curator: verify current study status and whether full 10-patient results are available."
+      - https://clinicaltrials.gov/study/NCT06368401
+      - https://www.jacc.org/doi/10.1016/j.jaccas.2025.106051
+      - https://www.tctmd.com/slide/case-presentation-99
+    notes: "Registry revision posted 2026-08-28 (status verified 2026-08): active, not recruiting; 10 participants estimated. Primary completion 2027-07-30 and study completion 2032-12-31 are estimates. No results posted."
 
 # --- Laplace TTVR studies ---
 - id: trial-laplace-efs-us
@@ -1665,11 +1708,11 @@
     source: https://clinicaltrials.gov/study/NCT07687485
   curation:
     status: curated
-    lastUpdated: "2026-10-09"
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/study/NCT07687485
       - https://www.prnewswire.com/news-releases/laplace-announces-fda-ide-approval-of-triumph-pivotal-trial-of-its-transcatheter-tricuspid-valve-replacement-system-302813749.html
-    notes: "WOR-28: Official API protocolSection.identificationModule (CLN-004, TRIUMPH); descriptionModule; designModule.designInfo and enrollmentInfo; armsInterventionsModule; outcomesModule.primaryOutcomes[0:2]; statusModule; hasResults false. Retrieved 2026-10-09. Registry reports NOT_YET_RECRUITING, status verified 2026-07, last update posted 2026-07-22; graph status unknown preserves the unsupported coarse enum mapping. Estimated start 2026-09 is not an actual start, so no timeline is assigned. Graph enrollment is omitted: the API estimates 700 total while its design describes 400 randomized plus up to 150 single-arm patients; the intelligence snapshot retains the raw 700 estimate with its caveat. Single-arm patients are unsuitable for EVOQUE and suboptimal for T-TEER. Exact Laplace/EVOQUE generations and TRIUMPH access route remain unverified. June 29 release opening paragraphs report IDE approval and the cohort plan, not outcomes or marketing authorization."
+    notes: "Registry revision posted 2026-12-10: recruiting, actual start 2026-09-04. The registry total enrollment field estimates 700, while its design describes 400 patients randomized 2:1 (Laplace to EVOQUE) plus up to 150 in a single-arm cohort; the difference is unresolved, so no headline enrollment is given. Single-arm patients are those unsuitable for EVOQUE and suboptimal for T-TEER. Exact Laplace and EVOQUE generations and the access route remain unverified. The June 29 sponsor release reports IDE approval and the cohort plan, not outcomes or marketing authorization. No results posted."
 
 # --- TMVR ---
 - id: trial-summit
@@ -1964,7 +2007,7 @@
   nctId: NCT02931240
   name: ALIVE
   phase: Prospective multicenter nonrandomized 2:1 device versus control
-  status: completed
+  status: active
   conditions: [cond-ischemic-lv-remodeling, cond-hfref]
   therapies: [dev-revivent-tc]
   enrollment: 126
@@ -1973,7 +2016,18 @@
   outcomeSummary: Among 126 patients (84 device, 42 control), 30-day major adverse events occurred in 17.9% of treated patients; LV dimensions decreased, but the primary 12-month hierarchical composite did not differ significantly (win ratio 1.13; P=0.32).
   resultStatus: mixed
   references: ['https://pubmed.ncbi.nlm.nih.gov/39797846/', 'https://clinicaltrials.gov/study/NCT02931240']
-  curation: { status: curated, lastUpdated: '2026-10-03', sources: ['https://pubmed.ncbi.nlm.nih.gov/39797846/', 'https://clinicaltrials.gov/study/NCT02931240'], notes: 'The primary publication reports 126 actual enrollees (84 device, 42 nonrandomized control); the overall design is prospective and nonrandomized.' }
+  primaryAnalysis:
+    status: reported
+    date: "2025-01-08"
+    precision: day
+    source: https://pubmed.ncbi.nlm.nih.gov/39797846/
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/39797846/
+      - https://clinicaltrials.gov/study/NCT02931240
+    notes: The primary publication reports 126 actual enrollees (84 device, 42 nonrandomized control); the overall design is prospective and nonrandomized.
 
 - id: trial-peerless-hf
   type: trial
@@ -1990,7 +2044,24 @@
   outcomeSummary: Trial stopped enrollment after interim futility; ClinicalTrials.gov records termination (follow-up resources unavailable). This is trial status only and does not establish that all epicardial restraint devices were retired.
   resultStatus: terminated
   references: ['https://clinicaltrials.gov/study/NCT00382863', 'https://pubmed.ncbi.nlm.nih.gov/22633302/']
-  curation: { status: curated, lastUpdated: '2026-10-03', sources: ['https://clinicaltrials.gov/study/NCT00382863', 'https://pubmed.ncbi.nlm.nih.gov/22633302/'], notes: "The primary publication reports treatment and control groups totaling 210 participants. A secondary contemporaneous account reports 217 enrolled, while the protocol target was 272; the discrepancy from the primary report's analysis population is unresolved. Enrollment reflects the primary publication population." }
+  enrollmentCounts:
+    - count: 220
+      basis: actual
+      asOf: "2012-07-13"
+      scope: Registry study total, including 3 roll-in and 7 randomized but untreated patients
+      source: https://clinicaltrials.gov/api/v2/studies/NCT00382863
+    - count: 210
+      basis: analyzed
+      asOf: "2012-07-13"
+      scope: Reported results population (96 treatment, 114 control)
+      source: https://clinicaltrials.gov/api/v2/studies/NCT00382863
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/study/NCT00382863
+      - https://pubmed.ncbi.nlm.nih.gov/22633302/
+    notes: The primary publication reports treatment and control groups totaling 210 participants. The registry gives 220 actual enrollment and excludes 3 roll-in patients and 7 randomized to treatment but not treated from its results, leaving 210 (96 treatment, 114 control). A secondary contemporaneous account reports 217 enrolled and the protocol target was 272; the 217 figure is not reconciled with the registry. The legacy enrollment value reflects the reported population.
 
 - id: trial-acorn-corcap
   type: trial
@@ -2018,10 +2089,14 @@
   enrollment: 400
   year: 2020
   primaryEndpoint: Six-month safety and efficacy endpoints; 12-month follow-up
-  outcomeSummary: The ClinicalTrials.gov record lists the pivotal study as suspended as of its June 2026 update; this is a study status and does not mean the AccuCinch device was withdrawn. Earlier enrollment milestones and two-year early-study results are separate from pivotal evidence.
+  outcomeSummary: "The ClinicalTrials.gov record lists the pivotal study as suspended, as it already did at its June 2026 update. Its revision posted 2026-12-21 gives the reason: \"Recruitment on hold pending modifications to the clinical investigation plan\". This is a study status and does not mean the AccuCinch device was withdrawn. Earlier enrollment milestones and two-year early-study results are separate from pivotal evidence."
   resultStatus: ongoing
   references: ['https://clinicaltrials.gov/study/NCT04331769', 'https://www.ancoraheart.com/press_releases/ancora-heart-inc-reports-two-year-results/']
-  curation: { status: curated, lastUpdated: '2026-09-28', sources: ['https://clinicaltrials.gov/study/NCT04331769'] }
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/study/NCT04331769
 
 - id: trial-tricento-registry
   type: trial
@@ -2325,25 +2400,19 @@
       https://affiniatx.com/affinia-therapeutics-aftx-201-and-upbeat-clinical-trial-in-bag3-dcm-featured-at-the-heart-failure-society-of-america-hfsa-annual-scientific-meeting-2026/
   curation:
     status: curated
-    lastUpdated: '2026-10-12'
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/study/NCT07426419
-      - >-
-        https://affiniatx.com/affinia-therapeutics-aftx-201-and-upbeat-clinical-trial-in-bag3-dcm-featured-at-the-heart-failure-society-of-america-hfsa-annual-scientific-meeting-2026/
-    notes: >-
-      Official API inspected: Phase1/2 open-label single-group dose-escalation/expansion; RECRUITING;
-      estimated enrollment22. Last update posted2026-09-01, status verified2026-07. Estimated start2026-09,
-      primary completion2028-12, completion2032-12. Exact population18–70 with truncating BAG3 mutation,
-      LVEF<45%, NYHAII/III. Current eligibility agrees with October sponsor; July 18–55 preserved as historical
-      conflict, amendment date unverified. No results posted.
+      - https://affiniatx.com/affinia-therapeutics-aftx-201-and-upbeat-clinical-trial-in-bag3-dcm-featured-at-the-heart-failure-society-of-america-hfsa-annual-scientific-meeting-2026/
+    notes: "Registry revision posted 2026-11-03 (status verified 2026-11): Phase 1/2 open-label dose escalation and expansion; recruiting; 22 estimated. Estimated start 2026-12, primary completion 2028-12, completion 2032-12. Population 18-70 years with a truncating BAG3 mutation, LVEF below 50% and NYHA class II or III. Earlier revisions and company pages gave other age or LVEF limits. No results posted."
   enrollment: 22
   timeline:
-    date: "2026-10-01"
+    date: "2026-12-01"
     precision: month
     dateBasis: trial-start
     event: Estimated trial start
-    source: https://clinicaltrials.gov/study/NCT07426419
-    notes: Official registry start 2026-10 ESTIMATED (record last update posted 2026-10-21); first-day placeholder for month precision, not a confirmed start day.
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07426419
+    notes: Official registry start 2026-12 ESTIMATED (record last update posted 2026-11-03); first-day placeholder for month precision, not a confirmed start day.
 
 - id: trial-cmic-ii
   type: trial
@@ -2428,7 +2497,7 @@
   name: C-MIC IV
   nctId: NCT07795359
   phase: Device study (not applicable phase)
-  status: not-yet-recruiting
+  status: recruiting
   conditions:
     - cond-hfref
   therapies:
@@ -2447,24 +2516,21 @@
   enrollmentCounts:
     - count: 60
       basis: estimated
-      asOf: "2026-08-31"
-      source: https://clinicaltrials.gov/study/NCT07795359
+      asOf: "2026-12-14"
       scope: Whole registry study; not necessarily randomized, treated or analyzed.
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07795359
   curation:
     status: curated
-    lastUpdated: '2026-10-12'
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/study/NCT07795359
-    notes: >-
-      Registry NOT_YET_RECRUITING; enrollment estimated. Results scoped by exact configuration; not marketing
-      authorization.
+    notes: "Registry revision posted 2026-12-14: recruiting, actual start 2026-10-26, 60 participants estimated (not an enrolled, treated or analyzed count). Primary completion 2027-12-15 and completion 2028-06-30 are estimates. No results posted. Results scoped by exact configuration; not marketing authorization."
   timeline:
-    date: '2026-09-01'
-    precision: month
+    date: "2026-10-26"
+    precision: day
     dateBasis: trial-start
-    event: C-MIC IV estimated study start
-    source: https://clinicaltrials.gov/study/NCT07795359
-    notes: ESTIMATED registry date; estimated date does not establish trial commencement.
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07795359
 - id: trial-cmic-ii-follow-up
   type: trial
   name: C-MIC II follow-up
@@ -3994,16 +4060,18 @@
     non-elective tricuspid valve reintervention at 1 year.
   outcomeSummary: No results are posted in the registry record.
   resultStatus: ongoing
+  timeline:
+    date: "2026-07-08"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07528326
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT07528326
-    notes: >-
-      Registry record last updated 2026-05-05; status Not yet recruiting (verified 2026-04); estimated start 2026-10; no
-      sites listed. Randomized, parallel: Topaz versus the Edwards EVOQUE system as active comparator, plus a single-arm
-      registry. The company states it has initiated the study; that statement post-dates the registry update. dev-evoque
-      is listed as the registered comparator. Enrollment is the estimated target.
+    notes: "Registry revision posted 2026-10-22: recruiting, actual start 2026-07-08, one site listed (Atlanta). Randomized, parallel: Topaz versus the Edwards EVOQUE system as active comparator, plus a single-arm registry. Enrollment of 831 is the estimated target. No results posted."
 - id: trial-amend-i
   type: trial
   name: AMEND I Study
@@ -4102,7 +4170,7 @@
   name: Zenith LAA Occlusion System feasibility study
   nctId: NCT05951101
   phase: Device study (not applicable phase)
-  status: recruiting
+  status: unknown
   primaryAnalysis:
     status: not-reported
   conditions:
@@ -4118,12 +4186,10 @@
   resultStatus: ongoing
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT05951101
-    notes: >-
-      Registry status Recruiting as last verified 2024-10; the estimated completion dates have passed and current status
-      is not verified. No reviewed document links the 2025 first-in-human paper to this registration.
+    notes: Registry status Unknown; last known status Recruiting, verified 2024-10 (last update posted 2024-10-16). The estimated completion dates have passed. No reviewed document links the 2025 first-in-human paper to this registration.
 
 - id: trial-nct07676097
   type: trial
@@ -6864,7 +6930,7 @@
   name: BoxX-NoAF
   nctId: NCT06989775
   phase: Device study (not applicable phase)
-  status: recruiting
+  status: active
   primaryAnalysis:
     status: not-reported
   conditions:
@@ -6874,7 +6940,7 @@
   enrollmentCounts:
     - count: 960
       basis: estimated
-      asOf: "2026-10-07"
+      asOf: "2026-12-17"
       source: https://clinicaltrials.gov/api/v2/studies/NCT06989775
   primaryEndpoint: >-
     Clinically relevant postoperative atrial fibrillation (effectiveness) and a composite safety endpoint, both assessed
@@ -6883,14 +6949,10 @@
   pulse: 2
   curation:
     status: curated
-    lastUpdated: "2026-11-27"
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT06989775
-    notes: >-
-      Registry identity from the retained ClinicalTrials.gov record (last update 2026-10-07, no results posted). The
-      registry names the AtriClip LAA Exclusion System without a model; public node dev-atriclip is the AtriClip FLEX
-      generation, so the edge is family-level. The EnCompass clamp is not a public node (dev-encompass-clamp was not
-      drafted: no label or FDA record opened), so the trial links to AtriClip only.
+    notes: "Registry identity from the retained ClinicalTrials.gov record (last update 2026-12-17: active, not recruiting; actual start 2025-10-24; 960 still typed estimated; no results posted). The registry names the AtriClip LAA Exclusion System without a model; public node dev-atriclip is the AtriClip FLEX generation, so the edge is family-level. The EnCompass clamp is not a public node (dev-encompass-clamp was not drafted: no label or FDA record opened), so the trial links to AtriClip only."
 - id: trial-cephea-efs
   type: trial
   name: Cephea Early Feasibility Study
@@ -7389,20 +7451,24 @@
     - count: 300
       basis: estimated
       scope: Up to 300 patients per the sponsor release; not a registry figure
-      source: >-
-        https://abbott.mediaroom.com/2026-11-19-Abbott-initiates-VOYAGER-clinical-trial-for-investigational-Encantor-TM-software-guided-balloon-expandable-TAVI-system-to-treat-aortic-stenosis
+      source: https://abbott.mediaroom.com/2026-11-19-Abbott-initiates-VOYAGER-clinical-trial-for-investigational-Encantor-TM-software-guided-balloon-expandable-TAVI-system-to-treat-aortic-stenosis
+    - count: 300
+      basis: estimated
+      asOf: "2026-11-12"
+      scope: Registry enrollment estimate; not an enrolled, treated or analyzed count
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07696182
   resultStatus: ongoing
   pulse: 2
+  nctId: NCT07696182
+  primaryEndpoint: Composite of all-cause mortality or all strokes at 12 months after the index procedure.
+  outcomeSummary: "No results are reported. Sources disagree on status: the sponsor release of 2026-11-19 states that the first patient was enrolled, while the ClinicalTrials.gov record (last update posted 2026-11-12) lists the study as not yet recruiting with an estimated start of 2026-11-30."
   curation:
     status: curated
-    lastUpdated: "2026-11-27"
+    lastUpdated: "2026-12-22"
     sources:
-      - >-
-        https://abbott.mediaroom.com/2026-11-19-Abbott-initiates-VOYAGER-clinical-trial-for-investigational-Encantor-TM-software-guided-balloon-expandable-TAVI-system-to-treat-aortic-stenosis
-    notes: >-
-      Sponsor release only; no registry record was opened, so no nctId or registry status is set. The release states the
-      first enrollment occurred at Macquarie University, Sydney, and the study is planned to support CE Mark approval;
-      the count is a planned maximum, not enrollment.
+      - https://abbott.mediaroom.com/2026-11-19-Abbott-initiates-VOYAGER-clinical-trial-for-investigational-Encantor-TM-software-guided-balloon-expandable-TAVI-system-to-treat-aortic-stenosis
+      - https://clinicaltrials.gov/api/v2/studies/NCT07696182
+    notes: "Sponsor release: first enrollment at Macquarie University, Sydney; study planned to support CE Mark approval; up to 300 patients. Registry record NCT07696182 (last update posted 2026-11-12, predating the release): not yet recruiting, 300 estimated, estimated start 2026-11-30, sites listed in Australia, France, Germany, Italy, Norway, Portugal, Spain and Sweden. No registry status is set on this record while the two sources conflict. The count is a planned target, not enrollment."
 
 - id: trial-nct07278869
   type: trial
@@ -7691,9 +7757,9 @@
     - dev-watchman-flx
     - proc-laac
   enrollmentCounts:
-    - count: 199
+    - count: 190
       basis: actual
-      asOf: "2026-11-27"
+      asOf: "2026-12-14"
       scope: Whole registry record at termination
       source: https://clinicaltrials.gov/api/v2/studies/NCT07262255
   primaryEndpoint: >-
@@ -7708,15 +7774,10 @@
     - https://clinicaltrials.gov/study/NCT07262255
   curation:
     status: curated
-    lastUpdated: "2026-12-02"
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT07262255
-    notes: >-
-      Registry record last updated 2026-11-27 (start 2025-12-17, completion 2026-10-23, both actual). Observational
-      patient registry sponsored by Boston Scientific with European sites. Studies the WATCHMAN FLX Pro only; the public
-      dev-watchman-flx entry covers the FLX and FLX Pro configurations. A planned VersaCross Connect access subregistry
-      (approximately 300 patients) is described; its actual enrollment is not given. Termination is a sponsor business
-      decision stated in the registry and does not establish anything about device safety or performance.
+    notes: Registry record last updated 2026-12-14; actual enrollment was revised from 199 (2026-11-27 revision) to 190 (start 2025-12-17, completion 2026-10-23, both actual). Observational patient registry sponsored by Boston Scientific with European sites. Studies the WATCHMAN FLX Pro only; the public dev-watchman-flx entry covers the FLX and FLX Pro configurations. A planned VersaCross Connect access subregistry (approximately 300 patients) is described; its actual enrollment is not given. Termination is a sponsor business decision stated in the registry and does not establish anything about device safety or performance.
 
 - id: trial-coredio-wrist
   type: trial
@@ -7908,3 +7969,671 @@
       Tau-MEDICAL Co., Ltd.; five sites, all in Japan, all recruiting per the registry. Primary completion 2027-08-01
       and completion 2028-08-01 are estimates. No enrolled or treated count is given. Separate registration from the
       Georgia SPACER study (NCT06877520) and the Australian SPACER study; counts are not combined. No results posted.
+
+- id: trial-absnow-ii-nct07529028
+  type: trial
+  name: Absnow II vs Cera ASD occluder trial
+  nctId: NCT07529028
+  phase: "Randomized noninferiority trial (registry phase: not applicable)"
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-asd
+  therapies:
+    - dev-absnow-asd-occluder
+  enrollmentCounts:
+    - count: 236
+      basis: estimated
+      asOf: "2026-04-14"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07529028
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: Occlusion success rate at 12 months.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07529028
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07529028
+    notes: >-
+      Sponsor Lifetech Scientific with several Chinese hospitals. Status is as last posted on 2026-04-14, although the
+      estimated start was 2026-04; no sites are listed. Absnow II is the name in this registration; results from the
+      earlier Absnow study do not transfer to it. No results posted.
+- id: trial-absnow-nct03601039
+  type: trial
+  name: Absnow absorbable ASD occluder study (NCT03601039)
+  nctId: NCT03601039
+  phase: Prospective single-arm multicenter study
+  status: completed
+  primaryAnalysis:
+    status: reported
+    date: "2026-03-10"
+    precision: day
+    source: https://clinicaltrials.gov/study/NCT03601039
+  conditions:
+    - cond-asd
+  therapies:
+    - dev-absnow-asd-occluder
+  enrollmentCounts:
+    - count: 165
+      basis: actual
+      asOf: "2026-03-10"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT03601039
+      scope: Enrolled per registry; 164 had an implant attempt and 161 were implanted.
+  year: 2026
+  primaryEndpoint: Effective closure rate (no or only mild-small residual shunt) and common complication rate at 360 days.
+  outcomeSummary: >-
+    Registry results: effective closure 158 of 161 and common complications 3 of 161 at 360 days; device-related serious
+    adverse events in 10 of 164 through 5 years. A 36-child single-centre report found closure success 85.7% and
+    complete closure 77.1% at 5 years. Single arm; late residual shunt is the main concern in the single-centre report.
+  resultStatus: not-assessed
+  references:
+    - https://clinicaltrials.gov/study/NCT03601039
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC13147298/
+  timeline:
+    date: "2018-08-25"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT03601039
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT03601039
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13147298/
+    notes: >-
+      Sponsor Lifetech Scientific; 14 sites in China. Results were first posted in the registry on 2026-03-10. No
+      control group, and no hypothesis test is given in the posted results read here. The single-centre 5-year figures
+      are a subset of this study and are not added to its totals. A regulator record was not read.
+- id: trial-artist-trilogy
+  type: trial
+  name: ARTIST (Trilogy vs SAVR)
+  nctId: NCT06608823
+  phase: "Randomized noninferiority trial (registry phase: not applicable)"
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-ar
+  therapies:
+    - dev-trilogy
+    - proc-savr
+  enrollmentCounts:
+    - count: 1016
+      basis: estimated
+      asOf: "2026-12-15"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT06608823
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: All-cause mortality, all stroke and unplanned cardiac rehospitalization at 12 months.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT06608823
+  timeline:
+    date: "2025-06-18"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT06608823
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT06608823
+    notes: >-
+      Sponsor JenaValve Technology; 41 US sites listed. Estimated primary completion 2028-06 and completion 2036-02.
+      Last update posted 2026-12-15. No results posted.
+- id: trial-conform-claas
+  type: trial
+  name: CONFORM (CLAAS pivotal trial)
+  nctId: NCT05147792
+  phase: "Pivotal randomized trial (registry phase: not applicable)"
+  status: suspended
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-af
+  therapies:
+    - dev-claas
+  enrollmentCounts:
+    - count: 1600
+      basis: estimated
+      asOf: "2026-12-10"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT05147792
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: >-
+    Procedure-related complications, all-cause death and major bleeding at 12 months; ischemic stroke and systemic
+    embolism at 18 months.
+  resultStatus: not-assessed
+  references:
+    - https://clinicaltrials.gov/study/NCT05147792
+  timeline:
+    date: "2022-05-26"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT05147792
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT05147792
+    notes: >-
+      Registry status SUSPENDED; the stated reason is: "Enrollment has been temporarily suspended out of an abundance of
+      caution and in close consultation with trial leadership and regulatory bodies to review overall study data
+      thoroughly following a serious adverse event." The 2026-12-10 revision date is not the date of the suspension. The
+      registry does not describe the event or attribute it to the device. It names WATCHMAN and Amulet comparators
+      without a generation. 1,600 is an estimate, not an enrolled count. No results posted.
+- id: trial-detect-hf
+  type: trial
+  name: DETECT-HF (Cordio HearO)
+  nctId: NCT06378632
+  phase: Observational, single-arm, blinded performance study
+  status: completed
+  primaryAnalysis:
+    status: reported
+    date: "2026-11-09"
+    precision: day
+    source: https://pubmed.ncbi.nlm.nih.gov/43215994/
+  conditions:
+    - cond-hf
+  therapies:
+    - dig-cordio-hearo
+  enrollmentCounts:
+    - count: 563
+      basis: actual
+      asOf: "2026-11-06"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT06378632
+      scope: Whole study enrollment as recorded in the registry.
+  year: 2026
+  primaryEndpoint: >-
+    Coprimary: sensitivity for adjudicated first heart failure events (lower 95% bound at least 60%) and unexplained
+    priority notification rate (below 3 per person-year).
+  outcomeSummary: >-
+    Missed the sensitivity target: 52 of 76 first heart failure events detected, 68.4% (95% CI 58.0-78.9; P=0.0573),
+    with the lower bound below the required 60%. The notification-rate criterion was met (2.65 per patient-year). Mean
+    lead time 24.1 days. Noninterventional, so no effect on outcomes was tested.
+  resultStatus: mixed
+  references:
+    - https://clinicaltrials.gov/study/NCT06378632
+    - PMID:43215994
+  timeline:
+    date: "2022-02-11"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT06378632
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT06378632
+      - PMID:43215994
+    notes: >-
+      Sponsor Cordio Medical. Single-arm noninterventional study; recordings were analysed retrospectively per the
+      registry. Results from the published abstract only; full text not read. The abstract says enrollment began in
+      March 2021 while the registry gives a 2022-02-11 start.
+- id: trial-emboliner-revive
+  type: trial
+  name: SafePass REVIVE (Emboliner)
+  nctId: NCT07982091
+  phase: Feasibility study, single-arm
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-failed-surgical-aortic-bioprosthesis
+  therapies:
+    - dev-emboliner
+    - proc-valve-in-valve-aortic-replacement
+  enrollmentCounts:
+    - count: 40
+      basis: estimated
+      asOf: "2026-12-09"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07982091
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: >-
+    30-day MACCE (all death, all stroke, all stage 3 acute kidney injury) and debris captured (particles over 150
+    microns) during valve-in-valve TAVR.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07982091
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07982091
+    notes: >-
+      First posted 2026-12-09 (submitted 2026-11-09). Sponsor Emboline. Registry lists recruiting while the start
+      (2026-11) is still typed estimated, so no actual start is established. Sites listed in Brazil (not yet recruiting)
+      and Germany (recruiting). The registry names Emboliner Embolic Protection without a model; this entry does not
+      assert EPC-03 and the US 510(k) clearance is not extended to valve-in-valve use or to these countries. Condition
+      linked through the valve-in-valve procedure; the registry does not state whether the failed bioprosthesis is
+      surgical or transcatheter. No results posted.
+- id: trial-goal-hf2
+  type: trial
+  name: GOAL-HF2 (AC01)
+  nctId: NCT07584967
+  phase: "Phase 2 (sponsor: Phase 2b), randomized, double-blind, placebo-controlled"
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hfref
+  therapies:
+    - rx-ac01
+  enrollmentCounts:
+    - count: 400
+      basis: estimated
+      asOf: "2026-12-18"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07584967
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: Change from baseline to week 12 in a composite echocardiography Z-score.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07584967
+    - >-
+      https://anacardio.com/anacardio-doses-first-patient-in-phase-2b-goal-hf2-study-of-ac01-in-heart-failure-with-reduced-ejection-fraction/
+  timeline:
+    date: "2026-12-09"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07584967
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07584967
+      - >-
+        https://anacardio.com/anacardio-doses-first-patient-in-phase-2b-goal-hf2-study-of-ac01-in-heart-failure-with-reduced-ejection-fraction/
+    notes: >-
+      Sponsor AnaCardio; first patient dosed per the company on 2026-12-10. Doses are compared with matching placebo;
+      the company states 1 mg or 3 mg twice daily. The primary endpoint is an echocardiographic composite, not clinical
+      outcomes. 400 is an estimate; estimated primary completion 2028-07-30. No results posted.
+- id: trial-guide-tavi
+  type: trial
+  name: GUIDE-TAVI
+  nctId: NCT05788770
+  phase: "Randomized open-label trial (registry phase: not applicable)"
+  status: unknown
+  conditions:
+    - cond-as
+  therapies:
+    - dig-feops-heartguide
+    - proc-tavi
+  enrollmentCounts:
+    - count: 454
+      basis: estimated
+      asOf: "2024-09-19"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT05788770
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: Mild to severe paravalvular regurgitation at 30 days.
+  resultStatus: not-assessed
+  references:
+    - https://clinicaltrials.gov/study/NCT05788770
+    - PMID:38163616
+  timeline:
+    date: "2022-04-06"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT05788770
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT05788770
+      - PMID:38163616
+    notes: >-
+      Investigator-sponsored (R. Hegeman); funding collaborator ZonMw; sites in the Netherlands and Austria. The
+      registry status is unknown because it has not been verified since 2024; last known status was recruiting. 454 is
+      an estimate, not enrollment. Design paper read as abstract only. No results record was posted in the registry.
+- id: trial-mi-chord-ii
+  type: trial
+  name: Mi-CHORD Part II
+  nctId: NCT08003164
+  phase: "Prospective single-arm trial (registry phase: not applicable)"
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-mr
+  therapies:
+    - dev-mi-chord
+  enrollmentCounts:
+    - count: 80
+      basis: estimated
+      asOf: "2026-12-18"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT08003164
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: 30-day mortality; residual mitral regurgitation 90 days after surgery.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT08003164
+  timeline:
+    date: "2026-11-30"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT08003164
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT08003164
+    notes: >-
+      First posted 2026-12-18. Sponsor Medical University of Graz; collaborator LSI Solutions. Open surgical mitral
+      repair, not a transcatheter procedure. One site in Austria is listed, although the description says multiple
+      centers. A separate registration from the earlier 12-patient Mi-CHORD cohort; counts are not combined. No results
+      posted.
+- id: trial-noah-vox-kaiser
+  type: trial
+  name: SPEAK-WHF (Noah Labs Vox at Kaiser)
+  nctId: NCT08003034
+  phase: "Randomized trial (registry phase: not applicable)"
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hf
+  therapies:
+    - dig-noah-labs-vox
+  enrollmentCounts:
+    - count: 250
+      basis: estimated
+      asOf: "2026-12-18"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT08003034
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: >-
+    Hierarchical composite (win ratio) of all-cause death, heart failure hospitalizations, heart failure emergency
+    visits and change in KCCQ-12, to 6 months.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT08003034
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT08003034
+    notes: >-
+      First posted 2026-12-18. Sponsor Noah Labs; collaborator Kaiser Permanente. The registry calls Vox an
+      investigational, locked AI algorithm; alerts go to clinicians, who make care decisions. Estimated start 2026-12,
+      primary completion 2028-06. One US site listed. No results posted.
+- id: trial-pathfinder-intrepid-ttvr
+  type: trial
+  name: PATHFINDER (Intrepid tricuspid)
+  nctId: NCT07321899
+  phase: "Randomized trial with a single-arm registry (registry phase: not applicable)"
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-tr
+  therapies:
+    - dev-intrepid
+    - dev-evoque
+  enrollmentCounts:
+    - count: 1186
+      basis: estimated
+      asOf: "2026-12-22"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07321899
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: >-
+    Major adverse events at 30 days; all-cause mortality, heart failure hospitalization and tricuspid reintervention at
+    1 year.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07321899
+  timeline:
+    date: "2026-09-11"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07321899
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07321899
+    notes: >-
+      A tricuspid use of Intrepid, investigational; the Intrepid atlas entry and the APOLLO trial concern mitral use,
+      and mitral evidence does not transfer. Randomized against EVOQUE, with a single-arm Intrepid registry for patients
+      not eligible for randomization; the estimate of 1,186 is for the whole study. Sponsor Medtronic; 30 US sites
+      listed; estimated primary completion 2031-09. No results posted.
+- id: trial-precise-tavi
+  type: trial
+  name: PRECISE-TAVI
+  nctId: NCT04473443
+  phase: Prospective observational study
+  status: unknown
+  conditions:
+    - cond-as
+  therapies:
+    - dig-feops-heartguide
+    - proc-tavi
+    - dev-acurate-neo2
+  enrollmentCounts:
+    - count: 200
+      basis: estimated
+      asOf: "2022-07-27"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04473443
+      scope: Whole study target; registry estimate.
+  year: 2023
+  primaryEndpoint: Overall device success (VARC-2) at 30 days.
+  outcomeSummary: >-
+    Two published observational reports. In 77 patients with challenging anatomy, simulation changed the plan in 35%;
+    new pacemaker 13%, more than trace paravalvular leak 28.5%. In 65 ACURATE neo2 patients, predicted leak had AUC 0.70
+    (sensitivity 42%, specificity 95%). No control arm, so no improvement in outcomes is shown.
+  resultStatus: not-assessed
+  references:
+    - https://clinicaltrials.gov/study/NCT04473443
+    - PMID:37668110
+    - PMID:39193828
+  timeline:
+    date: "2020-08-01"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT04473443
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT04473443
+      - PMID:37668110
+      - PMID:39193828
+    notes: >-
+      Sponsor Erasmus Medical Center; collaborator FEops. The registry status is unknown; last known status was
+      recruiting, and 200 is an estimate. Both papers were read as abstracts only, and neither abstract reports the
+      registered device-success endpoint for the whole study. Cohort counts are separate and not summed here.
+- id: trial-predict-laa
+  type: trial
+  name: PREDICT-LAA
+  nctId: NCT04180605
+  phase: "Randomized multicenter trial (registry phase: not applicable)"
+  status: unknown
+  primaryAnalysis:
+    status: reported
+    date: "2023-02-22"
+    precision: day
+    source: https://pubmed.ncbi.nlm.nih.gov/36990554/
+  conditions:
+    - cond-af
+  therapies:
+    - dig-feops-heartguide
+    - dev-amulet
+  enrollmentCounts:
+    - count: 200
+      basis: estimated
+      asOf: "2020-04-28"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04180605
+      scope: Registry estimate, not updated since 2020; the publication reports 200 randomized.
+  year: 2023
+  primaryEndpoint: Incomplete LAA closure and/or definite device-related thrombosis on cardiac CT at 3 months.
+  outcomeSummary: >-
+    Missed its primary endpoint: 41.8% with standard planning vs 28.9% with simulation (RR 0.69; 95% CI 0.46-1.04;
+    P=0.08). Complete closure without leak or disc retraction favoured simulation (61.1% vs 44.0%), with fewer devices
+    (103 vs 118) and repositionings (104 vs 195).
+  resultStatus: negative
+  references:
+    - https://clinicaltrials.gov/study/NCT04180605
+    - PMID:36990554
+  timeline:
+    date: "2020-01-06"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT04180605
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT04180605
+      - PMID:36990554
+    notes: >-
+      Sponsor Copenhagen University Hospital, Rigshospitalet; collaborators FEops and Abbott. The primary endpoint was
+      not met; other findings do not change that. The registry status is unknown and predates the 2023 publication.
+      Results from the abstract only.
+- id: trial-save-cath
+  type: trial
+  name: SAVE-CATH (Acorai)
+  nctId: NCT08000941
+  phase: Single-arm diagnostic validation study
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hf
+  therapies:
+    - dev-acorai-save-sensor
+  enrollmentCounts:
+    - count: 550
+      basis: estimated
+      asOf: "2026-12-17"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT08000941
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: >-
+    Sensitivity and specificity of the wedge-pressure classifier (PEC-15) for a reference pulmonary capillary wedge
+    pressure above 15 mmHg.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT08000941
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT08000941
+    notes: >-
+      First posted 2026-12-17. Sponsor Acorai AB. The registry names Acorai Device model 2.0; outputs are processed
+      offline and are not used for care during the study. Estimated start 2027-01-01 and primary completion 2027-02-28.
+      One US site listed. No results posted.
+- id: trial-triblaze-sts
+  type: trial
+  name: TRIBLAZE STS (TRIFORMIS RESILIA registry analysis)
+  nctId: NCT08007064
+  phase: Observational STS database analysis
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-tr
+  therapies:
+    - dev-triformis-resilia
+  enrollmentCounts:
+    - count: 700
+      basis: estimated
+      asOf: "2026-12-22"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT08007064
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: Freedom from all-cause mortality at 1, 2, 3, 4 and 5 years.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT08007064
+  timeline:
+    date: "2026-06-01"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT08007064
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT08007064
+    notes: >-
+      First posted 2026-12-22. Sponsor Edwards Lifesciences; collaborator The Society of Thoracic Surgeons. The registry
+      status is enrolling by invitation, which this atlas has no value for, so no status is set. Registry conditions are
+      tricuspid regurgitation and tricuspid stenosis. 700 is an estimate. A separate registration from TRIBLAZE
+      (NCT07684313). No results posted.
+- id: trial-triblaze
+  type: trial
+  name: TRIBLAZE (TRIFORMIS RESILIA)
+  nctId: NCT07684313
+  phase: Prospective observational single-arm study
+  status: recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-tr
+  therapies:
+    - dev-triformis-resilia
+  enrollmentCounts:
+    - count: 75
+      basis: estimated
+      asOf: "2026-10-21"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07684313
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: >-
+    1-year mean and peak gradients, effective orifice area, regurgitation, right ventricular function, paravalvular leak
+    and KCCQ change.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07684313
+  timeline:
+    date: "2026-09-22"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07684313
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07684313
+    notes: >-
+      First posted 2026-07-06; last update posted 2026-10-21. Sponsor Edwards Lifesciences; model 11300T. Surgical
+      replacement, not transcatheter. The registry conditions cover tricuspid valve disease more broadly than
+      regurgitation. A separate study from the TRIBLAZE STS registry analysis. No results posted.
+- id: trial-voyager-ide
+  type: trial
+  name: VOYAGER IDE (Encantor)
+  nctId: NCT07921303
+  phase: "IDE randomized trial (registry phase: not applicable)"
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-as
+  therapies:
+    - dev-abbott-encantor
+  enrollmentCounts:
+    - count: 1100
+      basis: estimated
+      asOf: "2026-12-21"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT07921303
+      scope: Whole study target; registry estimate.
+  primaryEndpoint: Composite of all-cause mortality, all stroke and cardiovascular hospitalization at 1 year.
+  resultStatus: ongoing
+  references:
+    - https://clinicaltrials.gov/study/NCT07921303
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT07921303
+    notes: >-
+      First posted 2026-11-06; last update posted 2026-12-21. Sponsor Abbott Medical Devices. Estimated start 2027-01,
+      primary completion 2029-09 and completion 2039-04. The registry lists no sites. A separate study from VOYAGER CE;
+      counts and status are not shared. The comparator SAPIEN and Evolut generations are not named. No results posted.

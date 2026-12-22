@@ -211,11 +211,11 @@ sources:
     access: public
     identifier: doi:10.1016/j.jcin.2023.04.028
   - id: src-laminar-trial-hold
-    title: LAMINAR pivotal trial status (suspended)
+    title: LAMINAR pivotal trial registry record
     url: https://clinicaltrials.gov/study/NCT06168942
     kind: registry
     publisher: ClinicalTrials.gov
-    retrievedAt: '2026-09-30'
+    retrievedAt: "2026-12-22"
     access: public
     identifier: NCT06168942
   - id: src-omega-field-notice
@@ -394,7 +394,7 @@ families:
     manufacturer: Laminar (later Johnson & Johnson)
     entityIds: [dev-laminar-laa]
     conditionIds: [cond-af]
-    description: Investigational LAA closure by tissue rotation and interlocking; pivotal trial NCT06168942 is suspended on ClinicalTrials.gov.
+    description: Investigational LAA closure by tissue rotation and interlocking; pivotal trial NCT06168942 is listed as active, not recruiting on ClinicalTrials.gov (record updated 2026-11-27); registry versions from 2025-07-03 listed it as suspended.
   - id: family-omega-laa
     name: OMEGA LAA
     manufacturer: Eclipse Medical
@@ -572,7 +572,7 @@ versions:
     name: LAMINAR LAA Exclusion System
     kind: device
     clinicalRole: treats
-    summary: Investigational transcatheter LAA closure platform; pivotal trial NCT06168942 shown as suspended on ClinicalTrials.gov at retrieval.
+    summary: Investigational transcatheter LAA closure platform; pivotal trial NCT06168942 is listed as active, not recruiting on ClinicalTrials.gov (record updated 2026-11-27); registry versions from 2025-07-03 listed it as suspended.
     sourceRefs:
       - { sourceId: src-laminar-first-human, locator: Device description }
       - { sourceId: src-laminar-trial-hold, locator: "Study status: overall status and why stopped" }

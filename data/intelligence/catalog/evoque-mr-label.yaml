@@ -1,0 +1,72 @@
+# evoque-mr-label: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+claims:
+  - id: claim-wor106-evoque-mr-label-mr-conditions
+    versionId: ver-evoque
+    category: design
+    key: wor106-mr-conditions
+    label: MR Conditional label conditions
+    value: >-
+      The EVOQUE IFU labels the valve MR Conditional at 1.5 and 3 T only, with spatial gradient no greater than 3,000
+      gauss/cm (30 T/m), whole-body averaged SAR at most 2 W/kg and Normal Operating Mode for both gradients and SAR.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      US FDA-hosted EVOQUE tricuspid valve IFU 10055365001 A (03/2023); historical label, not evidence of later
+      configurations.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-evoque-ifu
+        locator: >-
+          PDF p. 10, section 11.0 Magnetic Resonance (MR) Safety Information; identity p. 1; revision/date p. 38
+          (10055365001 A, 03/2023)
+    reviewStatus: reviewed
+  - id: claim-wor106-evoque-mr-label-mr-heating
+    versionId: ver-evoque
+    category: design
+    key: wor106-mr-heating
+    label: MRI nonclinical heating
+    value: >-
+      Under the specified scan conditions, the EVOQUE IFU expects a maximum 4 °C temperature rise after 15 minutes of
+      continuous scanning.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      US FDA-hosted EVOQUE tricuspid valve IFU 10055365001 A (03/2023); historical label, not evidence of later
+      configurations.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-evoque-ifu
+        locator: >-
+          PDF p. 10, section 11.0 Magnetic Resonance (MR) Safety Information; identity p. 1; revision/date p. 38
+          (10055365001 A, 03/2023)
+    reviewStatus: reviewed
+  - id: claim-wor106-evoque-mr-label-mr-artifact
+    versionId: ver-evoque
+    category: design
+    key: wor106-mr-artifact
+    label: MRI nonclinical artifact
+    value: >-
+      The EVOQUE IFU reports a nonclinical artifact extending approximately 0.8 cm from the valve using gradient echo or
+      spin echo at 3 T.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      US FDA-hosted EVOQUE tricuspid valve IFU 10055365001 A (03/2023); historical label, not evidence of later
+      configurations.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-evoque-ifu
+        locator: >-
+          PDF p. 10, section 11.0 Magnetic Resonance (MR) Safety Information; identity p. 1; revision/date p. 38
+          (10055365001 A, 03/2023)
+    reviewStatus: reviewed

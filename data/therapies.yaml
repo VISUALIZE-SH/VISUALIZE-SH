@@ -868,7 +868,7 @@
   company: co-edwards
   treats: [cond-af]
   regulatoryStatus: approved
-  regulatoryDetail: FDA 510(k) clearance K254232 on June 26, 2026 for surgical LAA exclusion during concomitant cardiac surgery.
+  regulatoryDetail: FDA 510(k) clearance K254232 on June 26, 2026 for surgical LAA exclusion during concomitant cardiac surgery. In December 2026 an FDA Early Alert announced a manufacturer removal of all lots; the alert does not report a change to the clearance.
   timeline:
     date: "2026-06-26"
     precision: day
@@ -888,17 +888,20 @@
   links:
     - label: Primary evidence / product information
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254232.pdf
+    - label: FDA Early Alert (December 2026)
+      url: https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system
+  lifecycleStatus: recalled
+  lifecycleDetail: "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue."
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.medtechdive.com/news/edwards-wins-fda-clearance-for-laa-clip-setting-up-competition-with-atricu/823980/
       - https://www.massdevice.com/edwards-fda-nod-left-atrial-appendage-clip/
       - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254232.pdf
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K254232
-    notes: >-
-      2026-10-03 audit: FDA K254232 directly verifies June 26, 2026 clearance and Edwards product identity. The exact-generation FDA
-      summary/IFU supports the implant materials; tool clearance does not itself demonstrate stroke-prevention outcomes.
+      - https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system
+    notes: "2026-10-03 audit: FDA K254232 directly verifies June 26, 2026 clearance and Edwards product identity. The exact-generation FDA summary/IFU supports the implant materials; tool clearance does not itself demonstrate stroke-prevention outcomes."
 
 # --- Septal / congenital defect closure ---
 - id: dev-amplatzer-pfo
@@ -1065,7 +1068,7 @@
     dateBasis: fda-approval
     event: FDA PMA approval (P040040) for muscular VSD closure
     source: https://www.accessdata.fda.gov/cdrh_docs/pdf4/P040040b.pdf
-  mechanism: "Double-disc occluder for muscular ventricular septal defects."
+  mechanism: "Two discs joined by a cylindrical waist close a muscular ventricular septal defect. For the 6, 8, 10, 12 and 14 mm models in the original US PMA, the clinical-trial right disc was 2 mm smaller than the left. The marketed design used equal disc diameters."
   materials:
     - { name: "Nitinol", role: "Self-expanding double-disc wire mesh", category: frame, source: "https://www.accessdata.fda.gov/cdrh_docs/pdf4/P040040C.pdf" }
     - { name: "Polyester (PET)", role: "Occlusive fabric in the discs and waist", category: fabric, source: "https://www.accessdata.fda.gov/cdrh_docs/pdf4/P040040C.pdf" }
@@ -1791,17 +1794,16 @@
     Surgical removal of hypertrophied septal muscle to relieve LV outflow tract obstruction in selected symptomatic obstructive HCM patients,
     generally when symptoms persist despite medical treatment. Septal reduction should be performed by experienced HCM centers.
   links:
-    - label: 2024 AHA/ACC HCM guideline
-      url: https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250
+    - label: 2026 AHA/ACC HCM guideline
+      url: https://doi.org/10.1161/CIR.0000000000001499
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250
-    notes: >-
-      2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by
-      the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a
-      manufacturer or product marketing-authorization date.
+      - https://doi.org/10.1161/CIR.0000000000001499
+      - https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition
+    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read."
 
 - id: proc-alcohol-septal-ablation
   type: therapy
@@ -1817,17 +1819,16 @@
     obstruction. It is an option for selected symptomatic obstructive HCM patients, particularly when surgical risk is unacceptable; coronary
     anatomy and experienced-center assessment are required.
   links:
-    - label: 2024 AHA/ACC HCM guideline
-      url: https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250
+    - label: 2026 AHA/ACC HCM guideline
+      url: https://doi.org/10.1161/CIR.0000000000001499
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250
-    notes: >-
-      2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by
-      the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a
-      manufacturer or product marketing-authorization date.
+      - https://doi.org/10.1161/CIR.0000000000001499
+      - https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition
+    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read."
 
 # ============================ DIGITAL THERAPEUTICS =======================
 
@@ -2460,7 +2461,7 @@
   company: co-edwards
   treats: [cond-tr]
   regulatoryStatus: approved
-  regulatoryDetail: "FDA approved February 2024 (on TRISCEND II) — the first transcatheter tricuspid valve replacement system."
+  regulatoryDetail: "FDA approved February 2024 (on TRISCEND II) — the first transcatheter tricuspid valve replacement system. Later PMA supplements approved a 56 mm valve size (S004, 2024-10-03) and Instructions for Use changes including internal jugular venous access and a revised sizing table (S027, 2026-09-16)."
   timeline:
     date: "2023-10-01"
     precision: month
@@ -2483,15 +2484,12 @@
   description: Self-expanding TTVR with anchors that engage the native tricuspid leaflets; FDA-approved on TRISCEND II.
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P230013
-      - >-
-        https://ir.edwards.com/news/news-details/2023/EDWARDS-EVOQUE-TRANSCATHETER-TRICUSPID-VALVE-REPLACEMENT-SYSTEM-RECEIVES-CE-MARK/default.aspx
-    notes: >-
-      2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Timeline now uses the
-      earliest primary-verified marketing authorization for the represented product lineage; day precision is not inferred from an
-      announcement.
+      - https://ir.edwards.com/news/news-details/2023/EDWARDS-EVOQUE-TRANSCATHETER-TRICUSPID-VALVE-REPLACEMENT-SYSTEM-RECEIVES-CE-MARK/default.aspx
+      - https://api.fda.gov/device/pma.json?search=pma_number:P230013&limit=100
+    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Timeline now uses the earliest primary-verified marketing authorization for the represented product lineage; day precision is not inferred from an announcement."
 
 # --- Transcatheter annuloplasty ---
 - id: dev-cardioband
@@ -3110,21 +3108,23 @@
       role: Short PVL skirt on the IVC frame
       category: fabric
       source: https://productsandfeatures.com/products/tricvalve-transcatheter-bicaval-valves/
-  links: [{ label: TRICUS EURO 6-month outcomes, url: https://www.jacc.org/doi/10.1016/j.jcin.2022.05.022 }]
-  description: EU CE-marked bicaval system. TRICUS EURO reported technical success in 34/35 (97%) and procedural success in 33/35 (94%).
+  links:
+    - label: TRICUS EURO 6-month outcomes
+      url: https://www.jacc.org/doi/10.1016/j.jcin.2022.05.022
+    - label: Multicentre CIED subgroup (EJCTS, 2026)
+      url: https://doi.org/10.1093/ejcts/ezag224
+  description: EU CE-marked bicaval system. TRICUS EURO reported technical success in 34/35 (97%) and procedural success in 33/35 (94%). A retrospective 23-centre series of 65 patients with pre-existing cardiac implantable electronic devices reported implantation in all 65 without lead extraction or repositioning. Complications of those electronic devices occurred in 4 (6.2%), including one atrial lead dislocation and two pacemakers that stopped working for unknown reasons. Four patients (6.2%) died in hospital and seven in total (10.8%) died over a median follow-up of 159 days. There was no comparison group.
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.cms.gov/files/document/september-10-2024-final-agenda-and-materials.pdf
       - https://clinicaltrials.gov/study/NCT06137807
       - https://www.jacc.org/doi/10.1016/j.jcin.2022.05.022
       - https://productsandfeatures.com/wp-content/uploads/2023/07/Tricvalve_Technical_Specifications_2023.pdf
       - https://productsandfeatures.com/products/tricvalve-transcatheter-bicaval-valves/
-    notes: >-
-      2026-10-03 audit: Device-specific manufacturer technical specifications PDF p.2 support the permanent materials now recorded. SVC and
-      IVC skirt composition differs; no whole-platform polymer is inferred from one caval component. CE-mark scope and the investigational US
-      program remain separate.
+      - https://doi.org/10.1093/ejcts/ezag224
+    notes: "2026-10-03 audit: Device-specific manufacturer technical specifications PDF p.2 support the permanent materials now recorded. SVC and IVC skirt composition differs; no whole-platform polymer is inferred from one caval component. CE-mark scope and the investigational US program remain separate."
 
 - id: dev-revivent-tc
   type: therapy
@@ -3477,32 +3477,29 @@
   treats:
     - cond-af
   regulatoryStatus: approved
-  regulatoryDetail: >-
-    US FDA 510(k) cleared (K214066), not PMA approved. Clearance applies to the named planning-software version, not to a therapeutic
-    implant or an efficacy outcome.
-  description: >-
-    CT-based patient-specific LAA occluder simulation and planning software. Version 1.4.2 has FDA 510(k) clearance; planning evidence
-    concerns implant fit and procedural decisions, not independent stroke-prevention efficacy.
+  regulatoryDetail: US FDA granted De Novo DEN200030 on 2021-09-08, followed by 510(k) clearances K214066 (2022-02-25), K223855 (2023-06-06, listed as FEops HEARTguide and FEops HEARTguide ALPACA) and K250635 (2025-11-25, FEops HEARTguide Simulation Application). None is a PMA approval. The indications of DEN200030, K223855 and K250635 were not read. Each authorization applies to the named planning software, not to a therapeutic implant or an efficacy outcome.
+  description: CT-based patient-specific LAA occluder simulation and planning software. Version 1.4.2 has FDA 510(k) clearance, and FDA cleared two later submissions in 2023 and 2025 whose indications were not read; planning evidence concerns implant fit and procedural decisions, not independent stroke-prevention efficacy. Registered studies also apply it to planning transcatheter aortic valve implantation (GUIDE-TAVI and PRECISE-TAVI).
   mechanism: Patient-specific computational simulation of cardiac anatomy and implant interaction to inform clinician procedural planning.
   links:
     - label: FDA 510(k) summary
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K214066.pdf
   timeline:
-    date: "2022-02-25"
+    date: "2021-09-08"
     precision: day
     dateBasis: fda-approval
-    event: FDA 510(k) clearance K214066
-    source: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K214066.pdf
-    notes: The legacy fda-approval dateBasis includes FDA marketing authorizations; this event is a clearance.
+    event: FDA De Novo grant DEN200030
+    source: https://api.fda.gov/device/510k.json?search=k_number:DEN200030
+    notes: The legacy fda-approval dateBasis includes FDA marketing authorizations; this event is a De Novo grant. K214066 followed on 2022-02-25.
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf21/K214066.pdf
       - https://www.materialise.com/es/news/press-releases/expanding-cardiovascular-capabilities-feops-acquisition
-    notes: >-
-      Adds graph relationship for software already present in the intelligence catalog; planning utility is distinct from therapeutic
-      clinical benefit.
+      - https://api.fda.gov/device/510k.json?search=k_number:DEN200030
+      - https://api.fda.gov/device/510k.json?search=k_number:K223855
+      - https://api.fda.gov/device/510k.json?search=k_number:K250635
+    notes: Adds graph relationship for software already present in the intelligence catalog; planning utility is distinct from therapeutic clinical benefit. FDA records for DEN200030, K223855 and K250635 were read for identity and dates only, so treats still reflects the LAA use.
 
 - id: dig-precision-tavi
   type: therapy
@@ -3516,13 +3513,13 @@
   regulatoryDetail: >-
     US FDA 510(k) cleared (K223809), not PMA approved. Clearance applies to the named planning-software version, not to a therapeutic
     implant or an efficacy outcome.
-  description: >-
-    Patient-specific simulation software for TAVI planning. Version 1.1 has FDA 510(k) clearance; it supports procedural planning and does
-    not itself implant a valve or establish therapeutic clinical efficacy.
+  description: Patient-specific simulation software for TAVI planning. Version 1.1 has FDA 510(k) clearance; it supports procedural planning and does not itself implant a valve or establish therapeutic clinical efficacy. A 2026 single-center retrospective study used DASI Simulations modeling to plan valve-in-valve and redo TAVR, a use the authors say FDA had not specifically cleared. Among patients at high risk of coronary obstruction on CT, leaflet modification was used in 24.1% (7 of 29) with modeling and 46.8% (29 of 62) without it. No coronary obstruction occurred in either group. Patients were not randomized, so the modeling may not explain the difference.
   mechanism: Patient-specific computational simulation of cardiac anatomy and implant interaction to inform clinician procedural planning.
   links:
     - label: FDA 510(k) summary
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223809.pdf
+    - label: "Valve-in-valve and redo TAVR planning study (JACC: Advances, 2026)"
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13721089/
   timeline:
     date: "2023-05-30"
     precision: day
@@ -3532,13 +3529,12 @@
     notes: The legacy fda-approval dateBasis includes FDA marketing authorizations; this event is a clearance.
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223809.pdf
       - https://dasisim.ai/dasi-simulations-precision-tavi-earns-fda-clearance/
-    notes: >-
-      Adds graph relationship for software already present in the intelligence catalog; planning utility is distinct from therapeutic
-      clinical benefit.
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13721089/
+    notes: Adds graph relationship for software already present in the intelligence catalog; planning utility is distinct from therapeutic clinical benefit.
 
 - id: dev-sapien-xt
   type: therapy
@@ -4774,35 +4770,31 @@
     - cond-as
   regulatoryStatus: investigational
   regulatoryDetail: Preclinical prototype (bench and sheep testing). No human use and no regulatory authorization are documented.
-  mechanism: >-
-    Per the paper abstract: self-expanding nitinol-framed valve with siloxane poly(urethane-urea) (SiPUU) leaflets and
-    an electrospun SiPUU skirt.
+  mechanism: Self-expanding hourglass-shaped nitinol frame with three siloxane poly(urethane-urea) (SiPUU) leaflets. The leaflets and the polymer covering the frame body are dip-cast together; an external electrospun SiPUU skirt at the base is meant to reduce leak around the valve.
   materials:
     - name: Nitinol
       role: Self-expanding valve frame
       category: frame
-      source: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41872486&resultType=core&format=json
-      note: Prototype described in the 2026 paper abstract.
-    - name: Siloxane poly(urethane-urea) (SiPUU)
-      role: Valve leaflets
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13009250/
+      note: Size-27 prototype described in the 2026 paper. The frame body and the gaps between its struts are encapsulated in SiPUU; the upper halo is bare nitinol.
+    - name: Siloxane poly(urethane-urea) (SiPUU, LifePolymer)
+      role: Valve leaflets and frame covering
       category: leaflet
-      source: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41872486&resultType=core&format=json
-      note: Prototype described in the 2026 paper abstract.
-    - name: Electrospun SiPUU
-      role: Valve skirt
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13009250/
+      note: Size-27 prototype described in the 2026 paper.
+    - name: Electrospun SiPUU (LifePolymer)
+      role: External sealing skirt at the base
       category: fabric
-      source: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41872486&resultType=core&format=json
-      note: Prototype described in the 2026 paper abstract.
-  description: The 2026 original paper describes a size-27 self-expanding SiPUU-leaflet TAVI prototype. After model creation in 17 sheep, nine received the TAVI; three had immediate migration after subannular malposition and six completed 90 days. Bench frame fatigue reached 200 million cycles. These preclinical results do not establish human durability; further testing and delivery refinement toward first-in-human evaluation are needed.
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13009250/
+      note: Size-27 prototype described in the 2026 paper. Applied over the SiPUU-covered frame.
+  description: The 2026 original paper describes a size-27 self-expanding SiPUU-leaflet TAVI prototype, which it calls TRIA TAVI, with a 20 Fr delivery system. After model creation in 17 sheep, nine received the TAVI; three had immediate migration after subannular malposition and six completed 90 days. All frames completed 200 million bench fatigue cycles; the authors say 400 million are still needed to show compliance with the ISO 5840 durability requirement. These preclinical results do not establish human durability; further testing and delivery refinement toward first-in-human evaluation are needed.
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41872486&resultType=core&format=json
-    notes: >-
-      Abstract of the 2026 NPJ Cardiovascular Health paper read; full text not opened. Three of nine animals did not
-      complete follow-up (reason not in the abstract). Two authors list Foldax, Inc.; the paper does not state who owns
-      the design. Materials are as named in the abstract for the prototype.
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13009250/
+    notes: Full text of the 2026 npj Cardiovascular Health paper read. Three of nine valves migrated immediately after subannular implantation, which the authors attribute to the learning curve for deployment in sheep. One author is a Foldax employee and another was one during the study; the authors thank Foldax for support. The paper does not state in words who owns the design. One valve size, sheep, 90 days.
 - id: dev-hemotag
   type: therapy
   therapyType: device
@@ -5147,10 +5139,10 @@
     ejection fraction, cardiac output, pulmonary artery pressure and pulmonary capillary wedge pressure (company
     description; algorithm details not reviewed).
   materials: []
-  description: The NIH award abstract (applicant text) says further algorithm development and testing are required for cardiac output, pulmonary artery pressure and PCWP, and that Phase I would refine and validate the pressure algorithms against catheterization data. The company presents CPS for heart-failure decision points (sponsor wording). A registered observational method-comparison study against right heart catheterization exists (ClinicalTrials.gov NCT06870591). The registry revision posted 2026-04-24 reports recruiting with an estimated target of 1,000; this is a study target, not enrolled participants or results.
+  description: The NIH award abstract (applicant text) says further algorithm development and testing are required for cardiac output, pulmonary artery pressure and PCWP, and that Phase I would refine and validate the pressure algorithms against catheterization data. The company presents CPS for heart-failure decision points (sponsor wording). A registered observational method-comparison study against right heart catheterization exists (ClinicalTrials.gov NCT06870591). The registry revision posted 2026-11-16 lists it as completed with 1,000 enrolled (actual; completion 2026-04-01); no results are posted.
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-22"
     sources:
       - https://reporter.nih.gov/project-details/11322000
       - https://www.sensydia.com/hemodynamics-heart-failure
@@ -5204,18 +5196,16 @@
     regurgitant orifice and improving leaflet coaptation, implanted by a transcatheter procedure under imaging guidance
     and intended for long-term placement.
   materials: []
-  description: >-
-    Registered in two early feasibility studies: the SPACER Study (sponsor Tau-MEDICAL Co., Ltd., sites in Tbilisi,
-    Georgia; estimated 7 patients) and SPACER Australia (lead sponsor Tau Medical Australia Pty Ltd with Tau-MEDICAL
-    Co., Ltd. as collaborator; estimated 10 patients). No results are documented.
+  description: "Registered in three early feasibility studies: the SPACER Study (NCT06877520; sponsor Tau-MEDICAL Co., Ltd., sites in Tbilisi, Georgia; listed as withdrawn for poor accrual with zero participants, record posted 2026-11-24), SPACER Australia (lead sponsor Tau Medical Australia Pty Ltd with Tau-MEDICAL Co., Ltd. as collaborator; estimated 10 patients), and SPACER Japan (NCT07989436; sponsor Tau-MEDICAL Co., Ltd.; five sites in Japan; recruiting since 2026-08-04; estimated 20 patients). No results are documented."
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-22"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT06877520
       - https://clinicaltrials.gov/api/v2/studies/NCT07172477
       - https://www.tau-medical.com/
-    notes: "Registry statuses are old: the SPACER Study record was last updated 2025-04-11. Implant composition not verified. The separate Georgian and Australian registrations retain estimated targets of seven and ten, with no posted registry results in the 2026-10-28 capture. Their recruitment labels reflect last posted revisions in April and December 2025. Temporary Pivot Bridge outcomes are not Pivot Extend outcomes."
+      - https://clinicaltrials.gov/api/v2/studies/NCT07989436
+    notes: Implant composition not verified. The Georgian registration (NCT06877520) was listed as withdrawn for poor accrual, with zero participants, in the revision posted 2026-11-24. The Australian registration retains an estimated target of ten; its recruitment label reflects a last posted revision in December 2025. Neither had posted registry results when read. Temporary Pivot Bridge outcomes are not Pivot Extend outcomes.
 - id: dev-tavipilot-robot
   type: therapy
   therapyType: device
@@ -6032,15 +6022,25 @@
   description: Xeltis develops restorative pulmonary valved conduits for congenital right-ventricular-outflow-tract reconstruction.
   curation:
     status: curated
-    lastUpdated: "2026-10-24"
+    lastUpdated: "2026-12-22"
     sources:
       - https://xeltis.com/applications/
       - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7969645/fullTextXML
       - https://clinicaltrials.gov/study/NCT03022708
       - https://clinicaltrials.gov/study/NCT03405636
       - https://clinicaltrials.gov/study/NCT02700100
-    notes: "Pulmonary XPV initial and modified second clinical prototypes are distinct. Do not transfer aXess dialysis graft CE mark to Xplore2. Historical conduit chemistry specified below applies only to 2021 studied prototypes. Sponsor Xplore2 wording does not bridge every manufacturing iteration. Gaps: current-xplore2-prototype-bridge, pulmonary-authorization, patent-product-connection, current-generation-materials, newsroom-access-limits."
-  materials: []
+    notes: "Pulmonary XPV initial and modified second clinical prototypes are distinct. Do not transfer aXess dialysis graft CE mark to Xplore2. The listed materials apply only to the two prototypes (XPV-1 and XPV-2) described in the 2021 paper. Sponsor Xplore2 wording does not bridge every manufacturing iteration. Gaps: current-xplore2-prototype-bridge, pulmonary-authorization, patent-product-connection, current-generation-materials, newsroom-access-limits."
+  materials:
+    - name: Polycaprolactone-based ureido-pyrimidinone (UPy) polymer
+      role: Bioabsorbable conduit wall
+      category: fabric
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7969645/
+      note: Studied XPV-1 and XPV-2 pulmonary conduit prototypes, as described in 2021. Not established for later builds.
+    - name: Polycarbonate-based ureido-pyrimidinone (UPy) polymer
+      role: Bioabsorbable valve leaflets
+      category: leaflet
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7969645/
+      note: Studied XPV-1 and XPV-2 pulmonary conduit prototypes, as described in 2021. Not established for later builds.
   materialsStatus: not_established
 
 - id: dev-sutra-hemi-valve-tmvr
@@ -6510,10 +6510,7 @@
   treats:
     - cond-mr
   regulatoryStatus: investigational
-  regulatoryDetail: >-
-    Registry marks the device unapproved within an FDA-regulated early feasibility study (NCT07917208, not yet
-    recruiting); the sponsor site states clinical-investigation use only and not for sale in any country. No
-    authorization in any jurisdiction is documented.
+  regulatoryDetail: Registry marks the device unapproved within an FDA-regulated early feasibility study (NCT07917208; recruiting, actual start 2026-11-09); the sponsor site states clinical-investigation use only and not for sale in any country. No authorization in any jurisdiction is documented.
   description: >-
     Investigational robotic transcatheter mitral valve replacement system as named in the registry; the registry states
     the system includes the Capstan Mitral Valve. Sponsor describes a catheter-based platform combining surgical
@@ -6526,13 +6523,11 @@
       url: https://capstanmedical.com/our-solution/
   curation:
     status: curated
-    lastUpdated: "2026-11-09"
+    lastUpdated: "2026-12-22"
     sources:
       - https://capstanmedical.com/our-solution/
       - https://clinicaltrials.gov/api/v2/studies/NCT07917208
-    notes: >-
-      Registry and sponsor page, retrieved 2026-11-08. Naming per registry intervention field; sponsor page uses Capstan
-      Compass System. No clinical result, specification or authorization transferred.
+    notes: Registry (revision posted 2026-12-03) and sponsor page (retrieved 2026-11-08). Naming per registry intervention field; sponsor page uses Capstan Compass System. No clinical result, specification or authorization transferred.
 - id: dev-lux-valve-plus
   type: therapy
   therapyType: device
@@ -7727,15 +7722,25 @@
     - cond-asd
     - cond-pfo
   regulatoryStatus: investigational
-  materials: []
-  description: >-
-    A sheep study evaluated two generations of a polymer disk occluder. Shape recovery limited the first version. Three
-    of the six sheep receiving the revised version reached one year.
+  materials:
+    - name: Poly(L-lactide-co-epsilon-caprolactone) (PLCL)
+      role: Thin-fiber main structure
+      category: frame
+      source: https://doi.org/10.1007/s00246-021-02809-5
+      note: First-generation device, as described in the paper abstract.
+    - name: Polyglycolic acid (PGA)
+      role: Internal fabric
+      category: fabric
+      source: https://doi.org/10.1007/s00246-021-02809-5
+      note: First-generation device, as described in the paper abstract.
+  description: A sheep study evaluated two generations of a polymer disk occluder, with procedural success in 9 of 10 animals. The first version did not return to its disk shape or sit well against the septum. Three of the six sheep receiving the revised version reached one year, when intracardiac echo showed no residual shunt and the materials had partly degraded.
+  materialsStatus: not_established
   curation:
     status: draft
-    lastUpdated: "2026-11-22"
+    lastUpdated: "2026-12-22"
     sources:
       - https://doi.org/10.1007/s00246-021-02809-5
+    notes: Abstract only. The listed materials describe the first-generation device; the composition of the two-layered second generation is not in the abstract.
 - id: dev-mitral-leaflet-plication-clip
   type: therapy
   therapyType: device
@@ -9273,3 +9278,425 @@
       owner's browser on 2026-12-14: same decision date, approval-order statement and product codes (LWS, QFV), and it
       lists clinical trial NCT05855135. No approval order PDF, SSED or labeling was linked on the record that day. No
       company release was found. Scope for cardiac contractility modulation not yet ruled on by the owner.
+
+- id: rx-ac01
+  type: therapy
+  therapyType: pharmaceutical
+  subtype: Ghrelin receptor agonist
+  name: AC01
+  company: co-anacardio
+  treats:
+    - cond-hfref
+  regulatoryStatus: investigational
+  regulatoryDetail: Investigational; in the phase 2 GOAL-HF2 trial (NCT07584967). No marketing authorization is documented.
+  mechanism: >-
+    Oral ghrelin receptor agonist that the investigators describe as a calcium-sensitizing inotrope, intended to
+    strengthen contraction.
+  description: >-
+    In the 58-patient phase 1b/2a GOAL-HF1 study, up to 28 days of treatment caused no drug-related serious adverse
+    events, and NT-proBNP showed no apparent change. Treatment-emergent adverse events, commonly including low blood
+    pressure and non-sustained ventricular tachycardia, occurred in 33 of 41 patients on AC01 and 12 of 17 on placebo.
+    The study was built to test safety, not benefit. GOAL-HF2 plans to randomize 400 patients with chronic advanced
+    HFrEF to one of two doses or placebo for 12 weeks, with an echocardiographic primary outcome.
+  links:
+    - label: GOAL-HF1 (The Lancet, 2026)
+      url: https://doi.org/10.1016/S0140-6736(26)00904-9
+    - label: GOAL-HF2 registry record
+      url: https://clinicaltrials.gov/study/NCT07584967
+  timeline:
+    date: "2026-12-09"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry start of the phase 2 GOAL-HF2 trial
+    source: https://clinicaltrials.gov/api/v2/studies/NCT07584967
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://clinicaltrials.gov/study/NCT07584967
+      - PMID:42341796
+    notes: GOAL-HF1 read as an abstract only; it was funded by AnaCardio. Dosing in GOAL-HF2 is 1 mg or 3 mg twice daily.
+- id: dig-cordio-hearo
+  type: therapy
+  therapyType: digital
+  subtype: Voice-based heart failure monitoring software
+  name: Cordio HearO
+  company: co-cordio
+  treats:
+    - cond-hf
+  regulatoryStatus: investigational
+  regulatoryDetail: >-
+    The registry record of DETECT-HF (NCT06378632) marks the device as unapproved. No marketing authorization is
+    documented in the sources read; status outside the US has not been reviewed.
+  mechanism: >-
+    Smartphone software that compares daily speech recordings with a baseline for each patient and sends a notice when
+    they deviate.
+  description: >-
+    In the 563-patient DETECT-HF study, HearO detected 52 of 76 first heart failure events, a sensitivity of 68.4% (95%
+    CI 58.0-78.9) that missed the prespecified target. It gave 2.65 unexplained notifications per patient-year, which
+    met its target, and detected events a mean of 24.1 days before clinical presentation. The study was single-arm and
+    did not test whether acting on alerts helps patients.
+  links:
+    - label: DETECT-HF results (JACC Heart Fail, 2026)
+      url: https://doi.org/10.1016/j.jchf.2026.103575
+    - label: DETECT-HF registry record
+      url: https://clinicaltrials.gov/study/NCT06378632
+    - label: Cordio product page
+      url: https://www.cordio-med.com/the-hearo/
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - PMID:43215994
+      - https://clinicaltrials.gov/study/NCT06378632
+      - https://www.cordio-med.com/the-hearo/
+    notes: >-
+      DETECT-HF read as an abstract only. The software version used is not stated in the abstract. The abstract gives
+      enrollment from March 2021; the registry gives a start of 2022-02-11.
+- id: dev-barostim
+  type: therapy
+  therapyType: device
+  subtype: Implantable baroreflex activation device
+  name: Barostim System
+  company: co-cvrx
+  treats:
+    - cond-hfref
+  regulatoryStatus: approved
+  regulatoryDetail: >-
+    FDA PMA P180050 approved 2019-08-16 (BAROSTIM NEO System). The original statement covers improvement of heart
+    failure symptoms, quality of life, six-minute walk and functional status in NYHA Class III (or Class II with recent
+    Class III), LVEF 35% or lower and NT-proBNP below 1600 pg/ml, excluding patients indicated for CRT. Supplement S009
+    (2023-12-22) updated the indications; the new wording was not read. Other jurisdictions have not been reviewed.
+  mechanism: >-
+    An implanted pulse generator and carotid sinus lead stimulate the carotid baroreceptors. The company says this
+    reduces the stress response that worsens heart failure.
+  description: >-
+    The 2019 approval was for improving symptoms, not survival. In the randomized, open-label BeAT-HF trial,
+    cardiovascular mortality and heart failure morbidity did not differ from medical therapy alone (rate ratio 0.94, 95%
+    CI 0.57-1.57), while quality of life, walk distance and NYHA class improved. A CVRx-funded 2026 matched US cohort of
+    baroreflex activation therapy recipients also found no significant difference in hospitalization or survival.
+  materials: []
+  materialsStatus: not_established
+  links:
+    - label: CVRx Barostim website
+      url: https://www.barostim.com/
+    - label: BeAT-HF long-term outcomes (Eur J Heart Fail, 2024)
+      url: https://doi.org/10.1002/ejhf.3232
+    - label: Matched US cohort (J Card Fail, 2026)
+      url: https://doi.org/10.1016/j.cardfail.2026.12.009
+    - label: openFDA PMA record P180050
+      url: https://api.fda.gov/device/pma.json?search=pma_number:%22P180050%22&limit=100&sort=decision_date:desc
+  timeline:
+    date: "2019-08-16"
+    precision: day
+    dateBasis: fda-approval
+    event: FDA PMA approval of the BAROSTIM NEO System (P180050)
+    source: https://api.fda.gov/device/pma.json?search=pma_number:%22P180050%22&limit=100&sort=decision_date:desc
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://api.fda.gov/device/pma.json?search=pma_number:%22P180050%22&limit=100&sort=decision_date:desc
+      - PMID:38606555
+      - PMID:43205861
+      - https://clinicaltrials.gov/study/NCT02627196
+      - https://www.barostim.com/
+    notes: >-
+      FDA identity, dates and original indication from openFDA; approval order, SSED and labeling not read. BeAT-HF and
+      the matched cohort were read as abstracts. The cohort abstract names baroreflex activation therapy, not the
+      Barostim device. Implant materials not established.
+- id: dev-triformis-resilia
+  type: therapy
+  therapyType: device
+  subtype: Surgical tricuspid tissue valve
+  name: Edwards TRIFORMIS RESILIA
+  company: co-edwards
+  treats:
+    - cond-tr
+  regulatoryStatus: approved
+  regulatoryDetail: >-
+    FDA PMA supplement P150048/S092 approved 2025-10-27 for replacement of native or prosthetic tricuspid heart valves.
+    Supplement S094 (2026-05-26) approved sewing-ring design changes. Other jurisdictions have not been reviewed.
+  mechanism: >-
+    Surgically implanted tissue valve that replaces the tricuspid valve. Edwards describes a flat sewing ring shaped for
+    the tricuspid annulus.
+  materials: []
+  materialsStatus: not_established
+  description: >-
+    Model 11300T, derived from the MITRIS RESILIA mitral valve and listed by FDA in 25, 27, 29, 31 and 33 mm sizes.
+    Edwards describes it as built on the PERIMOUNT platform with RESILIA tissue. No clinical outcomes in the tricuspid
+    position were found in the sources read; two observational studies are registered.
+  links:
+    - label: Edwards product page
+      url: https://www.edwards.com/healthcare-professionals/products-services/surgical-heart/triformis
+    - label: openFDA PMA supplement records
+      url: https://api.fda.gov/device/pma.json?search=trade_name:triformis&limit=50
+    - label: TRIBLAZE study
+      url: https://clinicaltrials.gov/study/NCT07684313
+    - label: TRIBLAZE STS registry study
+      url: https://clinicaltrials.gov/study/NCT08007064
+  timeline:
+    date: "2025-10-27"
+    precision: day
+    dateBasis: fda-approval
+    event: FDA approval of the TRIFORMIS RESILIA tricuspid indication (P150048/S092)
+    source: https://api.fda.gov/device/pma.json?search=trade_name:triformis&limit=50
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://api.fda.gov/device/pma.json?search=trade_name:triformis&limit=50
+      - https://www.edwards.com/healthcare-professionals/products-services/surgical-heart/triformis
+      - https://clinicaltrials.gov/study/NCT07684313
+      - https://clinicaltrials.gov/study/NCT08007064
+    notes: >-
+      Separate decision from MITRIS RESILIA (P150048/S047), although the valve is a modified MITRIS. Approval order and
+      labeling PDFs not read. Exact implant materials are not established from the sources read.
+- id: dig-eko-murmur-analysis
+  type: therapy
+  therapyType: digital
+  subtype: Heart murmur detection software
+  name: Eko Murmur Analysis Software (EMAS)
+  company: co-eko-health
+  treats:
+    - cond-as
+    - cond-mr
+  regulatoryStatus: approved
+  regulatoryDetail: >-
+    US FDA 510(k) clearance K213794, 2022-06-29. This is a 510(k) clearance, not a PMA approval, and the indications for
+    use were not read. A later clearance, K251494 (2025-08-12), covers a separately named product, EFAST. Other
+    jurisdictions have not been reviewed.
+  mechanism: >-
+    Neural-network software that analyzes digital stethoscope recordings and flags murmurs linked to structural heart
+    disease.
+  description: >-
+    Detects murmurs; it does not diagnose valve disease. The developer reported 85.6% sensitivity and 84.4% specificity
+    for audible structural murmurs. An external study of 1,029 people that used echocardiography as the reference found
+    39.3% sensitivity for valve disease overall, with 88.9% for moderate-severe or severe aortic stenosis and 63.3% for
+    the same grades of mitral regurgitation; some of its authors have a financial interest in a company with a
+    commercial interest in the results. The two studies used different definitions, so the figures are not directly
+    comparable.
+  links:
+    - label: Developer validation (J Am Heart Assoc, 2023)
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10757522/
+    - label: External evaluation (Int J Cardiol, 2025)
+      url: https://doi.org/10.1016/j.ijcard.2024.132653
+    - label: openFDA 510(k) record K213794
+      url: https://api.fda.gov/device/510k.json?search=k_number:K213794
+  timeline:
+    date: "2022-06-29"
+    precision: day
+    dateBasis: fda-approval
+    event: FDA 510(k) clearance K213794
+    source: https://api.fda.gov/device/510k.json?search=k_number:K213794
+    notes: The legacy fda-approval dateBasis includes FDA marketing authorizations; this event is a clearance.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://api.fda.gov/device/510k.json?search=k_number:K213794
+      - https://api.fda.gov/device/510k.json?search=k_number:K251494
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC10757522/
+      - PMID:39433158
+    notes: >-
+      Developer paper read in full; external evaluation read as an abstract; its competing-interest statement names
+      Tellunostics LLC. Condition links mean detection of associated murmurs in the published studies, not an FDA
+      indication.
+- id: dev-absnow-asd-occluder
+  type: therapy
+  therapyType: device
+  subtype: Bioresorbable septal occluder
+  name: Absnow absorbable ASD occluder
+  company: co-lifetech
+  treats:
+    - cond-asd
+  regulatoryStatus: investigational
+  regulatoryDetail: >-
+    Studied in China in NCT03601039 (completed). A second-generation device, Absnow II, is registered for a randomized
+    trial (NCT07529028). Marketing authorization has not been checked in a regulator record.
+  mechanism: >-
+    Double-disc poly-L-lactic acid occluder locked in place through its center; it breaks down as tissue covers the
+    septum.
+  materials:
+    - name: Poly-L-lactic acid (PLLA)
+      role: Double-disc framework and locking piece
+      category: frame
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13147298/
+      note: First-generation device.
+    - name: Poly-L-lactic acid (PLLA)
+      role: Three occluding membranes
+      category: fabric
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13147298/
+      note: First-generation device.
+    - name: Platinum-iridium
+      role: Seven radiopaque markers
+      category: frame
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13147298/
+      note: First-generation device; the markers are metal and do not degrade.
+  description: >-
+    Registry results for the whole first-generation study (NCT03601039) give effective closure in 158 of 161 at 360 days
+    and device-related serious adverse events in 10 of 164 through 5 years. Longer follow-up at two of its centers found
+    more residual shunt. In one 36-patient pediatric cohort, closure success at 5 years was 85.7% (30 of 35) and
+    complete closure 77.1% (27 of 35). In 10 children at a second center, effective closure fell from 100% at 1 year to
+    70% at 4 years, and two needed a metal occluder. Both cohorts were small and uncontrolled.
+  links:
+    - label: Five-year pediatric cohort (Front Cardiovasc Med, 2026)
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13147298/
+    - label: Four-year pediatric cohort (Clin Cardiol, 2026)
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13792737/
+    - label: Registry record NCT03601039
+      url: https://clinicaltrials.gov/study/NCT03601039
+    - label: Absnow II registry record
+      url: https://clinicaltrials.gov/study/NCT07529028
+  timeline:
+    date: "2018-08-25"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry start of NCT03601039
+    source: https://clinicaltrials.gov/api/v2/studies/NCT03601039
+    notes: One center reports enrolling from May 2018, before the registry start date.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13147298/
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13792737/
+      - https://clinicaltrials.gov/study/NCT03601039
+      - https://clinicaltrials.gov/study/NCT07529028
+    notes: >-
+      Both papers read in full. Materials describe the first generation only; the Absnow II changes are not described in
+      its registry record. The two papers use different residual-shunt cut-offs (over 2 mm and over 4 mm).
+- id: dev-pansy-asd-occluder
+  type: therapy
+  therapyType: device
+  subtype: Bioresorbable septal occluder
+  name: Pansy ASD occluder
+  company: co-mallow-medical
+  treats:
+    - cond-asd
+  regulatoryStatus: investigational
+  regulatoryDetail: >-
+    Studied in a randomized trial in China (ChiCTR1900027414) whose protocol the paper says was approved by the NMPA.
+    Marketing authorization has not been checked in a regulator record.
+  mechanism: >-
+    Self-expanding double-disc occluder. The polydioxanone framework breaks down after implantation while a permanent
+    polyester membrane stays in the septum.
+  materials:
+    - name: Polydioxanone (PDO)
+      role: Degradable mesh framework and connector
+      category: frame
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13582343/
+    - name: Polyethylene terephthalate (PET)
+      role: Occluding membrane
+      category: fabric
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13582343/
+      note: Does not degrade.
+    - name: Polyamide
+      role: Sutures
+      category: fabric
+      source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13582343/
+  description: >-
+    In a randomized trial at seven centers in China (57 Pansy, 55 metal occluder), closure success at 6 months was 100%
+    in both groups; the definition allowed residual shunts under 5 mm. All eight minor residual shunts were in the Pansy
+    group, and two Pansy devices were removed, one for infective endocarditis that the investigators judged unrelated to
+    the device and one at 10 months for abnormal tissue growth. Serious adverse events occurred in 5 patients in each
+    group. Follow-up was 12 months. The device is only partly degradable because its membrane is permanent.
+  links:
+    - label: Randomized trial (Cardiovasc Interv Ther, 2026)
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13582343/
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13582343/
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC12022964/
+    notes: >-
+      Full text of the randomized trial read. The maker is named in a separate report on the Pansy PFO occluder, which
+      has different sutures and sizes and is not covered here. One trial author works for Mallow Medical; the authors
+      declare no conflicts of interest.
+- id: dev-penditure
+  type: therapy
+  therapyType: device
+  subtype: Surgical LAA exclusion clip
+  name: Penditure LAA Exclusion System
+  company: co-medtronic
+  treats:
+    - cond-af
+  regulatoryStatus: approved
+  regulatoryDetail: >-
+    US FDA 510(k) K232295 cleared 2023-08-30 as "LAA Exclusion System" (applicant Syntheon, LLC). FDA device identifier
+    records tie the Penditure clips listed under Medtronic to that clearance. This is a 510(k) clearance, not a PMA
+    approval for stroke prevention; the indications for use were not read. Other jurisdictions have not been reviewed.
+  mechanism: >-
+    Clip placed on the outside of the heart to close off the left atrial appendage during cardiac surgery. The study
+    authors describe it as recapturable and redeployable.
+  description: >-
+    FDA records list 35, 40, 45 and 50 mm clips, labeled MR Conditional. In a single-arm US postmarket study (198
+    enrolled, 150 implanted), the clip was recaptured and redeployed in 13 patients (9%), and the appendage was excluded
+    in all 135 patients who had a 3-month CT scan. Posted registry results report no device-related serious cardiac
+    events at 30 days, and 5 deaths and serious cardiac adverse events (any cause) in 59 of 150 implanted patients over
+    3 months. There was no comparison group and no stroke endpoint was reported.
+  materials: []
+  materialsStatus: not_established
+  links:
+    - label: Postmarket study (Ann Thorac Surg, 2026)
+      url: https://doi.org/10.1016/j.athoracsur.2026.11.028
+    - label: CLIP-IT registry record
+      url: https://clinicaltrials.gov/study/NCT06203054
+    - label: openFDA 510(k) record K232295
+      url: https://api.fda.gov/device/510k.json?search=k_number:K232295
+  timeline:
+    date: "2023-08-30"
+    precision: day
+    dateBasis: fda-approval
+    event: FDA 510(k) clearance K232295
+    source: https://api.fda.gov/device/510k.json?search=k_number:K232295
+    notes: The legacy fda-approval dateBasis includes FDA marketing authorizations; this event is a clearance.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://api.fda.gov/device/510k.json?search=k_number:K232295
+      - https://api.fda.gov/device/udi.json?search=brand_name:penditure&limit=10
+      - PMID:43192790
+      - https://clinicaltrials.gov/study/NCT06203054
+    notes: >-
+      Postmarket paper read as an abstract only; deaths and serious cardiac events are from the posted CLIP-IT registry
+      results. FDA records give identity, dates and sizes; the 510(k) summary and labeling were not read. Clip materials
+      and the conditions for MR scanning are not established.
+- id: dev-mitrafix-tmvr
+  type: therapy
+  therapyType: device
+  subtype: Transcatheter mitral valve replacement
+  name: MitraFix Transcatheter Mitral Valve System
+  company: co-mitrassist-lifesciences
+  treats:
+    - cond-mr
+  regulatoryStatus: investigational
+  regulatoryDetail: >-
+    Investigational. A transseptal early feasibility study is registered (NCT07501234). No marketing authorization is
+    documented in the sources read.
+  mechanism: >-
+    Transcatheter valve that replaces the native mitral valve. The abstract describes ultrasound-guided transapical
+    delivery; the registered feasibility study uses a transfemoral-transseptal route.
+  materials: []
+  materialsStatus: not_established
+  description: >-
+    In a 62-patient, 19-center study without a control group, the transapical system was implanted successfully in 60
+    patients. Cardiovascular mortality was 8.3% at 30 days and 21.7% at 1 year, with no reintervention. These results
+    come from a 2026 conference abstract and do not apply to the transseptal version, which has a separate feasibility
+    study planned for 5 patients.
+  links:
+    - label: One-year results (AHA 2026 abstract)
+      url: https://doi.org/10.1161/circ.154.suppl_1.10423
+    - label: Transseptal feasibility study
+      url: https://clinicaltrials.gov/study/NCT07501234
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://doi.org/10.1161/circ.154.suppl_1.10423
+      - https://clinicaltrials.gov/study/NCT07501234
+    notes: >-
+      Abstract text read through Crossref. The transapical and transseptal systems are kept separate. Frame, leaflet and
+      anchor materials are not in the sources read.

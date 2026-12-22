@@ -1,0 +1,63 @@
+# atriclip-ach2-sscp-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+sources:
+  - id: src-atriclip-ach2-sscp-2026
+    title: AtriClip LAA Exclusion System with Selection Guide — SSCP CEM-266 Revision E
+    url: https://europe.atricure.com/sites/default/files/devices-ifu/CEM-266.E_en_English.pdf
+    kind: manufacturer
+    publisher: AtriCure, Inc.
+    publishedAt:
+      value: "2026-02-12"
+      precision: day
+    retrievedAt: "2026-11-21"
+    access: public
+    identifier: CEM-266 Rev E
+bibliography:
+  - id: bib-atriclip-ach2-sscp-2026
+    entityIds:
+      - dev-atriclip
+    versionIds:
+      - ver-atriclip
+    sourceRefs:
+      - sourceId: src-atriclip-ach2-sscp-2026
+        locator: PDF pp.4,7–8; exact FLEX ACH2/AOD1 description
+    reviewStatus: reviewed
+claims:
+  - id: claim-atriclip-ach2-sscp-beam-cover-2026
+    versionId: ver-atriclip
+    category: design
+    key: atriclip-ach2-sscp-beam-cover-2026
+    label: Implant beam covering
+    value: >-
+      AtriCure describes the FLEX ACH2/AOD1 clip as having titanium beams covered by polyurethane, connected by nitinol
+      springs, with a knit-braided PET cover containing a small fraction of titanium dioxide.
+    availability: reported
+    basis: directly_reported
+    context: FLEX ACH2 applier preloaded with Gillinov-Cosgrove AOD1 clip; European manufacturer SSCP CEM-266 Rev E.
+    limitation: >-
+      Polyurethane beam covering adds detail to the existing titanium/nitinol/PET specification; manufacturer SSCP
+      description, not an independently measured material analysis.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-atriclip-ach2-sscp-2026
+        locator: PDF p.4, section 3.1, AOD1 description and Figure 2 caption; PDF p.8, section 3.2, AOD2 versus AOD1 paragraph
+    reviewStatus: reviewed
+  - id: claim-atriclip-ach2-sscp-applier-2026
+    versionId: ver-atriclip
+    category: design
+    key: atriclip-ach2-sscp-applier-2026
+    label: ACH2 deployment mechanism
+    value: >-
+      AtriCure describes the ACH2 applier as having a malleable shaft, plunger-style handle and non-articulating
+      hoop-shaped end effector; AOD1 is deployed manually by cutting its suture in the suture-cutting zone.
+    availability: reported
+    basis: directly_reported
+    context: FLEX ACH2 applier preloaded with Gillinov-Cosgrove AOD1 clip; European manufacturer SSCP CEM-266 Rev E.
+    limitation: >-
+      Exact FLEX ACH2/AOD1 configuration; excludes V-Clip AOD2 and Mini AOD3. No procedural safety or superiority
+      inferred.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-atriclip-ach2-sscp-2026
+        locator: PDF p.7, section 3.2, ACH2 paragraph
+    reviewStatus: reviewed

@@ -1,0 +1,61 @@
+# triclip-g4-mr-label: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+claims:
+  - id: claim-wor106-triclip-g4-mr-label-mr-conditions
+    versionId: ver-triclip-g4
+    category: design
+    key: wor106-mr-conditions
+    label: MRI conditions in G4 labeling
+    value: >-
+      The TriClip G4 implant table specifies 1.5 or 3.0 T, spatial field gradient at most 40 T/m (4,000 gauss/cm),
+      circularly polarized RF, Normal Operating Mode and whole-body SAR at most 2 W/kg. Its duration limit is 60 minutes
+      of continuous RF at 2 W/kg.
+    availability: reported
+    basis: directly_reported
+    context: US FDA-hosted TriClip G4 IFU EL2140056 (2024-03-28), implant only; no extension to TriClip G5 or MitraClip.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-triclip-ifu
+        locator: "PDF p. 7, section 7.0 MRI SAFETY INFORMATION; identity: p. 1; IFU EL2140056 (2024-03-28)"
+    reviewStatus: reviewed
+  - id: claim-wor106-triclip-g4-mr-label-mr-heating
+    versionId: ver-triclip-g4
+    category: design
+    key: wor106-mr-heating
+    label: MRI nonclinical heating
+    value: >-
+      Under the specified scan conditions, the IFU expects a temperature rise no greater than 2.7 °C after 15 minutes of
+      continuous scanning. The separate RF-duration limit in the same table is 60 minutes.
+    availability: reported
+    basis: directly_reported
+    context: US FDA-hosted TriClip G4 IFU EL2140056 (2024-03-28), implant only; no extension to TriClip G5 or MitraClip.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-triclip-ifu
+        locator: "PDF p. 7, section 7.0 MRI SAFETY INFORMATION; identity: p. 1; IFU EL2140056 (2024-03-28)"
+    reviewStatus: reviewed
+  - id: claim-wor106-triclip-g4-mr-label-mr-artifact
+    versionId: ver-triclip-g4
+    category: design
+    key: wor106-mr-artifact
+    label: MRI artifact for a pair of implants
+    value: >-
+      Nonclinical testing reports an artifact extending approximately 40 mm beyond a pair of implants using spin echo or
+      gradient echo at 3 T; additional implants may enlarge the artifact.
+    availability: reported
+    basis: directly_reported
+    context: US FDA-hosted TriClip G4 IFU EL2140056 (2024-03-28), implant only; no extension to TriClip G5 or MitraClip.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-triclip-ifu
+        locator: "PDF p. 7, section 7.0 MRI SAFETY INFORMATION; identity: p. 1; IFU EL2140056 (2024-03-28)"
+    reviewStatus: reviewed

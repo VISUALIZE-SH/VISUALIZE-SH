@@ -1,0 +1,108 @@
+# tricvalve-france-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+sources:
+  - id: src-unusual-hta-tricvalve-france-2026
+    title: TRICVALVE — CNEDiMTS opinion adopted 31 March 2026
+    url: https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-8149_TRICVALVE_31%20mars%202026_8149_avis.pdf
+    kind: technical
+    publisher: Haute Autorité de santé (CNEDiMTS)
+    publishedAt:
+      value: 2026-03
+      precision: month
+    retrievedAt: "2026-11-21"
+    access: public
+bibliography:
+  - id: bib-unusual-hta-tricvalve-france-2026
+    entityIds:
+      - dev-tricvalve
+    versionIds:
+      - ver-tricvalve
+    sourceRefs:
+      - sourceId: src-unusual-hta-tricvalve-france-2026
+        locator: PDF pp.1–3 and p.16; CNEDiMTS-8149
+    reviewStatus: reviewed
+claims:
+  - id: claim-unusual-hta-tricvalve-models-2026
+    versionId: ver-tricvalve
+    category: design
+    key: hta-tricvalve-models-2026
+    label: French assessment model references
+    value: "SVC 25: 1101020025; SVC 29: 1101020029; IVC 31: 1101020031; IVC 35: 1101020035."
+    availability: reported
+    basis: directly_reported
+    context: TRICVALVE, French CNEDiMTS-8149 dossier adopted 31 March 2026; SVC 25/29 and IVC 31/35.
+    limitation: Only the four models in this French application; no IVC 41 or inferred successor generation.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-unusual-hta-tricvalve-france-2026
+        locator: PDF p.2, Modèles et références table
+    reviewStatus: reviewed
+  - id: claim-unusual-hta-tricvalve-diameters-2026
+    versionId: ver-tricvalve
+    category: fit
+    key: hta-tricvalve-diameters-2026
+    label: Proximal and distal dimensions by model
+    value: "Proximal/distal diameters (mm): SVC 25, 25/20; SVC 29, 29/20; IVC 31, 34/38; IVC 35, 38/47."
+    availability: reported
+    basis: directly_reported
+    context: TRICVALVE, French CNEDiMTS-8149 dossier adopted 31 March 2026; SVC 25/29 and IVC 31/35.
+    limitation: >-
+      Dimensions are not native-vessel eligibility ranges. Deployment lengths differ from the manufacturer’s 2023
+      technical sheet; reconciliation remains not_yet_reviewed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-unusual-hta-tricvalve-france-2026
+        locator: PDF p.3, Description du dispositif, model dimension table
+    reviewStatus: reviewed
+  - id: claim-unusual-hta-tricvalve-mri-2026
+    versionId: ver-tricvalve
+    category: fit
+    key: hta-tricvalve-mri-2026
+    label: MRI conditions reported by HAS
+    value: 1.5 or 3.0 T; spatial gradient ≤25 T/m; normal operating mode; whole-body SAR ≤2.0 W/kg for 15 minutes.
+    availability: reported
+    basis: directly_reported
+    context: TRICVALVE, French CNEDiMTS-8149 dossier adopted 31 March 2026; SVC 25/29 and IVC 31/35.
+    limitation: HAS relays manufacturer conditions from CE instructions; current IFU not independently reviewed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-unusual-hta-tricvalve-france-2026
+        locator: PDF p.3, IRM compatibilité
+    reviewStatus: reviewed
+  - id: claim-unusual-hta-tricvalve-packaging-2026
+    versionId: ver-tricvalve
+    category: design
+    key: hta-tricvalve-packaging-2026
+    label: Preloaded dehydrated configuration
+    value: >-
+      Each valve is preloaded on an independent delivery catheter; treated leaflets are dehydrated when loaded;
+      ethylene-oxide sterilization.
+    availability: reported
+    basis: directly_reported
+    context: TRICVALVE, French CNEDiMTS-8149 dossier adopted 31 March 2026; SVC 25/29 and IVC 31/35.
+    limitation: French dossier configuration; no comparative durability or clinical advantage inferred.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-unusual-hta-tricvalve-france-2026
+        locator: PDF pp.2–3, Conditionnement and Description du dispositif
+    reviewStatus: reviewed
+  - id: claim-unusual-hta-tricvalve-coverage-2026
+    versionId: ver-tricvalve
+    category: evidence
+    key: hta-tricvalve-coverage-2026
+    label: French temporary-coverage opinion
+    value: >-
+      On 31 March 2026, CNEDiMTS issued an unfavorable opinion on temporary coverage of TRICVALVE for symptomatic
+      at-least-severe TR despite optimal treatment, ineligible for surgery and clip, with multidisciplinary
+      echocardiographic eligibility assessment.
+    availability: reported
+    basis: directly_reported
+    context: TRICVALVE, French CNEDiMTS-8149 dossier adopted 31 March 2026; SVC 25/29 and IVC 31/35.
+    limitation: >-
+      Advisory HTA opinion on the requested indication, not regulatory authorization or a finding of current
+      reimbursement status.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-unusual-hta-tricvalve-france-2026
+        locator: PDF p.1, L’essentiel; PDF p.16, Conclusion sur l’éligibilité du produit
+    reviewStatus: reviewed

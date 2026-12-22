@@ -1,0 +1,79 @@
+# pas-watchman-original-ide: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+bibliography:
+  - id: bib-wor106-pas-watchman-original-ide
+    entityIds:
+      - dev-watchman-original
+    versionIds:
+      - ver-watchman-original
+    sourceRefs:
+      - sourceId: src-watchman-pas-5y
+        locator: >-
+          P130013/PAS001: General (device/study identity); General and Detailed Study Protocol Parameters; Interim or
+          Final Data Summary where present
+    reviewStatus: reviewed
+claims:
+  - id: claim-wor106-pas-watchman-original-ide-protocol
+    versionId: ver-watchman-original
+    category: evidence
+    key: wor106-pas-protocol
+    label: PAS cohort and follow-up design
+    value: >-
+      FDA lists P130013/PAS001 as Completed. Its protocol called for annual follow-up through five years in CAP, PREVAIL
+      and CAP2 in warfarin-eligible patients with nonvalvular AF and increased stroke/systemic embolism risk. CAP/CAP2
+      are single-arm; PREVAIL randomized device versus warfarin.
+    availability: reported
+    basis: directly_reported
+    context: Original WATCHMAN; FDA PAS P130013/PAS001, CAP/PREVAIL/CAP2 follow-up; no transfer to WATCHMAN FLX/FLX Pro.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-watchman-pas-5y
+        locator: >-
+          General: Application/Requirement, Study Name, Study Status; Detailed Study Protocol Parameters: Study
+          Objectives, Study Population, Follow-up Visits
+    reviewStatus: reviewed
+  - id: claim-wor106-pas-watchman-original-ide-actual-enrollment
+    versionId: ver-watchman-original
+    category: evidence
+    key: wor106-pas-actual-enrollment
+    label: PAS enrollment denominators
+    value: >-
+      The final summary distinguishes CAP 566 implanted; PREVAIL 461 enrolled including 407 randomized and 54 roll-ins,
+      with 269 device-assigned and 252 implanted; CAP2 578 implanted. The protocol sample-size field instead lists CAP2
+      initial enrollment as 579.
+    availability: reported
+    basis: directly_reported
+    context: Original WATCHMAN; FDA PAS P130013/PAS001, CAP/PREVAIL/CAP2 follow-up; no transfer to WATCHMAN FLX/FLX Pro.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-watchman-pas-5y
+        locator: >-
+          Interim or Final Data Summary: Actual Number of Patients Enrolled; Detailed Study Protocol Parameters: Sample
+          Size
+    reviewStatus: reviewed
+  - id: claim-wor106-pas-watchman-original-ide-follow-up
+    versionId: ver-watchman-original
+    category: evidence
+    key: wor106-pas-follow-up
+    label: Five-year follow-up completeness
+    value: >-
+      FDA reports five-year visits completed by CAP 487/566 (86.0%), PREVAIL device 235/269 (87.4%) and control 112/137
+      (81.8%), and CAP2 488/578 (84.4%). The PREVAIL control follow-up denominator is 137, whereas its randomized
+      control count is 138.
+    availability: reported
+    basis: directly_reported
+    context: Original WATCHMAN; FDA PAS P130013/PAS001, CAP/PREVAIL/CAP2 follow-up; no transfer to WATCHMAN FLX/FLX Pro.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-watchman-pas-5y
+        locator: "Interim or Final Data Summary: Patient Follow-up Rate; Actual Number of Patients Enrolled"
+    reviewStatus: reviewed

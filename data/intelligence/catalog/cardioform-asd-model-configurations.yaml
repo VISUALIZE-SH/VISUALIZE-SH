@@ -1,0 +1,150 @@
+# cardioform-asd-model-configurations: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+sources:
+  - id: src-gore-cardioform-asd-us-specifications
+    title: GORE CARDIOFORM ASD Occluder US specifications
+    url: https://www.goremedical.com/products/cardioform-asd-occluder/specifications
+    kind: technical
+    publisher: W. L. Gore & Associates
+    retrievedAt: "2026-11-21"
+    access: public
+  - id: src-gudid-cardioform-asd-models
+    title: GUDID model records for GORE CARDIOFORM ASD Occluder
+    url: https://api.fda.gov/device/udi.json?search=brand_name.exact:%22GORE%20CARDIOFORM%20ASD%20Occluder%22&limit=100
+    kind: registry
+    publisher: US FDA, openFDA UDI
+    retrievedAt: "2026-11-21"
+    access: public
+bibliography:
+  - id: bib-cardioform-asd-model-configurations
+    entityIds:
+      - dev-gore-cardioform-asd
+    versionIds:
+      - ver-gore-cardioform-asd
+    sourceRefs:
+      - sourceId: src-gore-cardioform-asd-us-specifications
+        locator: Device Specifications, US catalogue number ASD27A, footnotes † and ‡.
+      - sourceId: src-gudid-cardioform-asd-models
+        locator: >-
+          results[identifiers.id=00733132636488], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-12-04)
+    reviewStatus: reviewed
+claims:
+  - id: claim-cardioform-asd-asd27a
+    versionId: ver-gore-cardioform-asd
+    category: fit
+    key: model-asd27a
+    label: ASD27A configuration
+    value: >-
+      Disc 27 mm. Stop-flow balloon sizing range 8–15 mm. Gore lists a 10 Fr sheath and adds 2 Fr when used with a wire.
+      Primary DI 00733132636488.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US manufacturer table and labeler-submitted US identifier. The sheath footnote applies to use with a wire.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-gore-cardioform-asd-us-specifications
+        locator: Device Specifications, US catalogue number ASD27A, footnotes † and ‡.
+      - sourceId: src-gudid-cardioform-asd-models
+        locator: >-
+          results[identifiers.id=00733132636488], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-12-04)
+    reviewStatus: reviewed
+  - id: claim-cardioform-asd-asd32a
+    versionId: ver-gore-cardioform-asd
+    category: fit
+    key: model-asd32a
+    label: ASD32A configuration
+    value: >-
+      Disc 32 mm. Stop-flow balloon sizing range 13–20 mm. Gore lists a 10 Fr sheath and adds 2 Fr when used with a
+      wire. Primary DI 00733132636495.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US manufacturer table and labeler-submitted US identifier. The sheath footnote applies to use with a wire.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-gore-cardioform-asd-us-specifications
+        locator: Device Specifications, US catalogue number ASD32A, footnotes † and ‡.
+      - sourceId: src-gudid-cardioform-asd-models
+        locator: >-
+          results[identifiers.id=00733132636495], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-12-04)
+    reviewStatus: reviewed
+  - id: claim-cardioform-asd-asd37a
+    versionId: ver-gore-cardioform-asd
+    category: fit
+    key: model-asd37a
+    label: ASD37A configuration
+    value: >-
+      Disc 37 mm. Stop-flow balloon sizing range 18–25 mm. Gore lists a 11 Fr sheath and adds 2 Fr when used with a
+      wire. Primary DI 00733132636501.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: >-
+      The GUDID free-text description says 10 Fr. Its field does not identify an introducer sheath or wire condition.
+      The two values are retained separately.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-gore-cardioform-asd-us-specifications
+        locator: Device Specifications, US catalogue number ASD37A, footnotes † and ‡.
+      - sourceId: src-gudid-cardioform-asd-models
+        locator: >-
+          results[identifiers.id=00733132636501], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-12-04)
+    reviewStatus: reviewed
+  - id: claim-cardioform-asd-asd44a
+    versionId: ver-gore-cardioform-asd
+    category: fit
+    key: model-asd44a
+    label: ASD44A configuration
+    value: >-
+      Disc 44 mm. Stop-flow balloon sizing range 23–30 mm. Gore lists a 12 Fr sheath and adds 2 Fr when used with a
+      wire. Primary DI 00733132636518.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: >-
+      The GUDID free-text description says 10 Fr. Its field does not identify an introducer sheath or wire condition.
+      The two values are retained separately.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-gore-cardioform-asd-us-specifications
+        locator: Device Specifications, US catalogue number ASD44A, footnotes † and ‡.
+      - sourceId: src-gudid-cardioform-asd-models
+        locator: >-
+          results[identifiers.id=00733132636518], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-12-04)
+    reviewStatus: reviewed
+  - id: claim-cardioform-asd-asd48a
+    versionId: ver-gore-cardioform-asd
+    category: fit
+    key: model-asd48a
+    label: ASD48A configuration
+    value: >-
+      Disc 48 mm. Stop-flow balloon sizing range 28–35 mm. Gore lists a 14 Fr sheath and adds 2 Fr when used with a
+      wire. Primary DI 00733132636525.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US manufacturer table and labeler-submitted US identifier. The sheath footnote applies to use with a wire.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-gore-cardioform-asd-us-specifications
+        locator: Device Specifications, US catalogue number ASD48A, footnotes † and ‡.
+      - sourceId: src-gudid-cardioform-asd-models
+        locator: >-
+          results[identifiers.id=00733132636525], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-12-04)
+    reviewStatus: reviewed
+specs:
+  - version: ver-gore-cardioform-asd
+    category: asd-occluders
+    source: src-gore-cardioform-asd-us-specifications
+    values:
+      available-sizes:
+        value: 27, 32, 37, 44 and 48 mm disc diameters
+        loc: Device Specifications, US catalogue rows ASD27A through ASD48A.
+        context: US CARDIOFORM ASD configuration.
