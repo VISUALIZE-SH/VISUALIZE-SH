@@ -1,0 +1,233 @@
+# piccolo-model-configurations: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+sources:
+  - id: src-abbott-us-piccolo-ordering
+    title: US ordering information for Amplatzer duct occluders
+    url: https://www.cardiovascular.abbott/us/en/hcp/products/structural-heart/structural-interventions/amplatzer-pda.html
+    kind: technical
+    publisher: Abbott
+    retrievedAt: "2026-11-21"
+    access: public
+  - id: src-gudid-piccolo-models
+    title: GUDID model records for Amplatzer Piccolo
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Amplatzer%20Piccolo%22&limit=100
+    kind: registry
+    publisher: US FDA, openFDA UDI
+    retrievedAt: "2026-11-21"
+    access: public
+bibliography:
+  - id: bib-piccolo-model-configurations
+    entityIds:
+      - dev-amplatzer-piccolo
+    versionIds:
+      - ver-amplatzer-piccolo
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-03-02-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067030979], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+claims:
+  - id: claim-piccolo-9-pdap-03-02-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-03-02-l
+    label: 9-PDAP-03-02-L configuration
+    value: >-
+      Waist 3 mm, length between discs 2 mm, disc diameter 4.00 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067030979.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-03-02-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067030979], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-03-04-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-03-04-l
+    label: 9-PDAP-03-04-L configuration
+    value: >-
+      Waist 3 mm, length between discs 4 mm, disc diameter 4.00 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067030986.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-03-04-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067030986], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-03-06-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-03-06-l
+    label: 9-PDAP-03-06-L configuration
+    value: >-
+      Waist 3 mm, length between discs 6 mm, disc diameter 4.00 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067030993.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-03-06-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067030993], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-04-02-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-04-02-l
+    label: 9-PDAP-04-02-L configuration
+    value: >-
+      Waist 4 mm, length between discs 2 mm, disc diameter 5.25 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067031006.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-04-02-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067031006], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-04-04-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-04-04-l
+    label: 9-PDAP-04-04-L configuration
+    value: >-
+      Waist 4 mm, length between discs 4 mm, disc diameter 5.25 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067031013.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-04-04-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067031013], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-04-06-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-04-06-l
+    label: 9-PDAP-04-06-L configuration
+    value: >-
+      Waist 4 mm, length between discs 6 mm, disc diameter 5.25 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067031020.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-04-06-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067031020], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-05-02-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-05-02-l
+    label: 9-PDAP-05-02-L configuration
+    value: >-
+      Waist 5 mm, length between discs 2 mm, disc diameter 6.50 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067031037.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-05-02-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067031037], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-05-04-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-05-04-l
+    label: 9-PDAP-05-04-L configuration
+    value: >-
+      Waist 5 mm, length between discs 4 mm, disc diameter 6.50 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067031044.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-05-04-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067031044], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+  - id: claim-piccolo-9-pdap-05-06-l
+    versionId: ver-amplatzer-piccolo
+    category: fit
+    key: model-9-pdap-05-06-l
+    label: 9-PDAP-05-06-L configuration
+    value: >-
+      Waist 5 mm, length between discs 6 mm, disc diameter 6.50 mm. Abbott lists a 4 Fr sheath with a 90° curve. Primary
+      DI 05415067031051.
+    availability: reported
+    basis: directly_reported
+    context: US models named in the cited table. Each row describes one implant configuration.
+    limitation: US Piccolo implant ordering row. The separately identified Piccolo delivery system has its own DI.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-abbott-us-piccolo-ordering
+        locator: Ordering Information, Amplatzer Piccolo Occluder, model 9-PDAP-05-06-L.
+      - sourceId: src-gudid-piccolo-models
+        locator: >-
+          results[identifiers.id=05415067031051], version_or_model_number, identifiers[type=Primary], device_sizes,
+          device_description and public_version_date (2023-08-31)
+    reviewStatus: reviewed
+specs:
+  - version: ver-amplatzer-piccolo
+    category: pda-occluders
+    source: src-abbott-us-piccolo-ordering
+    values:
+      delivery-sheath:
+        value: 4 Fr, 90° curve
+        loc: Ordering Information, nine Amplatzer Piccolo Occluder rows.
+        context: Manufacturer-listed sheath for the nine 9-PDAP US implant catalog numbers.
+      available-sizes:
+        value: Waists 3, 4 or 5 mm, each with 2, 4 or 6 mm between discs.
+        loc: Ordering Information, nine Amplatzer Piccolo Occluder rows.

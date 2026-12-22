@@ -1,0 +1,40 @@
+# gore-asd-deployment: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+sources:
+  - id: src-unusual-gore-asd-emea-overview
+    title: GORE CARDIOFORM ASD Occluder | Gore Medical EMEA
+    url: https://www.goremedical.com/en-emea/products/cardioform-asd-occluder
+    kind: manufacturer
+    publisher: W. L. Gore & Associates
+    retrievedAt: "2026-11-21"
+    access: public
+bibliography:
+  - id: bib-unusual-gore-asd-emea-overview
+    entityIds:
+      - dev-gore-cardioform-asd
+    versionIds:
+      - ver-gore-cardioform-asd
+    sourceRefs:
+      - sourceId: src-unusual-gore-asd-emea-overview
+        locator: Trusted deployment, two bullets and following built-in retrieval cord paragraph
+    reviewStatus: reviewed
+claims:
+  - id: claim-unusual-gore-asd-deployment
+    versionId: ver-gore-cardioform-asd
+    category: design
+    key: gore-asd-deployment
+    label: Manufacturer-described retrieval mechanism
+    value: >-
+      Gore describes the CARDIOFORM ASD Occluder as a pre-assembled occluder and delivery system with a built-in
+      retrieval cord for tension-free assessment and post-lock retrieval.
+    availability: reported
+    basis: directly_reported
+    context: Gore EMEA product overview specifically naming the CARDIOFORM ASD Occluder.
+    limitation: >-
+      Manufacturer statement, not an SSCP or regulator finding; current IFU procedural restrictions not_yet_reviewed. No
+      transfer to the distinct Septal Occluder.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-unusual-gore-asd-emea-overview
+        locator: Trusted deployment, two bullets and following built-in retrieval cord paragraph
+    reviewStatus: reviewed

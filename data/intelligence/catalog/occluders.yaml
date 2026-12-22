@@ -340,12 +340,15 @@ versions:
   name: Ecliptis LAA Exclusion System
   kind: device
   clinicalRole: treats
-  summary: Surgical LAA exclusion clip cleared via 510(k) substantial equivalence to AtriCure AtriClip;
-    applied under direct visualization during concomitant cardiac surgery, not a transcatheter occluder.
+  summary: Surgical LAA exclusion clip cleared via 510(k) substantial equivalence to AtriCure AtriClip; applied under direct visualization during concomitant cardiac surgery, not a transcatheter occluder. In December 2026 FDA posted an early alert that Edwards is removing all lots.
   sourceRefs:
-  - sourceId: src-ecliptis-510k
-    locator: 510(k) Summary, Device Description
+    - sourceId: src-ecliptis-510k
+      locator: 510(k) Summary, Device Description
+    - sourceId: src-fda-early-alert-ecliptis-2026
+      locator: Affected Product; What to Do; Reason for Alert
   reviewStatus: reviewed
+  lifecycleStatus: recalled
+  lifecycleDetail: "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue."
 - id: ver-amplatzer-pfo
   familyId: family-amplatzer-pfo
   graphEntityId: dev-amplatzer-pfo

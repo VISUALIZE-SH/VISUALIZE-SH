@@ -2777,3 +2777,80 @@
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT07974668
     notes: ClinicalTrials.gov NCT07974668, sponsorCollaboratorsModule.leadSponsor and armsInterventionsModule.
+
+- id: co-anacardio
+  type: company
+  name: AnaCardio
+  hq: Solna, Sweden
+  website: https://anacardio.com/
+  description: >-
+    Swedish clinical-stage company developing AC01, an oral ghrelin receptor agonist, for heart failure with reduced
+    ejection fraction.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://anacardio.com/
+      - https://clinicaltrials.gov/study/NCT07584967
+    notes: Legal name AnaCardio AB in the registry and on the company site.
+- id: co-cordio
+  type: company
+  name: Cordio Medical
+  hq: Or-Yehuda, Israel
+  website: https://www.cordio-med.com/
+  description: Developer of HearO, smartphone software that analyzes speech to detect worsening heart failure.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://www.cordio-med.com/
+      - https://clinicaltrials.gov/study/NCT06378632
+    notes: Identity from the registry sponsor field and the company site.
+- id: co-cvrx
+  type: company
+  name: CVRx
+  hq: Minneapolis, MN, USA
+  website: https://www.barostim.com/
+  description: >-
+    Developer of the Barostim system, an implantable baroreflex activation device for heart failure with reduced
+    ejection fraction.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://api.fda.gov/device/pma.json?search=pma_number:%22P180050%22&limit=100&sort=decision_date:desc
+      - https://www.barostim.com/
+      - https://ir.cvrx.com/
+    notes: Company identity and address from the FDA applicant record. cvrx.com redirects to barostim.com.
+- id: co-eko-health
+  type: company
+  name: Eko Health
+  hq: Emeryville, CA, USA
+  website: https://www.ekohealth.com/
+  description: >-
+    Maker of digital stethoscopes and AI-supported software that detects heart murmurs. Earlier FDA records use the name
+    Eko Devices, Inc.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://www.ekohealth.com/pages/about-us
+      - https://api.fda.gov/device/510k.json?search=k_number:K251494
+      - https://api.fda.gov/device/510k.json?search=k_number:K213794
+    notes: Location from the 2025 FDA applicant record.
+- id: co-mallow-medical
+  type: company
+  name: Mallow Medical
+  hq: Shanghai, China
+  description: >-
+    Named in published studies as the maker of the Pansy biodegradable septal occluders for atrial septal defect and
+    patent foramen ovale.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+    sources:
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC12022964/
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13582343/
+    notes: >-
+      The trial paper gives the legal name as Mallow Medical (Shanghai) Co., Ltd. No company page or registry entry was
+      read.

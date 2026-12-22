@@ -1,0 +1,70 @@
+# pas-melody-hde-long-term: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+sources:
+  - id: src-wor106-pas-melody-hde-long-term
+    title: "FDA PAS H080002/PAS001: Long Term PAS"
+    url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?c_id=332&t_id=413778
+    kind: regulatory
+    publisher: U.S. Food and Drug Administration
+    retrievedAt: "2026-11-21"
+    access: public
+    identifier: H080002/PAS001
+bibliography:
+  - id: bib-wor106-pas-melody-hde-long-term
+    entityIds:
+      - dev-melody
+    versionIds:
+      - ver-melody
+    sourceRefs:
+      - sourceId: src-wor106-pas-melody-hde-long-term
+        locator: >-
+          H080002/PAS001: General (device/study identity); General and Detailed Study Protocol Parameters; Interim or
+          Final Data Summary where present
+    reviewStatus: reviewed
+claims:
+  - id: claim-wor106-pas-melody-hde-long-term-protocol
+    versionId: ver-melody
+    category: evidence
+    key: wor106-pas-protocol
+    label: Historical HDE PAS protocol identity
+    value: >-
+      FDA identifies Long Term PAS as H080002/PAS001 for the Melody transcatheter pulmonary valve and Ensemble delivery
+      system, linked to NCT00740870. It is a prospective cohort with new data collection, historical control and
+      analytical analysis.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Melody valve and Ensemble delivery system, HDE H080002/PAS001 / NCT00740870. This is an HDE PAS record, not the
+      later PMA PAS or a Section 522 order.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-wor106-pas-melody-hde-long-term
+        locator: >-
+          General: Application/Requirement, Study Name, Device Name, Clinical Trial Number(s); General Study Protocol
+          Parameters: Study Design, Data Source, Comparison Group, Analysis Type
+    reviewStatus: reviewed
+  - id: claim-wor106-pas-melody-hde-long-term-status
+    versionId: ver-melody
+    category: evidence
+    key: wor106-pas-status
+    label: HDE PAS status and protocol dates
+    value: >-
+      The FDA H080002/PAS001 entry is Terminated. Original protocol acceptance was January 25, 2010; current protocol
+      acceptance was September 24, 2013. The retrieved entry provides a reporting schedule but no detailed cohort sizes
+      or final-results summary.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Melody valve and Ensemble delivery system, HDE H080002/PAS001 / NCT00740870. This is an HDE PAS record, not the
+      later PMA PAS or a Section 522 order.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-wor106-pas-melody-hde-long-term
+        locator: "General: Study Status, Date Original Protocol Accepted, Date Current Protocol Accepted; Reporting Schedule"
+    reviewStatus: reviewed

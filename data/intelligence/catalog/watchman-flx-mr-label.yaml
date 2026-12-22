@@ -1,0 +1,84 @@
+# watchman-flx-mr-label: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+sources:
+  - id: src-wor106-watchman-flx-mr-label
+    title: WATCHMAN FLX IFU — exact implant MR conditions and nonclinical tests
+    url: https://www.bostonscientific.com/content/dam/elabeling/ic/watchman-flx/52212472-01A_WATCHMAN_FLX_IFU_ML_s.pdf
+    kind: manufacturer
+    publisher: Boston Scientific
+    publishedAt:
+      value: 2025-09
+      precision: month
+    retrievedAt: "2026-10-29"
+    access: public
+claims:
+  - id: claim-wor106-watchman-flx-mr-label-mr-conditions
+    versionId: ver-watchman-flx
+    category: design
+    key: wor106-mr-conditions
+    label: Sponsor IFU MR Conditional conditions
+    value: >-
+      Boston Scientific labels WATCHMAN FLX MR Conditional immediately after implantation at 1.5 or 3 T: spatial
+      gradient at most 2,500 gauss/cm, gradient field product at most 37 T²/m, whole-body SAR at most 2 W/kg for 15
+      minutes of continuous RF, Normal Operating Mode.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Boston Scientific global WATCHMAN FLX IFU 52212472-01A (2025-09), 12F LAA closure device; not FLX Pro or original
+      WATCHMAN.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-wor106-watchman-flx-mr-label
+        locator: >-
+          PDF p. 4, MAGNETIC RESONANCE IMAGING (conditions, 3.0/1.5 Tesla Temperature Information, Image Artifact
+          Information); identity p. 1; date p. 36
+    reviewStatus: reviewed
+  - id: claim-wor106-watchman-flx-mr-label-mr-heating
+    versionId: ver-watchman-flx
+    category: design
+    key: wor106-mr-heating
+    label: Sponsor IFU MRI heating tests
+    value: >-
+      Boston Scientific reports nonclinical heating below 2 °C at 3 T and below 3 °C at 1.5 T, at extrapolated SAR 2
+      W/kg over 15 continuous minutes. The calculations exclude blood-flow cooling.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Boston Scientific global WATCHMAN FLX IFU 52212472-01A (2025-09), 12F LAA closure device; not FLX Pro or original
+      WATCHMAN.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-wor106-watchman-flx-mr-label
+        locator: >-
+          PDF p. 4, MAGNETIC RESONANCE IMAGING (conditions, 3.0/1.5 Tesla Temperature Information, Image Artifact
+          Information); identity p. 1; date p. 36
+    reviewStatus: reviewed
+  - id: claim-wor106-watchman-flx-mr-label-mr-artifact
+    versionId: ver-watchman-flx
+    category: design
+    key: wor106-mr-artifact
+    label: Sponsor IFU MRI artifact tests
+    value: >-
+      Boston Scientific reports nonclinical WATCHMAN FLX artifact extending less than 4.8 mm with spin echo and less
+      than 8.4 mm with gradient echo at 3 T. Nearby image quality may be compromised.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Boston Scientific global WATCHMAN FLX IFU 52212472-01A (2025-09), 12F LAA closure device; not FLX Pro or original
+      WATCHMAN.
+    limitation: >-
+      Label-version-specific nonclinical information. Conditions form a set; isolated thresholds are not a scanning
+      protocol. Consult the complete applicable IFU. Current label revision and other implants were not assessed.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-wor106-watchman-flx-mr-label
+        locator: >-
+          PDF p. 4, MAGNETIC RESONANCE IMAGING (conditions, 3.0/1.5 Tesla Temperature Information, Image Artifact
+          Information); identity p. 1; date p. 36
+    reviewStatus: reviewed

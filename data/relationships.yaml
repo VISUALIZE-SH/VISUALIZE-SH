@@ -448,3 +448,42 @@
       locator: >-
         Our Investment Funds → T45 Fund-I company list; VahatiCor named. T45 fund and incubator legal
         identities remain distinct.
+
+- id: rel-memo-4d-curve-surgical-mitral-repair
+  source: dev-memo-4d-curve
+  target: proc-mv-surgery
+  relationship: used_in
+  scope: >-
+    Memo 4D Curve is an open annuloplasty ring for surgical mitral repair in congenital or acquired insufficiency or
+    steno-insufficiency with a dilated or deformed mitral annulus.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+  sources:
+    - url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261707.pdf
+      title: Memo 4D Curve semirigid mitral annuloplasty ring, K261707 clearance letter and summary
+      publisher: US Food and Drug Administration
+      publishedAt: "2026-06-18"
+      retrievedAt: "2026-11-21"
+      access: public
+      sourceType: regulator
+      locator: PDF pp.5–6, IV Device Description Summary and V Intended Use/Indications for Use.
+- id: rel-trimemo-surgical-tricuspid-repair
+  source: dev-trimemo
+  target: proc-tv-surgery
+  relationship: used_in
+  scope: >-
+    TriMemo is an annuloplasty ring for surgical tricuspid repair in congenital or acquired insufficiency or
+    steno-insufficiency with a dilated or deformed tricuspid annulus.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-22"
+  sources:
+    - url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260498.pdf
+      title: TriMemo semirigid annuloplasty ring, K260498 clearance letter and summary
+      publisher: US Food and Drug Administration
+      publishedAt: "2026-04-14"
+      retrievedAt: "2026-10-22"
+      access: public
+      sourceType: regulator
+      locator: PDF pp.4–5, Indications for Use and Device Description Summary; tricuspid ring and sewing cuff.

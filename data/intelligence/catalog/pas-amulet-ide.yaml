@@ -1,0 +1,85 @@
+# pas-amulet-ide: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-11-20"
+bibliography:
+  - id: bib-wor106-pas-amulet-ide
+    entityIds:
+      - dev-amulet
+    versionIds:
+      - ver-amulet
+    sourceRefs:
+      - sourceId: src-amulet-ide-5y-pas
+        locator: >-
+          P200049/PAS001: General (device/study identity); General and Detailed Study Protocol Parameters; Interim or
+          Final Data Summary where present
+    reviewStatus: reviewed
+claims:
+  - id: claim-wor106-pas-amulet-ide-protocol
+    versionId: ver-amulet
+    category: evidence
+    key: wor106-pas-protocol
+    label: PAS protocol and existing cohort
+    value: >-
+      FDA lists P200049/PAS001 as Completed, with original protocol accepted August 14, 2021. The NCT02879448 protocol
+      specified annual follow-up through five years for existing randomized and roll-in Amulet IDE subjects; the
+      concurrent control is Watchman. No new enrollment.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Amplatzer Amulet IDE randomized and roll-in cohorts, FDA PAS P200049/PAS001 / NCT02879448; no transfer to Amulet
+      360.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-amulet-ide-5y-pas
+        locator: >-
+          General: Application/Requirement, Study Status, Date Original Protocol Accepted, Clinical Trial Number(s);
+          Detailed Study Protocol Parameters: Study Objectives; Actual Number of Patients Enrolled
+    reviewStatus: reviewed
+  - id: claim-wor106-pas-amulet-ide-actual-enrollment
+    versionId: ver-amulet
+    category: evidence
+    key: wor106-pas-actual-enrollment
+    label: PAS enrollment and five-year completeness
+    value: >-
+      FDA reports 2,079 existing subjects including 201 roll-ins across 115 sites. The five-year follow-up rate for
+      roll-in subjects was 89.0%. This extends the already-cataloged randomized cohort without pooling its denominators
+      with roll-ins.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Amplatzer Amulet IDE randomized and roll-in cohorts, FDA PAS P200049/PAS001 / NCT02879448; no transfer to Amulet
+      360.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-amulet-ide-5y-pas
+        locator: >-
+          Interim or Final Data Summary: Actual Number of Patients Enrolled, Actual Number of Sites Enrolled, Patient
+          Follow-up Rate
+    reviewStatus: reviewed
+  - id: claim-wor106-pas-amulet-ide-death-attribution
+    versionId: ver-amulet
+    category: evidence
+    key: wor106-pas-death-attribution
+    label: PAS final mortality attribution
+    value: >-
+      FDA reports 251 Amulet and 261 Watchman deaths in the randomized ITT groups. Fourteen were device-related or of
+      unknown device relationship (5 Amulet, 9 Watchman); one in each group was device-related and the rest had unknown
+      relationship. These categories do not attribute all deaths to the devices.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Amplatzer Amulet IDE randomized and roll-in cohorts, FDA PAS P200049/PAS001 / NCT02879448; no transfer to Amulet
+      360.
+    limitation: >-
+      Point-in-time FDA PAS database entry; study-level status is not product availability. Cohorts and denominators
+      retain source distinctions; no cross-generation or cross-study comparison.
+    observedAt: "2026-11-20"
+    sourceRefs:
+      - sourceId: src-amulet-ide-5y-pas
+        locator: "Interim or Final Data Summary: Final Safety Findings, Subject Deaths paragraph"
+    reviewStatus: reviewed
