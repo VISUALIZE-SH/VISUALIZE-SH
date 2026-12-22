@@ -1,0 +1,34 @@
+# ecliptis-removal-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-22"
+sources:
+  - id: src-fda-early-alert-ecliptis-2026
+    title: "Early Alert: Edwards Lifesciences Removes ECLIPTIS Left Atrial Appendage Exclusion System"
+    url: >-
+      https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system
+    kind: regulatory
+    publisher: FDA
+    publishedAt:
+      value: "2026-12-15"
+      precision: day
+    retrievedAt: "2026-12-22"
+    access: public
+claims:
+  - id: claim-ecliptis-removal-2026
+    versionId: ver-ecliptis
+    category: evolution
+    key: ecliptis-removal-2026
+    label: "FDA early alert: removal of all lots"
+    value: >-
+      FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all
+      ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or
+      detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the
+      issue.
+    availability: reported
+    basis: directly_reported
+    context: FDA early alert, content current as of 2026-12-15.
+    limitation: The alert gives no event count and does not report a change to the 510(k) clearance.
+    observedAt: "2026-12-22"
+    sourceRefs:
+      - sourceId: src-fda-early-alert-ecliptis-2026
+        locator: Affected Product; What to Do; Reason for Alert
+    reviewStatus: reviewed

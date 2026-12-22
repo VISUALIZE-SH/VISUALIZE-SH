@@ -524,7 +524,7 @@
   name: "CLAAS AcuFORM LAA Occlusion System"
   treats: [cond-af]
   regulatoryStatus: investigational
-  regulatoryDetail: "Clinical investigation only; no commercial authorization established by the cited trial program."
+  regulatoryDetail: "Clinical investigation only; no commercial authorization established by the cited trial program. ClinicalTrials.gov lists its pivotal trial CONFORM (NCT05147792) as suspended while study data are reviewed after a serious adverse event (record posted 2026-12-10)."
   mechanism: "Conformable foam-covered endocardial LAA occluder."
   materials:
     - { name: "Nitinol", role: "Cylindrical implant endoskeleton", category: frame, source: "https://doi.org/10.1155/2021/4556400" }
@@ -538,16 +538,14 @@
       url: https://www.jacc.org/doi/10.1016/j.jcin.2021.08.060
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-22"
     sources:
       - https://www.conformtrial.com/physicians
       - https://doi.org/10.1155/2021/4556400
       - https://www.jacc.org/doi/10.1016/j.jcin.2021.08.060
       - https://clinicaltrials.gov/study/NCT05147792
-    notes: >-
-      2026-09-30 correction : the catalog Data table no longer says 'outer ePTFE cover'; ePTFE covers the proximal (left
-      atrial) face only, per the first clinical report (Device description). 2026-10-03 audit: Primary sources establish developer and investigation; no marketing authorization
-      located. Graph context and primary evidence links aligned with version records.
+      - https://clinicaltrials.gov/study/NCT05147792
+    notes: "2026-09-30 correction : the catalog Data table no longer says 'outer ePTFE cover'; ePTFE covers the proximal (left atrial) face only, per the first clinical report (Device description). 2026-10-03 audit: Primary sources establish developer and investigation; no marketing authorization located. Graph context and primary evidence links aligned with version records."
 
 - id: dev-omega-laa
   type: therapy
@@ -9471,11 +9469,10 @@
     disease.
   description: >-
     Detects murmurs; it does not diagnose valve disease. The developer reported 85.6% sensitivity and 84.4% specificity
-    for audible structural murmurs. An external study of 1,029 people that used echocardiography as the reference found
-    39.3% sensitivity for valve disease overall, with 88.9% for moderate-severe or severe aortic stenosis and 63.3% for
-    the same grades of mitral regurgitation; some of its authors have a financial interest in a company with a
-    commercial interest in the results. The two studies used different definitions, so the figures are not directly
-    comparable.
+    for structural murmurs. An external study of 1,029 people that used echocardiography as the reference found 39.3%
+    sensitivity for valve disease overall, with 88.9% for moderate-severe or severe aortic stenosis and 63.3% for the
+    same grades of mitral regurgitation; some of its authors have a financial interest in a company with a commercial
+    interest in the results. The two studies used different definitions, so the figures are not directly comparable.
   links:
     - label: Developer validation (J Am Heart Assoc, 2023)
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10757522/

@@ -29656,6 +29656,26 @@
     {
       "availability": "reported",
       "basis": "directly_reported",
+      "category": "evolution",
+      "context": "FDA early alert, content current as of 2026-12-15.",
+      "id": "claim-ecliptis-removal-2026",
+      "key": "ecliptis-removal-2026",
+      "label": "FDA early alert: removal of all lots",
+      "limitation": "The alert gives no event count and does not report a change to the 510(k) clearance.",
+      "observedAt": "2026-12-22",
+      "reviewStatus": "reviewed",
+      "sourceRefs": [
+        {
+          "locator": "Affected Product; What to Do; Reason for Alert",
+          "sourceId": "src-fda-early-alert-ecliptis-2026"
+        }
+      ],
+      "value": "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue.",
+      "versionId": "ver-ecliptis"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
       "category": "design",
       "comparisonAttributeId": "repositionable",
       "context": "After initial deployment.",
@@ -70517,6 +70537,19 @@
     },
     {
       "access": "public",
+      "id": "src-fda-early-alert-ecliptis-2026",
+      "kind": "regulatory",
+      "publishedAt": {
+        "precision": "day",
+        "value": "2026-12-15"
+      },
+      "publisher": "FDA",
+      "retrievedAt": "2026-12-22",
+      "title": "Early Alert: Edwards Lifesciences Removes ECLIPTIS Left Atrial Appendage Exclusion System",
+      "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system"
+    },
+    {
+      "access": "public",
       "id": "src-fda-orange-book-46-2026",
       "identifier": "Orange Book, 46th Edition",
       "kind": "regulatory",
@@ -93678,15 +93711,21 @@
       "graphEntityId": "dev-ecliptis",
       "id": "ver-ecliptis",
       "kind": "device",
+      "lifecycleDetail": "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue.",
+      "lifecycleStatus": "recalled",
       "name": "Ecliptis LAA Exclusion System",
       "reviewStatus": "reviewed",
       "sourceRefs": [
         {
           "locator": "510(k) Summary, Device Description",
           "sourceId": "src-ecliptis-510k"
+        },
+        {
+          "locator": "Affected Product; What to Do; Reason for Alert",
+          "sourceId": "src-fda-early-alert-ecliptis-2026"
         }
       ],
-      "summary": "Surgical LAA exclusion clip cleared via 510(k) substantial equivalence to AtriCure AtriClip; applied under direct visualization during concomitant cardiac surgery, not a transcatheter occluder."
+      "summary": "Surgical LAA exclusion clip cleared via 510(k) substantial equivalence to AtriCure AtriClip; applied under direct visualization during concomitant cardiac surgery, not a transcatheter occluder. In December 2026 FDA posted an early alert that Edwards is removing all lots."
     },
     {
       "clinicalRole": "treats",
