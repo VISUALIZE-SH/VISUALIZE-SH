@@ -2478,19 +2478,25 @@
       asOf: "2026-08-11"
       source: https://clinicaltrials.gov/study/NCT06920030
       scope: Whole registry study; not necessarily randomized, treated or analyzed.
+    - count: 10
+      basis: treated
+      asOf: "2026-12-16"
+      source: https://doi.org/10.1016/j.hrthm.2026.12.017
+      scope: Patients implanted and followed to 6 months in the published pilot; 19 were screened.
   primaryAnalysis:
     status: reported
     date: "2026-12-16"
     precision: day
     source: https://pubmed.ncbi.nlm.nih.gov/43198892/
-  outcomeSummary: In 10 patients treated in a single-arm pilot, LVEF rose 6% (95% CI 2 to 10; p=0.009) at 6 months, the primary endpoint. There was no control group. One serious adverse event occurred, with no deaths or device malfunctions. The registry still lists a target of 22 patients and open recruitment; the abstract does not explain the difference.
+  outcomeSummary: In 10 patients treated at four European sites in a single-arm pilot, LVEF rose 6 points (95% CI 2 to 10; p=0.009), from 26% to 32%, at 6 months, the primary endpoint. It improved in 8 patients and fell in 2; NT-proBNP did not change. The study was not powered and had no control group. One serious adverse event, a right ventricular lead thrombus found on day 168, led to hospitalization; there were no deaths or device malfunctions. The registry still lists a target of 22 patients and open recruitment; the paper does not explain the difference.
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-23"
     sources:
       - https://clinicaltrials.gov/study/NCT06920030
       - https://pubmed.ncbi.nlm.nih.gov/43198892/
-    notes: Registry RECRUITING; enrollment estimated. Results scoped by exact configuration; not marketing authorization.
+      - https://doi.org/10.1016/j.hrthm.2026.12.017
+    notes: Registry RECRUITING; enrollment estimated. Results read in the full paper, which was funded by Berlin Heals; p-values are nominal. Results scoped by exact configuration; not marketing authorization.
   timeline:
     date: '2025-04-09'
     precision: day
@@ -8173,14 +8179,12 @@
     source: https://clinicaltrials.gov/api/v2/studies/NCT06378632
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-23"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT06378632
       - PMID:43215994
-    notes: >-
-      Sponsor Cordio Medical. Single-arm noninterventional study; recordings were analysed retrospectively per the
-      registry. Results from the published abstract only; full text not read. The abstract says enrollment began in
-      March 2021 while the registry gives a 2022-02-11 start.
+      - https://doi.org/10.1016/j.jchf.2026.103575
+    notes: "Sponsor Cordio Medical; funded by the BIRD Foundation and Cordio Medical. Single-arm noninterventional study; notifications were not shown to clinicians. Full text read: 840 people were screened, 109 who failed a run-in were excluded, and sensitivity counts only events with enough recordings. The paper gives enrollment from March 2021 while the registry gives a 2022-02-11 start."
 - id: trial-emboliner-revive
   type: trial
   name: SafePass REVIVE (Emboliner)
@@ -8289,14 +8293,12 @@
     source: https://clinicaltrials.gov/api/v2/studies/NCT05788770
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-23"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT05788770
       - PMID:38163616
-    notes: >-
-      Investigator-sponsored (R. Hegeman); funding collaborator ZonMw; sites in the Netherlands and Austria. The
-      registry status is unknown because it has not been verified since 2024; last known status was recruiting. 454 is
-      an estimate, not enrollment. Design paper read as abstract only. No results record was posted in the registry.
+      - https://doi.org/10.1016/j.ahj.2023.12.017
+    notes: Investigator-sponsored (R. Hegeman); funding collaborator ZonMw; sites in the Netherlands and Austria. The registry status is unknown because it has not been verified since 2024; last known status was recruiting. 454 is an estimate, not enrollment. The design paper, read in full, plans 227 patients per arm with CoreValve, Evolut or ACURATE neo/neo2 valves and assumes a 30% relative reduction from 42%. It grades regurgitation on aortography and on echocardiography within 3 months, whereas the registry says 30 days. FEops staff run the simulations but the company does not fund the trial. No results record was posted in the registry.
 - id: trial-mi-chord-ii
   type: trial
   name: Mi-CHORD Part II
@@ -8421,6 +8423,7 @@
     - dig-feops-heartguide
     - proc-tavi
     - dev-acurate-neo2
+    - dev-evolut
   enrollmentCounts:
     - count: 200
       basis: estimated
@@ -8429,10 +8432,7 @@
       scope: Whole study target; registry estimate.
   year: 2023
   primaryEndpoint: Overall device success (VARC-2) at 30 days.
-  outcomeSummary: >-
-    Two published observational reports. In 77 patients with challenging anatomy, simulation changed the plan in 35%;
-    new pacemaker 13%, more than trace paravalvular leak 28.5%. In 65 ACURATE neo2 patients, predicted leak had AUC 0.70
-    (sensitivity 42%, specificity 95%). No control arm, so no improvement in outcomes is shown.
+  outcomeSummary: Two published observational cohorts. In 77 patients with challenging anatomy who received Evolut PRO or PRO+, simulation changed the plan in 35%; new pacemaker 13%, more than trace paravalvular leak 28.5%. In 65 ACURATE neo2 patients, simulation changed the plan in 3 (5%), and predicted leak had AUC 0.70 (sensitivity 42%, specificity 95%). Simulated contact pressure was associated with new pacemakers in the Evolut cohort (AUC 0.83) but not in the neo2 cohort, which had only 2 new pacemakers. No control arm, so no improvement in outcomes is shown.
   resultStatus: not-assessed
   references:
     - https://clinicaltrials.gov/study/NCT04473443
@@ -8446,15 +8446,14 @@
     source: https://clinicaltrials.gov/api/v2/studies/NCT04473443
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-23"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT04473443
       - PMID:37668110
       - PMID:39193828
-    notes: >-
-      Sponsor Erasmus Medical Center; collaborator FEops. The registry status is unknown; last known status was
-      recruiting, and 200 is an estimate. Both papers were read as abstracts only, and neither abstract reports the
-      registered device-success endpoint for the whole study. Cohort counts are separate and not summed here.
+      - https://doi.org/10.1002/ccd.30816
+      - https://doi.org/10.1002/ccd.31194
+    notes: Sponsor Erasmus Medical Center; collaborator FEops. The registry status is unknown; last known status was recruiting, and 200 is an estimate. Both papers were read in full; echocardiograms were read locally, and FEops employees ran the cohort B simulations. Neither paper reports the registered device-success endpoint for the whole study. Cohort counts are separate and not summed here.
 - id: trial-predict-laa
   type: trial
   name: PREDICT-LAA
