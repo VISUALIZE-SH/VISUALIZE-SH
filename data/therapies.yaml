@@ -9329,11 +9329,7 @@
   mechanism: >-
     Smartphone software that compares daily speech recordings with a baseline for each patient and sends a notice when
     they deviate.
-  description: >-
-    In the 563-patient DETECT-HF study, HearO detected 52 of 76 first heart failure events, a sensitivity of 68.4% (95%
-    CI 58.0-78.9) that missed the prespecified target. It gave 2.65 unexplained notifications per patient-year, which
-    met its target, and detected events a mean of 24.1 days before clinical presentation. The study was single-arm and
-    did not test whether acting on alerts helps patients.
+  description: In the 563-patient DETECT-HF study, HearO detected 52 of 76 first heart failure events, a sensitivity of 68.4% (95% CI 58.0-78.9) that missed the prespecified target. It gave 2.65 unexplained notifications per patient-year, which met its target, and detected events a mean of 24.1 days before clinical presentation. Only patients who passed a run-in were included, and only events with enough recordings counted. The study was single-arm and did not test whether acting on alerts helps patients.
   links:
     - label: DETECT-HF results (JACC Heart Fail, 2026)
       url: https://doi.org/10.1016/j.jchf.2026.103575
@@ -9343,14 +9339,13 @@
       url: https://www.cordio-med.com/the-hearo/
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-23"
     sources:
       - PMID:43215994
       - https://clinicaltrials.gov/study/NCT06378632
       - https://www.cordio-med.com/the-hearo/
-    notes: >-
-      DETECT-HF read as an abstract only. The software version used is not stated in the abstract. The abstract gives
-      enrollment from March 2021; the registry gives a start of 2022-02-11.
+      - https://doi.org/10.1016/j.jchf.2026.103575
+    notes: DETECT-HF read in full. The paper gives enrollment from March 2021; the registry gives a start of 2022-02-11.
 - id: dev-barostim
   type: therapy
   therapyType: device
@@ -9697,3 +9692,83 @@
     notes: >-
       Abstract text read through Crossref. The transapical and transseptal systems are kept separate. Frame, leaflet and
       anchor materials are not in the sources read.
+
+- id: dev-memosorb-asd-occluder
+  type: therapy
+  therapyType: device
+  subtype: Bioresorbable septal occluder
+  name: MemoSorb ASD occluder
+  company: co-lepu-scientech
+  treats:
+    - cond-asd
+  regulatoryStatus: approved
+  regulatoryDetail: >-
+    China only: the company announced on 2024-08-15 that its subsidiary Shanghai Shape Memory Alloy had obtained an NMPA
+    registration certificate. The regulator record was not opened. FDA and CE status has not been established.
+  mechanism: >-
+    Biodegradable occluder that breaks down after implantation. It is not visible on X-ray and is placed under echo
+    guidance.
+  materials:
+    - name: Polydioxanone (PDO)
+      role: Monofilament frame and locking ring
+      category: frame
+      source: https://doi.org/10.1001/jama.2025.17639
+    - name: Polylactic acid (PLA)
+      role: Occluding fabric
+      category: fabric
+      source: https://doi.org/10.1001/jama.2025.17639
+  description: >-
+    A randomized open-label trial in China tested a bioresorbable occluder from the same maker; the paper does not print
+    the brand name. Among 230 patients at 10 sites, closure at 6 months was 111 of 115 with it and 111 of 114 with a
+    nitinol occluder, within the 10-point noninferiority margin. At 2 years it was 109 of 115 and 110 of 114.
+    Device-related adverse events occurred in 3 and 4 patients. One device came loose during locking and was removed by
+    catheter, and one patient had surgery for a residual shunt just after 2 years. Echo measurements suggested the
+    device had almost fully degraded by 2 years. It needs a larger sheath than the nitinol device.
+  links:
+    - label: Randomized trial (JAMA, 2025)
+      url: https://doi.org/10.1001/jama.2025.17639
+    - label: Company filing on China registration (2024)
+      url: https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0815/2024081500406.pdf
+  curation:
+    status: curated
+    lastUpdated: "2026-12-23"
+    sources:
+      - https://doi.org/10.1001/jama.2025.17639
+      - https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0815/2024081500406.pdf
+    notes: >-
+      The trial paper names the maker, Shanghai Shape Memory Alloy, and says the device is NMPA approved, but does not
+      print the brand. It is matched to MemoSorb by maker, polydioxanone material and registration. One author holds two
+      patents.
+- id: dev-memosorb-pfo-occluder
+  type: therapy
+  therapyType: device
+  subtype: Bioresorbable septal occluder
+  name: MemoSorb PFO occluder
+  company: co-lepu-scientech
+  treats:
+    - cond-pfo
+  regulatoryStatus: approved
+  regulatoryDetail: >-
+    China only: the company announced on 2023-09-10 that its subsidiary Shanghai Shape Memory Alloy had obtained an NMPA
+    registration certificate. The regulator record was not opened. FDA and CE status has not been established.
+  mechanism: Biomedical-polymer occluder that the company says degrades into carbon dioxide and water after tissue repair.
+  materials: []
+  materialsStatus: not_established
+  description: >-
+    Biodegradable occluder for patent foramen ovale. The company's filing says only that it is made of biomedical
+    polymers and does not name them, and it gives no trial data. A 2025 randomized trial of a biodegradable PFO occluder
+    in China does not name the manufacturer, so its results are not assigned to this device.
+  links:
+    - label: Company filing on China registration (2023)
+      url: https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0910/2023091000085.pdf
+    - label: Randomized trial, manufacturer not named (Circulation, 2025)
+      url: https://doi.org/10.1161/CIRCULATIONAHA.125.074609
+  curation:
+    status: curated
+    lastUpdated: "2026-12-23"
+    sources:
+      - https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0910/2023091000085.pdf
+      - https://doi.org/10.1161/CIRCULATIONAHA.125.074609
+    notes: >-
+      Identity and registration are company statements. Materials are left out until a source names them for this
+      product.
