@@ -232,3 +232,12 @@ filing.
   `codex/wor-pending-family-card-default-version`; rename with the issue number
   once filed. Linear did not expose team `WOR` from the connected workspace on
   2026-12-02.
+- **2026-12-24, visualize-sh-webapp (`P-WOR-1`), software, Medium: add an unlisted
+  test page for 3D device models.** Owner request. Adds static files at `/try-3d/`
+  that compare a movable model with pictures and a clip for a generic aortic valve
+  frame and a generic mitral clip. Paths: `public/try-3d/`, `docs/TRY-3D.md`,
+  `public/privacy.html`, `PRIVACY.md`. Acceptance: no page links to it; it is marked
+  noindex; it makes no request beyond this site and Google Fonts; a full run through
+  the built site ends with a result to copy; `npm run validate:local` and
+  `VITE_BASE=/ npm run build` pass. Branch `clara/project-thread-femgbx`. Linear did
+  not expose team `WOR` from the connected workspace on 2026-12-24.

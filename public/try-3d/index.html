@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-test>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try 3D device models: VISUALIZE·SH</title>
+<meta name="description" content="A 15-minute test. Do movable 3D models explain heart devices better than good pictures? For engineers and clinicians, on a laptop or desktop.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="theme-color" content="#3b0b55">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="test.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="landing">
+  <header class="site"><a class="wordmark" href="https://visualize-sh.com/">VISUALIZE<b>·SH</b></a><span>Test of a new feature</span></header>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <h1 tabindex="-1">Do movable 3D models explain heart devices better than pictures?</h1>
+        <p>VISUALIZE-SH is considering movable 3D models of heart devices. We want to know whether they explain a device better than good pictures. Please try both and answer a few questions about what you see.</p>
+        <p class="length">About 15 minutes, on a laptop or desktop.</p>
+        <section id="start" aria-label="Start"><p>Loading.</p></section>
+      </div>
+      <figure class="still"><img src="media/tavr-shorten-100.webp" width="960" height="800" alt="Drawing of a gold valve frame standing in a purple vessel that is cut open at the front, with labelled parts and measurements."><figcaption>One of the drawings: a replacement aortic valve, fully open. It is generic and shows no real product.</figcaption></figure>
+    </section>
+    <section class="more">
+      <div><h2>What you will do</h2>
+        <ol>
+          <li><b>Look at two devices:</b> one as a model you can move, one as pictures with a video clip.</li>
+          <li><b>Answer four questions about each.</b> You have 90 seconds per question and cannot go back to an earlier one.</li>
+          <li><b>Tell us</b> which display helped more, and what was confusing or looked wrong.</li>
+        </ol>
+        <p>We are testing the displays, not you. No score is shown at the end.</p>
+      </div>
+      <div><h2>What we record</h2>
+        <p><b>Recorded:</b> your group, your answers and how sure you are, times, the controls you use, your window size, and what you write at the end.</p>
+        <p><b>Not recorded:</b> name, email or employer. Please do not type them, or patient details.</p>
+        <p>The page sends nothing. Your answers stay in this browser tab (session storage) until you close it. The browser’s Back button leaves the page, but you can return in the same tab and go on. No cookies, no analytics. <a href="https://visualize-sh.com/privacy.html">Privacy notice</a></p>
+      </div>
+      <div><h2>What happens next</h2>
+        <ul id="next">
+          <li>At the end, one button copies your answers. Send them to the person who invited you.</li>
+          <li>We combine the answers of at least eight people.</li>
+          <li>If the models help, we plan to add the aortic valve and mitral clip models to the site after expert review. If not, the site keeps pictures and video clips.</li>
+          <li>We follow up only if you ask us to.</li>
+        </ul>
+      </div>
+    </section>
+    <p class="generic">The drawings are generic. They are not for patient care.</p>
+  </main>
+</div>
+<div id="narrow">
+  <h1>Please make this window wider</h1>
+  <p>This part needs a laptop or desktop window at least 1020 pixels wide. The clock is stopped. Your answers are kept while this tab stays open.</p>
+</div>
+<div id="card" tabindex="-1" hidden></div>
+<div id="work" hidden>
+  <div class="left">
+    <div id="display" role="region" aria-label="Display" tabindex="-1">
+      <div id="bench" class="shown" hidden>
+  <section class="head">
+    <div class="headline"><h1 id="title">Loading the bench</h1><button type="button" id="help">How this works</button></div>
+    <div class="group" data-guide="scenario">
+      <div class="say"><h2 id="h-scenario">Scenario</h2><p>Pick what the model shows.</p><button type="button" id="reset">Reset scenario</button></div>
+      <div id="steps" role="group" aria-labelledby="h-scenario"></div>
+    </div>
+  </section>
+  <section class="now" aria-live="polite"><h2 id="nowtitle"></h2><p id="steptext"></p></section>
+  <section class="view">
+    <div id="stage" tabindex="0" role="application" aria-label="3D model. Arrow keys turn it, plus and minus zoom, 0 resets the view.">
+      <svg class="leaders" aria-hidden="true"></svg><div class="labels" aria-hidden="true"></div>
+      <div class="names" id="names" aria-hidden="true"></div>
+      <div class="ruler" id="ruler" aria-hidden="true"><i></i><span></span></div>
+      <p id="turnhint" aria-hidden="true">Drag the model to turn it</p>
+      <p class="fallback">This browser cannot draw 3D. The scenarios, measurements, parts and sources on this page still work.</p>
+    </div>
+    <div class="scrub" id="scrub" data-guide="steps"></div>
+    <div class="group viewbox" data-guide="view">
+      <div class="say"><h2 id="h-view">View</h2><p>Pick where you look from.</p><button type="button" id="resetview" hidden>Reset view</button><details id="options" class="menu"></details></div>
+      <div class="bar" id="views" role="group" aria-labelledby="h-view"></div>
+    </div>
+  </section>
+  <aside data-guide="settings">
+    <section class="group">
+      <div class="say"><h2>Settings</h2><p>Optional. Try other values.</p></div>
+      <div id="controls"></div>
+    </section>
+    <section class="group">
+      <div class="say"><h2>Measurements</h2><p>Read from the drawing as you change it.</p></div>
+      <dl id="readouts"></dl>
+      <button type="button" id="allmeasures" hidden></button>
+      <figure id="chart"></figure>
+      <p id="limits"></p>
+    </section>
+  </aside>
+</div>
+      <div id="sheet" class="shown" hidden></div>
+    </div>
+    <div id="zoom" role="dialog" aria-label="Enlarged picture" hidden></div>
+  </div>
+  <div id="panel" role="region" aria-label="Questions"></div>
+</div>
+<noscript><p class="nojs">This page needs JavaScript for the questions.</p></noscript>
+<script type="module" src="test.js"></script>
+</body>
+</html>
