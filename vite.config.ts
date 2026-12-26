@@ -18,11 +18,11 @@ export default defineConfig(({ command, isPreview }) => ({
   build: {
     // Retain Vite 6's browser floor when changing bundlers.
     target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
-    // The cytoscape core (+fcose) is ~570 kB minified and can't be trimmed without
+    // The cytoscape core is ~570 kB minified and can't be trimmed without
     // dropping the library; it's a single cached chunk, so raise the warning floor
     // above it to keep build logs clean rather than flagging an unavoidable size.
     chunkSizeWarningLimit: 700,
-    // Keep the heavy, rarely-changing graph and force libraries in cached
+    // Keep the heavy, rarely-changing graph library in cached
     // chunks; the workspace views are lazy-loaded by App.tsx.
     rolldownOptions: {
       output: {
@@ -38,7 +38,6 @@ export default defineConfig(({ command, isPreview }) => ({
                 id.includes('layout-base')
               )
                 return 'cytoscape'
-              if (id.includes('d3-') || id.includes('simplex-noise')) return 'force'
             },
           }],
         },

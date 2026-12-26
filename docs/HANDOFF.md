@@ -61,13 +61,13 @@ renders News, Atlas, and Data. `src/data/comparison.ts` builds the comparison
 matrix and exports; `src/graph/` handles the Cytoscape graph. Change schema and
 validation together when adding a field, then update the corresponding TS types.
 
-Islands uses full condition hub names (HFpEF/HFrEF stay abbreviated) and
-pulse-based font scaling. Automatic framing starts at 0.525 zoom (75% of the
-initial prototype); **Fit to screen** still provides the full overview. Timeline
-is the other layout; Clustered is retired. Company/trial
-nodes and the light relationship styling remain enabled. See
-`src/data/atlas-targets.ts`, `src/graph/cytoscapeStyles.ts`, and
-`src/graph/layouts.ts` for these presentation rules.
+Islands places clusters of devices, drugs, trials and companies around each
+condition hub; Timeline places them in one column per year and one row per kind.
+Selecting a cluster opens it in place. Positions are fixed, so opening one cluster
+only moves what it needs room from. Entries with no date appear only in Islands.
+**Fit to screen** shows everything and the button beside it closes all clusters.
+See `src/graph/clusters.ts`, `src/graph/scene.ts`, `src/graph/therapyClass.ts` and
+`src/graph/cytoscapeStyles.ts` for these presentation rules.
 
 ## Review and publishing boundaries
 

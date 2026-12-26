@@ -61,14 +61,15 @@ test('research additions preserve scoped targets and distinguish investigation f
   assert.ok(atlasTargetLabels(byId.get('dev-pascal')!, byId, studyOnly.filter(edge => !edge.isDraft)).label.includes('TR (study)'))
 })
 
-test('Islands and Timeline distinguish reviewed, draft and investigation edges', () => {
-  for (const stableIslands of [true, false]) {
-    const cy = cytoscape({ headless: true, styleEnabled: true, elements: graph.elements, style: buildStylesheet({ stableIslands }) })
+test('light and dark maps distinguish reviewed, draft and investigation edges', () => {
+  // The scene gives every drawn node its size and label.
+  const elements = { nodes: graph.elements.nodes.map(({ data }) => ({ data: { ...data, w: 30, h: 30, font: 16, wrap: 176, kind: 'entity' } })), edges: graph.elements.edges }
+  for (const darkMode of [true, false]) {
+    const cy = cytoscape({ headless: true, styleEnabled: true, elements, style: buildStylesheet({ darkMode }) })
     try {
       for (const edge of edges.filter(edge => edge.evidence)) {
-        const dotted = ['investigated_for', 'option_to_acquire', 'terminated_acquisition'].includes(edge.relationship)
-          || (stableIslands && ['invested_in', 'acquired', 'portfolio_includes'].includes(edge.relationship))
-        assert.equal(cy.getElementById(edge.id).style('line-style'), dotted ? 'dotted' : 'solid', `${stableIslands ? 'Islands' : 'Timeline'}: ${edge.id}`)
+        const dotted = ['investigated_for', 'option_to_acquire', 'terminated_acquisition', 'invested_in', 'acquired', 'portfolio_includes'].includes(edge.relationship)
+        assert.equal(cy.getElementById(edge.id).style('line-style'), dotted ? 'dotted' : 'solid', `${darkMode ? 'dark' : 'light'}: ${edge.id}`)
       }
       const reviewedEdge = edges.find(edge => edge.evidence && edge.relationship === 'used_in')!
       const draft = { ...reviewedEdge, id: 'fixture-draft-edge', isDraft: true }

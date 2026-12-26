@@ -38,6 +38,7 @@ test('accepted records, reader assets, software reviews and public policy remain
     'data/intelligence/catalog/lsi-screened-2026-10.yaml',
     'data/intelligence/citations.yaml',
     'public/intelligence.json',
+    'public/atlas-index.json',
     'public/graph.json',
     'public/evidence/fda/lsi-device.png',
     'public/evidence/publications/research-figure.png',

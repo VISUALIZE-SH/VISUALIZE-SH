@@ -1,277 +1,278 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type Cytoscape from 'cytoscape'
 import cytoscape from 'cytoscape'
 import { buildStylesheet } from '../graph/cytoscapeStyles'
-import { getLayout, frameLayout, type LayoutName } from '../graph/layouts'
-import { attachElasticPull } from '../graph/elasticPull'
-import { enforceFootprintSpacing } from '../graph/declutter'
-import { removeTimelineAxis, updateTimelineAxis } from '../graph/timeline'
-import { computeStableIslands } from '../graph/stableIslands'
-import { atlasTargetLabels, edgesBySource, islandConditionLabel } from '../data/atlas-targets'
-import type { GraphData } from '../types/entities'
+import { GROUP_META, GROUP_ORDER } from '../graph/palette'
+import { buildScene, sceneBounds, type AtlasModel, type Bounds, type Scene, type SceneEdge, type SceneNode, type SceneNodeKind } from '../graph/scene'
+import type { LayoutName } from '../graph/layouts'
 
 interface Props {
-  graph: GraphData
+  model: AtlasModel
   visibleIds: Set<string>
   showDrafts: boolean
   selectedId: string | null
   highlightedIds: Set<string>
   layoutName: LayoutName
+  openClusters: string[]
   accessibilityMode: boolean
   darkMode: boolean
+  /** Changes when the reader asks for the whole map. */
+  fitRequest: number
   onSelect: (id: string | null) => void
-  onCyReady?: (cy: Cytoscape.Core) => void
+  onToggleCluster: (id: string) => void
+  /** Called when a scene is fully drawn. */
+  onDrawn: () => void
 }
 
-function relayoutTimeline(cy: Cytoscape.Core) {
-  removeTimelineAxis(cy)
-  cy.scratch('_timelineLayoutState', null)
-  cy.elements(':visible').layout(getLayout('timeline')).run()
+/** Order of first appearance: hubs give the map its shape before anything else is drawn. */
+const DRAW_ORDER: SceneNodeKind[] = ['hub', 'axis', 'cluster', 'panel', 'close', 'entity']
+/** Time spent adding elements before the browser gets to paint. */
+const FRAME_BUDGET_MS = 12
+const BATCH = 14
+const PADDING = 28
+const LANE_NAMES_WIDTH = 214
+/** Below these scales a fitted view is unreadable, so the map opens closer and pans. */
+const READABLE_ZOOM: Record<LayoutName, number> = { islands: 0.34, timeline: 0.3 }
+const CLOSE_UP_ZOOM: Record<LayoutName, number> = { islands: 0.5, timeline: 0.46 }
+
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Pannable: dragging a shape moves the map, since places are fixed. */
+function nodeElement(node: SceneNode): Cytoscape.ElementDefinition {
+  const { x, y, mix, ...data } = node
+  const shares = mix ? Object.fromEntries(GROUP_ORDER.map((group, index) => [`mix${index}`, mix[group] ?? 0])) : undefined
+  // The title sits inside the top edge of its panel.
+  const titleOffset = node.kind === 'panel' ? node.label.split('\n').length * node.font * 1.14 + 18 : undefined
+  return { group: 'nodes', data: { ...data, ...shares, mixed: Boolean(mix), ...(titleOffset ? { titleOffset } : {}) }, position: { x, y }, pannable: true }
 }
 
-export default function GraphCanvas({
-  graph,
-  visibleIds,
-  showDrafts,
-  selectedId,
-  highlightedIds,
-  layoutName,
-  accessibilityMode,
-  darkMode,
-  onSelect,
-  onCyReady,
-}: Props) {
+const edgeElement = (edge: SceneEdge): Cytoscape.ElementDefinition => ({ group: 'edges', data: { ...edge } })
+const sameData = (element: Cytoscape.SingularElementArgument, data: Record<string, unknown>) => Object.keys(data).every(key => element.data(key) === data[key])
+
+export default function GraphCanvas(props: Props) {
+  const { model, visibleIds, showDrafts, selectedId, highlightedIds, layoutName, openClusters, accessibilityMode, darkMode, fitRequest } = props
   const containerRef = useRef<HTMLDivElement>(null)
+  const lanesRef = useRef<HTMLDivElement>(null)
   const cyRef = useRef<Cytoscape.Core | null>(null)
-  const layoutNameRef = useRef(layoutName)
-  const onSelectRef = useRef(onSelect)
-  layoutNameRef.current = layoutName
-  onSelectRef.current = onSelect
+  const latest = useRef(props)
+  latest.current = props
+  const drawnRef = useRef<{ model: AtlasModel; scene: Scene; layoutName: LayoutName; visibleIds: Set<string>; openClusters: string[]; accessibilityMode: boolean } | null>(null)
+  const runRef = useRef(0)
 
-  // Create the instance once per dataset.
+  const scene = useMemo(
+    () => buildScene(model, { layout: layoutName, visibleIds, openIds: openClusters, selectedId, showDrafts, accessibilityMode }),
+    [model, layoutName, visibleIds, openClusters, selectedId, showDrafts, accessibilityMode],
+  )
+  const sceneRef = useRef(scene)
+  sceneRef.current = scene
+
+  function placeLanes() {
+    const cy = cyRef.current, box = lanesRef.current
+    if (!cy || !box) return
+    const zoom = cy.zoom(), top = cy.pan().y
+    for (const [index, lane] of sceneRef.current.lanes.entries()) {
+      const label = box.children[index] as HTMLElement | undefined
+      if (label) label.style.transform = `translateY(${lane.y * zoom + top}px) translateY(-50%)`
+    }
+  }
+
+  function moveTo(view: { zoom: number; pan: { x: number; y: number } }, animate: boolean) {
+    const cy = cyRef.current!
+    cy.stop()
+    if (animate && !calm()) cy.animate(view, { duration: 280, easing: 'ease-out' })
+    else cy.viewport(view)
+  }
+
+  /** Viewport that shows a box, at a scale between the two limits. */
+  function viewOf(box: Bounds, limits: { min?: number; max?: number } = {}) {
+    const cy = cyRef.current!
+    // Row names of the Timeline sit over the left edge.
+    const left = latest.current.layoutName === 'timeline' && cy.width() > 700 ? LANE_NAMES_WIDTH : PADDING
+    const fit = Math.min((cy.width() - PADDING - left) / (box.x2 - box.x1), (cy.height() - PADDING * 2) / (box.y2 - box.y1))
+    const zoom = Math.max(limits.min ?? 0, Math.min(limits.max ?? 1.4, fit))
+    return { zoom, pan: { x: (cy.width() + left - PADDING) / 2 - (box.x1 + box.x2) / 2 * zoom, y: cy.height() / 2 - (box.y1 + box.y2) / 2 * zoom } }
+  }
+
+  function frame(readable: boolean, animate: boolean) {
+    const cy = cyRef.current!
+    const { nodes, small } = sceneRef.current
+    const { selectedId, layoutName } = latest.current
+    if (!nodes.length) return
+    const bounds = sceneBounds(nodes)
+    const whole = viewOf(bounds)
+    cy.minZoom(Math.min(0.12, whole.zoom * 0.8))
+    const selected = selectedId ? nodes.find(node => node.id === selectedId) : undefined
+    if (!readable) return moveTo(whole, animate)
+    if (selected && nodes.length > 1) return moveTo(viewOf(sceneBounds([selected]), { max: 0.85 }), animate)
+    // Entry names are smaller than the numbers of a closed Timeline.
+    if (whole.zoom >= (layoutName === 'timeline' && small ? 0.5 : READABLE_ZOOM[layoutName])) return moveTo(whole, animate)
+    if (layoutName === 'timeline') {
+      // Open on the most recent years, with the axis at the bottom edge when the rows are taller than the screen.
+      const zoom = small ? 0.65 : Math.max(0.38, Math.min(CLOSE_UP_ZOOM.timeline, (cy.height() - PADDING * 2) / (bounds.y2 - bounds.y1)))
+      const tall = (bounds.y2 - bounds.y1) * zoom > cy.height() - PADDING * 2
+      return moveTo({ zoom, pan: { x: cy.width() - PADDING - bounds.x2 * zoom, y: tall ? cy.height() - PADDING - bounds.y2 * zoom : viewOf(bounds, { min: zoom, max: zoom }).pan.y } }, animate)
+    }
+    const zoom = CLOSE_UP_ZOOM.islands
+    const hubs = nodes.filter(node => node.kind === 'hub')
+    const largest = nodes.filter(node => node.kind === 'cluster').sort((a, b) => b.w - a.w)[0]
+    // Start on the island with the largest cluster; the rest is a pan or a Fit away.
+    const start = !small && largest ? [largest, ...hubs.filter(hub => Math.hypot(hub.x - largest.x, hub.y - largest.y) < 260)] : nodes
+    moveTo(viewOf(sceneBounds(start), { min: zoom, max: zoom }), animate)
+  }
+
+  // Create an empty map once; the next effect draws the scene in steps.
   useEffect(() => {
     if (!containerRef.current) return
-    const graphNodes = graph.elements.nodes.map(node => node.data)
-    const ownEdges = edgesBySource(graph.elements.edges.map(edge => edge.data))
-    const nodesById = new Map(graphNodes.map(node => [node.id, node]))
-    const islandNodes = graphNodes.map((node, index) => {
-      const labels = atlasTargetLabels(node, nodesById, ownEdges.get(node.id) ?? [])
-      return { data: { ...node, islandLabel: node.entity.type === 'condition' ? islandConditionLabel(node) : labels.label, isSharedTarget: labels.shared }, position: { x: (index % 20) * 300, y: Math.floor(index / 20) * 200 } }
-    })
     const cy = cytoscape({
       container: containerRef.current,
-      elements: [...islandNodes, ...graph.elements.edges],
-      style: buildStylesheet({ accessibilityMode, darkMode, stableIslands: layoutName === 'islands' }),
-      // Visibility is a React-owned filter. Start from neutral positions and let
-      // the visibility effect below run the first real layout on its subset;
-      // otherwise Cytoscape lays out every node once before filters are applied.
+      style: buildStylesheet({ darkMode: latest.current.darkMode }),
       layout: { name: 'preset', fit: false },
       minZoom: 0.12,
       maxZoom: 3,
+      autoungrabify: true,
+      boxSelectionEnabled: false,
     })
     cyRef.current = cy
-    onCyReady?.(cy)
-
-    // Physics-informed elastic pull: dragging a node springs its neighbors along.
-    const detachElastic = attachElasticPull(cy, { enabled: () => layoutNameRef.current !== 'islands' })
-
-    // Cache a full-dataset map. Filtering changes visibility, never its coordinates.
-    const buildStableMap = () => {
-      const nodes = graph.elements.nodes.map(node => node.data)
-      const edges = graph.elements.edges.map(edge => edge.data)
-      const footprints = new Map<string, { width: number; height: number }>()
-      cy.batch(() => {
-        cy.nodes().forEach(node => {
-          const wasDisplay = node.style('display')
-          node.style('display', 'element')
-          const box = node.boundingBox({ includeLabels: true, includeEdges: false })
-          const position = node.position()
-          // Labels sit below icons; reserve the asymmetric extent on both sides
-          // of the icon rather than treating the box center as the node center.
-          footprints.set(node.id(), { width: 2 * Math.max(position.x - box.x1, box.x2 - position.x), height: 2 * Math.max(position.y - box.y1, box.y2 - position.y) })
-          node.style('display', wasDisplay)
-        })
-      })
-      cy.scratch('_stableIslandPositions', computeStableIslands(nodes, edges, footprints))
-    }
-    buildStableMap()
-    cy.scratch('_stableAccessibility', accessibilityMode)
-    cy.scratch('_buildStableMap', buildStableMap)
-    cy.scratch('_styledFor', { accessibilityMode, layoutName })
-
-    // Timeline needs footprint cleanup; Islands reuses its cached coordinates.
-    const declutterAndFit = () => {
-      if (cyRef.current !== cy) return
-      if (layoutNameRef.current === 'timeline') {
-        enforceFootprintSpacing(cy, { verticalOnly: true, excludeTimelineAxis: true })
-        updateTimelineAxis(cy)
-      } else if (layoutNameRef.current === 'islands') {
-        removeTimelineAxis(cy)
-        cy.nodes('[group = "condition"]').lock()
-      }
-      frameLayout(cy, layoutNameRef.current, { readable: true })
-    }
-    cy.on('layoutstop', declutterAndFit)
-
-    // A fresh layout owns positions; release the previous Islands hub locks.
-    cy.on('layoutstart', () => { cy.nodes().unlock() })
-
-    // Web fonts load asynchronously; until they do, label bounding boxes are
-    // measured at the wrong (fallback/zero) size and the de-clutter pass under-
-    // separates. Re-run it once the real fonts are ready so footprints are correct.
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (cyRef.current !== cy) return
-        if (layoutNameRef.current === 'islands') buildStableMap()
-        if (layoutNameRef.current === 'islands') cy.elements(':visible').layout(getLayout('islands')).run()
-        else if (layoutNameRef.current === 'timeline') relayoutTimeline(cy)
-        else declutterAndFit()
-      })
-    }
-
-    if (import.meta.env.DEV) {
-      const w = window as unknown as {
-        __cy?: Cytoscape.Core
-        __refit?: () => void
-      }
-      w.__cy = cy
-      w.__refit = () => cy.fit(cy.elements(':visible'), 45)
-    }
-
-    // The flex container can finish sizing after Cytoscape initializes, so the
-    // layout's built-in fit may frame against stale dimensions. Re-fit on the
-    // next frame once the container has its final size.
-    requestAnimationFrame(() => {
-      if (cyRef.current !== cy) return
-      frameLayout(cy, layoutNameRef.current, { readable: true })
+    drawnRef.current = null
+    if (import.meta.env.DEV) (window as unknown as { __cy?: Cytoscape.Core }).__cy = cy
+    cy.on('viewport', placeLanes)
+    cy.on('tap', event => {
+      if (event.target === cy) { latest.current.onSelect(null); return }
+      if (!event.target.isNode()) return
+      const kind: SceneNodeKind = event.target.data('kind')
+      if (kind === 'cluster') latest.current.onToggleCluster(event.target.id())
+      else if (kind === 'close') latest.current.onToggleCluster(event.target.id().slice(2))
+      else if (kind === 'panel') latest.current.onSelect(null)
+      else latest.current.onSelect(event.target.id())
     })
-
-    cy.on('tap', 'node', (evt) => {
-      if (evt.target.data('isTimelineAxis')) return
-      onSelectRef.current(evt.target.id())
+    const pointer = (value: string) => () => { if (containerRef.current) containerRef.current.style.cursor = value }
+    cy.on('mouseover', 'node[kind != "panel"]', pointer('pointer'))
+    cy.on('mouseout', 'node[kind != "panel"]', pointer(''))
+    const observer = new ResizeObserver(() => { cy.resize(); placeLanes() })
+    observer.observe(containerRef.current)
+    document.fonts?.ready.then(() => {
+      if (cyRef.current === cy) cy.style(buildStylesheet({ darkMode: latest.current.darkMode, fontReady: true })).update()
     })
-    cy.on('tap', (evt) => {
-      if (evt.target === cy) onSelectRef.current(null)
-    })
-
     return () => {
-      cy.off('layoutstop', declutterAndFit)
-      detachElastic()
+      runRef.current++
+      observer.disconnect()
       cy.destroy()
       cyRef.current = null
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [graph])
+  }, [])
 
-  // Theme/accessibility updates refresh Cytoscape in place so graph positions,
-  // filters, and the user's current selection remain intact.
+  // A theme change recolors in place; positions, filters and selection stay.
+  useEffect(() => {
+    cyRef.current?.style(buildStylesheet({ darkMode, fontReady: document.fonts?.status !== 'loading' })).update()
+  }, [darkMode])
+
+  // Bring the canvas from what is drawn to the new scene.
   useEffect(() => {
     const cy = cyRef.current
     if (!cy) return
-    const previous = cy.scratch('_styledFor')
-    cy.scratch('_styledFor', { accessibilityMode, layoutName })
-    cy.style(buildStylesheet({ accessibilityMode, darkMode, stableIslands: layoutName === 'islands' })).update()
-    let rebuilt = false
-    if (layoutName === 'islands' && cy.scratch('_stableAccessibility') !== accessibilityMode) {
-      cy.scratch('_buildStableMap')?.()
-      cy.scratch('_stableAccessibility', accessibilityMode)
-      rebuilt = true
-    }
-    // The visibility effect below lays out and frames a layout change, once.
-    if (previous.layoutName !== layoutName) return
-    if (rebuilt) cy.elements(':visible').layout(getLayout('islands')).run()
-    else if (layoutName === 'timeline') {
-      // Only label sizes move entries; a theme change keeps the reader's place.
-      if (previous.accessibilityMode !== accessibilityMode) relayoutTimeline(cy)
-    } else {
-      frameLayout(cy, layoutName, { readable: true })
-    }
-  }, [accessibilityMode, darkMode, layoutName])
-
-  // Toggle node visibility on filter/layout change; relayout the visible subset.
-  // Timeline mode shows dated therapies/trials plus the condition/anatomy tier.
-  useEffect(() => {
-    const cy = cyRef.current
-    if (!cy) return
-    removeTimelineAxis(cy)
-    cy.scratch('_timelineLayoutState', null)
+    const run = ++runRef.current
+    const before = drawnRef.current
+    drawnRef.current = { model, scene, layoutName, visibleIds, openClusters, accessibilityMode }
+    const next = new Map(scene.nodes.map(node => [node.id, node]))
+    const nextEdges = new Map(scene.edges.map(edge => [edge.id, edge]))
+    const sameMap = before?.layoutName === layoutName && before.model === model
     cy.batch(() => {
-      cy.nodes().forEach((n) => {
-        const hasTimelineDate = Boolean(n.data('timelineDate'))
-        const isTimelineCondition = n.data('group') === 'condition'
-        const shown =
-          visibleIds.has(n.id()) &&
-          (layoutName !== 'timeline' || hasTimelineDate || isTimelineCondition)
-        n.style('display', shown ? 'element' : 'none')
-        n.toggleClass(
-          'timeline-node',
-          layoutName === 'timeline' && shown && !n.data('isTimelineAxis'),
-        )
-      })
-      cy.edges().forEach(edge => { edge.style('display', showDrafts || !edge.data('isDraft') ? 'element' : 'none') })
-      const nodes = graph.elements.nodes.map(node => node.data)
-      const byId = new Map(nodes.map(node => [node.id, node]))
-      const ownEdges = edgesBySource(graph.elements.edges.map(edge => edge.data).filter(edge => showDrafts || !edge.isDraft))
-      cy.nodes().forEach(node => {
-        const labels = atlasTargetLabels(node.data(), byId, ownEdges.get(node.id()) ?? [])
-        node.data('islandLabel', node.data('group') === 'condition' ? islandConditionLabel(node.data()) : labels.label)
-        node.data('isSharedTarget', labels.shared)
+      cy.edges().filter(edge => !nextEdges.has(edge.id())).remove()
+      cy.nodes().filter(node => !next.has(node.id())).remove()
+      cy.nodes().forEach(element => {
+        const { data, position } = nodeElement(next.get(element.id())!)
+        if (!sameData(element, data)) element.data(data)
+        const from = element.position()
+        element.stop(true)
+        if (from.x === position!.x && from.y === position!.y) return
+        if (sameMap && !calm()) element.animate({ position: position! }, { duration: 280, easing: 'ease-out' })
+        else element.position(position!)
       })
     })
-    // Lay out only rendered elements, including on the initial mount.
-    cy.elements(':visible').layout(getLayout(layoutName)).run()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visibleIds, layoutName, showDrafts])
+    placeLanes()
 
-  // Neighborhood highlight for a selected node, or a multi-node focus for a
-  // selected news item. News focus deliberately does not pull in each node's
-  // whole neighborhood: only the entities explicitly linked by the curator are
-  // emphasized, so the story-to-graph mapping stays honest.
+    if (!before || !sameMap || before.visibleIds !== visibleIds || before.accessibilityMode !== accessibilityMode) frame(true, false)
+    else if (before.openClusters !== openClusters) {
+      const opened = openClusters.filter(id => !before.openClusters.includes(id)).pop()
+      const closed = before.openClusters.filter(id => !openClusters.includes(id))[0]
+      const selected = latest.current.selectedId
+      const target = opened ? next.get(`p:${opened}`) ?? next.get(opened) : undefined
+      const revealed = selected && !before.scene.nodes.some(node => node.id === selected) ? next.get(selected) : undefined
+      if (revealed) moveTo(viewOf(sceneBounds([revealed]), { max: 0.85 }), true)
+      else if (target) moveTo(viewOf(sceneBounds([target]), { min: 0.3, max: 1.1 }), true)
+      else if (!opened && closed) {
+        const place = next.get(closed)
+        if (place && openClusters.length) moveTo(viewOf(sceneBounds([place]), { max: 0.55 }), true)
+        else frame(true, true)
+      }
+    }
+
+    const queue = DRAW_ORDER.flatMap(kind => scene.nodes.filter(node => node.kind === kind && cy.getElementById(node.id).empty()))
+    const edgeQueue = scene.edges.filter(edge => cy.getElementById(edge.id).empty())
+    let index = 0, edgeIndex = 0
+    const step = () => {
+      if (run !== runRef.current || cyRef.current !== cy) return
+      const start = performance.now()
+      do {
+        if (index < queue.length) {
+          // One kind at a time, so each step of the map appears complete.
+          const kind = queue[index].kind
+          let end = index
+          while (end < queue.length && end < index + (kind === 'hub' ? 40 : BATCH) && queue[end].kind === kind) end++
+          cy.add(queue.slice(index, end).map(nodeElement))
+          index = end
+        } else if (edgeIndex < edgeQueue.length) {
+          cy.add(edgeQueue.slice(edgeIndex, edgeIndex + BATCH * 3).map(edgeElement))
+          edgeIndex += BATCH * 3
+        }
+      } while ((index < queue.length || edgeIndex < edgeQueue.length) && index > 0 && performance.now() - start < FRAME_BUDGET_MS && queue[index - 1]?.kind !== 'hub')
+      applyFocus()
+      if (index < queue.length || edgeIndex < edgeQueue.length) requestAnimationFrame(step)
+      else latest.current.onDrawn()
+    }
+    step()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene])
+
+  // Neighborhood highlight for a selected node, or a ring around topic matches.
+  function applyFocus() {
+    const cy = cyRef.current
+    if (!cy) return
+    const { selectedId, highlightedIds } = latest.current
+    cy.batch(() => {
+      cy.elements().removeClass('faded sel news-hit hl')
+      const node = selectedId ? cy.getElementById(selectedId) : undefined
+      if (node?.nonempty()) {
+        const connections = node.connectedEdges()
+        const hood = node.union(connections).union(connections.connectedNodes())
+        cy.elements().not(hood).not('[kind = "panel"], [kind = "close"], [kind = "axis"]').addClass('faded')
+        node.addClass('sel')
+        connections.addClass('hl')
+      } else {
+        for (const id of highlightedIds) cy.getElementById(id).addClass('news-hit')
+      }
+    })
+  }
   useEffect(() => {
     const cy = cyRef.current
     if (!cy) return
-    const applyFocus = () => {
-      cy.elements().removeClass('faded sel news-hit hl')
-
-      if (selectedId) {
-        cy.resize()
-        const node = cy.getElementById(selectedId)
-        if (node.empty()) return
-        const connections = node.connectedEdges().filter(edge => edge.visible())
-        const hood = node.union(connections).union(connections.connectedNodes().filter(':visible'))
-        cy.elements().not(hood).addClass('faded')
-        node.addClass('sel')
-        hood.edges().addClass('hl')
-        cy.animate({ center: { eles: node }, duration: 300, easing: 'ease-out' })
-        return
-      }
-
-      if (highlightedIds.size === 0) return
-      let highlighted = cy.collection()
-      for (const id of highlightedIds) {
-        const node = cy.getElementById(id)
-        if (!node.empty() && node.visible()) highlighted = highlighted.merge(node)
-      }
-      if (highlighted.empty()) return
-
-      cy.elements().not(highlighted).addClass('faded')
-      highlighted.addClass('news-hit')
-      if (highlighted.length === 1) {
-        cy.animate({ center: { eles: highlighted }, duration: 300, easing: 'ease-out' })
-      } else {
-        cy.animate({ fit: { eles: highlighted, padding: 110 }, duration: 350, easing: 'ease-out' })
-      }
-    }
-
     applyFocus()
-    // Filter changes can kick off a fresh layout after this effect. Re-apply the
-    // focus after layoutstop so layout framing cannot move the linked nodes back
-    // off screen.
-    if (selectedId || highlightedIds.size > 0) cy.on('layoutstop', applyFocus)
-    return () => {
-      cy.off('layoutstop', applyFocus)
-    }
-  }, [highlightedIds, selectedId, showDrafts, visibleIds])
+    const target = selectedId ? sceneRef.current.nodes.find(node => node.id === selectedId) : undefined
+    if (!target) return
+    cy.resize() // the detail panel can narrow the map
+    const zoom = Math.max(cy.zoom(), 0.6)
+    moveTo({ zoom, pan: { x: cy.width() / 2 - target.x * zoom, y: cy.height() / 2 - target.y * zoom } }, true)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [highlightedIds, selectedId])
 
-  return <div ref={containerRef} className="graph-canvas" role="img" aria-label="Interactive structural heart network. Use search or connection buttons to inspect a node and its sources." />
+  useEffect(() => { if (fitRequest && cyRef.current) frame(false, true) }, [fitRequest])
+
+  const undated = layoutName === 'timeline' ? model.clusters.timeline.undated : 0
+  return <>
+    <div ref={containerRef} className="graph-canvas" role="img" aria-label="Interactive structural heart map. The Atlas contents list before it opens the same clusters and entries by keyboard." />
+    {scene.lanes.length > 0 && <div ref={lanesRef} className="graph-lanes" aria-hidden="true">
+      {scene.lanes.map(lane => <span key={lane.id}><i style={{ background: GROUP_META[lane.group].color }} />{lane.label}</span>)}
+    </div>}
+    {!scene.nodes.length && <p className="graph-empty" role="status">{undated ? 'None of these entries has a recorded date.' : 'No entries match these filters.'}</p>}
+  </>
 }

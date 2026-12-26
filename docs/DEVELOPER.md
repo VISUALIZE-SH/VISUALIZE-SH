@@ -36,7 +36,7 @@ checkout may hold uncommitted work.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` / `npm run serve` | Build data, start the Vite dev server |
-| `npm run build:graph` | Validate graph and news YAML, write `public/graph.json` |
+| `npm run build:graph` | Validate graph and news YAML, write `public/graph.json` and `public/atlas-index.json` |
 | `npm run build:intelligence` | Validate the evidence catalog, write `public/intelligence.json` |
 | `npm run build:data` | Both of the above |
 | `npm run build` | `build:data`, app typecheck, production build to `dist/` |
@@ -67,7 +67,8 @@ data/news.yaml ──(build:graph)──► public/graph.json news (News: newest
   reference each other by `id`.
 - `scripts/build-data.ts` validates every entity against `schema/*.schema.json`,
   checks referential integrity (including trial cross-checks in
-  `scripts/trial-validation.ts`), derives graph edges and writes `public/graph.json`.
+  `scripts/trial-validation.ts`), derives graph edges and writes `public/graph.json`
+  plus the small `public/atlas-index.json` that the Atlas draws first.
   Generated payloads are committed so the site needs no server.
 - `scripts/build-intelligence.ts` validates the versioned evidence records
   (claims, events, readouts, outcomes with review status and explicit missingness)
@@ -83,13 +84,17 @@ data/news.yaml ──(build:graph)──► public/graph.json news (News: newest
   with Outcomes, History and Figures tabs; Compare aligns two to four exact
   versions. Column order and evidence date live in the URL; rows export to CSV or
   JSON with source locators and gap states.
-- **Graph rendering** (Cytoscape.js): color/shape encode entity type, node size
-  encodes connectedness, label size encodes `pulse` (recent news attention, 0–10),
-  and a dashed outline marks draft records. Layout helpers in `src/graph/`:
-  `elasticPull.ts` (d3-force spring on drag), `clusterByCondition.ts` (islands
-  around condition anchors), `declutter.ts` (label-aware collision pass with a
-  simplex-noise warp), `layouts.ts` (clustered overview and timeline).
-- **Bundle.** Vite splits vendor chunks (`react`, `cytoscape`, `force`) and lazily
+- **Graph rendering** (Cytoscape.js): color/shape encode entity type and a dashed
+  outline marks draft records. Entries are grouped into labelled clusters that open
+  in place, so the first picture has about 100 shapes. In `src/graph/`:
+  `clusters.ts` (which cluster each entry belongs to, for Islands and Timeline),
+  `therapyClass.ts` (device and drug classes used only for grouping), `scene.ts`
+  (positions of everything on screen; pure, no browser needed). `GraphCanvas.tsx`
+  draws the scene in small steps, condition hubs first.
+- **First load.** The Atlas draws from `public/atlas-index.json`, a small extract
+  with only the fields the map needs. The full `graph.json` and `intelligence.json`
+  load after the first drawing, for record panels, search and News.
+- **Bundle.** Vite splits vendor chunks (`react`, `cytoscape`) and lazily
   loads workspace views and the graph canvas (`vite.config.ts`). Vite scans only
   `index.html` for dependencies.
 
@@ -166,7 +171,7 @@ prompts/     News Insights drafting template
 docs/        handoff, architecture, curation policy, operations, plans
 DESIGN.md    design system
 src/
-  graph/       Cytoscape setup, styles, layouts, palette, force helpers
+  graph/       clusters, scene positions, Cytoscape styles, palette
   components/  workspaces, graph canvas, header, filters, detail panel, about
   components/scenes/  device-class illustration viewer, opened from Data class headings
   data/        payload loading, comparison projection, URL workspace state

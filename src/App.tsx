@@ -1,15 +1,15 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import type Cytoscape from 'cytoscape'
 import type { GraphData, NewsItem, NodeGroup, RegulatoryStatus } from './types/entities'
 import type { AppMode, IntelligenceData } from './types/intelligence'
-import { loadGraph } from './data/loadGraph'
+import { loadAtlasIndex, loadGraph } from './data/loadGraph'
 import { orderNews, splitNewsArchive } from './data/news-archive'
 import { loadIntelligence } from './data/intelligence'
 import { atlasTopicNodeIds, hasAtlasTopic, normalizeAtlasTopic } from './data/atlas-topic'
 import { versionForGraphEntities, versionsForGraphEntity } from './data/atlas-navigation'
 import { parseWorkspace, scopeToCondition, workspaceQuery, type WorkspaceState } from './data/workspace-state'
 import { GROUP_ORDER } from './graph/palette'
-import { getLayout, frameLayout, LAYOUT_LABELS, type LayoutName } from './graph/layouts'
+import { LAYOUT_LABELS, type LayoutName } from './graph/layouts'
+import { buildAtlasModel, clusterPath, openClusters, toggleCluster, type AtlasModel } from './graph/scene'
 import { applyResolvedTheme, DARK_MODE_QUERY, readThemePreference, resolveDarkTheme, writeThemePreference, type ThemePreference } from './theme'
 import Header from './components/Header'
 import Filters from './components/Filters'
@@ -20,12 +20,14 @@ import EditorialPrompt from './components/EditorialPrompt'
 import LocalArticlePage from './components/LocalArticlePage'
 import { therapyIllustrationFor } from './data/therapy-illustrations'
 import AtlasGraphBoundary from './components/AtlasGraphBoundary'
+import AtlasContents from './components/AtlasContents'
 import { localArticleContentPath } from './editorial/local-articles'
 import './workspace.css'
 
 // Mode content and the graph canvas load on demand; App owns only shared state
 // and navigation, while each workspace owns its evidence presentation.
-const GraphCanvas = lazy(() => import('./components/GraphCanvas'))
+const loadGraphCanvas = () => import('./components/GraphCanvas')
+const GraphCanvas = lazy(loadGraphCanvas)
 const AtlasEvidence = lazy(() => import('./components/intelligence/AtlasEvidence'))
 // The device illustration notes are large: only the workspaces that show them load them.
 const ProfileCatalog = lazy(() => import('./components/intelligence/ProfileCatalog'))
@@ -35,8 +37,17 @@ const ALL_REGULATORY: RegulatoryStatus[] = ['approved', 'investigational', 'disc
 const NO_HIGHLIGHTS = new Set<string>()
 const ATLAS_LAYOUTS: LayoutName[] = ['islands', 'timeline']
 
+/** Keep the previous set while its contents stay the same, so new data objects do not redraw the map. */
+function useSameSet(next: Set<string>): Set<string> {
+  const kept = useRef(next)
+  if (kept.current.size !== next.size || [...next].some(id => !kept.current.has(id))) kept.current = next
+  return kept.current
+}
+
 export default function App() {
   const [graph, setGraph] = useState<GraphData | null>(null)
+  // The Atlas starts from its small index; full records replace it a moment later.
+  const [recordsLoaded, setRecordsLoaded] = useState(false)
   const [intelligence, setIntelligence] = useState<IntelligenceData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [evidenceError, setEvidenceError] = useState<string | null>(null)
@@ -61,14 +72,28 @@ export default function App() {
   const [accessibilityMode, setAccessibilityMode] = useState(false)
   const [themePreference, setThemePreference] = useState<ThemePreference>(readThemePreference)
   const [systemDark, setSystemDark] = useState(() => window.matchMedia(DARK_MODE_QUERY).matches)
-  const cyRef = useRef<Cytoscape.Core | null>(null)
+  const [openClusterIds, setOpenClusterIds] = useState<string[]>([])
+  const mapDrawnRef = useRef<() => void>(() => undefined)
+  const [fitRequest, setFitRequest] = useState(0)
+  const modelRef = useRef<{ key: string; model: AtlasModel } | null>(null)
   const graphView = workspace.mode === 'atlas' && workspace.atlasView === 'graph'
   const newsArchiveView = workspace.mode === 'news' && workspace.newsView === 'archive'
   const darkMode = resolveDarkTheme(themePreference, systemDark)
 
   useEffect(() => {
-    loadGraph().then(setGraph).catch((err: unknown) => setError(String(err)))
-    loadIntelligence().then(setIntelligence).catch((err: unknown) => setEvidenceError(String(err)))
+    const loadRecords = () => loadGraph().then(full => { setGraph(full); setRecordsLoaded(true) }).catch((err: unknown) => setError(String(err)))
+    const loadEvidence = () => loadIntelligence().then(setIntelligence).catch((err: unknown) => setEvidenceError(String(err)))
+    if (graphView) {
+      void loadGraphCanvas().catch(() => undefined) // the boundary around the canvas reports a failed load
+      // Topic matches read whole records, so a topic link waits for them.
+      const map = workspace.atlasTopic ? Promise.resolve(false) : loadAtlasIndex().then(index => { setGraph(current => current ?? index); return true }).catch(() => false)
+      // Parsing the full records blocks the page for a moment, so the map is drawn first.
+      const drawn = new Promise<void>(resolve => { mapDrawnRef.current = resolve; window.setTimeout(resolve, 5000) })
+      void map.then(loaded => loaded ? drawn : undefined).then(loadRecords).then(loadEvidence)
+    } else {
+      void loadRecords()
+      void loadEvidence()
+    }
     const onPopState = () => {
       const next = parseWorkspace(window.location.search)
       setWorkspace(next)
@@ -76,7 +101,12 @@ export default function App() {
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
+  // The view the page opens with decides the loading order, once.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Leaving the map before it is drawn must not hold the records back.
+  useEffect(() => { if (!graphView) mapDrawnRef.current() }, [graphView])
 
   // Follow operating-system changes while in System mode; a manual choice is
   // persisted locally and applies uniformly to DOM and graph-rendered surfaces.
@@ -190,13 +220,25 @@ export default function App() {
   // Graph visibility is a separate projection from the evidence scope above:
   // hiding a node must not silently remove an intelligence record.
   const isolatedNodeId = workspace.isolateNode ? workspace.nodeId : ''
-  const visibleIds = useMemo(() => new Set(nodes.filter(node => {
+  const visibleIds = useSameSet(useMemo(() => new Set(nodes.filter(node => {
     if (isolatedNodeId) return node.id === isolatedNodeId
     if (!conditionMatches.has(node.id) || !activeGroups.has(node.group) || (node.isDraft && !showDrafts)) return false
     if (normalizedMaterialQuery && !materialMatches.has(node.id)) return false
     if (workspace.atlasTopic && !atlasTopicMatchIds.has(node.id)) return false
     return node.entity.type !== 'therapy' || activeRegulatory.has(node.entity.regulatoryStatus)
-  }).map(node => node.id)), [nodes, conditionMatches, activeGroups, showDrafts, normalizedMaterialQuery, materialMatches, workspace.atlasTopic, atlasTopicMatchIds, activeRegulatory, isolatedNodeId])
+  }).map(node => node.id)), [nodes, conditionMatches, activeGroups, showDrafts, normalizedMaterialQuery, materialMatches, workspace.atlasTopic, atlasTopicMatchIds, activeRegulatory, isolatedNodeId]))
+  // The map depends on ids, labels, targets and dates only, which the index and the full records share.
+  const modelKey = graph ? `${graph.meta.lastUpdated}:${nodes.length}:${edges.length}:${workspace.conditionId}:${conditionMatches.size}` : ''
+  if (graphView && graph && modelRef.current?.key !== modelKey) {
+    const focus = nodesById.get(workspace.conditionId)?.group === 'condition' ? { conditionId: workspace.conditionId, ids: conditionMatches } : undefined
+    modelRef.current = { key: modelKey, model: buildAtlasModel(nodes, edges, focus) }
+  }
+  const model = modelRef.current?.model
+  // An entry chosen by search, link or tap brings its cluster open with it.
+  useEffect(() => {
+    if (model && selectedId) setOpenClusterIds(open => openClusters(model, open, clusterPath(model, layoutName, selectedId)))
+  }, [model, selectedId, layoutName])
+  const undatedCount = useMemo(() => layoutName === 'timeline' ? nodes.filter(node => visibleIds.has(node.id) && node.group !== 'condition' && node.group !== 'company' && !node.timelineDate).length : 0, [nodes, visibleIds, layoutName])
   // News lists the newest NEWS_PAGE_LIMIT items and the News Archive the rest;
   // Atlas panels, topics and search keep using every published item.
   const newsPages = useMemo(() => splitNewsArchive(orderNews(graph?.news ?? [])), [graph])
@@ -295,12 +337,8 @@ export default function App() {
     navigate({ conditionId: '', versionId: '', atlasTopic: '' })
   }
   function toggleOptions() { if (window.matchMedia('(max-width: 860px)').matches) setLeftOpen(value => !value); else setFiltersCollapsed(value => !value) }
-  function fit() { if (cyRef.current && !cyRef.current.destroyed()) frameLayout(cyRef.current, layoutName) }
-  function relayout() {
-    const cy = cyRef.current
-    if (!cy || cy.destroyed()) return
-    cy.elements(':visible').layout(getLayout(layoutName)).run()
-  }
+  function fit() { setFitRequest(value => value + 1) }
+  function handleToggleCluster(id: string) { if (model) setOpenClusterIds(open => toggleCluster(model, open, id)) }
 
   if (error) return <div className="state-msg error">Couldn’t load the atlas: {error}<button onClick={() => window.location.reload()}>Retry</button></div>
   if (!graph) return <div className="state-msg">Loading VISUALIZE·SH…</div>
@@ -343,7 +381,7 @@ export default function App() {
         <div className="seg" role="group" aria-label="Atlas layout">{ATLAS_LAYOUTS.map((layout) => <button key={layout} className={`seg-btn ${layoutName === layout ? 'active' : ''}`} aria-pressed={layoutName === layout} onClick={() => setLayoutName(layout)} title={`${LAYOUT_LABELS[layout]} layout`}>{LAYOUT_LABELS[layout]}</button>)}</div>
         <div className="workspace-atlas-icon-actions">
           <button className="icon-btn" onClick={fit} title="Fit to screen" aria-label="Fit to screen">⤢</button>
-          <button className="icon-btn" onClick={relayout} title="Re-run layout" aria-label="Re-run layout">↻</button>
+          <button className="icon-btn" onClick={() => setOpenClusterIds([])} disabled={!openClusterIds.length} title="Close all clusters" aria-label="Close all clusters">⊟</button>
         </div>
       </div>}
       {workspace.mode === 'atlas' && <div className="seg workspace-view-nav" role="group" aria-label="Atlas surface">
@@ -359,19 +397,22 @@ export default function App() {
       </aside>
       {leftOpen && <div className="scrim" onClick={() => setLeftOpen(false)} />}
       <main className="canvas-wrap">
+        {model && <AtlasContents model={model} layout={layoutName} visibleIds={visibleIds} openClusters={openClusterIds} selectedId={selectedId} onSelect={handleSelect} onToggleCluster={handleToggleCluster} />}
         <AtlasGraphBoundary onOpenProfiles={() => navigate({ atlasView: 'profiles', atlasTopic: '' })}>
           <Suspense fallback={<p className="workspace-loading" role="status">Loading graph…</p>}>
-            <GraphCanvas graph={graph} visibleIds={visibleIds} showDrafts={showDrafts} selectedId={selectedId} highlightedIds={workspace.atlasTopic ? atlasTopicMatchIds : NO_HIGHLIGHTS} layoutName={layoutName} accessibilityMode={accessibilityMode} darkMode={darkMode} onSelect={handleSelect} onCyReady={cy => { cyRef.current = cy }} />
+            {model && <GraphCanvas model={model} visibleIds={visibleIds} showDrafts={showDrafts} selectedId={selectedId} highlightedIds={workspace.atlasTopic ? atlasTopicMatchIds : NO_HIGHLIGHTS} layoutName={layoutName} openClusters={openClusterIds} accessibilityMode={accessibilityMode} darkMode={darkMode} fitRequest={fitRequest} onSelect={handleSelect} onToggleCluster={handleToggleCluster} onDrawn={() => mapDrawnRef.current()} />}
           </Suspense>
         </AtlasGraphBoundary>
-        <div className="canvas-disclaimer">{layoutName === 'islands' ? 'Stable condition islands · shared targets on node labels · select for sources' : 'Current landscape. Dated evidence and labeling are in Profiles.'}</div>
+        <div className="canvas-disclaimer">{layoutName === 'islands'
+          ? 'Select a cluster to open it · select an entry for its sources'
+          : `Entries by recorded date · select a cluster to open it${undatedCount ? ` · ${undatedCount.toLocaleString('en-US')} without a recorded date are in Islands` : ''}`}</div>
       </main>
       {selectedNode && <div className="atlas-detail-stack">
-        <DetailPanel intelligence={intelligence} node={selectedNode} nodesById={nodesById} edges={reviewedVisibleEdges} onSelect={handleSelect} onClose={() => handleSelect(null)} newsItems={selectedNodeNews} onNewsSelect={handleNewsSelect} profileLinks={profileLinks} landscapeProfileHref={landscapeProfileHref} onProfileNavigate={openProfileLink} />
+        {!recordsLoaded ? <aside className="detail"><div className="detail-head"><h2>{selectedNode.label}</h2><button className="close-btn" onClick={() => handleSelect(null)} aria-label="Close">✕</button></div><p role="status">Loading the record and its sources…</p></aside> : <DetailPanel intelligence={intelligence} node={selectedNode} nodesById={nodesById} edges={reviewedVisibleEdges} onSelect={handleSelect} onClose={() => handleSelect(null)} newsItems={selectedNodeNews} onNewsSelect={handleNewsSelect} profileLinks={profileLinks} landscapeProfileHref={landscapeProfileHref} onProfileNavigate={openProfileLink} />}
       </div>}
     </div> : <main className="workspace-content" id="workspace-main">
       <Suspense fallback={<p className="workspace-loading" role="status">Loading evidence…</p>}>
-        {evidenceError ? <div className="workspace-loading" role="alert"><h2>Evidence is unavailable</h2><p>{evidenceError}</p><button onClick={() => window.location.reload()}>Retry</button><button onClick={() => navigate({ mode: 'atlas', atlasView: 'graph' })}>Open Atlas</button></div> : !scoped ? <p className="workspace-loading" role="status">Loading evidence…</p> : <>
+        {evidenceError ? <div className="workspace-loading" role="alert"><h2>Evidence is unavailable</h2><p>{evidenceError}</p><button onClick={() => window.location.reload()}>Retry</button><button onClick={() => navigate({ mode: 'atlas', atlasView: 'graph' })}>Open Atlas</button></div> : !scoped || !recordsLoaded ? <p className="workspace-loading" role="status">Loading evidence…</p> : <>
           {workspace.versionId && !selectedVersion && !(workspace.mode === 'data' && workspace.dataView === 'compare') && <p className="workspace-notice" role="status">Product not available in this context. Choose another or clear context.</p>}
           {workspace.mode === 'news' && <NewsWorkspace data={scoped} legacyNews={legacyNews} nodesById={nodesById} versionId={versionId} onOpenAtlas={id => openVersion(id)} onOpenAtlasTopic={openAtlasTopic} onOpenData={id => openVersion(id, 'data')} atlasTopics={atlasTopics} newsFrom={workspace.newsFrom} newsTo={workspace.newsTo} searchQuery={workspace.searchQuery}
             view={workspace.newsView} archiveCount={newsPages.archive.length} viewHref={newsView => `?${workspaceQuery({ ...workspace, newsView, nodeId: '' })}`} onViewChange={openNewsView} />}

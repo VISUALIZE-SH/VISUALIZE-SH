@@ -10,7 +10,8 @@ study cohort, or regulatory decision.
 ## Runtime flow
 
 ```text
-data/*.yaml ── build:graph ──> public/graph.json ──> relationship graph + news
+data/*.yaml ─┬ build:graph ──> public/atlas-index.json ──> first drawing of the Atlas
+             └ build:graph ──> public/graph.json ──> record panels, search + news
 data/intelligence/{pilot,taxonomy,comparative-pilot}.yaml + catalog/*.yaml
            └─ build:intelligence ─> public/intelligence.json ─> profiles + evidence
 
@@ -18,7 +19,8 @@ URL workspace state ─> App orchestration ─> News | Atlas | Data
 system theme + saved override ─────────────> DOM tokens + Cytoscape stylesheet
 ```
 
-`src/App.tsx` is the composition root. It loads both static payloads, owns URL
+`src/App.tsx` is the composition root. It loads the small Atlas
+index first and the two full payloads after the map is drawn, owns URL
 workspace state, shares product/condition context across modes, and coordinates
 graph selection. It should not acquire evidence or contain record-specific
 presentation logic.
@@ -47,7 +49,9 @@ presentation logic.
   `data/intelligence/comparative-pilot.yaml` when the reader selects a curated
   configuration. The projection preserves method, source, review, and
   comparability state for display and export; uncurated cells remain gaps.
-- `src/graph/` owns Cytoscape layout, styling, clustering, and interaction. Graph
+- `src/graph/` owns Cytoscape layout, styling, clustering, and interaction. Device
+  and drug classes there are read from category text for grouping only and are
+  never written to a record. Graph
   rendering may highlight relationships; it must not manufacture evidence.
 
 ## Build and validation boundaries
