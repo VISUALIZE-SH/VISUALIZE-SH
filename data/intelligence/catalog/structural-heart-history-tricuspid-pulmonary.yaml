@@ -62,6 +62,19 @@ sources:
     retrievedAt: "2026-12-24"
     access: public
     identifier: HKEX 2019112800029
+  - id: src-ty26-tricuspid-pulmonary-pm42312408
+    title: >-
+      Prospective Midterm Outcomes of the PULSTA Self-Expandable Transcatheter Pulmonary Valve: The PULSTA CE Approval
+      Study.
+    url: https://pubmed.ncbi.nlm.nih.gov/42312408/
+    kind: publication
+    publisher: Circ Cardiovasc Interv
+    publishedAt:
+      value: 2026-09
+      precision: month
+    retrievedAt: "2026-12-24"
+    access: public
+    identifier: PMID 42312408
   - id: src-ty26-tricuspid-pulmonary-pmc13730762
     title: >-
       Durability and Safety of PULSTA Transcatheter Pulmonary Valve: Insights From Five-Year Nationwide Post-Marketing
@@ -93,27 +106,6 @@ sources:
     publisher: Ministry of Food and Drug Safety (Korea)
     retrievedAt: "2026-12-24"
     access: public
-  - id: src-ty26-tricuspid-pulmonary-r-arch-25-pulsta-2020
-    title: PULSTA Transcatheter Pulmonary Valve System (archived)
-    url: >-
-      https://web.archive.org/web/20200923005609/http://www.taewoongmedical.com/in/product/product_view.php?part1_idx=9&part2_idx=10&part_idx=27&idx=7
-    kind: manufacturer
-    publisher: Taewoong Medical
-    retrievedAt: "2026-12-24"
-    access: public
-  - id: src-ty26-tricuspid-pulmonary-pm42312408
-    title: >-
-      Prospective Midterm Outcomes of the PULSTA Self-Expandable Transcatheter Pulmonary Valve: The PULSTA CE Approval
-      Study.
-    url: https://pubmed.ncbi.nlm.nih.gov/42312408/
-    kind: publication
-    publisher: Circ Cardiovasc Interv
-    publishedAt:
-      value: 2026-09
-      precision: month
-    retrievedAt: "2026-12-24"
-    access: public
-    identifier: PMID 42312408
   - id: src-ty26-tricuspid-pulmonary-pmc9243481
     title: >-
       The Clinical Trial Outcomes of Med-Zenith PT-Valve in the Treatment of Patients With Severe Pulmonary
@@ -1261,14 +1253,14 @@ versions:
       leaflets, in diameters of 18 to 32 mm. Korea approved it on October 1, 2018. In the CE approval study it was
       implanted in 57 of 58 patients, and freedom from reintervention was 98.2% at 5 years.
     sourceRefs:
+      - sourceId: src-ty26-tricuspid-pulmonary-pm42312408
+        locator: Abstract
       - sourceId: src-ty26-tricuspid-pulmonary-pmc13730762
         locator: Methods, Device description and procedure
       - sourceId: src-ty26-tricuspid-pulmonary-pm34227733
         locator: Abstract
       - sourceId: src-ty26-tricuspid-pulmonary-r-regulator-asia-eu-mfds
         locator: Result row 2 (제허18-658호)
-      - sourceId: src-ty26-tricuspid-pulmonary-r-arch-25-pulsta-2020
-        locator: Product page, Indication and Features
     reviewStatus: reviewed
   - id: ver-med-zenith-pt-valve
     familyId: family-med-zenith-pt-valve

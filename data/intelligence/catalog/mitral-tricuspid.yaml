@@ -247,6 +247,7 @@ families:
       - dev-pascal
     conditionIds:
       - cond-mr
+      - cond-tr
     description: PASCAL and the narrower-profile PASCAL Ace are a single FDA-cleared system, not separate product generations.
   - id: family-tendyne
     name: Tendyne
@@ -650,7 +651,7 @@ specs:
         context: Access route unchanged from G4; not restated in this handle/ergonomics supplement.
 
   - version: ver-pascal-precision
-    category: [mitral-teer]
+    category: [mitral-teer, tricuspid-teer]
     source: src-pascal-ssed
     values:
       device-design:

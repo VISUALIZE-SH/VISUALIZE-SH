@@ -12823,10 +12823,6 @@
         },
         {
           "locator": "Related trial: ENDURANCE",
-          "sourceId": "src-graph-9e3b197bd20d03ab"
-        },
-        {
-          "locator": "Related trial: ENDURANCE",
           "sourceId": "src-ty26-mcs-r-fda-hf-mcs-ssed-hvad-dt"
         },
         {
@@ -14873,7 +14869,15 @@
       "sourceRefs": [
         {
           "locator": "Therapy information links",
+          "sourceId": "src-ty26-unusual-sources-pm28445803"
+        },
+        {
+          "locator": "Therapy information links",
           "sourceId": "src-ty26-unusual-sources-r-digital-additions-jet"
+        },
+        {
+          "locator": "Therapy research sources",
+          "sourceId": "src-ty26-unusual-sources-pm28445803"
         },
         {
           "locator": "Therapy research sources",
@@ -18921,11 +18925,11 @@
         },
         {
           "locator": "Related trial: Mitroflow DL post-approval study (North America)",
-          "sourceId": "src-ty26-surgical-valves-nct02351726"
+          "sourceId": "src-graph-28afd3a40bbfb9b5"
         },
         {
           "locator": "Related trial timeline: Mitroflow DL post-approval study (North America)",
-          "sourceId": "src-ty26-surgical-valves-nct02351726"
+          "sourceId": "src-graph-28afd3a40bbfb9b5"
         }
       ],
       "versionIds": []
@@ -19240,6 +19244,10 @@
         {
           "locator": "Therapy research sources",
           "sourceId": "src-myval-compare-tavi1-2025"
+        },
+        {
+          "locator": "Therapy research sources",
+          "sourceId": "src-ty26-tavr-other-r-regulator-ca-au-br-ca114956"
         },
         {
           "locator": "Therapy research sources",
@@ -22961,6 +22969,10 @@
       "sourceRefs": [
         {
           "locator": "Therapy information links",
+          "sourceId": "src-ty26-tricuspid-pulmonary-pm42312408"
+        },
+        {
+          "locator": "Therapy information links",
           "sourceId": "src-ty26-tricuspid-pulmonary-pmc13730762"
         },
         {
@@ -22968,8 +22980,8 @@
           "sourceId": "src-ty26-tricuspid-pulmonary-pm34227733"
         },
         {
-          "locator": "Therapy information links",
-          "sourceId": "src-ty26-tricuspid-pulmonary-r-regulator-asia-eu-mfds"
+          "locator": "Therapy research sources",
+          "sourceId": "src-ty26-tricuspid-pulmonary-pm42312408"
         },
         {
           "locator": "Therapy research sources",
@@ -22985,7 +22997,7 @@
         },
         {
           "locator": "Therapy research sources",
-          "sourceId": "src-ty26-tricuspid-pulmonary-r-arch-25-pulsta-2020"
+          "sourceId": "src-graph-f79e9e92ef132b3b"
         },
         {
           "locator": "Materials: Nitinol wire — Knitted self-expanding stent",
@@ -67747,11 +67759,11 @@
       "reviewStatus": "reviewed",
       "sourceRefs": [
         {
-          "locator": "Table 3; observational registry, not device-specific trial; PARADIGM: P260019 summary, listed with the decisions",
-          "sourceId": "src-avp3-kiss"
+          "locator": "PDF pages 3 and 18-19",
+          "sourceId": "src-ty26-additions-r-fda-occ-surg-p260019s"
         }
       ],
-      "value": "PARADIGM (NCT04489823) for the US approval; KISS multicenter registry (AVP III used in 140/171 transcatheter procedures)",
+      "value": "PARADIGM (NCT04489823)",
       "versionId": "ver-avp3-pvl"
     },
     {
@@ -111002,25 +111014,6 @@
     {
       "availability": "reported",
       "basis": "directly_reported",
-      "category": "evidence",
-      "comparisonAttributeId": "pivotal-trials",
-      "id": "claim-mitroflow-dl-pivotal-trials",
-      "key": "pivotal-trials",
-      "label": "Pivotal trial",
-      "observedAt": "2026-12-24",
-      "reviewStatus": "draft",
-      "sourceRefs": [
-        {
-          "locator": "statusModule",
-          "sourceId": "src-ty26-surgical-valves-nct02351726"
-        }
-      ],
-      "value": "Mitroflow DL post-approval study, terminated (NCT02351726)",
-      "versionId": "ver-mitroflow-dl"
-    },
-    {
-      "availability": "reported",
-      "basis": "directly_reported",
       "category": "design",
       "comparisonAttributeId": "tissue-treatment",
       "id": "claim-mitroflow-dl-tissue-treatment",
@@ -115647,26 +115640,6 @@
     {
       "availability": "reported",
       "basis": "directly_reported",
-      "category": "fit",
-      "comparisonAttributeId": "available-sizes",
-      "context": "labeler-entered; diameter x length codes",
-      "id": "claim-numed-z-med-available-sizes",
-      "key": "available-sizes",
-      "label": "Sizes",
-      "observedAt": "2026-12-24",
-      "reviewStatus": "draft",
-      "sourceRefs": [
-        {
-          "locator": "device_description, Z-MED records",
-          "sourceId": "src-ty26-adjuncts-udi-z-med"
-        }
-      ],
-      "value": "Labeler codes: first dimension 2 to 40; second 2 to 8",
-      "versionId": "ver-numed-z-med"
-    },
-    {
-      "availability": "reported",
-      "basis": "directly_reported",
       "category": "design",
       "comparisonAttributeId": "device-design",
       "id": "claim-numed-z-med-device-design",
@@ -115682,26 +115655,6 @@
       ],
       "value": "Coaxial polyamide catheter with a non-compliant polyamide balloon and platinum marker bands; shaft and guidewire size vary with balloon diameter",
       "versionId": "ver-numed-z-med"
-    },
-    {
-      "availability": "reported",
-      "basis": "directly_reported",
-      "category": "fit",
-      "comparisonAttributeId": "available-sizes",
-      "context": "labeler-entered; diameter x length codes",
-      "id": "claim-numed-z-med-ii-available-sizes",
-      "key": "available-sizes",
-      "label": "Sizes",
-      "observedAt": "2026-12-24",
-      "reviewStatus": "draft",
-      "sourceRefs": [
-        {
-          "locator": "device_description, ZMED II records",
-          "sourceId": "src-ty26-adjuncts-udi-z-med"
-        }
-      ],
-      "value": "Labeler codes: first dimension 4 to 30; second 2 to 6",
-      "versionId": "ver-numed-z-med-ii"
     },
     {
       "availability": "reported",
@@ -116692,6 +116645,26 @@
       ],
       "value": "International prospective multicenter PLD study (144 patients)",
       "versionId": "ver-occlutech-pvl"
+    },
+    {
+      "availability": "reported",
+      "basis": "directly_reported",
+      "category": "fit",
+      "comparisonAttributeId": "indication-scope",
+      "context": "The registration names the muscular occluder; the perimembranous occluder has a registered follow-up study.",
+      "id": "claim-occlutech-vsd-indication-scope",
+      "key": "indication-scope",
+      "label": "Indication",
+      "observedAt": "2026-12-24",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "locator": "registration 81884680012, NOME_COMERCIAL",
+          "sourceId": "src-ty26-occluders-laa-r-fix-review-g-br"
+        }
+      ],
+      "value": "Muscular VSD (Brazil registration)",
+      "versionId": "ver-occlutech-vsd"
     },
     {
       "availability": "reported",
@@ -148298,6 +148271,7 @@
       "versionIds": [
         "ver-triclip-g4",
         "ver-triclip-g5",
+        "ver-pascal-precision",
         "ver-huihe-tricuspid-clip",
         "ver-sq-kyrin-t",
         "ver-neoblazar",
@@ -148356,6 +148330,7 @@
         "ver-amplatzer-membranous-vsd",
         "ver-amplatzer-pivsd",
         "ver-nit-occlud-le-vsd",
+        "ver-occlutech-vsd",
         "ver-cera-vsd",
         "ver-konar-mf",
         "ver-pdo-vsd-occluder",
@@ -167880,8 +167855,7 @@
     },
     {
       "conditionIds": [
-        "cond-pfo",
-        "cond-asd"
+        "cond-pfo"
       ],
       "description": "Suture-based closure of a patent foramen ovale that leaves only a polypropylene suture and knot. In an Italian registry of 186 sutured patients, 75% had no residual shunt at a mean of 206 days. A trial against the Amplatzer PFO Occluder is registered.",
       "entityIds": [
@@ -168238,7 +168212,8 @@
     },
     {
       "conditionIds": [
-        "cond-mr"
+        "cond-mr",
+        "cond-tr"
       ],
       "description": "PASCAL and the narrower-profile PASCAL Ace are a single FDA-cleared system, not separate product generations.",
       "entityIds": [
@@ -184800,6 +184775,15 @@
       "retrievedAt": "2026-10-21",
       "title": "[Source document: ebi.ac.uk, search]",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42770301%20AND%20SRC:MED&resultType=core&format=json"
+    },
+    {
+      "access": "public",
+      "id": "src-graph-28afd3a40bbfb9b5",
+      "kind": "registry",
+      "publisher": "ClinicalTrials.gov",
+      "retrievedAt": "2026-12-26",
+      "title": "Mitroflow DL post-approval study (North America) (NCT02351726)",
+      "url": "https://clinicaltrials.gov/study/NCT02351726"
     },
     {
       "access": "public",
@@ -202633,6 +202617,15 @@
       "retrievedAt": "2026-12-26",
       "title": "MiHeart, dilated cardiomyopathy arm (NCT00333827)",
       "url": "https://clinicaltrials.gov/study/NCT00333827"
+    },
+    {
+      "access": "public",
+      "id": "src-graph-f79e9e92ef132b3b",
+      "kind": "manufacturer",
+      "publisher": "Ventrix",
+      "retrievedAt": "2026-12-26",
+      "title": "[Source document: web.archive.org, product_view.php]",
+      "url": "https://web.archive.org/web/20200923005609/http://www.taewoongmedical.com/in/product/product_view.php?part1_idx=9&part2_idx=10&part_idx=27&idx=7"
     },
     {
       "access": "public",
@@ -229897,16 +229890,6 @@
     },
     {
       "access": "public",
-      "id": "src-ty26-surgical-valves-nct02351726",
-      "identifier": "NCT02351726",
-      "kind": "registry",
-      "publisher": "ClinicalTrials.gov",
-      "retrievedAt": "2026-12-24",
-      "title": "NCT02351726 · Mitroflow DL Post Approval Study- North America",
-      "url": "https://clinicaltrials.gov/study/NCT02351726"
-    },
-    {
-      "access": "public",
       "id": "src-ty26-surgical-valves-nct02527629",
       "identifier": "NCT02527629",
       "kind": "registry",
@@ -234698,15 +234681,6 @@
     },
     {
       "access": "public",
-      "id": "src-ty26-tricuspid-pulmonary-r-arch-25-pulsta-2020",
-      "kind": "manufacturer",
-      "publisher": "Taewoong Medical",
-      "retrievedAt": "2026-12-24",
-      "title": "PULSTA Transcatheter Pulmonary Valve System (archived)",
-      "url": "https://web.archive.org/web/20200923005609/http://www.taewoongmedical.com/in/product/product_view.php?part1_idx=9&part2_idx=10&part_idx=27&idx=7"
-    },
-    {
-      "access": "public",
       "id": "src-ty26-tricuspid-pulmonary-r-arch-26-cor15",
       "kind": "manufacturer",
       "publisher": "CorMatrix",
@@ -235987,7 +235961,7 @@
       "publisher": "Biomaterials",
       "retrievedAt": "2026-12-24",
       "title": "JetValve: Rapid manufacturing of biohybrid scaffolds for biomimetic heart valve replacement",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28445803/"
+      "url": "https://europepmc.org/article/PMC/PMC5526340"
     },
     {
       "access": "public",
@@ -254640,6 +254614,10 @@
       "reviewStatus": "reviewed",
       "sourceRefs": [
         {
+          "locator": "Abstract",
+          "sourceId": "src-ty26-tricuspid-pulmonary-pm42312408"
+        },
+        {
           "locator": "Methods, Device description and procedure",
           "sourceId": "src-ty26-tricuspid-pulmonary-pmc13730762"
         },
@@ -254650,10 +254628,6 @@
         {
           "locator": "Result row 2 (제허18-658호)",
           "sourceId": "src-ty26-tricuspid-pulmonary-r-regulator-asia-eu-mfds"
-        },
-        {
-          "locator": "Product page, Indication and Features",
-          "sourceId": "src-ty26-tricuspid-pulmonary-r-arch-25-pulsta-2020"
         }
       ],
       "summary": "Self-expanding pulmonary valve from Korea: a knitted nitinol-wire stent with alpha-Gal-free porcine pericardial leaflets, in diameters of 18 to 32 mm. Korea approved it on October 1, 2018. In the CE approval study it was implanted in 57 of 58 patients, and freedom from reintervention was 98.2% at 5 years."

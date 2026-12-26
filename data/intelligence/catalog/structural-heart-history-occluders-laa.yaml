@@ -1784,7 +1784,6 @@ families:
       - dev-noblestitch
     conditionIds:
       - cond-pfo
-      - cond-asd
     description: >-
       Suture-based closure of a patent foramen ovale that leaves only a polypropylene suture and knot. In an Italian
       registry of 186 sutured patients, 75% had no residual shunt at a mean of 206 days. A trial against the Amplatzer
@@ -3728,6 +3727,14 @@ specs:
         value: 6-9 Fr long sheath
         loc: Methods, procedure
         source: src-ty26-occluders-laa-r-tricuspid-occluders-pmc5431024
+  - version: ver-occlutech-vsd
+    category: vsd-occluders
+    values:
+      indication-scope:
+        value: Muscular VSD (Brazil registration)
+        loc: registration 81884680012, NOME_COMERCIAL
+        source: src-ty26-occluders-laa-r-fix-review-g-br
+        context: The registration names the muscular occluder; the perimembranous occluder has a registered follow-up study.
   - version: ver-ceraflex-asd
     category: asd-occluders
     values:
