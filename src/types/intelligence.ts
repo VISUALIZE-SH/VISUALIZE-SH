@@ -78,6 +78,8 @@ export interface ComparisonCategory {
   /** Display order in Data; lower first. */
   order?: number
   conditionId: string
+  /** Other conditions whose filter also lists this class. */
+  alsoConditionIds?: string[]
   versionKind: ProductVersion['kind']
   therapyClass: string
   targetStructure: string

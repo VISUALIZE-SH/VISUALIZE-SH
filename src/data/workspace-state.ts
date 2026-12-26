@@ -1,4 +1,4 @@
-import type { AppMode, IntelligenceData } from '../types/intelligence'
+import type { AppMode, ComparisonCategory, IntelligenceData } from '../types/intelligence'
 
 // This module is the sole query-string contract for shareable workspace state.
 // Keep parsing permissive for old links and serialization canonical for new ones.
@@ -89,15 +89,21 @@ export function workspaceQuery(state: WorkspaceState): string {
   return query.toString()
 }
 
+export function categoryCoversCondition(category: ComparisonCategory, conditionId: string): boolean {
+  return category.conditionId === conditionId || Boolean(category.alsoConditionIds?.includes(conditionId))
+}
+
 /** A filtered view, never an edit to the authored evidence or its provenance. */
 export function scopeToCondition(data: IntelligenceData, conditionId: string): IntelligenceData {
   if (!conditionId) return data
-  const comparisonCategories = data.comparisonCategories?.filter(category => category.conditionId === conditionId)
-  const comparisonCategoryIds = new Set(comparisonCategories?.map(category => category.id) ?? [])
   const families = data.families.filter(family => family.conditionIds.includes(conditionId))
   const familyIds = new Set(families.map(family => family.id))
   const versions = data.versions.filter(version => familyIds.has(version.familyId))
   const versionIds = new Set(versions.map(version => version.id))
+  // A class can span conditions; offer only its versions for this one.
+  const comparisonCategories = data.comparisonCategories?.filter(category => categoryCoversCondition(category, conditionId))
+    .map(category => ({ ...category, versionIds: category.versionIds.filter(id => versionIds.has(id)) }))
+  const comparisonCategoryIds = new Set(comparisonCategories?.map(category => category.id) ?? [])
   const trials = data.trials.filter(trial => trial.familyIds?.some(id => familyIds.has(id)) || trial.versionIds.some(id => versionIds.has(id)))
   const trialIds = new Set(trials.map(trial => trial.id))
   const readouts = data.readouts.filter(readout => trialIds.has(readout.trialId))

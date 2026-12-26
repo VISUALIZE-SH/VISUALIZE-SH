@@ -146,6 +146,17 @@ export interface FootprintSpacingOptions {
   excludeTimelineAxis?: boolean
 }
 
+/** For each box, the later boxes that overlap it in x, in ascending order. */
+function overlappingInX(boxes: { x1: number; x2: number }[]): number[][] {
+  return boxes.map((a, i) => {
+    const later: number[] = []
+    for (let j = i + 1; j < boxes.length; j++) {
+      if (Math.min(a.x2, boxes[j].x2) > Math.max(a.x1, boxes[j].x1)) later.push(j)
+    }
+    return later
+  })
+}
+
 /**
  * Resolve residual label-inclusive rectangle collisions after physics and island
  * translation. The force pass uses circumscribing circles; this final pass uses
@@ -169,11 +180,16 @@ export function enforceFootprintSpacing(
     box: { ...node.boundingBox(BB_OPTS) },
   }))
   const dims = nodes.map(({ box }) => ({ w: Math.max(1, box.w), h: Math.max(1, box.h) }))
+  // Vertical moves never change x, so only boxes that share x can ever collide.
+  const xNeighbors = opts.verticalOnly ? overlappingInX(nodes.map(({ box }) => box)) : null
   for (let pass = 0; pass < iterations; pass++) {
     let changed = false
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i]
-      for (let j = i + 1; j < nodes.length; j++) {
+      const neighbors = xNeighbors?.[i]
+      const count = neighbors ? neighbors.length : nodes.length - i - 1
+      for (let k = 0; k < count; k++) {
+        const j = neighbors ? neighbors[k] : i + 1 + k
         const b = nodes[j]
         const overlapX = Math.min(a.box.x2, b.box.x2) - Math.max(a.box.x1, b.box.x1)
         const overlapY = Math.min(a.box.y2, b.box.y2) - Math.max(a.box.y1, b.box.y1)

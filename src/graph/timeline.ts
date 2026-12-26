@@ -24,13 +24,76 @@ export function timelineYear(date: string): number {
   return Number(date.slice(0, 4))
 }
 
+/** Above this many entries a fitted overview is unreadable: use dated columns and open zoomed in. */
+export const TIMELINE_CROWDED_COUNT = 220
+/** Zoom at which the smallest timeline label is about 12 px on screen. */
+export const TIMELINE_READING_ZOOM = 0.36
+const COLUMN_GAP = 46
+const ROW_GAP = 26
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export interface TimelineTick { label: string; x: number }
+
+export interface TimelineColumnItem {
+  id: string
+  ms: number
+  lane: number
+  label: string
+  width: number
+  /** Extent of the measured box above and below the node position. */
+  above: number
+  below: number
+}
+
+/**
+ * Pack a crowded timeline into date-ordered columns no taller than `height`.
+ * Each year starts a new column, so busy years widen instead of growing tall.
+ */
+export function timelineColumns(items: TimelineColumnItem[], height: number) {
+  const sorted = [...items].sort((a, b) => a.ms - b.ms || a.lane - b.lane || a.label.localeCompare(b.label) || (a.id < b.id ? -1 : 1))
+  const columns: { year: number; ms: number; used: number; items: TimelineColumnItem[] }[] = []
+  for (const item of sorted) {
+    const year = new Date(item.ms).getUTCFullYear()
+    const size = item.above + item.below + ROW_GAP
+    let column = columns[columns.length - 1]
+    if (!column || column.year !== year || column.used + size > height) {
+      column = { year, ms: item.ms, used: 0, items: [] }
+      columns.push(column)
+    }
+    column.items.push(item)
+    column.used += size
+  }
+
+  const positions = new Map<string, { x: number; y: number }>()
+  const ticks: TimelineTick[] = []
+  let left = 0
+  let lastTickX = Number.NEGATIVE_INFINITY
+  columns.forEach((column, index) => {
+    const width = Math.max(...column.items.map(item => item.width))
+    const startsYear = columns[index - 1]?.year !== column.year
+    const month = `${MONTHS[new Date(column.ms).getUTCMonth()]} ${column.year}`
+    // A busy year is wider than the screen, so it also gets month labels.
+    if (startsYear || (left - lastTickX > 600 && ticks[ticks.length - 1]?.label !== month)) {
+      ticks.push({ label: startsYear ? String(column.year) : month, x: left })
+      lastTickX = left
+    }
+    let y = 0
+    for (const item of column.items.sort((a, b) => a.lane - b.lane || a.ms - b.ms)) {
+      positions.set(item.id, { x: left + width / 2, y: y + item.above })
+      y += item.above + item.below + ROW_GAP
+    }
+    left += width + COLUMN_GAP
+  })
+  return { positions, ticks, width: Math.max(0, left - COLUMN_GAP) }
+}
+
 export const TIMELINE_AXIS_Y = 1240
 const AXIS_START_ID = '__timeline_axis_start'
 const AXIS_END_ID = '__timeline_axis_end'
 const AXIS_EDGE_ID = '__timeline_axis_line'
 
-function tickId(year: number): string {
-  return `__timeline_axis_tick_${year}`
+function tickId(index: number): string {
+  return `__timeline_axis_tick_${index}`
 }
 
 export interface TimelineFootprint {
@@ -100,14 +163,17 @@ export function updateTimelineAxis(cy: Core): void {
   }))
   const width = layoutState?.width ?? getTimelineWidth(timelineNodes.length, minYear, maxYear, footprints)
 
-  const tickYears = minYear < midYear && midYear < maxYear ? [midYear] : []
+  const columnTicks: TimelineTick[] | undefined = layoutState?.ticks
+  const ticks = columnTicks ?? (minYear < midYear && midYear < maxYear
+    ? [{ label: String(midYear), x: timelineX(Date.UTC(midYear, 0, 1), min, span, width) }]
+    : [])
   const elements: ElementDefinition[] = [
     {
       group: 'nodes',
       data: {
         id: AXIS_START_ID,
         isTimelineAxis: true,
-        label: String(minYear),
+        label: columnTicks ? '' : String(minYear),
       },
       position: { x: 0, y: axisY },
       selectable: false,
@@ -118,7 +184,7 @@ export function updateTimelineAxis(cy: Core): void {
       data: {
         id: AXIS_END_ID,
         isTimelineAxis: true,
-        label: maxYear === minYear ? '' : String(maxYear),
+        label: columnTicks || maxYear === minYear ? '' : String(maxYear),
       },
       position: { x: width, y: axisY },
       selectable: false,
@@ -137,17 +203,15 @@ export function updateTimelineAxis(cy: Core): void {
     },
   ]
 
-  for (const year of tickYears) {
-    const id = tickId(year)
-    const x = timelineX(Date.UTC(year, 0, 1), min, span, width)
+  ticks.forEach(({ label, x }, index) => {
     elements.push({
       group: 'nodes',
-      data: { id, isTimelineAxis: true, label: String(year) },
+      data: { id: tickId(index), isTimelineAxis: true, label },
       position: { x, y: axisY },
       selectable: false,
       grabbable: false,
     })
-  }
+  })
 
   const added = cy.add(elements)
   added.nodes().lock().ungrabify()

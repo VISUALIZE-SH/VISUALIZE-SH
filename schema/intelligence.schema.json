@@ -122,7 +122,7 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/nonEmpty" }, "order": { "type": "integer", "minimum": 0 },
         "conditionId": { "$ref": "#/$defs/id" },
-        "alsoConditionIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }, "versionKind": { "enum": ["device", "digital", "pharmaceutical", "procedure"] }, "therapyClass": { "$ref": "#/$defs/nonEmpty" },
+        "alsoConditionIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }, "versionKind": { "enum": ["device", "digital", "pharmaceutical", "procedure"] }, "therapyClass": { "$ref": "#/$defs/nonEmpty" },
         "targetStructure": { "$ref": "#/$defs/nonEmpty" }, "mechanism": { "$ref": "#/$defs/nonEmpty" },
         "versionIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
       }

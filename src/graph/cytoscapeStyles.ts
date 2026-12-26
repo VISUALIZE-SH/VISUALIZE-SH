@@ -84,6 +84,7 @@ export function buildStylesheet(options: StylesheetOptions = {}): any[] {
         'background-color': axis,
         'border-width': 0,
         label: 'data(label)',
+        'text-wrap': 'none',
         'font-size': scaled(24, fontScale),
         'font-weight': 600,
         color: muted,

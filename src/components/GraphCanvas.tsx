@@ -7,7 +7,7 @@ import { attachElasticPull } from '../graph/elasticPull'
 import { enforceFootprintSpacing } from '../graph/declutter'
 import { removeTimelineAxis, updateTimelineAxis } from '../graph/timeline'
 import { computeStableIslands } from '../graph/stableIslands'
-import { atlasTargetLabels, islandConditionLabel } from '../data/atlas-targets'
+import { atlasTargetLabels, edgesBySource, islandConditionLabel } from '../data/atlas-targets'
 import type { GraphData } from '../types/entities'
 
 interface Props {
@@ -21,6 +21,12 @@ interface Props {
   darkMode: boolean
   onSelect: (id: string | null) => void
   onCyReady?: (cy: Cytoscape.Core) => void
+}
+
+function relayoutTimeline(cy: Cytoscape.Core) {
+  removeTimelineAxis(cy)
+  cy.scratch('_timelineLayoutState', null)
+  cy.elements(':visible').layout(getLayout('timeline')).run()
 }
 
 export default function GraphCanvas({
@@ -46,10 +52,10 @@ export default function GraphCanvas({
   useEffect(() => {
     if (!containerRef.current) return
     const graphNodes = graph.elements.nodes.map(node => node.data)
-    const graphEdges = graph.elements.edges.map(edge => edge.data)
+    const ownEdges = edgesBySource(graph.elements.edges.map(edge => edge.data))
     const nodesById = new Map(graphNodes.map(node => [node.id, node]))
     const islandNodes = graphNodes.map((node, index) => {
-      const labels = atlasTargetLabels(node, nodesById, graphEdges)
+      const labels = atlasTargetLabels(node, nodesById, ownEdges.get(node.id) ?? [])
       return { data: { ...node, islandLabel: node.entity.type === 'condition' ? islandConditionLabel(node) : labels.label, isSharedTarget: labels.shared }, position: { x: (index % 20) * 300, y: Math.floor(index / 20) * 200 } }
     })
     const cy = cytoscape({
@@ -91,12 +97,7 @@ export default function GraphCanvas({
     buildStableMap()
     cy.scratch('_stableAccessibility', accessibilityMode)
     cy.scratch('_buildStableMap', buildStableMap)
-
-    const relayoutTimeline = () => {
-      removeTimelineAxis(cy)
-      cy.scratch('_timelineLayoutState', null)
-      cy.elements(':visible').layout(getLayout('timeline')).run()
-    }
+    cy.scratch('_styledFor', { accessibilityMode, layoutName })
 
     // Timeline needs footprint cleanup; Islands reuses its cached coordinates.
     const declutterAndFit = () => {
@@ -123,7 +124,7 @@ export default function GraphCanvas({
         if (cyRef.current !== cy) return
         if (layoutNameRef.current === 'islands') buildStableMap()
         if (layoutNameRef.current === 'islands') cy.elements(':visible').layout(getLayout('islands')).run()
-        else if (layoutNameRef.current === 'timeline') relayoutTimeline()
+        else if (layoutNameRef.current === 'timeline') relayoutTimeline(cy)
         else declutterAndFit()
       })
     }
@@ -167,18 +168,23 @@ export default function GraphCanvas({
   useEffect(() => {
     const cy = cyRef.current
     if (!cy) return
+    const previous = cy.scratch('_styledFor')
+    cy.scratch('_styledFor', { accessibilityMode, layoutName })
     cy.style(buildStylesheet({ accessibilityMode, darkMode, stableIslands: layoutName === 'islands' })).update()
+    let rebuilt = false
     if (layoutName === 'islands' && cy.scratch('_stableAccessibility') !== accessibilityMode) {
       cy.scratch('_buildStableMap')?.()
       cy.scratch('_stableAccessibility', accessibilityMode)
-      cy.elements(':visible').layout(getLayout('islands')).run()
+      rebuilt = true
     }
-    if (layoutNameRef.current === 'timeline') {
-      removeTimelineAxis(cy)
-      cy.scratch('_timelineLayoutState', null)
-      cy.elements(':visible').layout(getLayout('timeline')).run()
+    // The visibility effect below lays out and frames a layout change, once.
+    if (previous.layoutName !== layoutName) return
+    if (rebuilt) cy.elements(':visible').layout(getLayout('islands')).run()
+    else if (layoutName === 'timeline') {
+      // Only label sizes move entries; a theme change keeps the reader's place.
+      if (previous.accessibilityMode !== accessibilityMode) relayoutTimeline(cy)
     } else {
-      frameLayout(cy, layoutNameRef.current, { readable: true })
+      frameLayout(cy, layoutName, { readable: true })
     }
   }, [accessibilityMode, darkMode, layoutName])
 
@@ -205,9 +211,9 @@ export default function GraphCanvas({
       cy.edges().forEach(edge => { edge.style('display', showDrafts || !edge.data('isDraft') ? 'element' : 'none') })
       const nodes = graph.elements.nodes.map(node => node.data)
       const byId = new Map(nodes.map(node => [node.id, node]))
-      const edges = graph.elements.edges.map(edge => edge.data).filter(edge => showDrafts || !edge.isDraft)
+      const ownEdges = edgesBySource(graph.elements.edges.map(edge => edge.data).filter(edge => showDrafts || !edge.isDraft))
       cy.nodes().forEach(node => {
-        const labels = atlasTargetLabels(node.data(), byId, edges)
+        const labels = atlasTargetLabels(node.data(), byId, ownEdges.get(node.id()) ?? [])
         node.data('islandLabel', node.data('group') === 'condition' ? islandConditionLabel(node.data()) : labels.label)
         node.data('isSharedTarget', labels.shared)
       })

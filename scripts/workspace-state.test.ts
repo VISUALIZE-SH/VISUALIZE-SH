@@ -147,3 +147,21 @@ test('news topics only link when they resolve to Atlas entities', () => {
   assert.ok(atlasTopicNodeIds(nodes, 'LAAC').has('dev-ecliptis'), 'closure topic includes LAA exclusion devices')
   assert.equal(atlasTopicNodeIds(nodes, 'not an Atlas topic').size, 0)
 })
+
+test('a class that spans conditions keeps its products under each of them', () => {
+  const data = loadIntelligenceSource(defaultIntelligencePaths(fileURLToPath(new URL('..', import.meta.url)))) as unknown as IntelligenceData
+  for (const [conditionId, classes] of [
+    ['cond-mr', ['surgical-tissue-valves', 'mechanical-heart-valves']],
+    ['cond-hf', ['interatrial-shunts', 'hf-pressure-sensors']],
+  ] as const) {
+    const scoped = scopeToCondition(data, conditionId)
+    const versionIds = new Set(scoped.versions.map(version => version.id))
+    for (const id of classes) {
+      const category = scoped.comparisonCategories?.find(item => item.id === id)
+      assert.ok(category?.versionIds.length, `${id} is listed under ${conditionId}`)
+      assert.ok(category.versionIds.every(versionId => versionIds.has(versionId)), `${id} offers only ${conditionId} products`)
+      assert.ok(scoped.standardAttributes?.some(attribute => attribute.categoryIds.includes(id)), `${id} keeps its columns`)
+    }
+  }
+  assert.ok(!scopeToCondition(data, 'cond-mr').comparisonCategories?.some(category => category.id === 'laao-occluders'))
+})

@@ -80,6 +80,8 @@ test('comparison categories and attributes keep exact version and scope boundari
   }
   assert.doesNotThrow(() => validateIntelligence(comparisonData(), { schemaPath: SCHEMA, legacyIds: LEGACY }))
 
+  const strayCondition = comparisonData(); strayCondition.comparisonCategories![0].alsoConditionIds = ['cond-missing']
+  expectInvalid(strayCondition, /alsoConditionIds references missing legacy graph ID cond-missing/)
   const wrongKind = comparisonData(); wrongKind.comparisonCategories![0].versionKind = 'digital'
   expectInvalid(wrongKind, /kind device does not match digital/)
   const wrongScope = comparisonData(); wrongScope.standardAttributes![0].scope = 'configuration'

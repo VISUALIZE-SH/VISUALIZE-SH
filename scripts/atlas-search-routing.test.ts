@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { IntelligenceData, ProductVersion } from '../src/types/intelligence'
+import { rankLabelMatches } from '../src/data/atlas-search'
 import { versionForGraphEntities, versionForGraphEntity, versionsForGraphEntity } from '../src/data/atlas-navigation'
 
 const provenance = { sourceRefs: [], reviewStatus: 'draft' as const }
@@ -73,4 +74,9 @@ test('an ambiguous therapy node prevents a unique version from being inferred fo
   fixture.versions.push(version('ver-ambiguous-one', 'family-multi', 'dev-ambiguous'))
   fixture.versions.push(version('ver-ambiguous-two', 'family-multi', 'dev-ambiguous'))
   assert.equal(versionForGraphEntities(fixture, ['dev-ambiguous', 'dev-current', 'cond-af', 'co-maker']), undefined)
+})
+
+test('search lists the exact name first, then names that start with the query', () => {
+  const matches = ['The NOTION registry', 'NOTION-2', 'NOTION-3', 'NOTION'].map(label => ({ node: { label } }))
+  assert.deepEqual(rankLabelMatches(matches, 'notion').map(match => match.node.label), ['NOTION', 'NOTION-2', 'NOTION-3', 'The NOTION registry'])
 })
