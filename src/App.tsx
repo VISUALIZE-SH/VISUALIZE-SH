@@ -81,7 +81,7 @@ export default function App() {
   const darkMode = resolveDarkTheme(themePreference, systemDark)
 
   useEffect(() => {
-    const loadRecords = () => loadGraph().then(full => { setGraph(full); setRecordsLoaded(true) }).catch((err: unknown) => setError(String(err)))
+    const loadRecords = () => loadGraph().then(full => { setGraph(full); setRecordsLoaded(true); setError(null) }).catch((err: unknown) => setError(String(err)))
     const loadEvidence = () => loadIntelligence().then(setIntelligence).catch((err: unknown) => setEvidenceError(String(err)))
     if (graphView) {
       void loadGraphCanvas().catch(() => undefined) // the boundary around the canvas reports a failed load
@@ -340,7 +340,9 @@ export default function App() {
   function fit() { setFitRequest(value => value + 1) }
   function handleToggleCluster(id: string) { if (model) setOpenClusterIds(open => toggleCluster(model, open, id)) }
 
-  if (error) return <div className="state-msg error">Couldn’t load the atlas: {error}<button onClick={() => window.location.reload()}>Retry</button></div>
+  // With the map already drawn, only what needs the full records reports the failure.
+  const recordsMissing = <><p role="alert">The full records could not be loaded.</p><button className="text-btn" onClick={() => window.location.reload()}>Retry</button></>
+  if (error && !graph) return <div className="state-msg error">Couldn’t load the atlas: {error}<button onClick={() => window.location.reload()}>Retry</button></div>
   if (!graph) return <div className="state-msg">Loading VISUALIZE·SH…</div>
 
   return <div className={`app ${accessibilityMode ? 'accessibility-mode' : ''}`}>
@@ -393,7 +395,7 @@ export default function App() {
       <aside className={`sidebar ${leftOpen ? 'open' : ''} ${filtersCollapsed ? 'collapsed' : ''}`} aria-hidden={filtersCollapsed && !leftOpen}>
         <Filters stableIslands={layoutName === 'islands'} meta={graph.meta} activeGroups={activeGroups} onToggleGroup={toggleGroup} activeRegulatory={activeRegulatory} onToggleRegulatory={toggleRegulatory}
           showDrafts={showDrafts} onToggleDrafts={() => setShowDrafts(value => !value)} materialQuery={materialQuery} onMaterialQueryChange={setMaterialQuery}
-          materialMatchCount={materialMatches.size} materialSuggestions={materialSuggestions} onReset={resetFilters} />
+          materialMatchCount={materialMatches.size} materialSuggestions={materialSuggestions} materialsReady={recordsLoaded} materialsFailed={Boolean(error)} onReset={resetFilters} />
       </aside>
       {leftOpen && <div className="scrim" onClick={() => setLeftOpen(false)} />}
       <main className="canvas-wrap">
@@ -408,11 +410,11 @@ export default function App() {
           : `Entries by recorded date · select a cluster to open it${undatedCount ? ` · ${undatedCount.toLocaleString('en-US')} without a recorded date are in Islands` : ''}`}</div>
       </main>
       {selectedNode && <div className="atlas-detail-stack">
-        {!recordsLoaded ? <aside className="detail"><div className="detail-head"><h2>{selectedNode.label}</h2><button className="close-btn" onClick={() => handleSelect(null)} aria-label="Close">✕</button></div><p role="status">Loading the record and its sources…</p></aside> : <DetailPanel intelligence={intelligence} node={selectedNode} nodesById={nodesById} edges={reviewedVisibleEdges} onSelect={handleSelect} onClose={() => handleSelect(null)} newsItems={selectedNodeNews} onNewsSelect={handleNewsSelect} profileLinks={profileLinks} landscapeProfileHref={landscapeProfileHref} onProfileNavigate={openProfileLink} />}
+        {!recordsLoaded ? <aside className="detail"><div className="detail-head"><h2>{selectedNode.label}</h2><button className="close-btn" onClick={() => handleSelect(null)} aria-label="Close">✕</button></div>{error ? recordsMissing : <p role="status">Loading the record and its sources…</p>}</aside> : <DetailPanel intelligence={intelligence} node={selectedNode} nodesById={nodesById} edges={reviewedVisibleEdges} onSelect={handleSelect} onClose={() => handleSelect(null)} newsItems={selectedNodeNews} onNewsSelect={handleNewsSelect} profileLinks={profileLinks} landscapeProfileHref={landscapeProfileHref} onProfileNavigate={openProfileLink} />}
       </div>}
     </div> : <main className="workspace-content" id="workspace-main">
       <Suspense fallback={<p className="workspace-loading" role="status">Loading evidence…</p>}>
-        {evidenceError ? <div className="workspace-loading" role="alert"><h2>Evidence is unavailable</h2><p>{evidenceError}</p><button onClick={() => window.location.reload()}>Retry</button><button onClick={() => navigate({ mode: 'atlas', atlasView: 'graph' })}>Open Atlas</button></div> : !scoped || !recordsLoaded ? <p className="workspace-loading" role="status">Loading evidence…</p> : <>
+        {evidenceError ? <div className="workspace-loading" role="alert"><h2>Evidence is unavailable</h2><p>{evidenceError}</p><button onClick={() => window.location.reload()}>Retry</button><button onClick={() => navigate({ mode: 'atlas', atlasView: 'graph' })}>Open Atlas</button></div>  : error ? <div className="workspace-loading">{recordsMissing}</div> : !scoped || !recordsLoaded ? <p className="workspace-loading" role="status">Loading evidence…</p> : <>
           {workspace.versionId && !selectedVersion && !(workspace.mode === 'data' && workspace.dataView === 'compare') && <p className="workspace-notice" role="status">Product not available in this context. Choose another or clear context.</p>}
           {workspace.mode === 'news' && <NewsWorkspace data={scoped} legacyNews={legacyNews} nodesById={nodesById} versionId={versionId} onOpenAtlas={id => openVersion(id)} onOpenAtlasTopic={openAtlasTopic} onOpenData={id => openVersion(id, 'data')} atlasTopics={atlasTopics} newsFrom={workspace.newsFrom} newsTo={workspace.newsTo} searchQuery={workspace.searchQuery}
             view={workspace.newsView} archiveCount={newsPages.archive.length} viewHref={newsView => `?${workspaceQuery({ ...workspace, newsView, nodeId: '' })}`} onViewChange={openNewsView} />}

@@ -40,10 +40,12 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 /** Pannable: dragging a shape moves the map, since places are fixed. */
 function nodeElement(node: SceneNode): Cytoscape.ElementDefinition {
   const { x, y, mix, ...data } = node
+  // Nested clusters lie above the one that holds them.
+  const depth = node.id.split('/').length
   const shares = mix ? Object.fromEntries(GROUP_ORDER.map((group, index) => [`mix${index}`, mix[group] ?? 0])) : undefined
   // The title sits inside the top edge of its panel.
   const titleOffset = node.kind === 'panel' ? node.label.split('\n').length * node.font * 1.14 + 18 : undefined
-  return { group: 'nodes', data: { ...data, ...shares, mixed: Boolean(mix), ...(titleOffset ? { titleOffset } : {}) }, position: { x, y }, pannable: true }
+  return { group: 'nodes', data: { ...data, ...shares, mixed: Boolean(mix), ...(titleOffset ? { titleOffset, depth: 9 + depth } : {}) }, position: { x, y }, pannable: true }
 }
 
 const edgeElement = (edge: SceneEdge): Cytoscape.ElementDefinition => ({ group: 'edges', data: { ...edge } })
@@ -188,6 +190,11 @@ export default function GraphCanvas(props: Props) {
         if (sameMap && !calm()) element.animate({ position: position! }, { duration: 280, easing: 'ease-out' })
         else element.position(position!)
       })
+      // The label of a kept bundle changes with the filters.
+      cy.edges().forEach(element => {
+        const { data } = edgeElement(nextEdges.get(element.id())!)
+        if (!sameData(element, data)) element.data(data)
+      })
     })
     placeLanes()
 
@@ -267,12 +274,11 @@ export default function GraphCanvas(props: Props) {
 
   useEffect(() => { if (fitRequest && cyRef.current) frame(false, true) }, [fitRequest])
 
-  const undated = layoutName === 'timeline' ? model.clusters.timeline.undated : 0
   return <>
     <div ref={containerRef} className="graph-canvas" role="img" aria-label="Interactive structural heart map. The Atlas contents list before it opens the same clusters and entries by keyboard." />
     {scene.lanes.length > 0 && <div ref={lanesRef} className="graph-lanes" aria-hidden="true">
       {scene.lanes.map(lane => <span key={lane.id}><i style={{ background: GROUP_META[lane.group].color }} />{lane.label}</span>)}
     </div>}
-    {!scene.nodes.length && <p className="graph-empty" role="status">{undated ? 'None of these entries has a recorded date.' : 'No entries match these filters.'}</p>}
+    {!scene.nodes.length && <p className="graph-empty" role="status">{layoutName === 'timeline' && visibleIds.size > 0 ? 'None of these entries has a recorded date.' : 'No entries match these filters.'}</p>}
   </>
 }

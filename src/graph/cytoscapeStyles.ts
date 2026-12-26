@@ -108,7 +108,9 @@ export function buildStylesheet({ darkMode = false, fontReady = false }: Stylesh
       style: {
         shape: 'round-rectangle', 'corner-radius': 28, 'background-color': darkMode ? '#17111c' : '#fbf9fd', 'background-opacity': 0.96,
         'border-width': 2, 'border-color': membership, 'border-opacity': 0.55, 'font-weight': 700, color: darkMode ? '#ead8f5' : '#48135f',
-        'text-valign': 'top', 'text-margin-y': 'data(titleOffset)', 'min-zoomed-font-size': 0, 'z-index': 10,
+        'text-valign': 'top', 'text-margin-y': 'data(titleOffset)', 'min-zoomed-font-size': 0,
+        // Compared by z-index with the lines too, so links between entries stay visible on top of a panel.
+        'z-index-compare': 'manual', 'z-index': 'data(depth)',
       },
     },
     {

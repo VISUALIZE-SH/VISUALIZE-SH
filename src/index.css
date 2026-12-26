@@ -778,6 +778,9 @@ button {
   box-shadow: none;
   pointer-events: none;
 }
+@media (max-width: 860px) {
+  .canvas-disclaimer { white-space: normal; border-radius: 10px; }
+}
 .timeline-note {
   position: absolute;
   left: 14px;

@@ -216,3 +216,12 @@ test('the Atlas index draws the same map as the full records and stays small', (
   const published = JSON.parse(readFileSync(new URL('../public/atlas-index.json', import.meta.url), 'utf8'))
   assert.deepEqual({ ...published, meta: null }, { ...JSON.parse(text), meta: null }, 'run npm run build:graph')
 })
+
+test('drug and device classes read the name where the category says too little', () => {
+  const classOf = (label: string) => therapyClass(graph.elements.nodes.find(node => node.data.label.startsWith(label))!.data)
+  assert.equal(classOf('Ponsegromab'), 'Antibodies, peptides and proteins')
+  assert.equal(classOf('Ularitide'), 'Antibodies, peptides and proteins')
+  assert.equal(classOf('AZD5462'), 'Other drugs')
+  assert.equal(classOf('Cyclosporine-based immunosuppression (giant cell'), 'Other drugs')
+  assert.equal(classOf('Mitralign Percutaneous Annuloplasty System'), 'Annuloplasty')
+})
