@@ -56,6 +56,7 @@ interface Body extends IslandPosition {
   width: number
   height: number
   mobility: number
+  pulse: number
   bridge?: { a: IslandPosition; b: IslandPosition; count: number }
 }
 
@@ -217,7 +218,7 @@ export function computeStableIslands(
     const width = finiteSize(footprint?.width, Math.max(60, Math.min(240, node.label.length * 6.2)))
     const height = finiteSize(footprint?.height, node.group === 'condition' ? 68 : 52)
     const targets = direct.get(node.id) ?? []
-    return { id: node.id, ...home, hx: home.x, hy: home.y, width, height,
+    return { id: node.id, ...home, hx: home.x, hy: home.y, width, height, pulse: node.pulse ?? 0,
       bridge: targets.length === 2 ? { a: anchors.get(targets[0])!, b: anchors.get(targets[1])!,
         count: [...direct.values()].filter(ids => ids.length === 2 && ids[0] === targets[0] && ids[1] === targets[1]).length } : undefined,
       mobility: node.group === 'condition' ? 0 : node.group === 'company' || node.group === 'trial' ? 1 : (direct.get(node.id)?.length ?? 0) > 1 ? 0.25 : 0.55 }
@@ -294,8 +295,10 @@ function relaxFootprints(bodies: Body[]): void {
   const bridgePriority = (body: Body) => body.bridge
     ? body.bridge.count / (Math.hypot(body.bridge.b.x - body.bridge.a.x, body.bridge.b.y - body.bridge.a.y) || 1)
     : Infinity
+  // Within a crowded bridge the most prominent therapies, whose labels are
+  // largest, keep their homes.
   const mobile = bodies.filter((body) => body.mobility).sort((a, b) =>
-    a.mobility - b.mobility || bridgePriority(a) - bridgePriority(b) || compare(a.id, b.id))
+    a.mobility - b.mobility || bridgePriority(a) - bridgePriority(b) || (a.bridge ? b.pulse - a.pulse : 0) || compare(a.id, b.id))
   for (const body of mobile) {
     body.x = body.hx
     body.y = body.hy
