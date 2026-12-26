@@ -8,6 +8,16 @@ export function islandConditionLabel(node: GraphNodeData): string {
   return node.label
 }
 
+export function edgesBySource(edges: GraphEdgeData[]): Map<string, GraphEdgeData[]> {
+  const bySource = new Map<string, GraphEdgeData[]>()
+  for (const edge of edges) {
+    const own = bySource.get(edge.source)
+    if (own) own.push(edge)
+    else bySource.set(edge.source, [edge])
+  }
+  return bySource
+}
+
 /** Exact recorded memberships, never a traversal through trials or manufacturers. */
 export function atlasTargetLabels(node: GraphNodeData, nodesById: Map<string, GraphNodeData>, edges: GraphEdgeData[]) {
   if (node.entity.type !== 'therapy') return { label: node.label, shared: false }

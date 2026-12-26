@@ -1,0 +1,1432 @@
+{
+ "classId": "mechanical-heart-valves",
+ "conditionId": "cond-as",
+ "title": "Mechanical heart valves",
+ "linkLabel": "Visualize device class",
+ "status": "Schematic",
+ "scope": "Generic class mechanism in representative anatomy. The anatomy, device shape and positions shown are representative of this class; they are not measured on a specific patient or population, and not a specific product. Schematic, not to scale; poses do not predict clinical fit, deformation, performance or flow.",
+ "stageLabel": "Schematic \u00b7 representative anatomy \u00b7 not to scale",
+ "attribution": "Whole-heart context adapted from Toronto Heart Atlas by Azad Mashari, Joshua Qua Hiansen, Mini Pakkal, Eitan Aziza, Ryan Ramos, Sachin Khargie and Massimiliano Meineri (CC BY 4.0). Display smoothing, vessel continuations and edits for readability are modifications. Detailed tissue shells, defects, device shapes and positions are representative schematics. They are not measured on a specific patient or population, and are not segmented tissue or clinical simulations.",
+ "sources": [
+  {
+   "title": "Toronto Heart Atlas",
+   "url": "https://github.com/tgh-apil/TorontoHeartAtlas",
+   "locator": "RegularHeart chamber and vessel meshes, CC BY 4.0."
+  },
+  {
+   "title": "Creative Commons Attribution 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "title": "NHLBI: How blood flows through the heart",
+   "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+   "locator": "Written heart-valve and circulation sections; no media reused."
+  },
+  {
+   "title": "University of Minnesota: written anatomy reference",
+   "url": "https://www.vhlab.umn.edu/atlas/anatomy-tutorial/cardiac-valve-nomenclature.shtml",
+   "locator": "Anatomical description; no atlas images or models reused."
+  },
+  {
+   "title": "FDA summary: bileaflet mechanical valve example",
+   "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/P990046B.pdf",
+   "locator": "Section 3, Device Description, PDF page 2. Two leaflets turning inside a ring, with one published pair of closed and open angles used for the drawn poses; other designs differ."
+  }
+ ],
+ "legend": [
+  {
+   "label": "Representative tissue",
+   "color": "#ad77ca"
+  },
+  {
+   "label": "Generic device",
+   "color": "#ffd358"
+  },
+  {
+   "label": "Rigid leaflets",
+   "color": "#9aa3b5"
+  },
+  {
+   "label": "Sewing ring",
+   "color": "#f1e2bd"
+  },
+  {
+   "label": "Suture / emphasis",
+   "color": "#35a8a0"
+  }
+ ],
+ "designs": [
+  {
+   "id": "bileaflet-valve",
+   "label": "Bileaflet valve",
+   "summary": "Two rigid leaflets turn on pivots inside a rigid ring that is sewn to the annulus."
+  }
+ ],
+ "states": [
+  {
+   "id": "anatomy",
+   "label": "1. Anatomy context",
+   "note": "Representative sectioned shell and approximate annulus; the diseased native leaflets are not shown."
+  },
+  {
+   "id": "valve_open",
+   "label": "2. Replacement open",
+   "note": "Representative open pose; both rigid leaflets have turned toward the aorta."
+  },
+  {
+   "id": "valve_closed",
+   "label": "3. Replacement closed",
+   "note": "Representative closure pose; the ring does not move. No flow or seal calculation."
+  }
+ ],
+ "views": [
+  {
+   "id": "heart",
+   "label": "Whole heart",
+   "title": "Locate the treatment region",
+   "lesson": "The highlighted region orients the enlarged views.",
+   "states": [
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": 0.0,
+     "y": -0.9595
+    },
+    "patientRight": {
+     "x": -0.8384,
+     "y": -0.1535
+    }
+   }
+  },
+  {
+   "id": "region",
+   "label": "LV and aorta",
+   "title": "See the valve in its regional setting",
+   "lesson": "The left ventricle, aortic root and ascending aorta, opened along their length. The near half of the valve ring is removed.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": -0.324,
+     "y": -0.7278
+    },
+    "patientRight": {
+     "x": -0.6815,
+     "y": -0.2636
+    }
+   },
+   "presentation": {
+    "directionCaption": "LV and aorta",
+    "representation": "representative-view",
+    "regionLabel": "Mechanical heart valves"
+   }
+  },
+  {
+   "id": "section",
+   "label": "Mechanism section",
+   "title": "See the tissue\u2013device relationship",
+   "lesson": "The near half of the ring is removed. Open, the rigid leaflets stand almost in line with flow; closed, they span the ring.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": 0.5886,
+     "y": -0.8084
+    },
+    "patientRight": {
+     "x": -0.8084,
+     "y": -0.5886
+    }
+   },
+   "presentation": {
+    "directionCaption": "Seen from the front",
+    "representation": "representative-section",
+    "regionLabel": "Mechanical heart valves"
+   }
+  },
+  {
+   "id": "oblique",
+   "label": "Oblique detail",
+   "title": "Understand depth and attachment",
+   "lesson": "The complete ring, the leaflets and the supporting tissue.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": 0.6645,
+     "y": -0.6524
+    },
+    "patientRight": {
+     "x": -0.5533,
+     "y": -0.7573
+    }
+   },
+   "presentation": {
+    "directionCaption": "Seen at an angle",
+    "representation": "representative-section",
+    "regionLabel": "Mechanical heart valves"
+   }
+  },
+  {
+   "id": "face",
+   "label": "Face view",
+   "title": "Look along the opening",
+   "lesson": "Looking from the aorta toward the ventricle. Poses and proportions are representative.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": -0.5116,
+     "y": 0.4976
+    },
+    "patientRight": {
+     "x": 0.8584,
+     "y": 0.3326
+    }
+   },
+   "presentation": {
+    "directionCaption": "Seen along the opening",
+    "representation": "representative-section",
+    "regionLabel": "Mechanical heart valves"
+   }
+  }
+ ],
+ "annotations": {
+  "location": {
+   "label": "TREATMENT LOCATION",
+   "body": "The enlarged marker indicates the treatment location for orientation; it is not an implant.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_lv": {
+   "label": "LEFT VENTRICLE",
+   "body": "The left ventricle narrows into the outflow tract that leads to the aortic valve.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_root": {
+   "label": "AORTIC ROOT",
+   "body": "The aortic root has three rounded bulges, the sinuses, around the valve level and continues into the ascending aorta.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_aorta": {
+   "label": "ASCENDING AORTA",
+   "body": "The ascending aorta continues upward from the aortic root.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_valve": {
+   "label": "VALVE LEVEL",
+   "body": "This marks the valve level at the base of the root. In the replacement states the generic valve is shown here. The position shown is representative and is not measured on a specific patient or population.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "junction": {
+   "label": "APPROXIMATE ANNULUS",
+   "body": "The sewing ring is sewn at this level, after the diseased native leaflets are removed. The marked level is approximate, not a segmented annulus.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "tissue": {
+   "label": "REPRESENTATIVE TISSUE",
+   "body": "The smooth sectioned shell is representative and is not measured on a specific patient or population. It is not a segmented myocardial or vessel wall.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "housing": {
+   "label": "RIGID RING",
+   "body": "The rigid ring holds the leaflets and stays fixed when they open and close. In the section and regional views its near half is removed. Its proportions are representative, not measured.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  },
+  "leaflet": {
+   "label": "RIGID LEAFLETS",
+   "body": "Two flat rigid leaflets turn toward the aorta to open and leave one narrow central and two larger side openings. Closed, they form a shallow V with its outer edges on the aortic side. Motion and flow are not calculated.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  },
+  "pivot": {
+   "label": "PIVOT GUIDES",
+   "body": "Small guides on the inner wall of the ring mark where each leaflet turns. Their form is representative; designs differ.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  },
+  "cuff": {
+   "label": "SEWING RING",
+   "body": "A fabric ring at the annulus takes the representative sutures. Spacing and stitch count are representative.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  }
+ },
+ "images": {
+  "bileaflet-valve/heart/valve_closed": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__heart__valve_closed.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__heart__valve_closed.thumb.webp",
+   "alt": "Bileaflet valve: Locate the treatment region. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "location",
+     "x": 0.51953,
+     "y": 0.51224
+    }
+   ],
+   "camera": "a0de9a7f014ccfa0",
+   "contentBox": {
+    "x": 0.2946,
+    "y": 0.0,
+    "width": 0.6288,
+    "height": 0.8839
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__heart__valve_closed.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__heart__valve_closed.parts.png",
+   "focus": {
+    "location": {
+     "parts": [
+      31
+     ]
+    }
+   },
+   "keys": []
+  },
+  "bileaflet-valve/region/anatomy": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__anatomy.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__anatomy.thumb.webp",
+   "alt": "Bileaflet valve: See the valve in its regional setting. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.21336,
+     "y": 0.4372
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.31981,
+     "y": 0.54456
+    }
+   ],
+   "camera": "60762678db0d05b1",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__anatomy.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__anatomy.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      6
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "bileaflet-valve/region/valve_open": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.thumb.webp",
+   "alt": "Bileaflet valve: See the valve in its regional setting. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.21336,
+     "y": 0.4372
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.32241,
+     "y": 0.49228
+    }
+   ],
+   "camera": "60762678db0d05b1",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3,
+      10,
+      13,
+      16,
+      22
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6,
+      10,
+      13,
+      16,
+      22
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6,
+      10,
+      13,
+      16,
+      22
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      10,
+      3,
+      6,
+      7
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.ghost-10.webp",
+      "x": 0.2675,
+      "y": 0.45444444444444443,
+      "width": 0.135,
+      "height": 0.11333333333333333
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "bileaflet-valve/region/valve_closed": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.thumb.webp",
+   "alt": "Bileaflet valve: See the valve in its regional setting. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.21336,
+     "y": 0.4372
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.32241,
+     "y": 0.49228
+    }
+   ],
+   "camera": "60762678db0d05b1",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3,
+      10,
+      13,
+      16,
+      24
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6,
+      10,
+      13,
+      16,
+      24
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6,
+      10,
+      13,
+      16,
+      24
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      10,
+      3,
+      6,
+      7
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.ghost-10.webp",
+      "x": 0.2675,
+      "y": 0.45444444444444443,
+      "width": 0.135,
+      "height": 0.11333333333333333
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "bileaflet-valve/section/anatomy": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__anatomy.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__anatomy.thumb.webp",
+   "alt": "Bileaflet valve: See the tissue\u2013device relationship. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65846,
+     "y": 0.5
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__anatomy.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3377,
+    "y": 0.5161,
+    "r": 0.0756
+   }
+  },
+  "bileaflet-valve/section/valve_open": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_open.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_open.thumb.webp",
+   "alt": "Bileaflet valve: See the tissue\u2013device relationship. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65846,
+     "y": 0.5
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    },
+    {
+     "id": "housing",
+     "x": 0.36731,
+     "y": 0.50709
+    },
+    {
+     "id": "leaflet",
+     "x": 0.52156,
+     "y": 0.40922
+    },
+    {
+     "id": "cuff",
+     "x": 0.34811,
+     "y": 0.47773
+    },
+    {
+     "id": "pivot",
+     "x": 0.48208,
+     "y": 0.42386
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_open.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      11,
+      14,
+      17
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_open.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.41,
+      "width": 0.325,
+      "height": 0.18
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      14,
+      17
+     ]
+    },
+    "housing": {
+     "parts": [
+      11,
+      8
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      21
+     ]
+    },
+    "cuff": {
+     "parts": [
+      8,
+      11,
+      14,
+      17
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_open.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.41,
+      "width": 0.325,
+      "height": 0.18
+     }
+    },
+    "pivot": {
+     "parts": [
+      20
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3336,
+    "y": 0.5063,
+    "r": 0.0719
+   }
+  },
+  "bileaflet-valve/section/valve_closed": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.thumb.webp",
+   "alt": "Bileaflet valve: See the tissue\u2013device relationship. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65846,
+     "y": 0.5
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    },
+    {
+     "id": "housing",
+     "x": 0.36731,
+     "y": 0.50709
+    },
+    {
+     "id": "leaflet",
+     "x": 0.49629,
+     "y": 0.44466
+    },
+    {
+     "id": "cuff",
+     "x": 0.34811,
+     "y": 0.47773
+    },
+    {
+     "id": "pivot",
+     "x": 0.46943,
+     "y": 0.39445
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      11,
+      14,
+      17
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.41,
+      "width": 0.325,
+      "height": 0.18
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      14,
+      17
+     ]
+    },
+    "housing": {
+     "parts": [
+      11,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.ghost-11.webp",
+      "x": 0.36583333333333334,
+      "y": 0.3511111111111111,
+      "width": 0.2683333333333333,
+      "height": 0.1622222222222222
+     }
+    },
+    "leaflet": {
+     "parts": [
+      23
+     ]
+    },
+    "cuff": {
+     "parts": [
+      8,
+      11,
+      14,
+      17
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.41,
+      "width": 0.325,
+      "height": 0.18
+     }
+    },
+    "pivot": {
+     "parts": [
+      20
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__section__valve_closed.ghost-20.webp",
+      "x": 0.45166666666666666,
+      "y": 0.38333333333333336,
+      "width": 0.09666666666666666,
+      "height": 0.06111111111111111
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3377,
+    "y": 0.5161,
+    "r": 0.0756
+   }
+  },
+  "bileaflet-valve/oblique/anatomy": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__anatomy.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__anatomy.thumb.webp",
+   "alt": "Bileaflet valve: Understand depth and attachment. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.64704,
+     "y": 0.46701
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.3125,
+    "y": 0.0,
+    "width": 0.4108,
+    "height": 0.9172
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__anatomy.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3377,
+    "y": 0.5161,
+    "r": 0.0756
+   }
+  },
+  "bileaflet-valve/oblique/valve_open": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.thumb.webp",
+   "alt": "Bileaflet valve: Understand depth and attachment. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.63286,
+     "y": 0.54822
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    },
+    {
+     "id": "housing",
+     "x": 0.37052,
+     "y": 0.42175
+    },
+    {
+     "id": "leaflet",
+     "x": 0.50651,
+     "y": 0.38127
+    },
+    {
+     "id": "cuff",
+     "x": 0.50179,
+     "y": 0.57758
+    },
+    {
+     "id": "pivot",
+     "x": 0.59204,
+     "y": 0.41576
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.3125,
+    "y": 0.0,
+    "width": 0.4108,
+    "height": 0.9172
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      9,
+      12,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.4033333333333333,
+      "width": 0.325,
+      "height": 0.19333333333333333
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      12,
+      15
+     ]
+    },
+    "housing": {
+     "parts": [
+      9,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.ghost-9.webp",
+      "x": 0.36583333333333334,
+      "y": 0.3466666666666667,
+      "width": 0.2683333333333333,
+      "height": 0.2388888888888889
+     }
+    },
+    "leaflet": {
+     "parts": [
+      21
+     ]
+    },
+    "cuff": {
+     "parts": [
+      12,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.ghost-12.webp",
+      "x": 0.3433333333333333,
+      "y": 0.3688888888888889,
+      "width": 0.31333333333333335,
+      "height": 0.21333333333333335
+     }
+    },
+    "pivot": {
+     "parts": [
+      18
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_open.ghost-18.webp",
+      "x": 0.3958333333333333,
+      "y": 0.37777777777777777,
+      "width": 0.20833333333333334,
+      "height": 0.18444444444444444
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3336,
+    "y": 0.5063,
+    "r": 0.0719
+   }
+  },
+  "bileaflet-valve/oblique/valve_closed": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.thumb.webp",
+   "alt": "Bileaflet valve: Understand depth and attachment. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.63286,
+     "y": 0.54822
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    },
+    {
+     "id": "housing",
+     "x": 0.37052,
+     "y": 0.42175
+    },
+    {
+     "id": "leaflet",
+     "x": 0.50137,
+     "y": 0.42534
+    },
+    {
+     "id": "cuff",
+     "x": 0.50179,
+     "y": 0.57758
+    },
+    {
+     "id": "pivot",
+     "x": 0.53675,
+     "y": 0.39582
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.3125,
+    "y": 0.0,
+    "width": 0.4108,
+    "height": 0.9172
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      9,
+      12,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.4033333333333333,
+      "width": 0.325,
+      "height": 0.19333333333333333
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      12,
+      15
+     ]
+    },
+    "housing": {
+     "parts": [
+      9,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.ghost-9.webp",
+      "x": 0.36583333333333334,
+      "y": 0.3466666666666667,
+      "width": 0.2683333333333333,
+      "height": 0.2388888888888889
+     }
+    },
+    "leaflet": {
+     "parts": [
+      23
+     ]
+    },
+    "cuff": {
+     "parts": [
+      12,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.ghost-12.webp",
+      "x": 0.3433333333333333,
+      "y": 0.3688888888888889,
+      "width": 0.31333333333333335,
+      "height": 0.21333333333333335
+     }
+    },
+    "pivot": {
+     "parts": [
+      18
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__oblique__valve_closed.ghost-18.webp",
+      "x": 0.3958333333333333,
+      "y": 0.37777777777777777,
+      "width": 0.20833333333333334,
+      "height": 0.18444444444444444
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3377,
+    "y": 0.5161,
+    "r": 0.0756
+   }
+  },
+  "bileaflet-valve/face/anatomy": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__anatomy.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__anatomy.thumb.webp",
+   "alt": "Bileaflet valve: Look along the opening. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.78691,
+     "y": 0.47055
+    },
+    {
+     "id": "tissue",
+     "x": 0.20657,
+     "y": 0.66025
+    }
+   ],
+   "camera": "6e43ff1b1f3b8c69",
+   "contentBox": {
+    "x": 0.1008,
+    "y": 0.1189,
+    "width": 0.8258,
+    "height": 0.8728
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__anatomy.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3377,
+    "y": 0.5161,
+    "r": 0.0756
+   }
+  },
+  "bileaflet-valve/face/valve_open": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_open.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_open.thumb.webp",
+   "alt": "Bileaflet valve: Look along the opening. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.78691,
+     "y": 0.47055
+    },
+    {
+     "id": "tissue",
+     "x": 0.20657,
+     "y": 0.66025
+    },
+    {
+     "id": "housing",
+     "x": 0.27707,
+     "y": 0.54538
+    },
+    {
+     "id": "leaflet",
+     "x": 0.46825,
+     "y": 0.54746
+    },
+    {
+     "id": "cuff",
+     "x": 0.49599,
+     "y": 0.87881
+    },
+    {
+     "id": "pivot",
+     "x": 0.51088,
+     "y": 0.77074
+    }
+   ],
+   "camera": "6e43ff1b1f3b8c69",
+   "contentBox": {
+    "x": 0.1008,
+    "y": 0.1044,
+    "width": 0.8258,
+    "height": 0.8872
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_open.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      9,
+      12,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_open.ghost-8.webp",
+      "x": 0.2075,
+      "y": 0.11888888888888889,
+      "width": 0.585,
+      "height": 0.7611111111111111
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      12,
+      15
+     ]
+    },
+    "housing": {
+     "parts": [
+      9,
+      8
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      21
+     ]
+    },
+    "cuff": {
+     "parts": [
+      12,
+      1,
+      8
+     ]
+    },
+    "pivot": {
+     "parts": [
+      18
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_open.ghost-18.webp",
+      "x": 0.42083333333333334,
+      "y": 0.21,
+      "width": 0.17166666666666666,
+      "height": 0.6066666666666667
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3336,
+    "y": 0.5063,
+    "r": 0.0719
+   }
+  },
+  "bileaflet-valve/face/valve_closed": {
+   "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_closed.webp",
+   "thumb": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_closed.thumb.webp",
+   "alt": "Bileaflet valve: Look along the opening. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.78691,
+     "y": 0.47055
+    },
+    {
+     "id": "tissue",
+     "x": 0.20657,
+     "y": 0.66025
+    },
+    {
+     "id": "housing",
+     "x": 0.27707,
+     "y": 0.54538
+    },
+    {
+     "id": "leaflet",
+     "x": 0.55458,
+     "y": 0.51434
+    },
+    {
+     "id": "cuff",
+     "x": 0.49599,
+     "y": 0.87881
+    },
+    {
+     "id": "pivot",
+     "x": 0.51343,
+     "y": 0.77997
+    }
+   ],
+   "camera": "6e43ff1b1f3b8c69",
+   "contentBox": {
+    "x": 0.1008,
+    "y": 0.1044,
+    "width": 0.8258,
+    "height": 0.8872
+   },
+   "mid": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_closed.mid.webp",
+   "partMap": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      9,
+      12,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_closed.ghost-8.webp",
+      "x": 0.2075,
+      "y": 0.11888888888888889,
+      "width": 0.585,
+      "height": 0.7611111111111111
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      12,
+      15
+     ]
+    },
+    "housing": {
+     "parts": [
+      9,
+      8
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      23
+     ]
+    },
+    "cuff": {
+     "parts": [
+      12,
+      1,
+      8
+     ]
+    },
+    "pivot": {
+     "parts": [
+      18
+     ],
+     "ghost": {
+      "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__face__valve_closed.ghost-18.webp",
+      "x": 0.42083333333333334,
+      "y": 0.21,
+      "width": 0.17166666666666666,
+      "height": 0.6066666666666667
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/mechanical-heart-valves/images/bileaflet-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3377,
+    "y": 0.5161,
+    "r": 0.0756
+   }
+  }
+ },
+ "presentation": {
+  "annotationMode": "external",
+  "layout": "plate",
+  "labels": {
+   "location": "Treatment location",
+   "region_lv": "Left ventricle",
+   "region_root": "Aortic root",
+   "region_aorta": "Ascending aorta",
+   "region_valve": "Valve level",
+   "junction": "Approximate annulus",
+   "tissue": "Representative tissue",
+   "housing": "Rigid ring",
+   "leaflet": "Rigid leaflets",
+   "pivot": "Pivot guides",
+   "cuff": "Sewing ring"
+  },
+  "stateLabels": {
+   "anatomy": "Anatomy only",
+   "valve_open": "Valve open",
+   "valve_closed": "Valve closed"
+  },
+  "stateGroups": [
+   {
+    "label": "Anatomy",
+    "states": [
+     "anatomy"
+    ]
+   },
+   {
+    "label": "With valve",
+    "states": [
+     "valve_open",
+     "valve_closed"
+    ]
+   }
+  ],
+  "keyColors": {
+   "cut": "#654d74"
+  }
+ }
+}

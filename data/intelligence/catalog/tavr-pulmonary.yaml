@@ -192,6 +192,7 @@ families:
       - dev-acurate-neo2
       - dev-acurate-ta
       - dev-acurate-neo-tf
+      - dev-acurate-prime
     conditionIds: [cond-as]
     description: Symetis and Boston Scientific transcatheter aortic valve systems. ACURATE TA, neo/TF, the neo TA study system, and neo2 have separate study and regulatory histories.
   - id: family-trilogy
@@ -450,7 +451,7 @@ specs:
           failed surgical bioprosthesis uses a separate true-ID table (PDF p.101, Table 4).
       indication-scope:
         reviewStatus: reviewed
-        value: Native severe AS, including selected asymptomatic patients; valve-in-valve / mitral-ring indications have distinct risk criteria
+        value: "US: Native severe AS, including selected asymptomatic patients; valve-in-valve / mitral-ring indications have distinct risk criteria"
         source: src-sapien-ultra-resilia-ifu-s182
         loc: PDF p.5, §2 Indications
         context: Use the current IFU for complete population restrictions; historical decision records retain their earlier scopes.
@@ -532,7 +533,7 @@ specs:
           surgical bioprostheses.
       indication-scope:
         reviewStatus: reviewed
-        value: Native severe AS, including selected asymptomatic patients; valve-in-valve / mitral-ring indications have distinct risk criteria
+        value: "US: Native severe AS, including selected asymptomatic patients; valve-in-valve / mitral-ring indications have distinct risk criteria"
         source: src-sapien-ultra-resilia-ifu-s182
         loc: PDF p.5, §2 Indications
         context: Use the current IFU for complete population restrictions; historical decision records retain their earlier scopes.
@@ -587,7 +588,7 @@ specs:
           apply to the failed valve's measured inner diameter.
       indication-scope:
         reviewStatus: reviewed
-        value: Native AS, appropriate for THV; ViV for failed AV, high+ risk
+        value: "US: Native AS, appropriate for THV; ViV for failed AV, high+ risk"
         loc: PDF p.35, §2 Indications
         context: THV per Heart Team; failed surgical/transcatheter bioprosthetic AV.
       pivotal-trials:
@@ -656,7 +657,7 @@ specs:
         context: Aortic annulus diameter by size. Identical anatomical sizing table to Evolut FX; FX+ differs by the added frame windows (coronary-access-feature), not by annulus range.
       indication-scope:
         reviewStatus: reviewed
-        value: Native AS, appropriate for THV; ViV for failed AV, high+ risk
+        value: "US: Native AS, appropriate for THV; ViV for failed AV, high+ risk"
         loc: 'PDF p.63, §2 Indications'
         context: THV per Heart Team; failed surgical/transcatheter bioprosthetic AV.
       pivotal-trials:
@@ -748,7 +749,7 @@ specs:
         context: Annulus diameter by size. Ascending aorta diameter, annulus area (mm²) and perimeter (mm) ranges are also tabulated per size.
       indication-scope:
         reviewStatus: reviewed
-        value: Native AS, high+ surgical risk (STS mortality >=8% at 30d)
+        value: "US: Native AS, high+ surgical risk (STS mortality >=8% at 30d)"
         source: src-navitor-original
         loc: Approval Order Statement (base PMA P190023, 2021-09-17)
         context: >-
@@ -901,7 +902,7 @@ specs:
         context: 'By size: 23 mm 21–24.2 mm; 25 mm 24.2–26.4 mm; 27 mm 26.4–28.6 mm annulus diameter.'
       indication-scope:
         reviewStatus: reviewed
-        value: Symptomatic severe native AR, high or greater surgical risk
+        value: "US: Symptomatic severe native AR, high or greater surgical risk"
         loc: 'p.1, II. Indications for Use'
         context: 'AR = aortic regurgitation; not endocarditis/rheumatic/dissection-related. Exact wording: "...treatment of symptomatic, severe native tricuspid aortic valve regurgitation... in patients who are judged by a Heart Team, including a cardiac surgeon, to be at high or greater risk for surgical aortic valve replacement (i.e., predicted risk of surgical mortality >=8% at 30 days...)."'
       pivotal-trials:
@@ -964,7 +965,7 @@ specs:
         context: Conduit predilated to <=110% of nominal diameter (<=20 mm for the 16→20 mm valve, <=22 mm for the 18→22 mm valve).
       indication-scope:
         reviewStatus: reviewed
-        value: 'Adjunct to surgery: dysfunctional RVOT conduit, >=16mm'
+        value: "US: Adjunct to surgery: dysfunctional RVOT conduit, >=16mm"
         loc: 'p.1, II. Indications for Use'
         context: Regurgitation >=moderate and/or mean RVOT gradient >=35 mmHg.
       pivotal-trials:
@@ -1029,7 +1030,7 @@ specs:
         context: Distal PA/bifurcation vs proximal PA/RVOT diameter; perimeter-derived diameter.
       indication-scope:
         reviewStatus: reviewed
-        value: Severe pulmonary regurgitation, native/repaired RVOT, PVR-indicated
+        value: "US: Severe pulmonary regurgitation, native/repaired RVOT, PVR-indicated"
         loc: 'p.1, Indications for Use'
         context: By echo, or PR fraction >=30% by CMR.
       pivotal-trials:

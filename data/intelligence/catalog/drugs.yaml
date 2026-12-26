@@ -658,7 +658,7 @@ specs:
         loc: Label Boxed Warning; §5.1-5.3
       indication-scope:
         reviewStatus: reviewed
-        value: Symptomatic obstructive HCM in adults and pediatric patients ≥30 kg, to improve functional capacity and symptoms
+        value: "US: Symptomatic obstructive HCM in adults and pediatric patients ≥30 kg, to improve functional capacity and symptoms"
         loc: September 2026 label §1; PDF p.2
         observedAt: "2026-10-03"
       pivotal-trials:
@@ -674,7 +674,7 @@ specs:
       drug-class: { reviewStatus: reviewed, value: Selective cardiac myosin inhibitor, loc: 'Label §12.1' }
       route-dosing: { reviewStatus: reviewed, value: 'Oral; 5-20 mg daily, titrate 5 mg q2-8wk, echo-guided', loc: 'Label §2.1-2.2' }
       monitoring: { reviewStatus: reviewed, value: 'LVEF by echo (decrease <50%, interrupt <40%); REMS; CYP2C9/3A4 interactions', loc: 'Label Boxed Warning; §5.1-5.3' }
-      indication-scope: { reviewStatus: reviewed, value: Symptomatic obstructive HCM to improve functional capacity and symptoms, loc: 'Label §1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: Symptomatic obstructive HCM to improve functional capacity and symptoms", loc: 'Label §1' }
       pivotal-trials: { reviewStatus: reviewed, value: SEQUOIA-HCM, loc: 'Label §14 Clinical Studies' }
   - version: ver-vyndaqel-vyndamax
     category: attr-cm-drugs
@@ -688,7 +688,7 @@ specs:
         observedAt: '2026-10-03'
         context: 'Vyndaqel is four 20 mg capsules; Vyndamax is one 61 mg capsule. They are not substitutable on a per-milligram basis.'
       monitoring: { reviewStatus: reviewed, value: 'No REMS or lab-monitoring program specified; caution with BCRP substrates', loc: 'Label (no §5); §7.1 Drug Interactions' }
-      indication-scope: { reviewStatus: reviewed, value: 'ATTR-CM (wild-type or hereditary): reduces CV mortality and hospitalization', loc: 'Label §1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: ATTR-CM (wild-type or hereditary): reduces CV mortality and hospitalization", loc: 'Label §1' }
       pivotal-trials: { reviewStatus: reviewed, value: ATTR-ACT, loc: 'Label §14 Clinical Studies' }
   - version: ver-attruby
     category: attr-cm-drugs
@@ -697,7 +697,7 @@ specs:
       drug-class: { reviewStatus: reviewed, value: 'Near-complete TTR tetramer stabilizer (>=90%)', loc: 'Label §12.1' }
       route-dosing: { reviewStatus: reviewed, value: 'Oral; 712 mg (two 356 mg tablets) twice daily', loc: 'Label §2.1' }
       monitoring: { reviewStatus: reviewed, value: 'Serum creatinine/eGFR dip within ~4wk of initiation, generally reversible', loc: 'Label §6.1' }
-      indication-scope: { reviewStatus: reviewed, value: 'ATTR-CM (wild-type or variant): reduces CV death and CV hospitalization', loc: 'Label §1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: ATTR-CM (wild-type or variant): reduces CV death and CV hospitalization", loc: 'Label §1' }
       pivotal-trials: { reviewStatus: reviewed, value: ATTRibute-CM, loc: 'Label §14 Clinical Studies' }
   - version: ver-amvuttra
     category: attr-cm-drugs
@@ -711,7 +711,7 @@ specs:
         loc: 'Label §5.1, Reduced Serum Vitamin A Levels and Recommended Supplementation'
         observedAt: '2026-10-03'
         context: 'Serum vitamin A does not reflect total body vitamin A during treatment. The label advises against higher doses to normalize serum levels; it does not prescribe routine serum-level titration.'
-      indication-scope: { reviewStatus: reviewed, value: 'ATTR-CM: reduces CV mortality, CV hospitalizations, urgent HF visits', loc: 'Label §1.2' }
+      indication-scope: { reviewStatus: reviewed, value: "US: ATTR-CM: reduces CV mortality, CV hospitalizations, urgent HF visits", loc: 'Label §1.2' }
       pivotal-trials: { reviewStatus: reviewed, value: HELIOS-B, loc: 'Label §14 Clinical Studies' }
   - version: ver-onpattro
     category: attr-cm-drugs
@@ -730,7 +730,7 @@ specs:
       drug-class: { reviewStatus: reviewed, value: SGLT2 inhibitor, loc: 'Label §12.1' }
       route-dosing: { reviewStatus: reviewed, value: 'Oral; 10 mg once daily (all HF indications)', loc: 'Label §2.3' }
       monitoring: { reviewStatus: reviewed, value: 'Ketoacidosis risk; volume status/hypotension; genital mycotic infections', loc: 'Label §5.1-5.3' }
-      indication-scope: { reviewStatus: reviewed, value: 'HF: reduces CV death, HF hospitalization, urgent HF visits, any LVEF', loc: 'Label §1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: HF: reduces CV death, HF hospitalization, urgent HF visits, any LVEF", loc: 'Label §1' }
       pivotal-trials: { reviewStatus: reviewed, value: 'DAPA-HF; DELIVER', loc: 'Label §14 Clinical Studies' }
   - version: ver-jardiance
     category: [hfref-drugs, hfpef-drugs]
@@ -739,7 +739,7 @@ specs:
       drug-class: { reviewStatus: reviewed, value: SGLT2 inhibitor, loc: 'Label §12.1' }
       route-dosing: { reviewStatus: reviewed, value: 'Oral; 10 mg once daily (HF indications, any LVEF)', loc: 'Label §2.2' }
       monitoring: { reviewStatus: reviewed, value: 'Volume status/renal function before start; genital mycotic infections', loc: 'Label §5.2-5.3' }
-      indication-scope: { reviewStatus: reviewed, value: 'HF: reduces CV death and HF hospitalization, regardless of LVEF', loc: 'Label §1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: HF: reduces CV death and HF hospitalization, regardless of LVEF", loc: 'Label §1' }
       pivotal-trials: { reviewStatus: reviewed, value: 'EMPEROR-Reduced; EMPEROR-Preserved', loc: 'Label §14 Clinical Studies' }
   - version: ver-entresto
     category: [hfref-drugs, hfpef-drugs]
@@ -748,7 +748,7 @@ specs:
       drug-class: { reviewStatus: reviewed, value: 'Angiotensin receptor-neprilysin inhibitor (ARNI)', loc: 'Label §12.1' }
       route-dosing: { reviewStatus: reviewed, value: 'Oral; start 49/51 mg BID, double at 2-4wk to target 97/103 mg BID', loc: 'Label §2.2' }
       monitoring: { reviewStatus: reviewed, value: 'Serum potassium (hyperkalemia); renal function; angioedema', loc: 'Label §5.2, §5.4, §5.5' }
-      indication-scope: { reviewStatus: reviewed, value: 'Chronic HF; benefit most evident with LVEF below normal', loc: 'Label §1.1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: Chronic HF; benefit most evident with LVEF below normal", loc: 'Label §1.1' }
       pivotal-trials: { reviewStatus: reviewed, value: 'PARADIGM-HF; PARAGON-HF', loc: 'Label §14 Clinical Studies' }
   - version: ver-verquvo
     category: hfref-drugs
@@ -762,7 +762,7 @@ specs:
         observedAt: '2026-10-03'
         context: 'Start at 2.5 mg daily for patients at risk of symptomatic hypotension. Double approximately every two weeks as tolerated.'
       monitoring: { reviewStatus: reviewed, value: 'Blood pressure (hypotension); hemoglobin (anemia); pregnancy test', loc: 'Label §5.1, §6.1' }
-      indication-scope: { reviewStatus: reviewed, value: 'Symptomatic chronic HFrEF (LVEF <45%) after HF hospitalization/IV diuretics', loc: 'Label §1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: Symptomatic chronic HFrEF (LVEF <45%) after HF hospitalization/IV diuretics", loc: 'Label §1' }
       pivotal-trials: { reviewStatus: reviewed, value: VICTORIA, loc: 'Label §14 Clinical Studies' }
   - version: ver-kerendia
     category: hfpef-drugs
@@ -776,7 +776,7 @@ specs:
         observedAt: '2026-10-03'
         context: 'The HF target dose depends on eGFR at initiation. Starting dose and later target dose are different; serum potassium and eGFR guide adjustment after four weeks.'
       monitoring: { reviewStatus: reviewed, value: 'Serum potassium and eGFR at 4wk and periodically; avoid grapefruit', loc: 'Label §2.3' }
-      indication-scope: { reviewStatus: reviewed, value: 'HF with LVEF >=40%: reduces CV death, HF hospitalization, urgent HF visits', loc: 'Label §1' }
+      indication-scope: { reviewStatus: reviewed, value: "US: HF with LVEF >=40%: reduces CV death, HF hospitalization, urgent HF visits", loc: 'Label §1' }
       pivotal-trials: { reviewStatus: reviewed, value: FINEARTS-HF, loc: 'Label §14 Clinical Studies' }
   - version: ver-omecamtiv
     category: hfref-drugs

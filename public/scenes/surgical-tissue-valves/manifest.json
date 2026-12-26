@@ -1,0 +1,2282 @@
+{
+ "classId": "surgical-tissue-valves",
+ "conditionId": "cond-as",
+ "title": "Surgical tissue valves",
+ "linkLabel": "Visualize device class",
+ "status": "Schematic",
+ "scope": "Generic class mechanism in representative anatomy. The anatomy, device shape and positions shown are representative of this class; they are not measured on a specific patient or population, and not a specific product. Schematic, not to scale; poses do not predict clinical fit, deformation, performance or flow.",
+ "stageLabel": "Schematic \u00b7 representative anatomy \u00b7 not to scale",
+ "attribution": "Whole-heart context adapted from Toronto Heart Atlas by Azad Mashari, Joshua Qua Hiansen, Mini Pakkal, Eitan Aziza, Ryan Ramos, Sachin Khargie and Massimiliano Meineri (CC BY 4.0). Display smoothing, vessel continuations and edits for readability are modifications. Detailed tissue shells, defects, device shapes and positions are representative schematics. They are not measured on a specific patient or population, and are not segmented tissue or clinical simulations.",
+ "sources": [
+  {
+   "title": "Toronto Heart Atlas",
+   "url": "https://github.com/tgh-apil/TorontoHeartAtlas",
+   "locator": "RegularHeart chamber and vessel meshes, CC BY 4.0."
+  },
+  {
+   "title": "Creative Commons Attribution 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "title": "NHLBI: How blood flows through the heart",
+   "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+   "locator": "Written heart-valve and circulation sections; no media reused."
+  },
+  {
+   "title": "University of Minnesota: written anatomy reference",
+   "url": "https://www.vhlab.umn.edu/atlas/anatomy-tutorial/cardiac-valve-nomenclature.shtml",
+   "locator": "Anatomical description; no atlas images or models reused."
+  },
+  {
+   "title": "FDA summary: stented tissue valve example",
+   "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150048B.pdf",
+   "locator": "Section V, Device Description, PDF pages 2\u20133. Three tissue leaflets on a frame with a sewing ring; general arrangement only, no dimensions or artwork reused."
+  },
+  {
+   "title": "FDA summary: stentless tissue valve example",
+   "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130011B.pdf",
+   "locator": "Section V, Device Description, PDF pages 2\u20133. Frameless valve sewn to the aortic root with a single suture line; general arrangement only, no dimensions or artwork reused."
+  }
+ ],
+ "legend": [
+  {
+   "label": "Representative tissue",
+   "color": "#ad77ca"
+  },
+  {
+   "label": "Generic device",
+   "color": "#ffd358"
+  },
+  {
+   "label": "Leaflets / fabric",
+   "color": "#f6dfc8"
+  },
+  {
+   "label": "Suture / emphasis",
+   "color": "#35a8a0"
+  }
+ ],
+ "designs": [
+  {
+   "id": "stented-valve",
+   "label": "Stented valve",
+   "summary": "Three tissue leaflets on a generic supporting frame with a sewing ring at the annulus."
+  },
+  {
+   "id": "stentless-valve",
+   "label": "Stentless valve",
+   "summary": "Three tissue leaflets without a frame, sewn to the root wall along a scalloped line."
+  }
+ ],
+ "states": [
+  {
+   "id": "anatomy",
+   "label": "1. Anatomy context",
+   "note": "Representative sectioned shell and approximate annulus; the diseased native leaflets are not shown."
+  },
+  {
+   "id": "valve_open",
+   "label": "2. Replacement open",
+   "note": "Representative open tissue leaflets; the sewn attachment does not move."
+  },
+  {
+   "id": "valve_closed",
+   "label": "3. Replacement closed",
+   "note": "Representative closure pose; the free edges meet on the aortic side. No flow or seal calculation."
+  }
+ ],
+ "views": [
+  {
+   "id": "heart",
+   "label": "Whole heart",
+   "title": "Locate the treatment region",
+   "lesson": "The highlighted region orients the enlarged views.",
+   "states": [
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": 0.0,
+     "y": -0.9595
+    },
+    "patientRight": {
+     "x": -0.8384,
+     "y": -0.1535
+    }
+   }
+  },
+  {
+   "id": "region",
+   "label": "LV and aorta",
+   "title": "See the valve in its regional setting",
+   "lesson": "The left ventricle, aortic root and ascending aorta, opened along their length, with the valve at the base of the root.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": -0.324,
+     "y": -0.7278
+    },
+    "patientRight": {
+     "x": -0.6815,
+     "y": -0.2636
+    }
+   },
+   "presentation": {
+    "directionCaption": "LV and aorta",
+    "representation": "representative-view",
+    "regionLabel": "Surgical tissue valves"
+   }
+  },
+  {
+   "id": "section",
+   "label": "Mechanism section",
+   "title": "See the tissue\u2013device relationship",
+   "lesson": "A stented valve is sewn to the annulus through its ring. A stentless valve is sewn to the root wall.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": 0.5886,
+     "y": -0.8084
+    },
+    "patientRight": {
+     "x": -0.8084,
+     "y": -0.5886
+    }
+   },
+   "presentation": {
+    "directionCaption": "Seen from the front",
+    "representation": "representative-section",
+    "regionLabel": "Surgical tissue valves"
+   }
+  },
+  {
+   "id": "oblique",
+   "label": "Oblique detail",
+   "title": "Understand depth and attachment",
+   "lesson": "An oblique view separates the near wall, the device and the supporting tissue.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": 0.6645,
+     "y": -0.6524
+    },
+    "patientRight": {
+     "x": -0.5533,
+     "y": -0.7573
+    }
+   },
+   "presentation": {
+    "directionCaption": "Seen at an angle",
+    "representation": "representative-section",
+    "regionLabel": "Surgical tissue valves"
+   }
+  },
+  {
+   "id": "face",
+   "label": "Face view",
+   "title": "Look along the opening",
+   "lesson": "Looking from the aorta toward the ventricle. Poses and proportions are representative.",
+   "states": [
+    "anatomy",
+    "valve_open",
+    "valve_closed"
+   ],
+   "orientation": {
+    "superior": {
+     "x": -0.5116,
+     "y": 0.4976
+    },
+    "patientRight": {
+     "x": 0.8584,
+     "y": 0.3326
+    }
+   },
+   "presentation": {
+    "directionCaption": "Seen along the opening",
+    "representation": "representative-section",
+    "regionLabel": "Surgical tissue valves"
+   }
+  }
+ ],
+ "annotations": {
+  "location": {
+   "label": "TREATMENT LOCATION",
+   "body": "The enlarged marker indicates the treatment location for orientation; it is not an implant.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_lv": {
+   "label": "LEFT VENTRICLE",
+   "body": "The left ventricle narrows into the outflow tract that leads to the aortic valve.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_root": {
+   "label": "AORTIC ROOT",
+   "body": "The aortic root has three rounded bulges, the sinuses, around the valve level and continues into the ascending aorta.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_aorta": {
+   "label": "ASCENDING AORTA",
+   "body": "The ascending aorta continues upward from the aortic root.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "region_valve": {
+   "label": "VALVE LEVEL",
+   "body": "This marks the valve level at the base of the root. In the replacement states the selected generic valve is shown here. The position shown is representative and is not measured on a specific patient or population.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "junction": {
+   "label": "APPROXIMATE ANNULUS",
+   "body": "The valve is sewn at or just above this level, after the diseased native leaflets are removed. The marked level is approximate, not a segmented annulus.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "tissue": {
+   "label": "REPRESENTATIVE TISSUE",
+   "body": "The smooth sectioned shell is representative and is not measured on a specific patient or population. It is not a segmented myocardial or vessel wall.",
+   "color": "#693387",
+   "layer": "anatomy",
+   "fidelity": "authored-schematic"
+  },
+  "frame": {
+   "label": "SUPPORT FRAME",
+   "body": "Three posts carry the edges of the leaflets. The frame stays fixed when the leaflets open and close. Its shape and proportions are representative, not measured.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  },
+  "leaflet": {
+   "label": "TISSUE LEAFLETS",
+   "body": "Three thin leaflets open toward the aorta. When closed, their free edges meet on the aortic side and each leaflet bulges toward the ventricle. Motion, flow and tissue contact are not calculated.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  },
+  "cuff": {
+   "label": "SEWING RING",
+   "body": "A fabric ring at the annulus takes the representative sutures. Spacing and stitch count are representative.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  },
+  "sutureline": {
+   "label": "SEWN LEAFLET EDGE",
+   "body": "The scalloped edge of the valve is sewn directly to the wall of the root; no frame supports it. Spacing and stitch count are representative.",
+   "color": "#ffd358",
+   "layer": "device",
+   "fidelity": "authored-schematic"
+  }
+ },
+ "images": {
+  "stented-valve/heart/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__heart__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__heart__valve_closed.thumb.webp",
+   "alt": "Stented valve: Locate the treatment region. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "location",
+     "x": 0.51953,
+     "y": 0.51224
+    }
+   ],
+   "camera": "a0de9a7f014ccfa0",
+   "contentBox": {
+    "x": 0.2946,
+    "y": 0.0,
+    "width": 0.6288,
+    "height": 0.8839
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__heart__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__heart__valve_closed.parts.png",
+   "focus": {
+    "location": {
+     "parts": [
+      43
+     ]
+    }
+   },
+   "keys": []
+  },
+  "stented-valve/region/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__region__anatomy.thumb.webp",
+   "alt": "Stented valve: See the valve in its regional setting. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.21336,
+     "y": 0.4372
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.31981,
+     "y": 0.54456
+    }
+   ],
+   "camera": "5b7a6f2214bea351",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__region__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__region__anatomy.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      6
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "stented-valve/region/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.thumb.webp",
+   "alt": "Stented valve: See the valve in its regional setting. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.21825,
+     "y": 0.51721
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.35023,
+     "y": 0.46669
+    }
+   ],
+   "camera": "5b7a6f2214bea351",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3,
+      12,
+      14,
+      16
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6,
+      10,
+      12,
+      14,
+      16,
+      18
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6,
+      10,
+      12,
+      14,
+      16,
+      18
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      10,
+      6
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.ghost-10.webp",
+      "x": 0.25166666666666665,
+      "y": 0.38222222222222224,
+      "width": 0.13666666666666666,
+      "height": 0.15222222222222223
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "stented-valve/region/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.thumb.webp",
+   "alt": "Stented valve: See the valve in its regional setting. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.21825,
+     "y": 0.51721
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.30514,
+     "y": 0.44254
+    }
+   ],
+   "camera": "5b7a6f2214bea351",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3,
+      12,
+      14,
+      16
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6,
+      10,
+      12,
+      14,
+      16,
+      22
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6,
+      10,
+      12,
+      14,
+      16,
+      22
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      10,
+      6
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.ghost-10.webp",
+      "x": 0.25166666666666665,
+      "y": 0.38222222222222224,
+      "width": 0.13666666666666666,
+      "height": 0.15222222222222223
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "stented-valve/section/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__section__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__section__anatomy.thumb.webp",
+   "alt": "Stented valve: See the tissue\u2013device relationship. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65846,
+     "y": 0.5
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__section__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__section__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3283,
+    "y": 0.4982,
+    "r": 0.0774
+   }
+  },
+  "stented-valve/section/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_open.thumb.webp",
+   "alt": "Stented valve: See the tissue\u2013device relationship. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65488,
+     "y": 0.51729
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    },
+    {
+     "id": "frame",
+     "x": 0.49836,
+     "y": 0.19984
+    },
+    {
+     "id": "leaflet",
+     "x": 0.49367,
+     "y": 0.36791
+    },
+    {
+     "id": "cuff",
+     "x": 0.50634,
+     "y": 0.55891
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      15,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_open.ghost-15.webp",
+      "x": 0.3358333333333333,
+      "y": 0.3655555555555556,
+      "width": 0.3283333333333333,
+      "height": 0.24222222222222223
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      13,
+      15
+     ]
+    },
+    "frame": {
+     "parts": [
+      9
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      17
+     ]
+    },
+    "cuff": {
+     "parts": [
+      13,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_open.ghost-13.webp",
+      "x": 0.33666666666666667,
+      "y": 0.37555555555555553,
+      "width": 0.32666666666666666,
+      "height": 0.2
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3315,
+    "y": 0.4968,
+    "r": 0.0802
+   },
+   "reference": {
+    "y": 0.5
+   }
+  },
+  "stented-valve/section/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_closed.thumb.webp",
+   "alt": "Stented valve: See the tissue\u2013device relationship. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65488,
+     "y": 0.51729
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    },
+    {
+     "id": "frame",
+     "x": 0.49836,
+     "y": 0.19984
+    },
+    {
+     "id": "leaflet",
+     "x": 0.48911,
+     "y": 0.36133
+    },
+    {
+     "id": "cuff",
+     "x": 0.50634,
+     "y": 0.55891
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      15,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_closed.ghost-15.webp",
+      "x": 0.3358333333333333,
+      "y": 0.3655555555555556,
+      "width": 0.3283333333333333,
+      "height": 0.24222222222222223
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      13,
+      15
+     ]
+    },
+    "frame": {
+     "parts": [
+      9
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      21
+     ]
+    },
+    "cuff": {
+     "parts": [
+      13,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__section__valve_closed.ghost-13.webp",
+      "x": 0.33666666666666667,
+      "y": 0.37555555555555553,
+      "width": 0.32666666666666666,
+      "height": 0.2
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3283,
+    "y": 0.4982,
+    "r": 0.0774
+   },
+   "reference": {
+    "y": 0.5
+   }
+  },
+  "stented-valve/oblique/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__anatomy.thumb.webp",
+   "alt": "Stented valve: Understand depth and attachment. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.64704,
+     "y": 0.46701
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.3125,
+    "y": 0.0,
+    "width": 0.4108,
+    "height": 0.9172
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3283,
+    "y": 0.4982,
+    "r": 0.0774
+   }
+  },
+  "stented-valve/oblique/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_open.thumb.webp",
+   "alt": "Stented valve: Understand depth and attachment. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.63286,
+     "y": 0.54822
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    },
+    {
+     "id": "frame",
+     "x": 0.567,
+     "y": 0.20892
+    },
+    {
+     "id": "leaflet",
+     "x": 0.50897,
+     "y": 0.36317
+    },
+    {
+     "id": "cuff",
+     "x": 0.50205,
+     "y": 0.56613
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.3125,
+    "y": 0.0,
+    "width": 0.4108,
+    "height": 0.9172
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      13,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_open.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.4033333333333333,
+      "width": 0.325,
+      "height": 0.19333333333333333
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      13,
+      15
+     ]
+    },
+    "frame": {
+     "parts": [
+      9
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      17
+     ]
+    },
+    "cuff": {
+     "parts": [
+      13,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_open.ghost-13.webp",
+      "x": 0.33666666666666667,
+      "y": 0.37,
+      "width": 0.32666666666666666,
+      "height": 0.21222222222222223
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3315,
+    "y": 0.4968,
+    "r": 0.0802
+   },
+   "reference": {
+    "y": 0.5008
+   }
+  },
+  "stented-valve/oblique/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_closed.thumb.webp",
+   "alt": "Stented valve: Understand depth and attachment. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.63286,
+     "y": 0.54822
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    },
+    {
+     "id": "frame",
+     "x": 0.567,
+     "y": 0.20892
+    },
+    {
+     "id": "leaflet",
+     "x": 0.48696,
+     "y": 0.35982
+    },
+    {
+     "id": "cuff",
+     "x": 0.50205,
+     "y": 0.56613
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.3125,
+    "y": 0.0,
+    "width": 0.4108,
+    "height": 0.9172
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      13,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_closed.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.4033333333333333,
+      "width": 0.325,
+      "height": 0.19333333333333333
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      13,
+      15
+     ]
+    },
+    "frame": {
+     "parts": [
+      9
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      21
+     ]
+    },
+    "cuff": {
+     "parts": [
+      13,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__oblique__valve_closed.ghost-13.webp",
+      "x": 0.33666666666666667,
+      "y": 0.37,
+      "width": 0.32666666666666666,
+      "height": 0.21222222222222223
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3283,
+    "y": 0.4982,
+    "r": 0.0774
+   },
+   "reference": {
+    "y": 0.5008
+   }
+  },
+  "stented-valve/face/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__face__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__face__anatomy.thumb.webp",
+   "alt": "Stented valve: Look along the opening. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.74153,
+     "y": 0.39119
+    },
+    {
+     "id": "tissue",
+     "x": 0.46193,
+     "y": 0.91952
+    }
+   ],
+   "camera": "338580371f23f787",
+   "contentBox": {
+    "x": 0.1225,
+    "y": 0.0739,
+    "width": 0.745,
+    "height": 0.9178
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__face__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__face__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3283,
+    "y": 0.4982,
+    "r": 0.0774
+   }
+  },
+  "stented-valve/face/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_open.thumb.webp",
+   "alt": "Stented valve: Look along the opening. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.64283,
+     "y": 0.14737
+    },
+    {
+     "id": "tissue",
+     "x": 0.46193,
+     "y": 0.91952
+    },
+    {
+     "id": "frame",
+     "x": 0.51778,
+     "y": 0.17237
+    },
+    {
+     "id": "leaflet",
+     "x": 0.4015,
+     "y": 0.32546
+    },
+    {
+     "id": "cuff",
+     "x": 0.47576,
+     "y": 0.77132
+    }
+   ],
+   "camera": "338580371f23f787",
+   "contentBox": {
+    "x": 0.1225,
+    "y": 0.0606,
+    "width": 0.745,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      13,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_open.ghost-8.webp",
+      "x": 0.21916666666666668,
+      "y": 0.07444444444444444,
+      "width": 0.5275,
+      "height": 0.6866666666666666
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      13,
+      15
+     ]
+    },
+    "frame": {
+     "parts": [
+      9
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      17
+     ]
+    },
+    "cuff": {
+     "parts": [
+      13,
+      1,
+      8
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3315,
+    "y": 0.4968,
+    "r": 0.0802
+   },
+   "reference": {
+    "y": 0.4176
+   }
+  },
+  "stented-valve/face/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_closed.thumb.webp",
+   "alt": "Stented valve: Look along the opening. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.64283,
+     "y": 0.14737
+    },
+    {
+     "id": "tissue",
+     "x": 0.46193,
+     "y": 0.91952
+    },
+    {
+     "id": "frame",
+     "x": 0.51778,
+     "y": 0.17237
+    },
+    {
+     "id": "leaflet",
+     "x": 0.5196,
+     "y": 0.46254
+    },
+    {
+     "id": "cuff",
+     "x": 0.47576,
+     "y": 0.77132
+    }
+   ],
+   "camera": "338580371f23f787",
+   "contentBox": {
+    "x": 0.1225,
+    "y": 0.0606,
+    "width": 0.745,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      13,
+      15
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stented-valve__face__valve_closed.ghost-8.webp",
+      "x": 0.21916666666666668,
+      "y": 0.07444444444444444,
+      "width": 0.5275,
+      "height": 0.6866666666666666
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      13,
+      15
+     ]
+    },
+    "frame": {
+     "parts": [
+      9
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      21
+     ]
+    },
+    "cuff": {
+     "parts": [
+      13,
+      1,
+      8
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stented-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3283,
+    "y": 0.4982,
+    "r": 0.0774
+   },
+   "reference": {
+    "y": 0.4176
+   }
+  },
+  "stentless-valve/heart/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__heart__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__heart__valve_closed.thumb.webp",
+   "alt": "Stentless valve: Locate the treatment region. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "location",
+     "x": 0.51953,
+     "y": 0.51224
+    }
+   ],
+   "camera": "a0de9a7f014ccfa0",
+   "contentBox": {
+    "x": 0.2946,
+    "y": 0.0,
+    "width": 0.6288,
+    "height": 0.8839
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__heart__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__heart__valve_closed.parts.png",
+   "focus": {
+    "location": {
+     "parts": [
+      43
+     ]
+    }
+   },
+   "keys": []
+  },
+  "stentless-valve/region/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__region__anatomy.thumb.webp",
+   "alt": "Stentless valve: See the valve in its regional setting. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.21336,
+     "y": 0.4372
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.31981,
+     "y": 0.54456
+    }
+   ],
+   "camera": "5b7a6f2214bea351",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__region__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__region__anatomy.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      6
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "stentless-valve/region/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.thumb.webp",
+   "alt": "Stentless valve: See the valve in its regional setting. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.33068,
+     "y": 0.37422
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.3475,
+     "y": 0.50137
+    }
+   ],
+   "camera": "5b7a6f2214bea351",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6,
+      26,
+      28,
+      30,
+      32
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6,
+      26,
+      28,
+      30,
+      32
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      26,
+      6
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.ghost-26.webp",
+      "x": 0.21916666666666668,
+      "y": 0.37333333333333335,
+      "width": 0.195,
+      "height": 0.18666666666666668
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "stentless-valve/region/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.thumb.webp",
+   "alt": "Stentless valve: See the valve in its regional setting. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "region_lv",
+     "x": 0.65933,
+     "y": 0.72161
+    },
+    {
+     "id": "region_root",
+     "x": 0.33068,
+     "y": 0.37422
+    },
+    {
+     "id": "region_aorta",
+     "x": 0.26836,
+     "y": 0.22553
+    },
+    {
+     "id": "region_valve",
+     "x": 0.30248,
+     "y": 0.45274
+    }
+   ],
+   "camera": "5b7a6f2214bea351",
+   "contentBox": {
+    "x": 0.1083,
+    "y": 0.0344,
+    "width": 0.7833,
+    "height": 0.9311
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.parts.png",
+   "focus": {
+    "region_lv": {
+     "parts": [
+      3
+     ]
+    },
+    "region_root": {
+     "parts": [
+      6,
+      26,
+      28,
+      34
+     ]
+    },
+    "region_aorta": {
+     "parts": [
+      6,
+      26,
+      28,
+      34
+     ]
+    },
+    "region_valve": {
+     "parts": [
+      26,
+      6
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.ghost-26.webp",
+      "x": 0.21916666666666668,
+      "y": 0.37333333333333335,
+      "width": 0.195,
+      "height": 0.18666666666666668
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ]
+  },
+  "stentless-valve/section/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__section__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__section__anatomy.thumb.webp",
+   "alt": "Stentless valve: See the tissue\u2013device relationship. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65846,
+     "y": 0.5
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__section__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__section__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3182,
+    "y": 0.4785,
+    "r": 0.0987
+   }
+  },
+  "stentless-valve/section/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_open.thumb.webp",
+   "alt": "Stentless valve: See the tissue\u2013device relationship. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65846,
+     "y": 0.5
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    },
+    {
+     "id": "leaflet",
+     "x": 0.52982,
+     "y": 0.39362
+    },
+    {
+     "id": "sutureline",
+     "x": 0.42386,
+     "y": 0.35807
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      25,
+      27,
+      29
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_open.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.41,
+      "width": 0.325,
+      "height": 0.18
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      25,
+      27,
+      29,
+      31
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      29,
+      1,
+      8
+     ]
+    },
+    "sutureline": {
+     "parts": [
+      25,
+      1,
+      8
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3203,
+    "y": 0.4775,
+    "r": 0.1011
+   },
+   "reference": {
+    "y": 0.5
+   }
+  },
+  "stentless-valve/section/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_closed.thumb.webp",
+   "alt": "Stentless valve: See the tissue\u2013device relationship. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.65846,
+     "y": 0.5
+    },
+    {
+     "id": "tissue",
+     "x": 0.66653,
+     "y": 0.68912
+    },
+    {
+     "id": "leaflet",
+     "x": 0.48974,
+     "y": 0.37149
+    },
+    {
+     "id": "sutureline",
+     "x": 0.42467,
+     "y": 0.33793
+    }
+   ],
+   "camera": "ffd009c697226ff7",
+   "contentBox": {
+    "x": 0.2767,
+    "y": 0.0,
+    "width": 0.4467,
+    "height": 0.865
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      25,
+      27,
+      33
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__section__valve_closed.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.41,
+      "width": 0.325,
+      "height": 0.18
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      25,
+      27,
+      33,
+      35
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      33,
+      1,
+      8
+     ]
+    },
+    "sutureline": {
+     "parts": [
+      25,
+      1,
+      8
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3182,
+    "y": 0.4785,
+    "r": 0.0987
+   },
+   "reference": {
+    "y": 0.5
+   }
+  },
+  "stentless-valve/oblique/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__anatomy.thumb.webp",
+   "alt": "Stentless valve: Understand depth and attachment. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.64704,
+     "y": 0.46701
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.3125,
+    "y": 0.0,
+    "width": 0.4108,
+    "height": 0.9172
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3182,
+    "y": 0.4785,
+    "r": 0.0987
+   }
+  },
+  "stentless-valve/oblique/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_open.thumb.webp",
+   "alt": "Stentless valve: Understand depth and attachment. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.63286,
+     "y": 0.54822
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    },
+    {
+     "id": "leaflet",
+     "x": 0.47193,
+     "y": 0.34333
+    },
+    {
+     "id": "sutureline",
+     "x": 0.46709,
+     "y": 0.39382
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.2979,
+    "y": 0.0,
+    "width": 0.4254,
+    "height": 0.9172
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      25,
+      27,
+      29
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_open.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.4033333333333333,
+      "width": 0.325,
+      "height": 0.19333333333333333
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      25,
+      27,
+      29,
+      31
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      29,
+      1,
+      8
+     ]
+    },
+    "sutureline": {
+     "parts": [
+      25,
+      1,
+      8
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3203,
+    "y": 0.4775,
+    "r": 0.1011
+   },
+   "reference": {
+    "y": 0.5008
+   }
+  },
+  "stentless-valve/oblique/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_closed.thumb.webp",
+   "alt": "Stentless valve: Understand depth and attachment. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.63286,
+     "y": 0.54822
+    },
+    {
+     "id": "tissue",
+     "x": 0.63963,
+     "y": 0.73695
+    },
+    {
+     "id": "leaflet",
+     "x": 0.5123,
+     "y": 0.38366
+    },
+    {
+     "id": "sutureline",
+     "x": 0.54523,
+     "y": 0.45739
+    }
+   ],
+   "camera": "01779f5562ffd463",
+   "contentBox": {
+    "x": 0.2979,
+    "y": 0.0,
+    "width": 0.4254,
+    "height": 0.9172
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      25,
+      27,
+      33
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__oblique__valve_closed.ghost-8.webp",
+      "x": 0.3375,
+      "y": 0.4033333333333333,
+      "width": 0.325,
+      "height": 0.19333333333333333
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      25,
+      27,
+      33,
+      35
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      33,
+      1,
+      8
+     ]
+    },
+    "sutureline": {
+     "parts": [
+      25,
+      1,
+      8
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3182,
+    "y": 0.4785,
+    "r": 0.0987
+   },
+   "reference": {
+    "y": 0.5008
+   }
+  },
+  "stentless-valve/face/anatomy": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__face__anatomy.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__face__anatomy.thumb.webp",
+   "alt": "Stentless valve: Look along the opening. 1. Anatomy context. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.74153,
+     "y": 0.39119
+    },
+    {
+     "id": "tissue",
+     "x": 0.46193,
+     "y": 0.91952
+    }
+   ],
+   "camera": "338580371f23f787",
+   "contentBox": {
+    "x": 0.1225,
+    "y": 0.0739,
+    "width": 0.745,
+    "height": 0.9178
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__face__anatomy.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__face__anatomy.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8
+     ]
+    },
+    "tissue": {
+     "parts": [
+      1
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__anatomy.thumb.webp",
+    "view": "region",
+    "x": 0.3182,
+    "y": 0.4785,
+    "r": 0.0987
+   }
+  },
+  "stentless-valve/face/valve_open": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_open.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_open.thumb.webp",
+   "alt": "Stentless valve: Look along the opening. 2. Replacement open. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.74153,
+     "y": 0.39119
+    },
+    {
+     "id": "tissue",
+     "x": 0.46193,
+     "y": 0.91952
+    },
+    {
+     "id": "leaflet",
+     "x": 0.73113,
+     "y": 0.52438
+    },
+    {
+     "id": "sutureline",
+     "x": 0.25477,
+     "y": 0.32235
+    }
+   ],
+   "camera": "338580371f23f787",
+   "contentBox": {
+    "x": 0.1225,
+    "y": 0.0739,
+    "width": 0.745,
+    "height": 0.9178
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_open.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_open.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      25,
+      27,
+      29
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_open.ghost-8.webp",
+      "x": 0.21916666666666668,
+      "y": 0.07444444444444444,
+      "width": 0.5275,
+      "height": 0.6866666666666666
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      25,
+      27,
+      29,
+      31
+     ]
+    },
+    "leaflet": {
+     "parts": [
+      29,
+      1,
+      8
+     ]
+    },
+    "sutureline": {
+     "parts": [
+      25,
+      1,
+      8
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_open.ghost-25.webp",
+      "x": 0.18,
+      "y": 0.08333333333333333,
+      "width": 0.64,
+      "height": 0.8422222222222222
+     }
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_open.thumb.webp",
+    "view": "region",
+    "x": 0.3203,
+    "y": 0.4775,
+    "r": 0.1011
+   },
+   "reference": {
+    "y": 0.4176
+   }
+  },
+  "stentless-valve/face/valve_closed": {
+   "src": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_closed.webp",
+   "thumb": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_closed.thumb.webp",
+   "alt": "Stentless valve: Look along the opening. 3. Replacement closed. Schematic, representative illustration.",
+   "pins": [
+    {
+     "id": "junction",
+     "x": 0.73277,
+     "y": 0.32078
+    },
+    {
+     "id": "tissue",
+     "x": 0.46193,
+     "y": 0.91952
+    },
+    {
+     "id": "leaflet",
+     "x": 0.48926,
+     "y": 0.4848
+    },
+    {
+     "id": "sutureline",
+     "x": 0.72182,
+     "y": 0.50678
+    }
+   ],
+   "camera": "338580371f23f787",
+   "contentBox": {
+    "x": 0.1225,
+    "y": 0.0739,
+    "width": 0.745,
+    "height": 0.9178
+   },
+   "mid": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_closed.mid.webp",
+   "partMap": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_closed.parts.png",
+   "focus": {
+    "junction": {
+     "parts": [
+      8,
+      25,
+      27,
+      33
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_closed.ghost-8.webp",
+      "x": 0.21916666666666668,
+      "y": 0.07444444444444444,
+      "width": 0.5275,
+      "height": 0.6866666666666666
+     }
+    },
+    "tissue": {
+     "parts": [
+      1,
+      25,
+      27,
+      33,
+      35
+     ],
+     "ghost": {
+      "src": "/scenes/surgical-tissue-valves/images/stentless-valve__face__valve_closed.ghost-1.webp",
+      "x": 0.1225,
+      "y": 0.25,
+      "width": 0.745,
+      "height": 0.7433333333333333
+     }
+    },
+    "leaflet": {
+     "parts": [
+      35,
+      1
+     ]
+    },
+    "sutureline": {
+     "parts": [
+      25,
+      1,
+      8
+     ]
+    }
+   },
+   "keys": [
+    "cut"
+   ],
+   "locator": {
+    "src": "/scenes/surgical-tissue-valves/images/stentless-valve__region__valve_closed.thumb.webp",
+    "view": "region",
+    "x": 0.3182,
+    "y": 0.4785,
+    "r": 0.0987
+   },
+   "reference": {
+    "y": 0.4176
+   }
+  }
+ },
+ "presentation": {
+  "annotationMode": "external",
+  "layout": "plate",
+  "labels": {
+   "location": "Treatment location",
+   "region_lv": "Left ventricle",
+   "region_root": "Aortic root",
+   "region_aorta": "Ascending aorta",
+   "region_valve": "Valve level",
+   "junction": "Approximate annulus",
+   "tissue": "Representative tissue",
+   "frame": "Support frame",
+   "leaflet": "Tissue leaflets",
+   "cuff": "Sewing ring",
+   "sutureline": "Sewn leaflet edge"
+  },
+  "stateLabels": {
+   "anatomy": "Anatomy only",
+   "valve_open": "Valve open",
+   "valve_closed": "Valve closed"
+  },
+  "stateGroups": [
+   {
+    "label": "Anatomy",
+    "states": [
+     "anatomy"
+    ]
+   },
+   {
+    "label": "With valve",
+    "states": [
+     "valve_open",
+     "valve_closed"
+    ]
+   }
+  ],
+  "designComparison": {
+   "pairs": [
+    {
+     "designs": [
+      "stented-valve",
+      "stentless-valve"
+     ],
+     "views": [
+      "region",
+      "section",
+      "oblique",
+      "face"
+     ],
+     "states": [
+      "valve_open",
+      "valve_closed"
+     ],
+     "summary": "Support and attachment. The stented valve carries its leaflets on a frame and is sewn through a ring at the annulus. The stentless valve has no frame; its scalloped edge is sewn to the root wall. Same representative root, camera and pose. Proportions are representative, not measured.",
+     "sharedLabels": [
+      "leaflet",
+      "junction"
+     ]
+    }
+   ]
+  },
+  "keyColors": {
+   "cut": "#654d74"
+  }
+ }
+}

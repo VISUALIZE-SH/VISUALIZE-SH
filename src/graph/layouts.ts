@@ -1,5 +1,5 @@
 import type { Core } from 'cytoscape'
-import { dateToUtcMs, getTimelineWidth, timelineX } from './timeline'
+import { dateToUtcMs, getTimelineWidth, timelineColumns, timelineX, TIMELINE_CROWDED_COUNT, TIMELINE_READING_ZOOM } from './timeline'
 
 // Atlas offers stable semantic islands and a dated timeline.
 export type LayoutName = 'islands' | 'timeline'
@@ -19,6 +19,9 @@ const TIMELINE_LANE_Y: Record<string, number> = {
 }
 
 const TIMELINE_LABEL_GAP = 220
+/** Model height kept below crowded columns for the axis, its labels and the canvas note. */
+const CROWDED_AXIS_ROOM = 360
+const BOX_OPTIONS = { includeLabels: true, includeNodes: true, includeEdges: false, includeOverlays: false }
 
 interface TimelineItem {
   id: string
@@ -85,6 +88,7 @@ function assignVerticalOffsets(items: TimelineItem[]): Map<string, number> {
 }
 
 function getTimelineState(cy: any) {
+  cy.resize() // crowded columns are sized to the current container height
   const nodes = cy.nodes(':visible').filter((n: any) => {
     return (
       !n.data('isTimelineAxis') &&
@@ -98,7 +102,7 @@ function getTimelineState(cy: any) {
         `${n.id()}:${n.data('timelineDate') ?? n.data('group') ?? 'undated'}`,
     )
     .sort()
-    .join('|')
+    .join('|') + `@${cy.height()}`
   const cached = cy.scratch('_timelineLayoutState')
   if (cached?.key === key) return cached
 
@@ -131,11 +135,26 @@ function getTimelineState(cy: any) {
   const min = dates.length ? Math.min(...dates) : Date.UTC(2000, 0, 1)
   const max = dates.length ? Math.max(...dates) : min
   const span = Math.max(1, max - min)
+  if (nodes.length > TIMELINE_CROWDED_COUNT) {
+    const lanes = Object.keys(TIMELINE_LANE_Y)
+    const items = nodes.map((n: any) => {
+      const y = n.position('y')
+      const box = n.boundingBox(BOX_OPTIONS)
+      const lane = lanes.indexOf(String(n.data('group')))
+      return { id: n.id(), ms: msById.get(n.id()) ?? min, lane, label: String(n.data('label')), width: box.w, above: y - box.y1, below: box.y2 - y }
+    })
+    // Fill the screen height at the reading zoom, leaving room for the axis.
+    const columnHeight = Math.max(600, (cy.height() || 0) / TIMELINE_READING_ZOOM - CROWDED_AXIS_ROOM)
+    const state = { key, min, span, msById, ...timelineColumns(items, columnHeight) }
+    cy.scratch('_timelineLayoutState', state)
+    return state
+  }
+
   const minYear = new Date(min).getUTCFullYear()
   const maxYear = new Date(max).getUTCFullYear()
   const measuredById = new Map<string, { width: number; height: number }>()
   const measuredItems = nodes.map((n: any) => {
-    const box = n.boundingBox({ includeLabels: true, includeNodes: true, includeEdges: false, includeOverlays: false })
+    const box = n.boundingBox(BOX_OPTIONS)
     const measured = { width: box.w, height: box.h }
     measuredById.set(n.id(), measured)
     return { dateMs: msById.get(n.id()) ?? min, ...measured }
@@ -165,9 +184,10 @@ function getTimelineState(cy: any) {
   return state
 }
 
-function timelinePosition(n: any) {
+function timelinePosition(n: any, state: any) {
   const group = String(n.data('group'))
-  const state = getTimelineState(n.cy())
+  const placed = state.positions?.get(n.id())
+  if (placed) return placed
   const ms = state.msById.get(n.id())
   if (ms === undefined) {
     return { x: -320, y: TIMELINE_LANE_Y[group] ?? 1080 }
@@ -189,20 +209,23 @@ export function getLayout(name: LayoutName): any {
         name: 'preset', animate: false, fit: false,
         positions: (node: any) => node.cy().scratch('_stableIslandPositions')?.get(node.id()) ?? node.position(),
       }
-    case 'timeline':
+    case 'timeline': {
+      // One layout run, one state: rebuilding its cache key for every node is quadratic.
+      let state: any
       return {
         name: 'preset',
         animate: false,
         fit: true,
         padding: 70,
-        positions: timelinePosition,
+        positions: (node: any) => timelinePosition(node, state ??= getTimelineState(node.cy())),
       }
+    }
   }
 }
 
 const FRAME_PADDING = 45
 
-/** Frame the graph; automatic island framing favors readable labels over a full overview. */
+/** Frame the graph; automatic framing of Islands and a crowded Timeline favors readable labels over a full overview. */
 export function frameLayout(cy: Core, name: LayoutName, options: { readable?: boolean } = {}): void {
   cy.resize() // recompute against the current container size before framing
   const eles = cy.elements(':visible')
@@ -218,5 +241,13 @@ export function frameLayout(cy: Core, name: LayoutName, options: { readable?: bo
     // Open at 75% of the original 0.7 scale, retaining room to zoom out or Fit.
     cy.zoom(Math.min(cy.maxZoom(), Math.max(cy.zoom(), 0.525)))
     cy.center(eles)
+  } else if (options.readable && cy.scratch('_timelineLayoutState')?.ticks) {
+    // Open on the most recent years, with the axis at the bottom edge.
+    const box = eles.boundingBox()
+    cy.zoom(TIMELINE_READING_ZOOM)
+    cy.pan({
+      x: cy.width() - FRAME_PADDING / 2 - box.x2 * TIMELINE_READING_ZOOM,
+      y: cy.height() - FRAME_PADDING - box.y2 * TIMELINE_READING_ZOOM,
+    })
   }
 }

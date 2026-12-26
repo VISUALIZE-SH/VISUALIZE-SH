@@ -68,12 +68,12 @@ test('Data renders unillustrated therapies and unresolved families with the shar
     assert.match(placeholder, />\?<\/text>/)
     const props = {
       data, catalogData: data, therapyNodes: nodes, nodesById: new Map(nodes.map(node => [node.id, node])), conditionId: '', versionId: null,
-      onOpenAtlas() {}, jurisdiction: 'US', asOf: '', dataView: 'browse', initialQuery: 'Alleviant Medical',
+      onOpenAtlas() {}, jurisdiction: 'US', asOf: '', dataView: 'browse', initialQuery: 'Aventusoft',
       compareCategory: '', compareVersionIds: [], compareConfigurationIds: [], onDataViewChange() {},
       onCompareCategoryChange() {}, onCompareVersionIdsChange() {}, onCompareConfigurationIdsChange() {},
     }
     const render = (patch = {}) => renderToStaticMarkup(createElement(DataWorkspace, { ...props, ...patch }))
-    assert.match(render(), /dev-alleviant-alv1-orthographic.svg/)
+    assert.match(render(), /dev-hemotag-orthographic.svg/)
     // Exercise the graph-only fallback independently of the live profile inventory.
     assert.match(render({ data: { ...data, versions: [] }, catalogData: { ...data, versions: [] }, initialQuery: 'Approxima' }), /Illustration unavailable for Approxima/)
     assert.doesNotMatch(render({ asOf: '2026-10-01' }), /id="data-therapy-snapshots"/)
@@ -90,10 +90,10 @@ test('snapshots filter authored graph therapies without inventing versions or dr
   const rows = therapySnapshots(data, nodes)
   assert.ok(rows.some(row => row.therapy.therapyType !== 'device' && !row.illustration))
   assert.ok(therapySnapshots({ ...data, versions: [] }, nodes).some(row => row.therapy.id === 'dev-approxima-tricuspid-reshaping' && !row.illustration))
-  assert.equal(therapySnapshots(data, nodes, 'altavalve')[0].therapy.id, 'dev-altavalve')
-  assert.ok(therapySnapshots(data, nodes, 'Alleviant Medical').some(row => row.therapy.id === 'dev-alleviant-alv1'), 'displayed maker is searchable')
+  assert.equal(therapySnapshots(data, nodes, 'hemotag')[0].therapy.id, 'dev-hemotag')
+  assert.ok(therapySnapshots(data, nodes, 'Aventusoft').some(row => row.therapy.id === 'dev-hemotag'), 'displayed maker is searchable')
   assert.equal(therapySnapshots(data, nodes, 'no-such-therapy-123').length, 0)
-  assert.equal(therapySnapshots(data, [], 'altavalve').length, 0, 'condition-scoped caller inventory is respected')
+  assert.equal(therapySnapshots(data, [], 'hemotag').length, 0, 'condition-scoped caller inventory is respected')
   const version = data.versions[0]
   const node = rows[0].therapy
   const mapped = { ...data, versions: [...data.versions, { ...version, id: 'test-exact-version', graphEntityId: node.id }] }

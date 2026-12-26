@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GraphNodeData, NewsItem } from '../types/entities'
 import type { AppMode } from '../types/intelligence'
+import { rankLabelMatches } from '../data/atlas-search'
 import { GROUP_META } from '../graph/palette'
 
 interface Props {
@@ -33,13 +34,13 @@ export default function SearchBar({ nodes, onSelect, mode, news, searchQuery, on
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return []
-    return nodes
+    const found = nodes
       .map((node) => ({
         node,
         material: materialMatch(node, q),
       }))
       .filter(({ node, material }) => node.label.toLowerCase().includes(q) || material)
-      .slice(0, 8)
+    return rankLabelMatches(found, q).slice(0, 8)
   }, [query, nodes])
   const newsMatches = useMemo(() => {
     const q = query.trim().toLowerCase()

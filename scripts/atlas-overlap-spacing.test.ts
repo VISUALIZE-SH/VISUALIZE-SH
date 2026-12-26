@@ -3,7 +3,7 @@ import test from 'node:test'
 import cytoscape from 'cytoscape'
 import { enforceFootprintSpacing } from '../src/graph/declutter'
 import { frameLayout, getLayout } from '../src/graph/layouts'
-import { dateToUtcMs, getTimelineWidth, timelineX, updateTimelineAxis } from '../src/graph/timeline'
+import { dateToUtcMs, getTimelineWidth, timelineX, TIMELINE_CROWDED_COUNT, TIMELINE_READING_ZOOM, updateTimelineAxis } from '../src/graph/timeline'
 
 const bboxOptions = { includeLabels: true, includeNodes: true, includeEdges: false, includeOverlays: false }
 
@@ -155,4 +155,50 @@ test('Islands starts closer while Fit and Timeline retain a reachable full overv
   frameLayout(fake, 'timeline')
   assert.equal(zoom, 0.06, 'Timeline still fits its complete time span')
   assert.equal(minZoom, 0.06, 'switching layouts does not lose the full overview floor')
+})
+
+test('a crowded timeline widens years into date-ordered columns with labelled years', () => {
+  const count = TIMELINE_CROWDED_COUNT + 60
+  const cy = cytoscape({
+    headless: true,
+    styleEnabled: true,
+    elements: Array.from({ length: count }, (_, i) => ({
+      data: { id: `t-${i}`, label: `Trial ${i}`, group: i % 9 ? 'trial' : 'device', timelineDate: `${2024 + Math.floor(i / 100)}-${String(1 + (i % 12)).padStart(2, '0')}-01` },
+    })),
+    style: [{ selector: 'node', style: { width: 200, height: 120 } }],
+  })
+  const dated = cy.nodes()
+  cy.elements().layout({ ...getLayout('timeline'), fit: false }).run()
+  assert.equal(Math.max(...coveredFractions(dated)), 0)
+  const bounds = dated.boundingBox(bboxOptions)
+  assert.ok(bounds.w > bounds.h * 3, 'busy years grow sideways, not into a tall strip')
+
+  updateTimelineAxis(cy)
+  const tick = (label: string) => cy.nodes('[?isTimelineAxis]').filter(node => node.data('label') === label)
+  for (const year of ['2024', '2025', '2026']) {
+    assert.equal(tick(year).length, 1)
+    const own = dated.filter(node => node.data('timelineDate').startsWith(year))
+    const edges = own.map(node => node.boundingBox(bboxOptions))
+    assert.ok(Math.abs(Math.min(...edges.map(box => box.x1)) - tick(year).position('x')) < 3, `${year} starts at its axis label`)
+    const next = tick(String(Number(year) + 1))
+    if (next.length) assert.ok(Math.max(...edges.map(box => box.x2)) < next.position('x'), `${year} ends before the next label`)
+  }
+
+  frameLayout(cy, 'timeline', { readable: true })
+  assert.equal(cy.zoom(), TIMELINE_READING_ZOOM, 'opens at a legible scale')
+  cy.destroy()
+})
+
+test('sharing x decides which timeline boxes can push each other, however they are ordered', () => {
+  const cy = cytoscape({
+    headless: true,
+    styleEnabled: true,
+    elements: [0, 500, 20, 520, 40].map((x, i) => ({ data: { id: `n${i}` }, position: { x, y: i } })),
+    layout: { name: 'preset' },
+    style: [{ selector: 'node', style: { width: 100, height: 40 } }],
+  })
+  enforceFootprintSpacing(cy, { verticalOnly: true })
+  assert.equal(Math.max(...coveredFractions(cy.nodes())), 0)
+  assert.deepEqual(cy.nodes().map(node => node.position('x')), [0, 500, 20, 520, 40])
+  cy.destroy()
 })

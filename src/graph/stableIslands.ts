@@ -16,6 +16,8 @@ const CORPORATE = new Set(['invested_in', 'acquired', 'option_to_acquire', 'port
 const TAU = Math.PI * 2
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 const BRIDGE_END_MARGIN = 1 / 6
+const CELL_WIDTH = 240
+const CELL_HEIGHT = 80
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0
 
 function fraction(value: string): number {
@@ -54,6 +56,7 @@ interface Body extends IslandPosition {
   width: number
   height: number
   mobility: number
+  pulse: number
   bridge?: { a: IslandPosition; b: IslandPosition; count: number }
 }
 
@@ -215,7 +218,7 @@ export function computeStableIslands(
     const width = finiteSize(footprint?.width, Math.max(60, Math.min(240, node.label.length * 6.2)))
     const height = finiteSize(footprint?.height, node.group === 'condition' ? 68 : 52)
     const targets = direct.get(node.id) ?? []
-    return { id: node.id, ...home, hx: home.x, hy: home.y, width, height,
+    return { id: node.id, ...home, hx: home.x, hy: home.y, width, height, pulse: node.pulse ?? 0,
       bridge: targets.length === 2 ? { a: anchors.get(targets[0])!, b: anchors.get(targets[1])!,
         count: [...direct.values()].filter(ids => ids.length === 2 && ids[0] === targets[0] && ids[1] === targets[1]).length } : undefined,
       mobility: node.group === 'condition' ? 0 : node.group === 'company' || node.group === 'trial' ? 1 : (direct.get(node.id)?.length ?? 0) > 1 ? 0.25 : 0.55 }
@@ -240,19 +243,62 @@ function finiteSize(value: number | undefined, fallback: number): number {
   return value !== undefined && Number.isFinite(value) && value > 0 ? Math.min(value, 10000) : fallback
 }
 
+/** Index of the first value at or above the limit in an ascending list; with `after`, strictly above it. */
+function firstAtLeast(values: number[], limit: number, after = false): number {
+  let low = 0, high = values.length
+  while (low < high) {
+    const mid = (low + high) >> 1
+    if (after ? values[mid] <= limit : values[mid] < limit) low = mid + 1
+    else high = mid
+  }
+  return low
+}
+
+function isCovered(spans: { start: number; end: number }[], value: number): boolean {
+  let low = 0, high = spans.length
+  while (low < high) {
+    const mid = (low + high) >> 1
+    if (spans[mid].end <= value) low = mid + 1
+    else high = mid
+  }
+  return low < spans.length && value > spans[low].start
+}
+
 function relaxFootprints(bodies: Body[]): void {
   // Place shared therapies at their semantic bridge homes first, then other
   // therapies, then company/trial context. Context cannot push a therapy away
   // from its targets. Choose the nearest clear boundary candidate when a home
   // is occupied; fixed anchors never move. Organic variation is in the homes.
   const placed = bodies.filter((body) => !body.mobility)
+  // Placed footprints by grid cell, so a clearance check reads only its neighbors.
+  const cells = new Map<number, Body[]>()
+  const columns = new Map<number, Body[]>()
+  const rows = new Map<number, Body[]>()
+  const append = (lines: Map<number, Body[]>, line: number, body: Body) => {
+    const bodiesOnLine = lines.get(line)
+    if (bodiesOnLine) bodiesOnLine.push(body)
+    else lines.set(line, [body])
+  }
+  const column = (x: number) => Math.floor(x / CELL_WIDTH), row = (y: number) => Math.floor(y / CELL_HEIGHT)
+  const key = (cx: number, cy: number) => cx * 1_000_003 + cy
+  const index = (body: Body) => {
+    const top = row(body.y - body.height / 2), bottom = row(body.y + body.height / 2)
+    for (let cx = column(body.x - body.width / 2); cx <= column(body.x + body.width / 2); cx++) {
+      append(columns, cx, body)
+      for (let cy = top; cy <= bottom; cy++) append(cells, key(cx, cy), body)
+    }
+    for (let cy = top; cy <= bottom; cy++) append(rows, cy, body)
+  }
+  placed.forEach(index)
   // Reserve the tighter, less crowded bridges before packing dense shared
   // buckets. Otherwise a large HF bucket can consume another pair's corridor.
   const bridgePriority = (body: Body) => body.bridge
     ? body.bridge.count / (Math.hypot(body.bridge.b.x - body.bridge.a.x, body.bridge.b.y - body.bridge.a.y) || 1)
     : Infinity
+  // Within a crowded bridge the most prominent therapies, whose labels are
+  // largest, keep their homes.
   const mobile = bodies.filter((body) => body.mobility).sort((a, b) =>
-    a.mobility - b.mobility || bridgePriority(a) - bridgePriority(b) || compare(a.id, b.id))
+    a.mobility - b.mobility || bridgePriority(a) - bridgePriority(b) || (a.bridge ? b.pulse - a.pulse : 0) || compare(a.id, b.id))
   for (const body of mobile) {
     body.x = body.hx
     body.y = body.hy
@@ -270,13 +316,60 @@ function relaxFootprints(bodies: Body[]): void {
       const across = Math.abs(x * dy - y * dx) / span
       return along >= BRIDGE_END_MARGIN && along <= 1 - BRIDGE_END_MARGIN && across <= limit
     }
-    const clearFootprints = (point: IslandPosition) => placed.every((other) =>
-      Math.abs(point.x - other.x) >= (body.width + other.width) / 2 + 12 ||
-      Math.abs(point.y - other.y) >= (body.height + other.height) / 2 + 12)
+    const blocks = (point: IslandPosition, other: Body) =>
+      Math.abs(point.x - other.x) < (body.width + other.width) / 2 + 12 &&
+      Math.abs(point.y - other.y) < (body.height + other.height) / 2 + 12
+    const halfWidth = body.width / 2 + 12, halfHeight = body.height / 2 + 12
+    let lastBlocker: Body | undefined
+    const clearFootprints = (point: IslandPosition) => {
+      if (lastBlocker && blocks(point, lastBlocker)) return false
+      for (let cx = column(point.x - halfWidth); cx <= column(point.x + halfWidth); cx++) {
+        for (let cy = row(point.y - halfHeight); cy <= row(point.y + halfHeight); cy++) {
+          const cell = cells.get(key(cx, cy))
+          if (cell) for (const other of cell) if (blocks(point, other)) { lastBlocker = other; return false }
+        }
+      }
+      return true
+    }
+    /** Merged ranges (ends free) where the label would touch a placed footprint: along y for a fixed x, or along x for a fixed y. */
+    const coveredSpans = (at: number, horizontal = false) => {
+      const spans: { start: number; end: number }[] = []
+      const seen = new Set<Body>()
+      const lines = horizontal ? rows : columns
+      const from = horizontal ? row(at - halfHeight) : column(at - halfWidth)
+      const to = horizontal ? row(at + halfHeight) : column(at + halfWidth)
+      for (let line = from; line <= to; line++) for (const other of lines.get(line) ?? []) {
+        const reachX = (body.width + other.width) / 2 + 12, reachY = (body.height + other.height) / 2 + 12
+        if (seen.has(other) || Math.abs(at - (horizontal ? other.y : other.x)) >= (horizontal ? reachY : reachX)) continue
+        seen.add(other)
+        spans.push(horizontal ? { start: other.x - reachX, end: other.x + reachX } : { start: other.y - reachY, end: other.y + reachY })
+      }
+      spans.sort((a, b) => a.start - b.start)
+      const merged: { start: number; end: number }[] = []
+      for (const span of spans) {
+        const last = merged[merged.length - 1]
+        if (last && span.start < last.end) last.end = Math.max(last.end, span.end)
+        else merged.push(span)
+      }
+      return merged
+    }
+    // The nearest acceptable point to the home, ties broken by x then y.
+    const nearest = (points: Iterable<IslandPosition>, accept: (point: IslandPosition) => boolean, start?: IslandPosition) => {
+      let best = start
+      let bestDistance = start ? Math.hypot(start.x - body.hx, start.y - body.hy) : Infinity
+      for (const point of points) {
+        const distance = Math.hypot(point.x - body.hx, point.y - body.hy)
+        if (distance > bestDistance) continue
+        const order = distance - bestDistance || (best ? point.x - best.x || point.y - best.y : -1)
+        if (order < 0 && accept(point)) { best = point; bestDistance = distance }
+      }
+      return best
+    }
     const clear = (point: IslandPosition) => inside(point) && clearFootprints(point)
     if (!clear(body)) {
+      let free: IslandPosition | undefined
       const candidates: IslandPosition[] = [{ x: body.hx, y: body.hy }]
-      for (const other of placed) {
+      if (bridge && span) for (const other of placed) {
         const dx = (body.width + other.width) / 2 + 12.2
         const dy = (body.height + other.height) / 2 + 12.2
         candidates.push(
@@ -303,10 +396,6 @@ function relaxFootprints(bodies: Body[]): void {
         })))
         const boundary = [corners[0], corners[2], corners[3], corners[1]]
         candidates.push(...corners)
-        for (const x of xs) for (const y of ys) {
-          const point = { x, y }
-          if (inside(point)) candidates.push(point)
-        }
         for (let i = 0; i < boundary.length; i++) {
           const a = boundary[i], b = boundary[(i + 1) % boundary.length]
           for (const x of xs) if (a.x !== b.x) {
@@ -318,9 +407,56 @@ function relaxFootprints(bodies: Body[]): void {
             if (t >= 0 && t <= 1) candidates.push({ x: a.x + t * (b.x - a.x), y })
           }
         }
+        free = nearest(candidates, clear)
+        // Rectangle corners: for each x, nearest first, find the nearest y that no placed footprint covers.
+        xs.sort((a, b) => Math.abs(a - body.hx) - Math.abs(b - body.hx))
+        ys.sort((a, b) => a - b)
+        let reach = free ? Math.hypot(free.x - body.hx, free.y - body.hy) : Infinity
+        const middle = firstAtLeast(ys, body.hy)
+        for (const x of xs) {
+          const away = Math.abs(x - body.hx)
+          if (away > reach) break
+          const covered = coveredSpans(x)
+          const consider = (y: number) => {
+            const distance = Math.hypot(away, y - body.hy)
+            if (distance > reach || (distance === reach && free && (x - free.x || y - free.y) >= 0) || !inside({ x, y })) return false
+            free = { x, y }
+            reach = distance
+            return true
+          }
+          for (let i = middle - 1, span = covered.length - 1; i >= 0 && Math.hypot(away, ys[i] - body.hy) <= reach;) {
+            while (span >= 0 && covered[span].start >= ys[i]) span--
+            if (span >= 0 && ys[i] < covered[span].end) i = firstAtLeast(ys, covered[span].start, true) - 1
+            else if (consider(ys[i])) break
+            else i--
+          }
+          for (let i = middle, span = 0; i < ys.length && Math.hypot(away, ys[i] - body.hy) <= reach;) {
+            while (span < covered.length && covered[span].end <= ys[i]) span++
+            if (span < covered.length && ys[i] > covered[span].start) i = firstAtLeast(ys, covered[span].end)
+            else if (consider(ys[i])) break
+            else i++
+          }
+        }
+      } else {
+        // Unshared labels move along one axis only; clear spans on those two lines answer every check.
+        const spansX = coveredSpans(body.hy, true), spansY = coveredSpans(body.hx)
+        let reach = Infinity
+        const consider = (x: number, y: number, spans: { start: number; end: number }[]) => {
+          const distance = Math.abs(x - body.hx) + Math.abs(y - body.hy) // one of the two is always zero
+          if (distance > reach || (distance === reach && free && (x - free.x || y - free.y) >= 0)) return
+          if (isCovered(spans, y === body.hy ? x : y)) return
+          free = { x, y }
+          reach = distance
+        }
+        for (const other of placed) {
+          const dx = (body.width + other.width) / 2 + 12.2
+          const dy = (body.height + other.height) / 2 + 12.2
+          consider(other.x - dx, body.hy, spansX)
+          consider(other.x + dx, body.hy, spansX)
+          consider(body.hx, other.y - dy, spansY)
+          consider(body.hx, other.y + dy, spansY)
+        }
       }
-      candidates.sort((a, b) => Math.hypot(a.x - body.hx, a.y - body.hy) - Math.hypot(b.x - body.hx, b.y - body.hy) || a.x - b.x || a.y - b.y)
-      let free = candidates.find(clear)
       if (!free && bridge && span) {
         // Very large labels or a dense shared-target bucket may exhaust the
         // preferred corridor. Widen across it only as much as packing needs,
@@ -341,12 +477,11 @@ function relaxFootprints(bodies: Body[]): void {
             exits.push({ x: center.x + t * nx, y: edge })
           }
         }
-        const wider = [...candidates, ...exits].filter(point => inside(point, Infinity) && clearFootprints(point))
-        wider.sort((a, b) => Math.hypot(a.x - body.hx, a.y - body.hy) - Math.hypot(b.x - body.hx, b.y - body.hy) || a.x - b.x || a.y - b.y)
-        free = wider[0]
+        free = nearest([...candidates, ...exits], point => inside(point, Infinity) && clearFootprints(point))
       }
       if (free) { body.x = free.x; body.y = free.y }
     }
     placed.push(body)
+    index(body)
   }
 }

@@ -3,6 +3,7 @@ import type { ComparisonCell, ComparisonRow } from '../../data/comparison'
 import { comparisonExportRows, projectComparison } from '../../data/comparison'
 import { displayValue, formatEvidenceDate, rowsToCsv, sourceFor, sourceProvenance, sourceUrl, versionName } from '../../data/intelligence'
 import { approvalLabel, firstDecision } from '../../data/spec-tables'
+import { categoryCoversCondition } from '../../data/workspace-state'
 import type { ComparativeObservation } from '../../types/comparative'
 import type { EvidenceClaim, IntelligenceData } from '../../types/intelligence'
 import ComparisonMediaStrip from './ComparisonMediaStrip'
@@ -133,7 +134,7 @@ export default function ComparisonView({
 }: Props) {
   const [showAllAttributes, setShowAllAttributes] = useState(false)
   const categories = (data.comparisonCategories ?? [])
-    .filter(category => (!conditionId || category.conditionId === conditionId) && category.versionIds.length >= 2)
+    .filter(category => (!conditionId || categoryCoversCondition(category, conditionId)) && category.versionIds.length >= 2)
     .sort((left, right) => (left.order ?? 999) - (right.order ?? 999) || left.label.localeCompare(right.label))
   const category = categories.find(item => item.id === compareCategory)
   const comparison = category ? projectComparison(data, category.id, compareVersionIds, asOf, compareConfigurationIds) : null

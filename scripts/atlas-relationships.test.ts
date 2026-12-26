@@ -48,13 +48,17 @@ test('research additions preserve scoped targets and distinguish investigation f
     assert.equal(edge.isDraft, false, `${edge.id} reflects owner approval`)
   }
   const pascal = atlasTargetLabels(byId.get('dev-pascal')!, byId, edges)
-  assert.ok(pascal.label.includes('TR (study)'))
+  // Approved for TR since 2026-10-20: the treatment edge wins, and the study edge alone still reads as a study.
+  assert.match(pascal.label, /\bTR\b(?! \(study\))/)
+  assert.ok(!pascal.label.includes('(study)'))
   assert.ok(pascal.label.includes('MR'))
+  const studyOnly = edges.filter(edge => !(edge.source === 'dev-pascal' && edge.target === 'cond-tr' && edge.relationship === 'treats'))
+  assert.ok(atlasTargetLabels(byId.get('dev-pascal')!, byId, studyOnly).label.includes('TR (study)'))
   const tendyne = atlasTargetLabels(byId.get('dev-tendyne')!, byId, edges)
   assert.ok(tendyne.label.includes('MS*'))
   assert.ok(edges.find(edge => edge.source === 'dev-tendyne' && edge.target === 'cond-ms')!.evidence!.scope.includes('MAC'))
   assert.ok(!edges.some(edge => edge.source === 'co-edwards' && edge.target === 'co-jenavalve' && edge.relationship === 'acquired'))
-  assert.ok(atlasTargetLabels(byId.get('dev-pascal')!, byId, edges.filter(edge => !edge.isDraft)).label.includes('TR (study)'))
+  assert.ok(atlasTargetLabels(byId.get('dev-pascal')!, byId, studyOnly.filter(edge => !edge.isDraft)).label.includes('TR (study)'))
 })
 
 test('Islands and Timeline distinguish reviewed, draft and investigation edges', () => {

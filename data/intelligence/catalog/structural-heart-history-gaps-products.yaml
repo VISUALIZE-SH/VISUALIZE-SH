@@ -1,0 +1,169 @@
+# structural-heart-history-gaps-products: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-24"
+sources:
+  - id: src-ty26-gaps-products-pmc5675095
+    title: "Translation in cardiovascular stents and occluders: From biostable to fully degradable"
+    url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5675095/fullTextXML
+    kind: publication
+    publisher: Bioengineering & Translational Medicine
+    publishedAt:
+      value: "2017"
+      precision: year
+    retrievedAt: "2026-12-24"
+    access: public
+    identifier: PMC5675095
+  - id: src-ty26-gaps-products-pmc3730754
+    title: Mitral Transcatheter Technologies
+    url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3730754/fullTextXML
+    kind: publication
+    publisher: Rambam Maimonides Medical Journal
+    publishedAt:
+      value: "2013"
+      precision: year
+    retrievedAt: "2026-12-24"
+    access: public
+    identifier: PMC3730754
+  - id: src-ty26-gaps-products-pm22066357
+    title: >-
+      Left ventricular remodeling, hemodynamics and early clinical outcomes after aortic valve replacement with the
+      Pericarbon Freedom stentless bioprosthesis: results from the Italian Prospective Multicenter Trial
+    url: https://pubmed.ncbi.nlm.nih.gov/22066357/
+    kind: publication
+    publisher: The Journal of heart valve disease
+    publishedAt:
+      value: 2011-09
+      precision: month
+    retrievedAt: "2026-12-24"
+    access: public
+    identifier: PMID 22066357
+  - id: src-ty26-gaps-products-pm22661113
+    title: "The Sorin freedom stentless pericardial valve: clinical and echocardiographic performance at 10 years"
+    url: https://pubmed.ncbi.nlm.nih.gov/22661113/
+    kind: publication
+    publisher: The International journal of artificial organs
+    publishedAt:
+      value: 2012-07
+      precision: month
+    retrievedAt: "2026-12-24"
+    access: public
+    identifier: PMID 22661113
+  - id: src-ty26-gaps-products-pm37972554
+    title: Long-Term Results After Aortic Valve Replacement with Last-Generation Stentless Prostheses
+    url: https://pubmed.ncbi.nlm.nih.gov/37972554/
+    kind: publication
+    publisher: Surgical technology international
+    publishedAt:
+      value: "2023-12-15"
+      precision: day
+    retrievedAt: "2026-12-24"
+    access: public
+    identifier: PMID 37972554
+families:
+  - id: family-biotrek
+    name: BioTREK septal occluder
+    manufacturer: NMT Medical
+    entityIds:
+      - dev-biotrek
+    conditionIds:
+      - cond-asd
+    description: >-
+      NMT Medical design that followed BioSTAR. A 2017 review describes it as made of poly-4-hydroxybutyrate and
+      designed to be completely bioresorbable, and says studies ended with the closure of the company.
+  - id: family-mitraflex
+    name: MitraFlex
+    manufacturer: TransCardiac Therapeutics
+    entityIds:
+      - dev-mitraflex
+    conditionIds:
+      - cond-mr
+    description: >-
+      Thoracoscopic transapical chordal repair concept. The 2013 review says it could also perform an edge-to-edge
+      repair in the same procedure.
+  - id: family-pericarbon-freedom
+    name: Pericarbon Freedom stentless valve
+    manufacturer: Corcym
+    entityIds:
+      - dev-pericarbon-freedom
+    conditionIds:
+      - cond-as
+      - cond-ar
+    description: >-
+      Stentless aortic valve of the Sorin Group, later LivaNova; that heart-valve business is now Corcym. It is separate
+      from the Freedom SOLO valve. Published series followed patients for up to 12 years.
+versions:
+  - id: ver-biotrek
+    familyId: family-biotrek
+    graphEntityId: dev-biotrek
+    name: BioTREK septal occluder
+    kind: device
+    clinicalRole: treats
+    summary: >-
+      NMT Medical design that followed BioSTAR. A 2017 review describes it as made of poly-4-hydroxybutyrate and
+      designed to be completely bioresorbable, and says studies ended with the closure of the company.
+    sourceRefs:
+      - sourceId: src-ty26-gaps-products-pmc5675095
+        locator: Section on BioSTAR and BioTREK
+    reviewStatus: reviewed
+  - id: ver-mitraflex
+    familyId: family-mitraflex
+    graphEntityId: dev-mitraflex
+    name: MitraFlex
+    kind: device
+    clinicalRole: treats
+    summary: >-
+      Thoracoscopic transapical chordal repair concept. The 2013 review says it could also perform an edge-to-edge
+      repair in the same procedure.
+    sourceRefs:
+      - sourceId: src-ty26-gaps-products-pmc3730754
+        locator: Paragraph on MitraFlex
+    reviewStatus: reviewed
+  - id: ver-pericarbon-freedom
+    familyId: family-pericarbon-freedom
+    graphEntityId: dev-pericarbon-freedom
+    name: Pericarbon Freedom stentless valve
+    kind: device
+    clinicalRole: treats
+    summary: >-
+      Stentless aortic valve of the Sorin Group, later LivaNova; that heart-valve business is now Corcym. It is separate
+      from the Freedom SOLO valve. Published series followed patients for up to 12 years.
+    sourceRefs:
+      - sourceId: src-ty26-gaps-products-pm22066357
+        locator: Abstract, Methods and Results
+      - sourceId: src-ty26-gaps-products-pm22661113
+        locator: Abstract
+      - sourceId: src-ty26-gaps-products-pm37972554
+        locator: Abstract, Introduction and Methods
+    reviewStatus: reviewed
+specs:
+  - version: ver-biotrek
+    category: asd-occluders
+    values:
+      device-design:
+        value: Fully bioresorbable septal occluder
+        loc: Section on BioSTAR and BioTREK
+        source: src-ty26-gaps-products-pmc5675095
+        limitation: Secondary review; preclinical device
+      frame-material:
+        value: Poly-4-hydroxybutyrate
+        loc: Occluder table
+        source: src-ty26-gaps-products-pmc5675095
+        limitation: Secondary review
+  - version: ver-pericarbon-freedom
+    category: surgical-tissue-valves
+    values:
+      manufacturer:
+        value: Sorin Group, later LivaNova
+        loc: Abstract, Introduction
+        source: src-ty26-gaps-products-pm37972554
+      device-design:
+        value: Stentless pericardial valve
+        loc: Abstract, Background
+        source: src-ty26-gaps-products-pm22066357
+      leaflet-material:
+        value: Bovine pericardium
+        loc: Abstract, Introduction
+        source: src-ty26-gaps-products-pm37972554
+      access-route:
+        value: Open surgery
+        loc: Abstract, Methods
+        source: src-ty26-gaps-products-pm22066357

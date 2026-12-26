@@ -147,13 +147,14 @@ function validateSemantics(data: IntelligenceData, legacyIds: ReadonlySet<string
   }
   for (const category of data.comparisonCategories ?? []) {
     if (!legacyIds.has(category.conditionId)) issues.push(`${category.id}.conditionId references missing legacy graph ID ${category.conditionId}`)
+    for (const id of category.alsoConditionIds ?? []) if (!legacyIds.has(id)) issues.push(`${category.id}.alsoConditionIds references missing legacy graph ID ${id}`)
     for (const versionId of category.versionIds) {
       const version = versions.get(versionId)
       if (!version) issues.push(`${category.id}.versionIds references missing version ${versionId}`)
       else {
         if (version.kind !== category.versionKind) issues.push(`${category.id} includes ${versionId}, whose kind ${version.kind} does not match ${category.versionKind}`)
         const family = families.get(version.familyId)
-        if (family && !family.conditionIds.includes(category.conditionId)) issues.push(`${category.id} includes ${versionId}, whose family is not associated with ${category.conditionId}`)
+        if (family && ![category.conditionId, ...(category.alsoConditionIds ?? [])].some(id => family.conditionIds.includes(id))) issues.push(`${category.id} includes ${versionId}, whose family is not associated with ${category.conditionId}`)
       }
     }
   }

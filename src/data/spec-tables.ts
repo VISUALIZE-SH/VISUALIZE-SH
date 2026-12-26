@@ -99,7 +99,13 @@ export function projectSpecTables(
   const families = new Map(data.families.map(family => [family.id, family]))
   const versions = data.versions.filter(version => !versionId || version.id === versionId)
   const claims = data.claims.filter(claim => isOnOrBefore(claim.observedAt, asOf) && !IDENTITY.has(claim.comparisonAttributeId ?? ''))
-  const claimsFor = (id: string) => claims.filter(claim => claim.versionId === id)
+  const claimsByVersion = new Map<string, EvidenceClaim[]>()
+  for (const claim of claims) {
+    const own = claimsByVersion.get(claim.versionId)
+    if (own) own.push(claim)
+    else claimsByVersion.set(claim.versionId, [claim])
+  }
+  const claimsFor = (id: string) => claimsByVersion.get(id) ?? []
   const categories = [...(data.comparisonCategories ?? [])]
     .sort((left, right) => (left.order ?? 999) - (right.order ?? 999) || left.label.localeCompare(right.label))
   const placed = new Set<string>()

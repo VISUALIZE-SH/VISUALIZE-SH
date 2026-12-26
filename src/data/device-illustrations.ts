@@ -1,5 +1,4 @@
 import index from '../../data/illustrations/device-thumbnail-index.json'
-import therapyIndex from '../../data/illustrations/therapy-thumbnail-index.json'
 import familyDefaults from '../../data/illustrations/family-default-versions.json'
 
 /** Artwork approval is separate from clinical evidence and product authorization. */
@@ -52,7 +51,4 @@ export function defaultIllustratedVersion<V extends { id: string; kind: string }
   return illustrated.find(version => version.id === authoredId) ?? illustrated[0]
 }
 
-/** Pictured graph-level concepts never substitute for exact-version artwork. */
-export function therapyIllustrationFor(entityId: string) {
-  return therapyIndex.find(item => item.entityId === entityId)
-}
+export { therapyIllustrationFor } from './therapy-illustrations'

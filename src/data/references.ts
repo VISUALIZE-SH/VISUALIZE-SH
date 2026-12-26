@@ -19,7 +19,15 @@ export function referenceUrl(value: string): string | undefined {
   } catch { return undefined }
 }
 
+// The profile list collects references for every card, so each address is parsed once.
+const canonicalUrls = new Map<string, string>()
 export function canonicalReferenceUrl(value: string): string {
+  let result = canonicalUrls.get(value)
+  if (result === undefined) { result = canonicalUrl(value); canonicalUrls.set(value, result) }
+  return result
+}
+
+function canonicalUrl(value: string): string {
   const url = new URL(value)
   url.hash = ''
   for (const key of [...url.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key)
@@ -55,6 +63,13 @@ function metadataScore(source: SourceDocument): number {
   return (source.citation?.authors?.length ? 10 : 0) + Object.keys(source.citation ?? {}).length + (source.publishedAt ? 2 : 0) + (source.id.startsWith('src-graph-') ? 0 : 1)
 }
 
+const sourceIndexes = new WeakMap<SourceDocument[], Map<string, SourceDocument>>()
+function sourceIndexFor(sources: SourceDocument[]): Map<string, SourceDocument> {
+  let index = sourceIndexes.get(sources)
+  if (!index || index.size !== sources.length) { index = new Map(sources.map(source => [source.id, source])); sourceIndexes.set(sources, index) }
+  return index
+}
+
 /** Collect every linked record, including family trial context, without borrowing sibling generations. */
 export function referencesFor(data: IntelligenceData, selection: { versionId?: string; entityId?: string }): CollectedReference[] {
   const selectedVersions = data.versions.filter(version => selection.versionId ? version.id === selection.versionId : selection.entityId && (
@@ -66,7 +81,7 @@ export function referencesFor(data: IntelligenceData, selection: { versionId?: s
     const family = data.families.find(item => item.id === version.familyId)
     return version.graphEntityId ? [version.graphEntityId] : family?.entityIds.length === 1 ? family.entityIds : []
   }))
-  const sourceIndex = new Map(data.sources.map(source => [source.id, source]))
+  const sourceIndex = sourceIndexFor(data.sources)
   const matchedEntries = (data.bibliography ?? []).filter(entry => selection.versionId && entry.versionIds.length
     ? entry.versionIds.some(id => versionIds.has(id))
     : entry.entityIds.some(id => entityIds.has(id)) || entry.versionIds.some(id => versionIds.has(id)))

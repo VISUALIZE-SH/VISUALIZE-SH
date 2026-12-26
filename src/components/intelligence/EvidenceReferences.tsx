@@ -1,4 +1,4 @@
-import { useId, useMemo } from 'react'
+import { useId, useMemo, useState } from 'react'
 import type { IntelligenceData } from '../../types/intelligence'
 import { formatApaReference, REFERENCE_CATEGORIES, referencesFor, referencesToApaHtml } from '../../data/references'
 import './references.css'
@@ -13,6 +13,7 @@ interface Props {
 
 export default function EvidenceReferences({ data, versionId, entityId, name, compact = false }: Props) {
   const headingId = useId()
+  const [opened, setOpened] = useState(false)
   const references = useMemo(() => referencesFor(data, { versionId, entityId }), [data, versionId, entityId])
   const groups = REFERENCE_CATEGORIES.map(category => ({ category, items: references.filter(item => item.category === category) }))
     .filter(group => group.items.length || group.category === 'Patents')
@@ -26,7 +27,8 @@ export default function EvidenceReferences({ data, versionId, entityId, name, co
     anchor.click()
     window.setTimeout(() => { URL.revokeObjectURL(href); anchor.remove() }, 1_000)
   }
-  const content = <>
+  // A closed list in a compact card is built when the reader first opens it.
+  const content = compact && !opened ? null : <>
     {!compact && <p className="evidence-references-intro">All recorded sources for this {versionId ? 'version and its related therapy' : 'therapy'}, grouped in one place.</p>}
     {groups.map(({ category, items }) => <section className="evidence-reference-group" key={category} aria-label={category}>
       <h4>{category} <span>{items.length}</span></h4>
@@ -41,6 +43,6 @@ export default function EvidenceReferences({ data, versionId, entityId, name, co
   </>
   return <section className={`evidence-references${compact ? ' evidence-references-compact' : ''}`} aria-labelledby={headingId}>
     <header className="evidence-references-head"><h3 id={headingId}>Evidence <span>{references.length}</span></h3><button type="button" className="evidence-references-export" disabled={!references.length} onClick={exportReferences} title="Download all sources as an APA reference list with italics and hanging indents">Export References</button></header>
-    {compact ? <details className="evidence-reference-expand"><summary>View grouped references</summary>{content}</details> : content}
+    {compact ? <details className="evidence-reference-expand" onToggle={event => { if (event.currentTarget.open) setOpened(true) }}><summary>View grouped references</summary>{content}</details> : content}
   </section>
 }

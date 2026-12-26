@@ -341,3 +341,87 @@
       Interventions, Observational Groups, Arms 1 and 2; Organizational Data last update. Registered REPEAT population;
       no substitution of native aortic stenosis, native regurgitation or paravalvular leak. Sources retrieved
       2026-10-26; no source artwork reproduced.
+
+- id: cond-acm
+  type: condition
+  name: Arrhythmogenic Cardiomyopathy
+  abbreviation: ACM
+  category: Cardiomyopathy
+  anatomy:
+    - myocardium
+    - right ventricle
+    - left ventricle
+  description: >-
+    A heart muscle disease, often inherited, in which heart muscle is lost and replaced by fat and scar tissue, mostly
+    in the right ventricle. It predisposes to dangerous ventricular arrhythmias, sudden cardiac death and heart failure.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-26"
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/41021550/
+      - https://pubmed.ncbi.nlm.nih.gov/31078652/
+- id: cond-chagas
+  type: condition
+  name: Chagas Cardiomyopathy
+  category: Cardiomyopathy
+  anatomy:
+    - myocardium
+    - left ventricle
+  description: >-
+    Heart muscle disease that follows Trypanosoma cruzi infection, with myocarditis, fibrosis and hypertrophy. It is a
+    cause of heart failure, arrhythmia, stroke and sudden death.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-26"
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/30354432/
+      - https://pubmed.ncbi.nlm.nih.gov/28911515/
+- id: cond-fa-cm
+  type: condition
+  name: Friedreich Ataxia Cardiomyopathy
+  abbreviation: FA-CM
+  category: Cardiomyopathy
+  anatomy:
+    - myocardium
+    - left ventricle
+  description: >-
+    Heart muscle disease of Friedreich ataxia, an inherited disorder of frataxin deficiency. It is typically a
+    hypertrophic cardiomyopathy that can progress to reduced ejection fraction, heart failure and death.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-26"
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/23859344/
+      - https://pubmed.ncbi.nlm.nih.gov/22379112/
+      - https://pubmed.ncbi.nlm.nih.gov/42307907/
+- id: cond-myocarditis
+  type: condition
+  name: Myocarditis
+  category: Inflammatory cardiomyopathy
+  anatomy:
+    - myocardium
+  description: >-
+    Inflammatory injury of the heart muscle, caused by viruses, autoimmune disease or drugs such as immune checkpoint
+    inhibitors. Most admitted patients have an uncomplicated course; some develop heart failure or ventricular
+    arrhythmias and can die or need a transplant.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-26"
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/37014337/
+- id: cond-ppcm
+  type: condition
+  name: Peripartum Cardiomyopathy
+  abbreviation: PPCM
+  category: Cardiomyopathy
+  anatomy:
+    - myocardium
+    - left ventricle
+  description: >-
+    Heart failure with reduced ejection fraction that presents in the last month of pregnancy or the months after
+    delivery, in women without another known cause.
+  curation:
+    status: curated
+    lastUpdated: "2026-12-26"
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/31243866/

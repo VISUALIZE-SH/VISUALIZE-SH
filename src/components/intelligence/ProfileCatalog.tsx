@@ -121,7 +121,7 @@ export default function ProfileCatalog({ data, therapyNodes, nodesById, onOpenVe
             <ProfileDescription description={therapy.mechanism ?? therapy.description ?? 'No detailed mechanism profile yet.'}>
               <dl className="profile-card-context">
                 <div><dt>Clinical context</dt><dd>{conditions.join(' · ') || 'Not linked'}</dd></div>
-                {therapy.regulatoryDetail && <div><dt>Regulatory record</dt><dd>{therapy.regulatoryDetail}</dd></div>}
+                {therapy.regulatoryDetail && <div><dt>Regulatory record</dt><dd style={{ whiteSpace: 'pre-line' }}>{therapy.regulatoryDetail}</dd></div>}
                 {!!therapy.materials?.length && <div><dt>Reported implant materials</dt><dd>{therapy.materials.map(material => material.name).join(' · ')}</dd></div>}
               </dl>
             </ProfileDescription>
