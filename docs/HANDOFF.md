@@ -58,16 +58,16 @@ review state, but must not be treated as clinically approved.
 
 `src/App.tsx` coordinates modes and shared URL state. Locally hosted authored articles use the same app header and theme controls, with the article body underneath; article HTML is isolated in `content.html` and follows the app's resolved theme. Keep article reader columns at the shared 780px maximum width, and size the iframe to at least the visible workspace height so the themed surface continues to the viewport bottom while longer content can extend it. External news links remain external. Add new generated article routes under `editorials/`, `insights/`, or `articles/` for the postbuild wrapper to apply this shell automatically. `src/components/intelligence/`
 renders News, Atlas, and Data. `src/data/comparison.ts` builds the comparison
-matrix and exports; `src/graph/` handles the Cytoscape graph. Change schema and
+matrix and exports; `src/atlas/` handles the Atlas map. Change schema and
 validation together when adding a field, then update the corresponding TS types.
 
-Islands places clusters of devices, drugs, trials and companies around each
-condition hub; Timeline places them in one column per year and one row per kind.
-Selecting a cluster opens it in place. Positions are fixed, so opening one cluster
-only moves what it needs room from. Entries with no date appear only in Islands.
-**Fit to screen** shows everything and the button beside it closes all clusters.
-See `src/graph/clusters.ts`, `src/graph/scene.ts`, `src/graph/therapyClass.ts` and
-`src/graph/cytoscapeStyles.ts` for these presentation rules.
+Islands shows every entry around one condition: its first recorded one, or for a
+company the condition with most of its products. Timeline stacks entries by year,
+with undated ones in a **No date** column. Selecting an entry brings in exactly
+its recorded connections, whichever island they sit on; the trail, Esc, the
+browser's Back button or empty space lead back. Any entry can be dragged while
+everything else stays still, and the round arrow puts moved entries back. **Fit to
+screen** shows everything. See `src/atlas/` for these presentation rules.
 
 ## Review and publishing boundaries
 

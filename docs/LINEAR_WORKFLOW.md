@@ -242,15 +242,16 @@ filing.
   `VITE_BASE=/ npm run build` pass. Branch `clara/project-thread-femgbx`. Linear did
   not expose team `WOR` from the connected workspace on 2026-12-24.
 - **2026-12-26, visualize-sh-webapp (`P-WOR-1`), Atlas, High: draw the Atlas
-  progressively and group entries into clusters.** Owner request. The Atlas froze
-  for seconds after the catalog grew to about 3,500 entries. Groups entries into
-  labelled clusters that open in place in Islands and Timeline, draws hubs first,
-  and loads a small index before the full records. No factual record changes.
-  Paths: `src/graph/`, `src/components/GraphCanvas.tsx`,
+  progressively and show an entry's connections on demand.** Owner request. The
+  Atlas froze for seconds after the catalog grew to about 3,500 entries. Replaces
+  the graph library with a small canvas engine: every entry is on the map, a click
+  brings in exactly the recorded connections, dragging moves one entry only, and a
+  small index loads before the full records. No factual record changes.
+  Paths: `src/atlas/`, `src/components/AtlasMap.tsx`,
   `src/components/AtlasContents.tsx`, `src/App.tsx`, `src/data/atlas-index.ts`,
-  `scripts/build-data.ts`, `public/atlas-index.json`. Acceptance: the first hub is
-  drawn within 10 seconds on a slow computer in both layouts; every entry is
-  reachable from exactly one cluster per layout or is counted as undated;
-  nothing overlaps; `npm run validate:local` and `VITE_BASE=/ npm run build` pass.
+  `scripts/build-data.ts`, `public/atlas-index.json`. Acceptance: the first
+  condition is drawn within 10 seconds on a slow computer in both layouts; a focus
+  shows every recorded connection and no other entry; dragging leaves all other
+  entries in place; `npm run validate:local` and `VITE_BASE=/ npm run build` pass.
   Branch `clara/project-thread-i0241i`. Linear did not expose team `WOR` from the
   connected workspace on 2026-12-26.

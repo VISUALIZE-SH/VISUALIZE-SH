@@ -84,18 +84,24 @@ data/news.yaml ──(build:graph)──► public/graph.json news (News: newest
   with Outcomes, History and Figures tabs; Compare aligns two to four exact
   versions. Column order and evidence date live in the URL; rows export to CSV or
   JSON with source locators and gap states.
-- **Graph rendering** (Cytoscape.js): color/shape encode entity type and a dashed
-  outline marks draft records. Entries are grouped into labelled clusters that open
-  in place, so the first picture has about 100 shapes. In `src/graph/`:
-  `clusters.ts` (which cluster each entry belongs to, for Islands and Timeline),
-  `therapyClass.ts` (device and drug classes used only for grouping), `scene.ts`
-  (positions of everything on screen; pure, no browser needed). `GraphCanvas.tsx`
-  draws the scene in small steps, condition hubs first.
+- **Graph rendering** (own canvas engine, no graph library): color/shape encode
+  entity type and a dashed outline marks draft records. The whole map draws every
+  entry once, on the island of its first recorded condition. Selecting an entry
+  brings in exactly the entries recorded as connected to it, a group at a time, and
+  a trail leads back. In `src/atlas/`: `model.ts` (relationships, ordering, status
+  groups) and `layout.ts` (every position; both pure, no browser needed), `draw.ts`
+  (shapes and text) and `engine.ts` (two canvases, motion, camera, pointer).
+  - The lower canvas holds the whole map and is painted in short steps, condition
+    names first. Panning and zooming reuse that picture until the map rests.
+  - The upper canvas holds names, the focused entry and the entry being dragged.
+    Dragging therefore redraws one entry and its links; nothing else moves.
+  - Layouts are deterministic. There is no force simulation to settle.
+  - `AtlasContents.tsx` is the same map as a keyboard and screen-reader list.
 - **First load.** The Atlas draws from `public/atlas-index.json`, a small extract
   with only the fields the map needs. The full `graph.json` and `intelligence.json`
   load after the first drawing, for record panels, search and News.
-- **Bundle.** Vite splits vendor chunks (`react`, `cytoscape`) and lazily
-  loads workspace views and the graph canvas (`vite.config.ts`). Vite scans only
+- **Bundle.** Vite splits the `react` vendor chunk and lazily
+  loads workspace views and the Atlas map (`vite.config.ts`). Vite scans only
   `index.html` for dependencies.
 
 More: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md),
@@ -171,7 +177,8 @@ prompts/     News Insights drafting template
 docs/        handoff, architecture, curation policy, operations, plans
 DESIGN.md    design system
 src/
-  graph/       clusters, scene positions, Cytoscape styles, palette
+  atlas/       Atlas map: relationships, positions, canvas engine
+  graph/       palette, island and year positions
   components/  workspaces, graph canvas, header, filters, detail panel, about
   components/scenes/  device-class illustration viewer, opened from Data class headings
   data/        payload loading, comparison projection, URL workspace state

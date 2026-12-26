@@ -1,6 +1,6 @@
 # Atlas layout options — October 15, 2026
 
-> Superseded for the current design by the clustered Atlas of December 26, 2026;
+> Superseded for the current design by the Atlas map of December 26, 2026;
 > see the graph rendering notes in [`DEVELOPER.md`](DEVELOPER.md). Kept as history.
 
 Design research for [WOR-34](https://linear.app/workspace-visualize-sh/issue/WOR-34/evaluate-atlas-layouts-for-organic-condition-clusters-and-explicit).
