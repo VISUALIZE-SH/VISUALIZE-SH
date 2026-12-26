@@ -566,7 +566,7 @@ specs:
         loc: 'PDF p.5, Section 5.0/Warnings (implantation technique)'
       indication-scope:
         reviewStatus: reviewed
-        value: Symptomatic severe TR despite OMT, intermediate-or-greater risk
+        value: "US: Symptomatic severe TR despite OMT, intermediate-or-greater risk"
         loc: 'PDF p.1, Section II Indications for Use'
         source: src-triclip-ssed
         context: OMT = optimal medical therapy; full wording is longer (multidisciplinary heart-team determination that TEER is expected to reduce TR to moderate or less).
@@ -621,7 +621,7 @@ specs:
         loc: 'PDF p.7 (printed pp.12-13), "Equipment"'
       indication-scope:
         reviewStatus: reviewed
-        value: Degenerative MR and secondary MR in heart failure on GDMT
+        value: "US: Degenerative MR and secondary MR in heart failure on GDMT"
         basis: derived
         loc: Approval Order Statement
         source: src-mitraclip-g4-pma
@@ -693,13 +693,13 @@ specs:
         loc: 'PDF p.5, Section on required equipment/capabilities'
       indication-scope:
         reviewStatus: reviewed
-        value: Degenerative (primary) MR, prohibitive surgical risk
-        loc: 'PDF p.1, Section II Indications for Use'
+        value: "US: Degenerative (primary) MR, prohibitive surgical risk; since October 2026 also symptomatic severe TR at intermediate or greater risk"
+        loc: "PDF p.1, Section II Indications for Use; TR: P220003/S029, listed with the decisions"
       pivotal-trials:
         reviewStatus: reviewed
-        value: CLASP IID (NCT03706833)
+        value: "CLASP IID (NCT03706833); CLASP II TR (NCT04097145) for TR"
         source: src-pascal-ifu
-        loc: 'PDF p.10, CLASP IID trial summary'
+        loc: "PDF p.10, CLASP IID trial summary; TR: P220003/S029, listed with the decisions"
 
   - version: ver-tendyne
     category: [mitral-replacement]
@@ -750,7 +750,7 @@ specs:
         loc: 'IFU implant procedure steps'
       indication-scope:
         reviewStatus: reviewed
-        value: Severe mitral valve dysfunction (MR/MS) associated with severe MAC
+        value: "US: Severe mitral valve dysfunction (MR/MS) associated with severe MAC"
         loc: 'PDF p.1, Section II Indications for Use'
         context: Moderate-to-severe/severe MR, severe MS, or moderate MR with moderate-or-greater MS, associated with severe MAC, unsuitable for surgery or TEER.
       post-implant-therapy:
@@ -814,7 +814,7 @@ specs:
         source: src-sapienm3-ifu
       indication-scope:
         reviewStatus: reviewed
-        value: Symptomatic moderate-to-severe/severe MR, or MAC-associated MV dysfunction
+        value: "US: Symptomatic moderate-to-severe/severe MR, or MAC-associated MV dysfunction"
         loc: 'PDF p.1, Section II Indications for Use'
         context: Both indications require the patient to be unsuitable for surgery or TEER per multidisciplinary heart team.
       post-implant-therapy:
@@ -935,7 +935,7 @@ specs:
         loc: IFU precautions and sizing sections
       indication-scope:
         reviewStatus: reviewed
-        value: Symptomatic severe TR despite OMT, heart-team appropriate for replacement
+        value: "US: Symptomatic severe TR despite OMT, heart-team appropriate for replacement"
         loc: PDF p.1, Section II Indications for Use
         context: OMT = optimal medical therapy.
       post-implant-therapy:

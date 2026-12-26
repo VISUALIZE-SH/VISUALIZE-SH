@@ -312,8 +312,7 @@ families:
     - dev-amplatzer-pivsd
   conditionIds:
   - cond-vsd
-  description: Standalone PMA (P040040) for high-risk muscular VSD closure; verify against therapies.yaml,
-    which mislabels this as an HDE.
+  description: "Amplatzer occluders for ventricular septal defects. The muscular occluder has US PMA P040040 and the post-infarct occluder HDE H070005; no US approval was verified for the membranous occluder."
 versions:
 - id: ver-amulet
   familyId: family-amulet
@@ -643,7 +642,7 @@ specs:
       loc: PDF p.4, Principles of Operation
     indication-scope:
       reviewStatus: reviewed
-      value: LAA thrombus-embolization risk reduction in non-valvular AF
+      value: "US: LAA thrombus-embolization risk reduction in non-valvular AF"
       loc: PDF p.1, Indications for Use
       context: Assessed by CHADS2/CHA2DS2-VASc; suitable for short-term anticoagulation, with rationale
         to seek a non-pharmacologic alternative.
@@ -771,7 +770,7 @@ specs:
       context: With or without camera/endoscope assistance.
     indication-scope:
       reviewStatus: reviewed
-      value: Exclusion of the heart's left atrial appendage
+      value: "US: Exclusion of the heart's left atrial appendage"
       loc: PDF p.5, Indications for Use
       context: Performed under direct visualization, in conjunction with other cardiac surgical procedures.
     post-implant-therapy:
@@ -823,7 +822,7 @@ specs:
       context: ICE may substitute for TEE at the time of the procedure.
     indication-scope:
       reviewStatus: reviewed
-      value: Transcatheter PFO closure to reduce recurrent stroke risk
+      value: "US: Transcatheter PFO closure to reduce recurrent stroke risk"
       loc: PDF p.1, Indications for Use
       context: In patients (predominantly 18-60 y) with cryptogenic stroke due to presumed paradoxical
         embolism.
@@ -888,7 +887,7 @@ specs:
       context: TTE or TEE used to assess closure post-implant.
     indication-scope:
       reviewStatus: reviewed
-      value: Transcatheter closure of secundum ASD and PFO
+      value: "US: Transcatheter closure of secundum ASD and PFO"
       loc: PDF p.1, Indications for Use
       context: PFO closure to reduce recurrent ischemic stroke risk in patients (predominantly 18-60
         y) with cryptogenic stroke due to presumed paradoxical embolism.
@@ -926,7 +925,7 @@ specs:
       context: Including defects without a retro-aortic rim.
     indication-scope:
       reviewStatus: reviewed
-      value: Percutaneous closure of ostium secundum atrial septal defects (ASD)
+      value: "US: Percutaneous closure of ostium secundum atrial septal defects (ASD)"
       loc: Approval order statement
     pivotal-trials:
       reviewStatus: reviewed
@@ -982,7 +981,7 @@ specs:
       context: TEE probe size is a selection factor; TTE used at follow-up.
     indication-scope:
       reviewStatus: reviewed
-      value: Occlusion of secundum ASD; also fenestrated Fontan closure
+      value: "US: Occlusion of secundum ASD; also fenestrated Fontan closure"
       loc: PDF p.2, Indications and Usage
       context: Closure of the fenestration after a fenestrated Fontan procedure.
     post-implant-therapy:
@@ -1073,7 +1072,7 @@ specs:
       loc: PDF p.12, Study Protocol
     indication-scope:
       reviewStatus: reviewed
-      value: Complex muscular VSD warranting closure, high surgical risk
+      value: "US: Complex muscular VSD warranting closure, high surgical risk"
       loc: PDF p.1, Indications and Usage
       context: Large L-R shunt, pulmonary hypertension, and/or CHF symptoms.
     pivotal-trials:

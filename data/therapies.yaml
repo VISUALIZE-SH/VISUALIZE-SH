@@ -131,7 +131,7 @@
   name: "Amplatzer Cardiac Plug (ACP)"
   treats: [cond-af]
   regulatoryStatus: unknown
-  regulatoryDetail: "Historical ACP generation studied before Amulet; current availability and jurisdiction-specific authorization unverified. Canada: Health Canada licence 96701 (\"AMPLATZER CARDIAC PLUG\", class 4), first issued 2016-03-18, ended 2023-03-10."
+  regulatoryDetail: "Historical ACP generation studied before Amulet; current availability and authorization outside Canada unverified. Canada: Health Canada licence 96701 (\"AMPLATZER CARDIAC PLUG\", class 4), first issued 2016-03-18, ended 2023-03-10."
   mechanism: "Lobe-and-disc endocardial LAA occluder."
   materials:
     - { name: "Nitinol", role: "Self-expanding lobe and disc", category: frame, source: "https://pubmed.ncbi.nlm.nih.gov/20665856/" }
@@ -2326,7 +2326,7 @@
 - id: dev-pascal
   type: therapy
   therapyType: device
-  subtype: "Mitral TEER"
+  subtype: "Mitral and tricuspid TEER"
   name: "Edwards PASCAL / PASCAL Precision"
   company: co-edwards
   treats:
@@ -2351,7 +2351,7 @@
     - label: "Product page"
       url: "https://www.edwards.com/healthcare-professionals/products-services/transcatheter-mitral-tricuspid-technologies/pascal-precision-system"
   pulse: 7
-  description: Central-spacer TEER system with independently actuated clasps; FDA-approved for degenerative MR on CLASP IID.
+  description: Central-spacer TEER system with independently actuated clasps; FDA-approved for degenerative MR on CLASP IID and, since October 2026, for symptomatic severe tricuspid regurgitation on CLASP II TR.
   curation:
     status: curated
     lastUpdated: "2026-12-24"
@@ -3328,7 +3328,7 @@
   treats: [cond-pvl]
   regulatoryStatus: approved
   regulatoryDetail: "US PMA P260019, approved October 27, 2026 as the Amplatzer Paraclose PVL Occluder, for clinically significant paravalvular leak at a surgical aortic or mitral prosthesis. Sold outside the US as the Amplatzer Valvular Plug III: Canada from November 1, 2019 and the European Union after CE Mark on January 20, 2020 (FDA summary)."
-  mechanism: The PARADIGM APVL3 study describes an elliptical self-expanding braided-nitinol distal lobe with extended rim and a proximal disc on opposite sides of a surgical-valve PVL, plus a platinum orientation marker. Exact revision/current marketed-device equivalence is unestablished.
+  mechanism: The PARADIGM APVL3 study describes an elliptical self-expanding braided-nitinol distal lobe with extended rim and a proximal disc on opposite sides of a surgical-valve PVL, plus a platinum orientation marker.
   materials:
     - name: Nitinol
       role: PARADIGM APVL3 study braided mesh/lobe and disc
@@ -6694,7 +6694,7 @@
     - cond-hf
     - cond-chagas
   regulatoryStatus: approved
-  regulatoryDetail: "FDA PMA P180036 approved 2019-03-21 for the OPTIMIZER Smart System, with supplements through 2026-10-14; indication per the approval-order statement: NYHA class III heart failure, symptomatic on GDMT, normal sinus rhythm, not indicated for CRT, LVEF 25 to 45%. Status elsewhere is not verified in a regulator record. The separate OPTIMIZER CCM-D System has its own FDA PMA, P260018, approved 2026-11-17, and is not covered here. FDA supplements list a 2-lead configuration (S006, 2020), the Smart Mini (S007, 2021) and Smart Mini and Lite (S030, 2024). FDA patent notice: IDE effective May 6, 2004; PMA submitted September 5, 2018. Medicare covers CCM with evidence development (NCD 20.39, effective October 28, 2025)."
+  regulatoryDetail: "FDA PMA P180036 approved 2019-03-21 for the OPTIMIZER Smart System, with supplements through 2026-12-03. Current indication (S030, 2024-06-14): NYHA class III heart failure, symptomatic on GDMT, not receiving CRT, LVEF 25 to 45%. The 2019 approval also required normal sinus rhythm; S008 (2021-10-06) removed that. Status elsewhere is not verified in a regulator record. The separate OPTIMIZER CCM-D System has its own FDA PMA, P260018, approved 2026-11-17, and is not covered here. FDA supplements list a 2-lead configuration (S006, 2020), the Smart Mini (S007, 2021) and the Lite (S021, 2023). FDA patent notice: IDE effective May 6, 2004; PMA submitted September 5, 2018. Medicare covers CCM with evidence development (NCD 20.39, effective October 28, 2025)."
   timeline:
     date: "2019-03-21"
     event: FDA PMA approval of the OPTIMIZER Smart System (P180036)
@@ -8498,7 +8498,7 @@
     - cond-ar
   subtype: Surgical tissue valve
   regulatoryStatus: discontinued
-  regulatoryDetail: FDA-approved (PMA P100029). FDA reported on July 31, 2023 that Abbott had stopped selling and distributing Trifecta and Trifecta GT valves in the United States; status outside the US is not established here.
+  regulatoryDetail: FDA-approved in 2016 (P100029/S021). Abbott announced on July 31, 2023 that it would stop selling and distributing Trifecta and Trifecta GT valves in the United States; status outside the US is not established here.
   description: >-
     FDA added Trifecta with Glide Technology to the original PMA in 2016. The FDA's July 2023 update identifies GT among
     the two models that Abbott stopped selling and distributing in the US.
@@ -8527,7 +8527,7 @@
     - cond-ar
   subtype: Surgical tissue valve
   regulatoryStatus: discontinued
-  regulatoryDetail: FDA-approved (PMA P100029). FDA reported on July 31, 2023 that Abbott had stopped selling and distributing Trifecta and Trifecta GT valves in the United States; status outside the US is not established here.
+  regulatoryDetail: FDA-approved in 2011 (PMA P100029). Abbott announced on July 31, 2023 that it would stop selling and distributing Trifecta and Trifecta GT valves in the United States; status outside the US is not established here.
   description: >-
     FDA approved the original Trifecta surgical aortic valve in 2011. FDA reports that Abbott announced the US sales and
     distribution stop in July 2023 for both Trifecta models. Other markets were not reviewed.
@@ -9085,7 +9085,7 @@
     - cond-as
     - cond-ar
   regulatoryStatus: approved
-  regulatoryDetail: "The date that follows is not verified in a regulator record. The authors of the OCTACOR-EU registry paper (Catheterization and Cardiovascular Interventions, 2025), who declare no conflicts of interest, state that Octacor received a CE mark in 2022 and has been used in Europe since January 2023. A Danish trial (COMPARE-TAVI 1) was already implanting Octacor from August 2022. No U.S. approval record was found. European availability may differ by country. Each jurisdiction is separate. Canada: Health Canada licence 114956 (\"MYVAL OCTACOR TRANSCATHETER HEART VALVE SYSTEM\", class 4), first issued 2026-02-25, with no end date on 2026-12-25. Brazil: ANVISA registration 10360810083 (\"Sistema Myval Octacor\", published 2026-04-06, valid to 2036-04-06)."
+  regulatoryDetail: "The CE date is not verified in a regulator record. The authors of the OCTACOR-EU registry paper (Catheterization and Cardiovascular Interventions, 2025), who declare no conflicts of interest, state that Octacor received a CE mark in 2022 and has been used in Europe since January 2023. A Danish trial (COMPARE-TAVI 1) was already implanting Octacor from August 2022. No U.S. approval record was found. European availability may differ by country. Each jurisdiction is separate. Canada: Health Canada licence 114956 (\"MYVAL OCTACOR TRANSCATHETER HEART VALVE SYSTEM\", class 4), first issued 2026-02-25, with no end date on 2026-12-25. Brazil: ANVISA registration 10360810083 (\"Sistema Myval Octacor\", published 2026-04-06, valid to 2036-04-06)."
   description: >-
     Second-generation Myval balloon-expandable transcatheter aortic valve by Meril Life Sciences (per papers). It keeps
     the first generation's frame height (17.35 to 21.14 mm) and its nine sizes (20, 21.5, 23, 24.5, 26, 27.5, 29, 30.5
@@ -9138,7 +9138,7 @@
     - cond-as
     - cond-ar
   regulatoryStatus: approved
-  regulatoryDetail: "The dates that follow are not verified in a regulator record. The authors of a 2023 review (Interventional Cardiology), whose corresponding author advises Meril, say India's CDSCO approved Myval in October 2018 and that it was CE marked in April 2019. The authors of a 2026 case series also say it had a CE mark from 2019. No U.S. approval record was found. Each jurisdiction is separate, and later generations (Octacor, Octapro) have their own status. Brazil: ANVISA registration 10360810058 (\"MYVAL VÁLVULA TRANSCATETER CARDÍACA\", published 2020-10-05, valid to 2030-10-05)."
+  regulatoryDetail: "The CDSCO and CE dates are not verified in a regulator record. The authors of a 2023 review (Interventional Cardiology), whose corresponding author advises Meril, say India's CDSCO approved Myval in October 2018 and that it was CE marked in April 2019. The authors of a 2026 case series also say it had a CE mark from 2019. No U.S. approval record was found. Each jurisdiction is separate, and later generations (Octacor, Octapro) have their own status. Brazil: ANVISA registration 10360810058 (\"MYVAL VÁLVULA TRANSCATETER CARDÍACA\", published 2020-10-05, valid to 2030-10-05)."
   description: >-
     First Myval balloon-expandable transcatheter aortic valve by Meril Life Sciences (per papers). It has three
     bovine-pericardial leaflets in an MP35N nickel-cobalt frame with a hybrid honeycomb of hexagonal cells, internal and
@@ -9983,7 +9983,7 @@
   links:
     - label: >-
         A novel transcatheter aortic valve with a form-fitting anchor for self-alignment: feasibility in a chronic
-        preclinical m
+        preclinical…
       url: https://pubmed.ncbi.nlm.nih.gov/30768173/
   curation:
     status: curated
@@ -10037,7 +10037,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/41120766/
     - label: >-
         NCT05598333 · Phosphatase Inhibition by Intracoronary Gene Therapy in Subjects With Non-Ischemic NYHA Class III
-        Heart Fa
+        Heart…
       url: https://clinicaltrials.gov/study/NCT05598333
   curation:
     status: curated
@@ -10064,9 +10064,7 @@
       url: https://clinicaltrials.gov/study/NCT05335928
     - label: Abatacept dose-finding phase II triaL for immune checkpoint inhibitors myocarditis (ACHLYS) trial design.
       url: https://pubmed.ncbi.nlm.nih.gov/39743436/
-    - label: >-
-        Reversal of immune-checkpoint inhibitor fulminant myocarditis using personalized-dose-adjusted abatacept and
-        ruxolitinib
+    - label: Reversal of immune-checkpoint inhibitor fulminant myocarditis using personalized-dose-adjusted abatacept and…
       url: https://pubmed.ncbi.nlm.nih.gov/35383117/
     - label: "US prescribing information: ORENCIA"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0836c6ac-ee37-5640-2fed-a3185a0b16eb
@@ -10099,8 +10097,8 @@
     - label: "NCT07082426 · Early System Experience With the Abbott Balloon-expandable TAVI System: First-In-Human Study"
       url: https://clinicaltrials.gov/study/NCT07082426
     - label: >-
-        NCT07116551 · Early Feasibility Study (EFS) of Abbott's Balloon-expandable (BE) TAVI System for the Treatment of
-        Severe,
+        NCT07116551 · Early Feasibility Study (EFS) of Abbott's Balloon-expandable (BE) TAVI System for the Treatment
+        of…
       url: https://clinicaltrials.gov/study/NCT07116551
   curation:
     status: curated
@@ -10403,9 +10401,7 @@
   mechanism: Meant to break glucose cross-links that stiffen the heart and vessels.
   description: Tested in systolic and diastolic heart failure.
   links:
-    - label: >-
-        Effects of alagebrium, an advanced glycation endproduct breaker, on exercise tolerance and cardiac function in
-        patients 
+    - label: Effects of alagebrium, an advanced glycation endproduct breaker, on exercise tolerance and cardiac function in…
       url: https://pubmed.ncbi.nlm.nih.gov/21669961/
     - label: >-
         NCT00662116 · Beginning a Randomized Evaluation of the AGE Breaker Alagebrium in Diastolic Heart Failure
@@ -10437,7 +10433,7 @@
   links:
     - label: >-
         Effect of Denosumab or Alendronic Acid on the Progression of Aortic Stenosis: A Double-Blind Randomized
-        Controlled Trial
+        Controlled…
       url: https://pubmed.ncbi.nlm.nih.gov/33913339/
     - label: "DailyMed prescribing information: FOSAMAX"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56
@@ -10473,7 +10469,7 @@
       url: https://www.sequanamedical.com/
     - label: >-
         First in Human Experience with Peritoneal Direct Sodium Removal using a Zero Sodium Solution: A new candidate
-        therapy fo
+        therapy…
       url: https://pubmed.ncbi.nlm.nih.gov/31910658/
   curation:
     status: curated
@@ -10506,13 +10502,13 @@
   links:
     - label: >-
         NCT01311791 · A Randomized, Controlled Study to Evaluate Algisyl-LVR™ as a Method of Left Ventricular
-        Augmentation for H
+        Augmentation for…
       url: https://clinicaltrials.gov/study/NCT01311791
     - label: Left ventricular restoration devices post myocardial infarction
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6208878/
     - label: >-
         A prospective comparison of alginate-hydrogel with standard medical therapy to determine impact on functional
-        capacity a
+        capacity…
       url: https://pubmed.ncbi.nlm.nih.gov/26082085/
   curation:
     status: curated
@@ -10542,7 +10538,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/27043774/
     - label: >-
         Effect of aliskiren on postdischarge mortality and heart failure readmissions among patients hospitalized for
-        heart fail
+        heart…
       url: https://pubmed.ncbi.nlm.nih.gov/23478743/
     - label: Tekturna (aliskiren) prescribing information
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3dd61fa5-1620-4ebf-bbdb-ede29b92fce2
@@ -10589,9 +10585,7 @@
         Novel self-expanding ALLEGRA transcatheter aortic valve for native aortic stenosis and degenerated
         bioprosthesis.
       url: https://pubmed.ncbi.nlm.nih.gov/34787372/
-    - label: >-
-        Transcatheter aortic valve implantation with the NVT Allegra transcatheter heart valve system: first-in-human
-        experience
+    - label: "Transcatheter aortic valve implantation with the NVT Allegra transcatheter heart valve system: first-in-human…"
       url: https://doi.org/10.4244/EIJV12I1A13
   curation:
     status: curated
@@ -10617,9 +10611,7 @@
   mechanism: Donor bone marrow mesenchymal cells injected into the myocardium.
   description: Studied in POSEIDON, POSEIDON-DCM and DCM II.
   links:
-    - label: >-
-        Comparison of allogeneic vs autologous bone marrow–derived mesenchymal stem cells delivered by transendocardial
-        injectio
+    - label: Comparison of allogeneic vs autologous bone marrow–derived mesenchymal stem cells delivered by transendocardial…
       url: https://pubmed.ncbi.nlm.nih.gov/23117550/
     - label: NCT04476901 · Administration of Allogeneic-MSC in Patients With Non-Ischemic Dilated Cardiomyopathy
       url: https://clinicaltrials.gov/study/NCT04476901
@@ -10841,15 +10833,15 @@
   links:
     - label: >-
         Transcatheter closure of perimembranous ventricular septal defects using the new Amplatzer membranous VSD
-        occluder: resu
+        occluder:…
       url: https://pubmed.ncbi.nlm.nih.gov/16412854/
     - label: >-
         Transcatheter Closure of Perimembranous Ventricular Septal Defect Using the Lifetech Konar-Multi Functional
-        Occluder: Ea
+        Occluder:…
       url: https://pubmed.ncbi.nlm.nih.gov/35342698/
     - label: >-
         Transcatheter Closure of Perimembranous Ventricular Septal Defects Using the New Amplatzer Membranous VSD
-        Occluder: Resu
+        Occluder:…
       url: https://doi.org/10.1016/j.jacc.2005.09.028
   curation:
     status: curated
@@ -10895,7 +10887,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P000039
     - label: >-
         NCT03165526 · The AMPLATZER™ Post-infarct Muscular VSD Occluder Humanitarian Device Exemption (H070005) Post
-        Approval St
+        Approval…
       url: https://clinicaltrials.gov/study/NCT03165526
     - label: "FDA unique device identification records: Amplatzer"
       url: https://accessgudid.nlm.nih.gov/devices/search?query=Amplatzer
@@ -10928,7 +10920,7 @@
   links:
     - label: >-
         Interleukin-1 Blockade in Recently Decompensated Systolic Heart Failure: Results From REDHART (Recently
-        Decompensated He
+        Decompensated…
       url: https://pubmed.ncbi.nlm.nih.gov/29141858/
     - label: "DailyMed prescribing information: KINERET"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9d74915-6606-4570-9c52-c4001d3177de
@@ -10984,11 +10976,11 @@
   links:
     - label: >-
         NCT07396493 · A Prospective, Single-arm Study Evaluating the Endothelialization Effect and Timeline of
-        AnchorMan® Left A
+        AnchorMan® Left…
       url: https://clinicaltrials.gov/study/NCT07396493
     - label: >-
         Left atrial appendage closure with the AnchorMan or Watchman devices: 12-month results of the SAFE-PROTECT
-        randomised tr
+        randomised…
       url: https://pubmed.ncbi.nlm.nih.gov/42405627/
   curation:
     status: curated
@@ -11043,7 +11035,7 @@
   links:
     - label: >-
         AVIATOR: An open international registry to evaluate medical and surgical outcomes of aortic valve insufficiency
-        and asce
+        and…
       url: https://pubmed.ncbi.nlm.nih.gov/30553597/
   curation:
     status: curated
@@ -11171,9 +11163,7 @@
       category: leaflet
       source: https://pubmed.ncbi.nlm.nih.gov/38532304/
   links:
-    - label: >-
-        Five-year results from a prospective, single-arm European trial on decellularized allografts for aortic valve
-        replacemen
+    - label: Five-year results from a prospective, single-arm European trial on decellularized allografts for aortic valve…
       url: https://pubmed.ncbi.nlm.nih.gov/38532304/
     - label: NCT02527629 · Aortic Replacement Using Individualised Regenerative Allografts - ARISE (the "Surveillance")
       url: https://clinicaltrials.gov/study/NCT02527629
@@ -11206,7 +11196,7 @@
   links:
     - label: >-
         REALM-DCM: A Phase 3, Multinational, Randomized, Placebo-Controlled Trial of ARRY-371797 in Patients With
-        Symptomatic LM
+        Symptomatic…
       url: https://pubmed.ncbi.nlm.nih.gov/38979608/
     - label: NCT02057341 · A Study of ARRY-371797 in Patients With LMNA-Related Dilated Cardiomyopathy
       url: https://clinicaltrials.gov/study/NCT02057341
@@ -11238,13 +11228,13 @@
       url: https://europepmc.org/article/PMC/PMC8094333
     - label: >-
         Two-year outcomes from the MitrAl ValvE RepaIr Clinical (MAVERIC) trial: a novel percutaneous treatment of
-        functional mi
+        functional…
       url: https://doi.org/10.1002/ejhf.2321
     - label: NCT03311295 · MitrAl ValvE RepaIr Clinical Trial (MAVERIC Trial) - United States
       url: https://clinicaltrials.gov/study/NCT03311295
     - label: >-
         Treatment of heart failure with associated functional mitral regurgitation using the ARTO system: initial
-        results of the
+        results of…
       url: https://pubmed.ncbi.nlm.nih.gov/26117461/
   curation:
     status: curated
@@ -11327,7 +11317,7 @@
   links:
     - label: >-
         Aspirin plus verapamil relieves angina and perfusion abnormalities in patients with coronary microvascular
-        dysfunction a
+        dysfunction…
       url: https://europepmc.org/article/PMC/PMC8582967
   curation:
     status: curated
@@ -11372,12 +11362,12 @@
     study is registered.
   links:
     - label: >-
-        Reactivation of Oxidized Soluble Guanylate Cyclase as a Novel Treatment Strategy to Slow Progression of Calcific
-        Aortic 
+        Reactivation of Oxidized Soluble Guanylate Cyclase as a Novel Treatment Strategy to Slow Progression of
+        Calcific…
       url: https://pubmed.ncbi.nlm.nih.gov/39989354/
     - label: >-
         NCT07001800 · Ataciguat for Slowing the Progression of Moderate Calcific Aortic Valve Stenosis: A Randomized,
-        Placebo Co
+        Placebo…
       url: https://clinicaltrials.gov/study/NCT07001800
   curation:
     status: curated
@@ -11453,9 +11443,7 @@
     ATOCHA planned to test atorvastatin after nifurtimox or benznidazole in Chile. It was terminated for slow
     recruitment.
   links:
-    - label: >-
-        Effect of statins on inflammation and cardiac function in patients with chronic Chagas disease: A protocol for
-        pathophys
+    - label: "Effect of statins on inflammation and cardiac function in patients with chronic Chagas disease: A protocol for…"
       url: https://pubmed.ncbi.nlm.nih.gov/36638112/
     - label: NCT04984616 · Atorvastatin on Inflammation and Cardiac Function in Chronic Chagas Disease
       url: https://clinicaltrials.gov/study/NCT04984616
@@ -11484,16 +11472,13 @@
   links:
     - label: >-
         Left atrial pressure normalisation by graded radiofrequency atrial septostomy in heart failure with preserved
-        ejection f
+        ejection…
       url: https://pubmed.ncbi.nlm.nih.gov/40425275/
-    - label: Endovascular atrial septostomy (HealthTech guidance HTG53), recommendations
-      url: https://www.nice.org.uk/guidance/htg53/chapter/1-recommendations
   curation:
     status: curated
     lastUpdated: "2026-12-26"
     sources:
       - https://pubmed.ncbi.nlm.nih.gov/40425275/
-      - https://www.nice.org.uk/guidance/htg53/chapter/1-recommendations
     notes: Facts are limited to the configurations, jurisdictions and dates in the cited records.
 - id: dev-atriasept
   type: therapy
@@ -11666,19 +11651,17 @@
     cardiomyopathy. Cell preparation, dose and delivery route differ between trials, so results do not transfer from one
     trial to another. A pooled analysis of 12 trials after infarction found no benefit.
   links:
-    - label: >-
-        Effect of transendocardial delivery of autologous bone marrow mononuclear cells on functional capacity, left
-        ventricular
+    - label: Effect of transendocardial delivery of autologous bone marrow mononuclear cells on functional capacity, left…
       url: https://pubmed.ncbi.nlm.nih.gov/22447880/
     - label: Intracoronary bone marrow-derived progenitor cells in acute myocardial infarction
       url: https://pubmed.ncbi.nlm.nih.gov/16990384/
     - label: >-
-        An exploratory randomized control study of combination cytokine and adult autologous bone marrow progenitor cell
-        adminis
+        An exploratory randomized control study of combination cytokine and adult autologous bone marrow progenitor
+        cell…
       url: https://pubmed.ncbi.nlm.nih.gov/27790824/
     - label: >-
         Meta-Analysis of Cell-based CaRdiac stUdiEs (ACCRUE) in patients with acute myocardial infarction based on
-        individual pa
+        individual…
       url: https://pubmed.ncbi.nlm.nih.gov/25700037/
   curation:
     status: curated
@@ -11710,7 +11693,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/24497345/
     - label: >-
         Cardiac Function Improvement and Bone Marrow Response -: Outcome Analysis of the Randomized PERFECT Phase III
-        Clinical T
+        Clinical…
       url: https://pubmed.ncbi.nlm.nih.gov/28781130/
   curation:
     status: curated
@@ -11736,9 +11719,7 @@
     Studied at University Medical Centre Ljubljana, mainly in nonischemic dilated cardiomyopathy and in one pilot study
     of heart failure with preserved ejection fraction.
   links:
-    - label: >-
-        Effects of intracoronary CD34+ stem cell transplantation in nonischemic dilated cardiomyopathy patients: 5-year
-        follow-u
+    - label: "Effects of intracoronary CD34+ stem cell transplantation in nonischemic dilated cardiomyopathy patients: 5-year…"
       url: https://pubmed.ncbi.nlm.nih.gov/23065358/
     - label: A pilot clinical trial of cell therapy in heart failure with preserved ejection fraction
       url: https://pubmed.ncbi.nlm.nih.gov/35775390/
@@ -11787,13 +11768,9 @@
   mechanism: Patient-derived bone marrow mesenchymal cells injected into the myocardium.
   description: Studied in academic heart-failure trials including MSC-HF, POSEIDON, TAC-HFT and CONCERT-HF.
   links:
-    - label: >-
-        Bone marrow-derived mesenchymal stromal cell treatment in patients with ischaemic heart failure: final 4-year
-        follow-up 
+    - label: "Bone marrow-derived mesenchymal stromal cell treatment in patients with ischaemic heart failure: final 4-year…"
       url: https://pubmed.ncbi.nlm.nih.gov/31863561/
-    - label: >-
-        Comparison of allogeneic vs autologous bone marrow–derived mesenchymal stem cells delivered by transendocardial
-        injectio
+    - label: Comparison of allogeneic vs autologous bone marrow–derived mesenchymal stem cells delivered by transendocardial…
       url: https://pubmed.ncbi.nlm.nih.gov/23117550/
   curation:
     status: curated
@@ -11887,11 +11864,11 @@
   links:
     - label: >-
         NCT06307652 · Study to Evaluate the Effect of Balcinrenone/Dapagliflozin in Patients With Heart Failure and
-        Impaired Kid
+        Impaired…
       url: https://clinicaltrials.gov/study/NCT06307652
     - label: >-
         Balcinrenone plus dapagliflozin in patients with heart failure and chronic kidney disease: Results from the
-        phase 2b MIR
+        phase 2b…
       url: https://pubmed.ncbi.nlm.nih.gov/38783712/
   curation:
     status: curated
@@ -11914,7 +11891,7 @@
   links:
     - label: >-
         Independent predictors of long-term results after balloon pulmonary valvuloplasty. Valvuloplasty and Angioplasty
-        of Cong
+        of…
       url: https://pubmed.ncbi.nlm.nih.gov/8149541/
     - label: Long-term results after balloon pulmonary valvuloplasty.
       url: https://pubmed.ncbi.nlm.nih.gov/2040044/
@@ -11968,7 +11945,7 @@
   links:
     - label: >-
         The BASILICA Trial: Prospective Multicenter Investigation of Intentional Leaflet Laceration to Prevent TAVR
-        Coronary Obs
+        Coronary…
       url: https://pubmed.ncbi.nlm.nih.gov/31202947/
     - label: Cardiovascular Intervention Treatments and Devices (archived)
       url: >-
@@ -11994,7 +11971,7 @@
   links:
     - label: >-
         NCT06677060 · Phase III Study Investigating Heart Failure and Cardiovascular Death With Baxdrostat in
-        Combination With D
+        Combination With…
       url: https://clinicaltrials.gov/study/NCT06677060
     - label: Baxfendy (baxdrostat) prescribing information
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1fc1ee7-facc-4099-b3db-a4c1daeaa4be
@@ -12020,7 +11997,7 @@
   links:
     - label: >-
         NCT05532046 · A Study to Learn How Safe Study Drug BAY2413555 is, How it Affects the Body, and How it Moves
-        Into, Throug
+        Into,…
       url: https://clinicaltrials.gov/study/NCT05532046
   curation:
     status: curated
@@ -12069,7 +12046,7 @@
   links:
     - label: >-
         Effectiveness of Remote Patient Monitoring After Discharge of Hospitalized Patients With Heart Failure: The
-        Better Effec
+        Better…
       url: https://pubmed.ncbi.nlm.nih.gov/26857383/
   curation:
     status: curated
@@ -12123,7 +12100,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/26323937/
     - label: >-
         Long-term cardiac outcomes of treating chronic Chagas disease with benznidazole versus no treatment: a
-        nonrandomized tri
+        nonrandomized…
       url: https://pubmed.ncbi.nlm.nih.gov/16702588/
     - label: FDA record NDA209570, benznidazole tablets (Chemo Research SL)
       url: https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209570
@@ -12356,7 +12333,7 @@
         https://scts.org/news/485/latest_update_on_biointegral_surgical_and_ongoing_availability_of_their_devices_in_the_uk/
     - label: >-
         Comparison of mid-term haemodynamic performance between the BioValsalva and the BioIntegral valved conduits
-        after aortic
+        after…
       url: https://pubmed.ncbi.nlm.nih.gov/27048273/
     - label: BioIntegral Surgical updates
       url: https://www.biointegral-surgical.com/
@@ -12387,7 +12364,7 @@
   links:
     - label: >-
         Bioprosthetic Valve Fracture for Valve-in-Valve Transcatheter Aortic Valve Replacement: Rationale, Patient
-        Selection, Te
+        Selection,…
       url: https://pubmed.ncbi.nlm.nih.gov/31445721/
     - label: >-
         Bioprosthetic Valve Fracture for Transcatheter Aortic Valve-in-Valve Replacement: A Systematic Literature
@@ -12419,7 +12396,7 @@
   links:
     - label: >-
         NCT06816485 · INFLATE Study: Investigation of the Safety and Performance of a Novel PTV Balloon in Patients
-        Undergoing T
+        Undergoing…
       url: https://clinicaltrials.gov/study/NCT06816485
   curation:
     status: curated
@@ -12447,7 +12424,7 @@
   links:
     - label: >-
         Aortic valve neocuspidization with in-body tissue-engineered autologous membranes: preliminary results in a
-        long-term go
+        long-term…
       url: https://pubmed.ncbi.nlm.nih.gov/33543242/
   curation:
     status: curated
@@ -12489,8 +12466,8 @@
       source: https://europepmc.org/article/PMC/PMC4508077
   links:
     - label: >-
-        BioSTAR Evaluation STudy (BEST): a prospective, multicenter, phase I clinical trial to evaluate the feasibility,
-        efficac
+        BioSTAR Evaluation STudy (BEST): a prospective, multicenter, phase I clinical trial to evaluate the
+        feasibility,…
       url: https://pubmed.ncbi.nlm.nih.gov/17062781/
     - label: Current perspectives in percutaneous atrial septal defect closure devices
       url: https://europepmc.org/article/PMC/PMC4508077
@@ -12597,7 +12574,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/18573437/
     - label: >-
         In-vivo assessment of the morphology and hemodynamic functions of the BioValsalva™ composite valve-conduit graft
-        using c
+        using…
       url: https://pubmed.ncbi.nlm.nih.gov/25488105/
     - label: "Early experience with a prefabricated bioprosthetic aortic valved conduit: The first 100"
       url: https://pubmed.ncbi.nlm.nih.gov/40923061/
@@ -12651,9 +12628,7 @@
     CHARITY was a placebo-controlled trial of bisoprolol in Colombia. It ended in 2006, and no published results were
     found.
   links:
-    - label: >-
-        CHARITY: Chagas cardiomyopathy bisoprolol intervention study: a randomized double-blind placebo force-titration
-        controll
+    - label: "CHARITY: Chagas cardiomyopathy bisoprolol intervention study: a randomized double-blind placebo force-titration…"
       url: https://pubmed.ncbi.nlm.nih.gov/16764726/
     - label: "US prescribing information: Bisoprolol fumarate"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=084308e4-3b8b-40d6-acbf-d775772a8a73
@@ -12707,7 +12682,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/21359478/
     - label: >-
         Cell therapy in Chagas cardiomyopathy (Chagas arm of the multicenter randomized trial of cell therapy in
-        cardiopathies s
+        cardiopathies…
       url: https://pubmed.ncbi.nlm.nih.gov/22523306/
   curation:
     status: curated
@@ -12745,7 +12720,7 @@
       url: https://www.bodyport.com/
     - label: >-
         Surveillance and Alert-based Multiparameter Monitoring to Reduce Worsening Heart Failure Events: Results From
-        SCALE-HF 1
+        SCALE-HF…
       url: https://pubmed.ncbi.nlm.nih.gov/39299540/
     - label: "Use of a Cardiac Scale to Predict Heart Failure Events: Design of SCALE-HF 1"
       url: https://pubmed.ncbi.nlm.nih.gov/37192288/
@@ -12836,7 +12811,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/39221911/
     - label: >-
         Pathophysiology, diagnosis and management of peripartum cardiomyopathy: a position statement from the Heart
-        Failure Asso
+        Failure…
       url: https://pubmed.ncbi.nlm.nih.gov/31243866/
   curation:
     status: curated
@@ -13025,7 +13000,7 @@
   links:
     - label: >-
         A Phase II study of autologous mesenchymal stromal cells and c-kit positive cardiac cells, alone or in
-        combination, in p
+        combination, in…
       url: https://pubmed.ncbi.nlm.nih.gov/33811444/
   curation:
     status: curated
@@ -13089,11 +13064,9 @@
   links:
     - label: >-
         Cardiopoietic cell therapy for advanced ischaemic heart failure: results at 39 weeks of the prospective,
-        randomized, dou
+        randomized,…
       url: https://pubmed.ncbi.nlm.nih.gov/28025189/
-    - label: >-
-        Cardiopoietic stem cell therapy in heart failure: the C-CURE (Cardiopoietic stem Cell therapy in heart failURE)
-        multicen
+    - label: "Cardiopoietic stem cell therapy in heart failure: the C-CURE (Cardiopoietic stem Cell therapy in heart failURE)…"
       url: https://pubmed.ncbi.nlm.nih.gov/23583246/
     - label: Product pipeline (archived)
       url: https://web.archive.org/web/20141117160453/http://www.c3bs.com:80/en/product-pipeline
@@ -13304,15 +13277,13 @@
     Studied after myocardial infarction (ALLSTAR) and in dilated cardiomyopathy; ALLSTAR was stopped and did not reduce
     scar size.
   links:
-    - label: >-
-        Intracoronary ALLogeneic heart STem cells to Achieve myocardial Regeneration (ALLSTAR): a randomized,
-        placebo-controlled
+    - label: "Intracoronary ALLogeneic heart STem cells to Achieve myocardial Regeneration (ALLSTAR): a randomized,…"
       url: https://pubmed.ncbi.nlm.nih.gov/32749459/
     - label: NCT02293603 · Dilated cardiomYopathy iNtervention With Allogeneic MyocardIally-regenerative Cells (DYNAMIC)
       url: https://clinicaltrials.gov/study/NCT02293603
     - label: >-
         Allogeneic cardiosphere-derived cells for the treatment of heart failure with reduced ejection fraction: the
-        Dilated car
+        Dilated…
       url: https://pubmed.ncbi.nlm.nih.gov/31763984/
     - label: NCT01458405 · Allogeneic Heart Stem Cells to Achieve Myocardial Regeneration
       url: https://clinicaltrials.gov/study/NCT01458405
@@ -13363,6 +13334,7 @@
   company: co-corcym
   treats:
     - cond-mr
+    - cond-tr
   regulatoryStatus: approved
   regulatoryDetail: >-
     FDA cleared 510(k) K023185 on December 17, 2002 (US), for mitral and tricuspid repair. Listed by Corcym in FDA
@@ -13376,8 +13348,8 @@
     - label: FDA 510(k) K023185 summary, AnnuloFlex Annuloplasty System
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf2/K023185.pdf
     - label: >-
-        Prospective study of mitral valve repair with the CarboMedics AnnuloFlex  annuloplasty system: effectiveness and
-        safety 
+        Prospective study of mitral valve repair with the CarboMedics AnnuloFlex  annuloplasty system: effectiveness
+        and…
       url: https://pubmed.ncbi.nlm.nih.gov/15700444/
     - label: "Corcym: AnnuloFlex annuloplasty ring/band"
       url: https://www.corcym.com/devices/mitral/US/annuloflex
@@ -13516,7 +13488,7 @@
   links:
     - label: >-
         NCT04239144 · Sympathetic Denervation by Video-assisted Thoracoscopy in Control of Cardiac Arrhythmias in
-        Patients With 
+        Patients…
       url: https://clinicaltrials.gov/study/NCT04239144
   curation:
     status: curated
@@ -13619,7 +13591,7 @@
       url: https://clinicaltrials.gov/study/NCT02515539
     - label: >-
         Percutaneous transfemoral-transseptal implantation of a second-generation CardiAQ mitral valve bioprosthesis:
-        first proc
+        first…
       url: https://doi.org/10.4244/EIJY15M09_01
   curation:
     status: curated
@@ -13652,7 +13624,7 @@
       url: https://clinicaltrials.gov/study/NCT01137734
     - label: >-
         Improving mitral valve coaptation with adjustable rings: outcomes from a  European multicentre feasibility study
-        with a 
+        with…
       url: https://pubmed.ncbi.nlm.nih.gov/23530026/
     - label: Cardinal (archived)
       url: https://web.archive.org/web/20140920223432/valtechcardio.com/products/cardinal
@@ -13698,7 +13670,7 @@
       url: https://clinicaltrials.gov/study/NCT04175327
     - label: >-
         Performance of the ADAPT-Treated CardioCel® Scaffold in Pediatric Patients With Congenital Cardiac Anomalies:
-        Medium to 
+        Medium…
       url: https://pubmed.ncbi.nlm.nih.gov/32391296/
     - label: "FDA record K130872: CARDIOCEL"
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K130872
@@ -13740,7 +13712,7 @@
         https://web.archive.org/web/20150916230456/http://www.stemedica.com/info/cardiocell/itMSC-clinical-trial/2014-02-17-PhaseIIa-and-PhaseIII-Clinical-Trial-CardioCell-Acute-Myocardial-Infarction.asp
     - label: >-
         Intravenous Allogeneic Mesenchymal Stem Cells for Nonischemic Cardiomyopathy: Safety and Efficacy Results of a
-        Phase II-
+        Phase…
       url: https://pubmed.ncbi.nlm.nih.gov/27856497/
   curation:
     status: curated
@@ -14028,11 +14000,11 @@
       url: https://europepmc.org/article/PMC/PMC8094333
     - label: >-
         The REDUCE FMR Trial: A Randomized Sham-Controlled Study of Percutaneous Mitral Annuloplasty in Functional
-        Mitral Regurg
+        Mitral…
       url: https://doi.org/10.1016/j.jchf.2019.06.011
     - label: >-
         Percutaneous mitral annuloplasty for functional mitral regurgitation: results of the CARILLON Mitral
-        Annuloplasty Device
+        Annuloplasty…
       url: https://pubmed.ncbi.nlm.nih.gov/19597051/
   curation:
     status: curated
@@ -14097,11 +14069,11 @@
   links:
     - label: >-
         FDA unique device identification records: CARPENTIER-EDWARDS CLASSIC ANNULOPLASTY RING - MITRAL (link opens one
-        of 8 rec
+        of 8…
       url: https://accessgudid.nlm.nih.gov/devices/00690103020052
     - label: >-
         FDA unique device identification records: CARPENTIER-EDWARDS CLASSIC ANNULOPLASTY RING - TRICUSPID (link opens
-        one of 6 
+        one of…
       url: https://accessgudid.nlm.nih.gov/devices/00690103020410
     - label: "FDA 510(k) K831949: PROSTHETIC RINGS #4400 MITRAL & 4500"
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K831949
@@ -14279,13 +14251,11 @@
   mechanism: Blocks microRNA-132, which drives adverse cardiac remodeling.
   description: Antisense drug first developed by Cardior and now studied by Novo Nordisk.
   links:
-    - label: >-
-        The microRNA inhibitor CDR132L in patients with reduced left ventricular ejection fraction after myocardial
-        infarction: 
+    - label: The microRNA inhibitor CDR132L in patients with reduced left ventricular ejection fraction after myocardial…
       url: https://pubmed.ncbi.nlm.nih.gov/42108271/
     - label: >-
         NCT06979375 · A Research Study Comparing CDR132L With Placebo on the Structure and Function of the Heart in
-        People With 
+        People…
       url: https://clinicaltrials.gov/study/NCT06979375
   curation:
     status: curated
@@ -14394,11 +14364,11 @@
   links:
     - label: >-
         Results of a non-specific immunomodulation therapy in chronic heart failure (ACCLAIM trial): a
-        placebo-controlled random
+        placebo-controlled…
       url: https://pubmed.ncbi.nlm.nih.gov/18207018/
     - label: >-
         Results of a non-specific immunomodulation therapy in chronic heart failure (ACCLAIM trial): a
-        placebo-controlled random
+        placebo-controlled…
       url: https://doi.org/10.1016/S0140-6736(08)60134-8
     - label: Vasogen About Us (archived)
       url: https://web.archive.org/web/20071216070234/http://www.vasogen.com/print/about
@@ -14427,11 +14397,11 @@
   links:
     - label: >-
         NCT00839007 · Study to Assess the Safety and Efficacy of CD-NP in the Treatment of Patients With Acute
-        Decompensated Hea
+        Decompensated…
       url: https://clinicaltrials.gov/study/NCT00839007
     - label: >-
         NCT00699712 · Study to Assess Hemodynamic Effects, Safety and Tolerability of Chimeric Natriuretic Peptide
-        (CD-NP) in Pa
+        (CD-NP) in…
       url: https://clinicaltrials.gov/study/NCT00699712
     - label: NCT02359227 · Safety Study of Cenderitide in Stable Chronic Heart Failure
       url: https://clinicaltrials.gov/study/NCT02359227
@@ -14584,8 +14554,8 @@
     - label: NCT05887700 · Lifetech CeraFlex™ ASD Closure System Post-Market Clinical Follow-Up
       url: https://clinicaltrials.gov/study/NCT05887700
     - label: >-
-        A multi-center trial on efficacy and safety of the LifeTech CeraFlexTM ASD occluder for transcatheter closure in
-        patient
+        A multi-center trial on efficacy and safety of the LifeTech CeraFlexTM ASD occluder for transcatheter closure
+        in…
       url: https://europepmc.org/article/PMC/PMC9412214
     - label: CeraFlex Occluders (archived)
       url: https://web.archive.org/web/20120501100528/http://www.lifetechmed.com:80/en/pro_CeraFlex.html
@@ -14665,7 +14635,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/38740078/
     - label: >-
         Developments and Challenges in Durable Ventricular Assist Device Technology: A Comprehensive Review with a Focus
-        on Adva
+        on…
       url: https://pubmed.ncbi.nlm.nih.gov/38248899/
   curation:
     status: curated
@@ -14826,7 +14796,7 @@
   links:
     - label: >-
         Five-year outcomes of chordal replacement therapy for primary mitral regurgitation: The CHAGALL (CHordArt System
-        Study f
+        Study…
       url: https://pubmed.ncbi.nlm.nih.gov/42948106/
     - label: NCT03581656 · ChordArt System for Mitral Regurgitation
       url: https://clinicaltrials.gov/study/NCT03581656
@@ -14894,15 +14864,15 @@
       url: https://clinicaltrials.gov/study/NCT00643279
     - label: >-
         Randomized controlled trial of an implantable continuous hemodynamic monitor in patients with advanced heart
-        failure: th
+        failure:…
       url: https://pubmed.ncbi.nlm.nih.gov/18342224/
     - label: >-
         Evolution from electrophysiologic to hemodynamic monitoring: the story of left atrial and pulmonary artery
-        pressure moni
+        pressure…
       url: https://pubmed.ncbi.nlm.nih.gov/26500556/
     - label: >-
         Randomized Controlled Trial of an Implantable Continuous Hemodynamic Monitor in Patients With Advanced Heart
-        Failure: Th
+        Failure:…
       url: https://doi.org/10.1016/j.jacc.2007.10.061
   curation:
     status: curated
@@ -14947,13 +14917,9 @@
   regulatoryDetail: Investigational. No approval verified in a regulator record. Last registered study ended 2011.
   description: Intravenous sGC activator for acute heart failure; development limited by hypotension.
   links:
-    - label: >-
-        Cinaciguat, a soluble guanylate cyclase activator, unloads the heart but also causes hypotension in acute
-        decompensated 
+    - label: Cinaciguat, a soluble guanylate cyclase activator, unloads the heart but also causes hypotension in acute…
       url: https://pubmed.ncbi.nlm.nih.gov/22778174/
-    - label: >-
-        Cinaciguat, a soluble guanylate cyclase activator: results from the randomized, controlled, phase IIb COMPOSE
-        programme 
+    - label: "Cinaciguat, a soluble guanylate cyclase activator: results from the randomized, controlled, phase IIb COMPOSE…"
       url: https://pubmed.ncbi.nlm.nih.gov/22713287/
   curation:
     status: curated
@@ -15039,7 +15005,7 @@
       url: https://europepmc.org/article/PMC/PMC13122213
     - label: >-
         Comparison on the efficacy of Chinese-made mechanical-locked and elastic self-locked transcatheter edge-to-edge
-        repair s
+        repair…
       url: https://pubmed.ncbi.nlm.nih.gov/37583331/
   curation:
     status: curated
@@ -15101,7 +15067,7 @@
   links:
     - label: >-
         The effect of coenzyme Q10 on morbidity and mortality in chronic heart failure: results from Q-SYMBIO: a
-        randomized doub
+        randomized…
       url: https://pubmed.ncbi.nlm.nih.gov/25282031/
   curation:
     status: curated
@@ -15177,9 +15143,7 @@
       url: https://clinicaltrials.gov/study/NCT05253794
     - label: Lodoco (colchicine) prescribing information
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ff06d68f-d65f-d097-e053-6294a90a7e5f
-    - label: >-
-        Colchicine in patients with aortic stenosis undergoing transcatheter aortic valve replacement: a double-blind
-        randomized
+    - label: "Colchicine in patients with aortic stenosis undergoing transcatheter aortic valve replacement: a double-blind…"
       url: https://pubmed.ncbi.nlm.nih.gov/40659682/
   curation:
     status: curated
@@ -15384,13 +15348,11 @@
         PRX004 in variant amyloid transthyretin (ATTRv) amyloidosis: results of a phase 1, open-label, dose-escalation
         study.
       url: https://pubmed.ncbi.nlm.nih.gov/39472768/
-    - label: >-
-        NCT07207811 · CLEOPATTRA: A Research Study to Look at the Effects of Treatment With a Medicine Called Coramitug
-        (NNC6019
+    - label: "NCT07207811 · CLEOPATTRA: A Research Study to Look at the Effects of Treatment With a Medicine Called Coramitug…"
       url: https://clinicaltrials.gov/study/NCT07207811
     - label: >-
-        Coramitug, a Humanized Monoclonal Antibody for the Treatment of Transthyretin Amyloid Cardiomyopathy: A Phase 2,
-        Randomi
+        Coramitug, a Humanized Monoclonal Antibody for the Treatment of Transthyretin Amyloid Cardiomyopathy: A Phase
+        2,…
       url: https://pubmed.ncbi.nlm.nih.gov/41212997/
   curation:
     status: curated
@@ -15501,7 +15463,7 @@
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180411.pdf
     - label: >-
         Mitral valve repair with the semi-rigid Memo 4D annuloplasty ring: early  clinical and echocardiographic
-        outcomes from t
+        outcomes from…
       url: https://pubmed.ncbi.nlm.nih.gov/39666948/
   curation:
     status: curated
@@ -15609,7 +15571,7 @@
       url: https://europepmc.org/article/PMC/PMC13769434
     - label: >-
         Developments and Challenges in Durable Ventricular Assist Device Technology: A Comprehensive Review with a Focus
-        on Adva
+        on…
       url: https://pubmed.ncbi.nlm.nih.gov/38248899/
   curation:
     status: curated
@@ -15678,7 +15640,7 @@
   links:
     - label: >-
         External aortic annuloplasty with a dedicated expansible ring improves outcomes  in remodeling root repair
-        compared with
+        compared…
       url: https://pubmed.ncbi.nlm.nih.gov/38914371/
     - label: Early results of extra-aortic annuloplasty ring implantation on aortic annular  dimensions.
       url: https://pubmed.ncbi.nlm.nih.gov/26794926/
@@ -15714,7 +15676,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/37014337/
     - label: >-
         A life support-based comprehensive treatment regimen dramatically lowers the in-hospital mortality of patients
-        with fulm
+        with…
       url: https://pubmed.ncbi.nlm.nih.gov/30850929/
     - label: >-
         Prognostic Role of Myocarditis-Like Episodes and Their Treatment in Patients With Pathogenic Desmoplakin
@@ -15873,9 +15835,7 @@
   links:
     - label: Initial experience with the Crea Aortic Valve System - a first-in-human study.
       url: https://pubmed.ncbi.nlm.nih.gov/40114741/
-    - label: >-
-        NCT07734025 · A Prospective, Multi-centre, Single Arm, Pivotal Clinical Study to Determine the Safety and
-        Effectiveness 
+    - label: NCT07734025 · A Prospective, Multi-centre, Single Arm, Pivotal Clinical Study to Determine the Safety and…
       url: https://clinicaltrials.gov/study/NCT07734025
   curation:
     status: curated
@@ -15915,7 +15875,7 @@
   links:
     - label: >-
         Percutaneous transcatheter implantation of an aortic valve prosthesis for calcific aortic stenosis: first human
-        case des
+        case…
       url: https://pubmed.ncbi.nlm.nih.gov/12473543/
     - label: >-
         Transcatheter Aortic Valve Implantation/Replacement (TAVI/TAVR): How It Started, How It’s Going, and Where It’s
@@ -15923,11 +15883,11 @@
       url: https://europepmc.org/article/PMC/PMC13363604
     - label: >-
         From an Unfolding Emergency Treatment to a Universal Shift in Therapy: The History and Evolution of the
-        Catheter-Based T
+        Catheter-Based…
       url: https://europepmc.org/article/PMC/PMC11267334
     - label: >-
         Early and late (one year) outcomes following transcatheter aortic valve implantation in patients with severe
-        aortic sten
+        aortic…
       url: https://pubmed.ncbi.nlm.nih.gov/21419887/
   curation:
     status: curated
@@ -15961,7 +15921,7 @@
   links:
     - label: >-
         First Case of the Treatment of Massive Tricuspid Regurgitation With the CroíValve DUO Coaptation Valve in a
-        Patient With
+        Patient…
       url: https://europepmc.org/article/PMC/PMC11403069
     - label: "Transcatheter tricuspid valve treatment: a growing armamentarium of devices"
       url: https://europepmc.org/article/PMC/PMC13128267
@@ -16008,7 +15968,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/19699910/
     - label: >-
         Performance of the CryoValve SG human decellularized pulmonary valve in 342 patients relative to the
-        conventional CryoVa
+        conventional…
       url: https://pubmed.ncbi.nlm.nih.gov/20106397/
     - label: "MDALL licence 116135 record: CRYOVALVE SG"
       url: https://health-products.canada.ca/api/medical-devices/licence/?type=json&id=116135
@@ -16048,7 +16008,7 @@
   links:
     - label: >-
         NCT04418297 · A Phase I Study to Assess the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of
-        CT-G20 in Sub
+        CT-G20 in…
       url: https://clinicaltrials.gov/study/NCT04418297
   curation:
     status: curated
@@ -16071,8 +16031,8 @@
   description: Combined immunosuppression used to delay death or transplantation in giant cell myocarditis.
   links:
     - label: >-
-        Idiopathic giant-cell myocarditis--natural history and treatment. Multicenter Giant Cell Myocarditis Study Group
-        Investi
+        Idiopathic giant-cell myocarditis--natural history and treatment. Multicenter Giant Cell Myocarditis Study
+        Group…
       url: https://pubmed.ncbi.nlm.nih.gov/9197214/
     - label: Usefulness of immunosuppression for giant cell myocarditis.
       url: https://pubmed.ncbi.nlm.nih.gov/19026310/
@@ -16104,9 +16064,7 @@
     II trials in chronic myocardial ischemia were stopped early after 31 patients; ventricular function did not differ.
     The company reported cerebrovascular events in 2014 and became Plus Therapeutics in 2019, with a focus on oncology.
   links:
-    - label: >-
-        NCT01556022 · Safety and Feasibility Trial of Adipose-Derived Regenerative Cells in the Treatment of Chronic
-        Myocardial 
+    - label: NCT01556022 · Safety and Feasibility Trial of Adipose-Derived Regenerative Cells in the Treatment of Chronic…
       url: https://clinicaltrials.gov/study/NCT01556022
     - label: Cytori receives FDA approval to initiate ATHENA (archived)
       url: >-
@@ -16150,11 +16108,11 @@
       url: https://pubmed.ncbi.nlm.nih.gov/41217321/
     - label: >-
         NCT07210723 · A Study of the Efficacy and Safety of Danicamtiv in Participants With Symptomatic Genetic and
-        Familial Dil
+        Familial…
       url: https://clinicaltrials.gov/study/NCT07210723
     - label: >-
         NCT04572893 · Exploratory Study of Danicamtiv in Patients With Primary Dilated Cardiomyopathy (DCM) Due to
-        Genetic Varia
+        Genetic…
       url: https://clinicaltrials.gov/study/NCT04572893
   curation:
     status: curated
@@ -16207,7 +16165,7 @@
   links:
     - label: >-
         NCT03700918 · First in Human Study of the DaVingi™ TR System in the Treatment of Patients With Functional
-        Tricuspid Regu
+        Tricuspid…
       url: https://clinicaltrials.gov/study/NCT03700918
     - label: "Innovations in transcatheter tricuspid valve interventions: what has failed, what has worked, what is coming"
       url: https://pubmed.ncbi.nlm.nih.gov/42292595/
@@ -16277,7 +16235,7 @@
   links:
     - label: >-
         Effect of Denosumab or Alendronic Acid on the Progression of Aortic Stenosis: A Double-Blind Randomized
-        Controlled Trial
+        Controlled…
       url: https://pubmed.ncbi.nlm.nih.gov/33913339/
     - label: "DailyMed prescribing information: PROLIA"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=49e5afe9-a0c7-40c4-af9f-f287a80c5c88
@@ -16346,9 +16304,7 @@
   links:
     - label: "DailyMed prescribing information: LANOXIN"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91e3646-4c63-4512-ab22-db39c085c4dc
-    - label: >-
-        Low-dose digoxin in patients with heart failure with reduced or mildly reduced ejection fraction: a randomized
-        controlle
+    - label: "Low-dose digoxin in patients with heart failure with reduced or mildly reduced ejection fraction: a randomized…"
       url: https://pubmed.ncbi.nlm.nih.gov/42108270/
   curation:
     status: curated
@@ -16465,8 +16421,8 @@
   materialsStatus: not_established
   links:
     - label: >-
-        Safety and efficacy of the DragonFly system for transcatheter valve repair of degenerative mitral regurgitation:
-        one-yea
+        Safety and efficacy of the DragonFly system for transcatheter valve repair of degenerative mitral
+        regurgitation:…
       url: https://doi.org/10.4244/EIJ-D-23-00361
     - label: "The Expanding Therapeutic Armamentarium for Mitral Regurgitation: Surgical and Transcatheter Interventions"
       url: https://europepmc.org/article/PMC/PMC13406090
@@ -16508,11 +16464,11 @@
       url: https://clinicaltrials.gov/study/NCT06878508
     - label: >-
         NCT07757451: A Prospective, Multicenter,Single-arm Study of DuoCor 2 Ventricular Assist System for the Treatment
-        of Adva
+        of…
       url: https://clinicaltrials.gov/study/NCT07757451
     - label: >-
         Implantation of integrated magnetically levitated biventricular assist devices (DuoCor) – a single-center
-        clinical exper
+        clinical…
       url: https://pubmed.ncbi.nlm.nih.gov/40705518/
   curation:
     status: curated
@@ -16685,9 +16641,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=SDJ
     - label: Ultromics home page
       url: https://www.ultromics.com/
-    - label: >-
-        Cardiac amyloidosis detection from a single echocardiographic video clip: a novel artificial intelligence-based
-        screenin
+    - label: "Cardiac amyloidosis detection from a single echocardiographic video clip: a novel artificial intelligence-based…"
       url: https://pubmed.ncbi.nlm.nih.gov/40631729/
   timeline:
     date: "2024-11-15"
@@ -16790,6 +16744,7 @@
     - cond-mr
     - cond-ar
     - cond-tr
+    - cond-pv
   regulatoryStatus: approved
   regulatoryDetail: >-
     FDA cleared K260332, June 8, 2026, to detect signs of structural heart disease on 12-lead ECGs from adults, with six
@@ -16981,7 +16936,7 @@
   links:
     - label: NCT02471807 · Early Feasibility Study of the Edwards FORMA Tricuspid Transcatheter Repair System
       url: https://clinicaltrials.gov/study/NCT02471807
-    - label: "Long-Term Outcomes of the FORMA Transcatheter Tricuspid Valve Repair System for the Treatment of Severe\_Tricuspid Regurg"
+    - label: "Long-Term Outcomes of the FORMA Transcatheter Tricuspid Valve Repair System for the Treatment of Severe\_Tricuspid…"
       url: https://doi.org/10.1016/j.jcin.2019.04.038
   curation:
     status: curated
@@ -17047,7 +17002,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K083623
     - label: >-
         Mitral valve repair with Carpentier-McCarthy-Adams IMR ETlogix annuloplasty ring  for ischemic mitral
-        regurgitation: ear
+        regurgitation:…
       url: https://pubmed.ncbi.nlm.nih.gov/16820643/
     - label: "MDALL licence 66102 record: CARPENTIER-MCCARTHY-ADAMS IMR ETLOGIX ANNULOPLASTY RING"
       url: https://health-products.canada.ca/api/medical-devices/licence/?type=json&id=66102
@@ -17099,7 +17054,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150036
     - label: >-
         TRANSFORM (Multicenter Experience With Rapid Deployment Edwards INTUITY Valve System for Aortic Valve
-        Replacement) US cl
+        Replacement) US…
       url: https://pubmed.ncbi.nlm.nih.gov/27817951/
     - label: "MDALL licence 97810 record: EDWARDS INTUITY ELITE"
       url: https://health-products.canada.ca/api/medical-devices/licence/?type=json&id=97810
@@ -17188,7 +17143,7 @@
   links:
     - label: >-
         FDA premarket approval P150048: EDWARDS PERICARDIAL AORTIC BIOPROSTHESIS (MODEL 11000A) and EDWARDS INSPIRIS
-        RESILIA AOR
+        RESILIA…
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150048
     - label: Five-year Outcomes of the COMMENCE Trial Investigating Aortic Valve Replacement With RESILIA Tissue.
       url: https://pubmed.ncbi.nlm.nih.gov/35065065/
@@ -17313,11 +17268,11 @@
   links:
     - label: >-
         Effects of Elamipretide on Left Ventricular Function in Patients With Heart Failure With Reduced Ejection
-        Fraction: The 
+        Fraction:…
       url: https://pubmed.ncbi.nlm.nih.gov/32068002/
     - label: >-
         NCT02914665 · A Phase 2 Study to Evaluate the Cardiac and Renal Effects of Short Term Treatment With
-        Elamipretide in Pat
+        Elamipretide in…
       url: https://clinicaltrials.gov/study/NCT02914665
     - label: Forzinity (elamipretide) prescribing information
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75
@@ -17346,9 +17301,7 @@
     Studied for exercise capacity in symptomatic hypertrophic cardiomyopathy in LIBERTY-HCM, which was terminated.
     Posted results show no significant difference in peak oxygen uptake.
   links:
-    - label: >-
-        NCT02291237 · Effect of Eleclazine (GS-6615) on Exercise Capacity in Subjects With Symptomatic Hypertrophic
-        Cardiomyopat
+    - label: NCT02291237 · Effect of Eleclazine (GS-6615) on Exercise Capacity in Subjects With Symptomatic Hypertrophic…
       url: https://clinicaltrials.gov/study/NCT02291237
   curation:
     status: curated
@@ -17369,7 +17322,7 @@
   links:
     - label: >-
         NCT07761117 · A Study to Investigate CV Outcomes With Elecoglipron Compared With Placebo in Adult Participants
-        With HFpE
+        With…
       url: https://clinicaltrials.gov/study/NCT07761117
   curation:
     status: curated
@@ -17394,7 +17347,7 @@
   links:
     - label: >-
         A direct wire pacing device for transcatheter heart valve and coronary interventions: a first-in-human,
-        multicentre stud
+        multicentre…
       url: https://pubmed.ncbi.nlm.nih.gov/36484703/
   curation:
     status: curated
@@ -17430,17 +17383,17 @@
   links:
     - label: >-
         Design and rationale of the eLym™ System for Decompensation of Excess Lymphatic Fluid via the Thoracic Duct in
-        Acute Hea
+        Acute…
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12055369/
     - label: >-
         Safety and feasibility of the eLym™ system for interstitial decongestion in acute decompensated heart failure:
-        primary r
+        primary…
       url: https://pubmed.ncbi.nlm.nih.gov/42106950/
     - label: "White Swell Limited (In Liquidation): notice and eLym System page"
       url: https://whiteswell.com/
     - label: >-
         Safety and feasibility of the eLym system for interstitial decongestion in acute decompensated heart failure:
-        primary re
+        primary…
       url: https://doi.org/10.1093/ejhf/xuag157
   curation:
     status: curated
@@ -17505,15 +17458,11 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        Feasibility and exploratory efficacy evaluation of the Embrella Embolic Deflector system for the prevention of
-        cerebral 
+    - label: Feasibility and exploratory efficacy evaluation of the Embrella Embolic Deflector system for the prevention of…
       url: https://pubmed.ncbi.nlm.nih.gov/25341709/
     - label: "Embolic Protection Devices in Transcatheter Aortic Valve Implantation: A Narrative Review of Current Evidence"
       url: https://pubmed.ncbi.nlm.nih.gov/40565846/
-    - label: >-
-        Feasibility and Exploratory Efficacy Evaluation of the Embrella Embolic Deflector System for the Prevention of
-        Cerebral 
+    - label: Feasibility and Exploratory Efficacy Evaluation of the Embrella Embolic Deflector System for the Prevention of…
       url: https://doi.org/10.1016/j.jcin.2014.04.019
     - label: Embrella Cardiovascular, Welcome (archived)
       url: https://web.archive.org/web/20110128135244/http://embrellacardiovascular.com/
@@ -17593,7 +17542,7 @@
   links:
     - label: >-
         NCT04396899 · Safety and Efficacy of Induced Pluripotent Stem Cell-derived Engineered Human Myocardium as
-        Biological Ven
+        Biological…
       url: https://clinicaltrials.gov/study/NCT04396899
   curation:
     status: curated
@@ -17650,7 +17599,7 @@
   links:
     - label: >-
         Effects of low-dose oral enoximone administration on mortality, morbidity, and exercise capacity in patients
-        with advanc
+        with…
       url: https://pubmed.ncbi.nlm.nih.gov/19700774/
     - label: Myogen reports 2005 first quarter results (archived)
       url: >-
@@ -17719,9 +17668,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/21073363/
     - label: FDA drug approval record NDA021437
       url: https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021437
-    - label: >-
-        Double-Blind, Randomized, Placebo-Controlled Trial Evaluating the Efficacy and Safety of Eplerenone in Japanese
-        Patients
+    - label: Double-Blind, Randomized, Placebo-Controlled Trial Evaluating the Efficacy and Safety of Eplerenone in Japanese…
       url: https://pubmed.ncbi.nlm.nih.gov/28824029/
   timeline:
     date: "2003-10-07"
@@ -17797,9 +17744,7 @@
       category: frame
       source: https://clinicaltrials.gov/study/NCT04775108
   links:
-    - label: >-
-        NCT04775108 · First-In-Human Clinical Study for Treatment of Severe Mitral Valve INsufficiency With Epygon™
-        TRanscathete
+    - label: NCT04775108 · First-In-Human Clinical Study for Treatment of Severe Mitral Valve INsufficiency With Epygon™…
       url: https://clinicaltrials.gov/study/NCT04775108
     - label: "A Mono-Leaflet, Low-Profile Transcatheter Mitral Prosthesis: First-in-Human Implantation"
       url: https://doi.org/10.1016/j.jcin.2023.09.033
@@ -17889,16 +17834,16 @@
       source: https://pubmed.ncbi.nlm.nih.gov/35425983/
   links:
     - label: >-
-        5-Year results from the prospective European multi-centre study on decellularized homografts for pulmonary valve
-        replace
+        5-Year results from the prospective European multi-centre study on decellularized homografts for pulmonary
+        valve…
       url: https://pubmed.ncbi.nlm.nih.gov/35425983/
     - label: NCT02035540 · European Clinical Study for the Application of Regenerative Heart Valves - ESPOIR
       url: https://clinicaltrials.gov/study/NCT02035540
     - label: About corlife (archived, German)
       url: https://web.archive.org/web/20201230003222/https://corlife.eu/about/
     - label: >-
-        5-Year results from the prospective European multi-centre study on decellularized homografts for pulmonary valve
-        replace
+        5-Year results from the prospective European multi-centre study on decellularized homografts for pulmonary
+        valve…
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9615428/
   curation:
     status: curated
@@ -17925,7 +17870,7 @@
   links:
     - label: >-
         A Pilot Phase 2 Randomized Trial to Evaluate the Safety and Potential Efficacy of Etravirine in Friedreich
-        Ataxia Patien
+        Ataxia…
       url: https://pubmed.ncbi.nlm.nih.gov/39201893/
     - label: "US prescribing information: Etravirine"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50ca19cb-0f43-4d7b-8c9e-8b3aaded0546
@@ -18012,7 +17957,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/39260927/
     - label: >-
         NCT05143177 · A Study to Evaluate the Efficacy and Safety of DA-1229 (Evogliptin) in Patient's Calcific Aortic
-        Valve Dis
+        Valve…
       url: https://clinicaltrials.gov/study/NCT05143177
   curation:
     status: curated
@@ -18089,13 +18034,11 @@
   links:
     - label: "Personalized external aortic root support: The Dutch experience."
       url: https://pubmed.ncbi.nlm.nih.gov/40769294/
-    - label: >-
-        Personalized External Aortic Root Support (PEARS) in the Treatment of Marfan Syndrome and Bicuspid Aortic Valve
-        Aneurysm
+    - label: Personalized External Aortic Root Support (PEARS) in the Treatment of Marfan Syndrome and Bicuspid Aortic Valve…
       url: https://pubmed.ncbi.nlm.nih.gov/40961275/
     - label: >-
         Our 7-year experience supporting the Ross autograft with the novel technique of Personalized External Aortic
-        Root Suppor
+        Root…
       url: https://pubmed.ncbi.nlm.nih.gov/38835595/
   curation:
     status: curated
@@ -18222,9 +18165,7 @@
     Intravenous iron tested in heart failure with iron deficiency (IRONMAN; ICONIC-HF recruiting). US-marketed for iron
     deficiency anaemia only.
   links:
-    - label: >-
-        Intravenous ferric derisomaltose in patients with heart failure and iron deficiency in the UK (IRONMAN): an
-        investigator
+    - label: "Intravenous ferric derisomaltose in patients with heart failure and iron deficiency in the UK (IRONMAN): an…"
       url: https://pubmed.ncbi.nlm.nih.gov/36347265/
     - label: "DailyMed prescribing information: MONOFERRIC"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55859d2d-0456-4fa9-b41f-f535accc97db
@@ -18308,7 +18249,7 @@
       url: https://clinicaltrials.gov/study/NCT03685149
     - label: >-
         Long-Term Follow-Up Data on Flecainide Use as an Antiarrhythmic in Arrhythmogenic Right Ventricular
-        Cardiomyopathy: A Mu
+        Cardiomyopathy: A…
       url: https://pubmed.ncbi.nlm.nih.gov/40243965/
     - label: >-
         Safety and efficacy of flecainide associated with beta-blockers in arrhythmogenic right ventricular
@@ -18349,11 +18290,11 @@
   links:
     - label: >-
         Assessment of the Safety and Effectiveness of the FLOWer Antiembolic Filter Supporting Transcatheter Aortic
-        Valve Implan
+        Valve…
       url: https://pubmed.ncbi.nlm.nih.gov/41709490/
     - label: >-
         Assessment of the Safety and Effectiveness of the FLOWer Antiembolic Filter Supporting Transcatheter Aortic
-        Valve Implan
+        Valve…
       url: https://doi.org/10.1002/ccd.70524
     - label: FLOWer is CE marked (archived)
       url: https://web.archive.org/web/20240417153514/https://www.aorticlab.ch/news/flower-is-ce-marked/
@@ -18690,9 +18631,7 @@
     Phase 2 placebo-controlled trial in Salvador, Brazil. Interim results did not show prevention of symptom
     progression.
   links:
-    - label: >-
-        Efficacy and Safety of Granulocyte-Colony Stimulating Factor Therapy in Chagas Cardiomyopathy: A Phase II
-        Double-Blind, 
+    - label: "Efficacy and Safety of Granulocyte-Colony Stimulating Factor Therapy in Chagas Cardiomyopathy: A Phase II…"
       url: https://pubmed.ncbi.nlm.nih.gov/35757326/
     - label: "US prescribing information: NYPOZI"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=575d164d-45fa-4e3e-81e4-2652d96673d1
@@ -18718,11 +18657,11 @@
   links:
     - label: >-
         Safety, tolerability and efficacy of up-titration of guideline-directed medical therapies for acute heart
-        failure (STRON
+        failure…
       url: https://pubmed.ncbi.nlm.nih.gov/36356631/
     - label: >-
         Withdrawal of pharmacological treatment for heart failure in patients with recovered dilated cardiomyopathy
-        (TRED-HF): a
+        (TRED-HF):…
       url: https://pubmed.ncbi.nlm.nih.gov/30429050/
   curation:
     status: curated
@@ -18835,7 +18774,6 @@
   company: co-genesee-biomedical
   treats:
     - cond-mr
-    - cond-tr
   regulatoryStatus: approved
   regulatoryDetail: FDA cleared 510(k) K190506 on April 18, 2019 (US), for mitral repair.
   mechanism: A prosthetic ring or band sutured to the valve annulus during open-heart repair to reduce and stabilize it.
@@ -19017,7 +18955,7 @@
       url: https://europepmc.org/article/PMC/PMC4508077
     - label: >-
         Results of the U.S. multicenter pivotal study of the HELEX septal occluder for percutaneous closure of secundum
-        atrial s
+        atrial…
       url: https://pubmed.ncbi.nlm.nih.gov/17543643/
   timeline:
     date: "2006-08-11"
@@ -19079,8 +19017,8 @@
   materialsStatus: not_established
   links:
     - label: >-
-        NCT06495970 · Pulmonary Artery DenerVation Clinical Study Using the Gradient Denervation System in Heart Failure
-        Patient
+        NCT06495970 · Pulmonary Artery DenerVation Clinical Study Using the Gradient Denervation System in Heart
+        Failure…
       url: https://clinicaltrials.gov/study/NCT06495970
     - label: Gradient Denervation Technologies home page
       url: https://gradientdenervation.com/
@@ -19146,7 +19084,7 @@
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163608.pdf
     - label: >-
         FDA 510(k) K171431: HAART 200 Aortic Annuloplasty Device 19mm, HAART 200 Aortic Annuloplasty Device 21mm, HAART
-        200 Aort
+        200…
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K171431
     - label: >-
         Geometric ring annuloplasty as an adjunct to aortic valve repair: clinical  investigation of the HAART 300
@@ -19281,7 +19219,7 @@
       url: https://europepmc.org/article/PMC/PMC6453075
     - label: >-
         NCT02205411: Clinical Trial to Evaluate the the ReliantHeart HeartAssist 5® VAD System in Patients Awaiting
-        Heart Transp
+        Heart…
       url: https://clinicaltrials.gov/study/NCT02205411
   curation:
     status: curated
@@ -19326,7 +19264,7 @@
       url: https://europepmc.org/article/PMC/PMC12603458
     - label: >-
         Developments and Challenges in Durable Ventricular Assist Device Technology: A Comprehensive Review with a Focus
-        on Adva
+        on…
       url: https://pubmed.ncbi.nlm.nih.gov/38248899/
   curation:
     status: curated
@@ -19353,7 +19291,7 @@
   links:
     - label: >-
         NCT04039256 · Phase II Clinical Trial of Percutaneous Ventricular Restoration Using Heartech® Device Preventing
-        Heart Fa
+        Heart…
       url: https://clinicaltrials.gov/study/NCT04039256
   curation:
     status: curated
@@ -19438,7 +19376,7 @@
   links:
     - label: FDA premarket approval P010012
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P010012
-    - label: "A Multisensor Algorithm Predicts Heart\_Failure Events in Patients With Implanted Devices: Results From the MultiSENSE St"
+    - label: "A Multisensor Algorithm Predicts Heart\_Failure Events in Patients With Implanted Devices: Results From the MultiSENSE…"
       url: https://pubmed.ncbi.nlm.nih.gov/28254128/
     - label: Prospective evaluation of the multisensor HeartLogic algorithm for heart failure monitoring
       url: https://pubmed.ncbi.nlm.nih.gov/32304098/
@@ -19529,7 +19467,7 @@
       url: https://clinicaltrials.gov/study/NCT01121107
     - label: >-
         Evolution from electrophysiologic to hemodynamic monitoring: the story of left atrial and pulmonary artery
-        pressure moni
+        pressure…
       url: https://pubmed.ncbi.nlm.nih.gov/26500556/
   curation:
     status: curated
@@ -19736,7 +19674,7 @@
   mechanism: Progenitor cells made from embryonic stem cells are delivered to the heart surface.
   description: Academic first-in-human cell therapy for severe ischemic left ventricular dysfunction.
   links:
-    - label: "Transplantation of Human Embryonic Stem\_Cell-Derived Cardiovascular Progenitors for Severe\_Ischemic Left\_Ventricular Dys"
+    - label: "Transplantation of Human Embryonic Stem\_Cell-Derived Cardiovascular Progenitors for Severe\_Ischemic Left\_Ventricular…"
       url: https://pubmed.ncbi.nlm.nih.gov/29389360/
   curation:
     status: curated
@@ -19791,15 +19729,11 @@
   mechanism: Allogeneic iPS cell-derived cardiomyocytes injected into the myocardium.
   description: HELP Therapeutics studies in severe ischemic heart failure, including a registered pivotal trial.
   links:
-    - label: >-
-        NCT07496372 · A Pivotal Clinical Trial of Human Induced Pluripotent Stem Cell-derived Cardiomyocytes Injection
-        (HiCM-188
+    - label: NCT07496372 · A Pivotal Clinical Trial of Human Induced Pluripotent Stem Cell-derived Cardiomyocytes Injection…
       url: https://clinicaltrials.gov/study/NCT07496372
     - label: NCT06340048 · Epicardial Injection of hiPSC-CMs to Treat Severe Chronic Ischemic Heart Failure
       url: https://clinicaltrials.gov/study/NCT06340048
-    - label: >-
-        Intramyocardial injection of allogeneic human induced pluripotent stem cell-derived cardiomyocytes in advanced
-        ischemic 
+    - label: Intramyocardial injection of allogeneic human induced pluripotent stem cell-derived cardiomyocytes in advanced…
       url: https://pubmed.ncbi.nlm.nih.gov/42618633/
   curation:
     status: curated
@@ -19873,7 +19807,7 @@
       url: https://clinicaltrials.gov/study/NCT07269717
     - label: >-
         Safety, tolerability, pharmacokinetics, pharmacodynamics and food effect of HRS-1893, a cardiac myosin
-        inhibitor, in hea
+        inhibitor, in…
       url: https://pubmed.ncbi.nlm.nih.gov/42160017/
   curation:
     status: curated
@@ -19927,9 +19861,7 @@
   links:
     - label: NCT03511716 registry record
       url: https://clinicaltrials.gov/study/NCT03511716
-    - label: >-
-        Persistent reduction of mitral regurgitation by implantation of a transannular  mitral bridge: durability and
-        effectiven
+    - label: "Persistent reduction of mitral regurgitation by implantation of a transannular  mitral bridge: durability and…"
       url: https://pubmed.ncbi.nlm.nih.gov/30590416/
   curation:
     status: curated
@@ -19976,7 +19908,7 @@
   links:
     - label: >-
         NCT07347197 · Endocardial Delivery for Myocardial Regeneration Using Allogeneic iPSC-derived Cardiomyocyte
-        Spheroids for
+        Spheroids…
       url: https://clinicaltrials.gov/study/NCT07347197
   curation:
     status: curated
@@ -20019,9 +19951,7 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        NCT07433504 · A Prospective, Multicenter, Randomized Controlled Clinical Trial of Transcatheter Tricuspid Valve
-        Clipping
+    - label: NCT07433504 · A Prospective, Multicenter, Randomized Controlled Clinical Trial of Transcatheter Tricuspid Valve…
       url: https://clinicaltrials.gov/study/NCT07433504
   curation:
     status: curated
@@ -20095,7 +20025,7 @@
   links:
     - label: >-
         The efficacy and safety of hydroxychloroquine in patients with chronic inflammatory cardiomyopathy: a
-        multicenter random
+        multicenter…
       url: https://pubmed.ncbi.nlm.nih.gov/40781621/
     - label: "US prescribing information: Plaquenil"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34496b43-05a2-45fb-a769-52b12e099341
@@ -20253,8 +20183,8 @@
       source: https://pubmed.ncbi.nlm.nih.gov/29043254/
   links:
     - label: >-
-        NCT01226563 · IK-5001 for the Prevention of Remodeling of the Ventricle and Congestive Heart Failure After Acute
-        Myocard
+        NCT01226563 · IK-5001 for the Prevention of Remodeling of the Ventricle and Congestive Heart Failure After
+        Acute…
       url: https://clinicaltrials.gov/study/NCT01226563
     - label: NCT00557531 · Safety and Feasibility of the Injectable BL-1040 Implant
       url: https://clinicaltrials.gov/study/NCT00557531
@@ -20307,7 +20237,7 @@
   links:
     - label: >-
         Percutaneous transcatheter one-step mechanical aortic disc valve prosthesis implantation: a preliminary
-        feasibility stud
+        feasibility…
       url: https://pubmed.ncbi.nlm.nih.gov/16284701/
     - label: "A new cone-shaped aortic valve prosthesis for orthotopic position: an experimental study in Swine."
       url: https://pubmed.ncbi.nlm.nih.gov/19830484/
@@ -20437,7 +20367,7 @@
   links:
     - label: >-
         Long-term bio-functional performance of a novel, self-positioning balloon expandable transcatheter biological
-        aortic val
+        aortic…
       url: https://pubmed.ncbi.nlm.nih.gov/37519054/
   curation:
     status: curated
@@ -20458,9 +20388,7 @@
   mechanism: Prevents influenza, which can worsen heart failure.
   description: Vaccination strategy tested in IVVE.
   links:
-    - label: >-
-        Influenza vaccine to reduce adverse vascular events in patients with heart failure: a multinational randomised,
-        double-b
+    - label: "Influenza vaccine to reduce adverse vascular events in patients with heart failure: a multinational randomised,…"
       url: https://pubmed.ncbi.nlm.nih.gov/36400089/
     - label: "DailyMed prescribing information: FLUZONE"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5fe0ce14-bc11-4b43-b002-7efdca0d3003
@@ -20500,11 +20428,11 @@
       url: https://pubmed.ncbi.nlm.nih.gov/26232985/
     - label: >-
         Use of oversized injectable valves in growing children for total repair of right ventricular outflow tract
-        anomalies (pr
+        anomalies…
       url: https://pubmed.ncbi.nlm.nih.gov/25120389/
     - label: >-
         Off-pump injectable versus on-pump conventional tissue valves for pulmonary valve replacement: the injectable
-        valve impl
+        valve…
       url: https://pubmed.ncbi.nlm.nih.gov/37263697/
   curation:
     status: curated
@@ -20581,7 +20509,7 @@
       url: https://europepmc.org/article/PMC/PMC13128267
     - label: >-
         Heterotopic Caval Valve Implantation for Severe Tricuspid Regurgitation: A Systematic Review and Recommendations
-        for Imp
+        for…
       url: https://europepmc.org/article/PMC/PMC13419955
     - label: NCT06212193 · Innoventric Trillium™ Stent Graft Early Feasibility Study (EFS)
       url: https://clinicaltrials.gov/study/NCT06212193
@@ -20612,7 +20540,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/31713445/
     - label: >-
         NCT03702829 · 24 Month Open Label Study of the Tolerability and Efficacy of Inotersen in TTR Amyloid
-        Cardiomyopathy Pati
+        Cardiomyopathy…
       url: https://clinicaltrials.gov/study/NCT03702829
   curation:
     status: curated
@@ -21089,13 +21017,13 @@
   regulatoryDetail: Investigational. No approval verified in a regulator record.
   description: Intravenous inotrope with a lusitropic mechanism, in development for heart failure with low blood pressure.
   links:
-    - label: "Safety and efficacy of istaroxime in patients with acute heart failure-related pre-cardiogenic shock\_-\_a multicentre, ra"
+    - label: "Safety and efficacy of istaroxime in patients with acute heart failure-related pre-cardiogenic shock\_-\_a multicentre,…"
       url: https://pubmed.ncbi.nlm.nih.gov/35867804/
     - label: NCT07583446 · Randomized Evaluation of Istaroxime for Stabilization in Acute Heart Failure-Cardiogenic Shock
       url: https://clinicaltrials.gov/study/NCT07583446
     - label: >-
         Combining SERCA2a activation and Na-K ATPase inhibition: a promising new approach to managing acute heart
-        failure syndro
+        failure…
       url: https://pubmed.ncbi.nlm.nih.gov/21878191/
   curation:
     status: curated
@@ -21158,13 +21086,13 @@
   links:
     - label: >-
         Intravenous immunoglobulin therapy in adult patients with idiopathic chronic cardiomyopathy and cardiac
-        parvovirus B19 p
+        parvovirus B19…
       url: https://pubmed.ncbi.nlm.nih.gov/33347677/
     - label: Intravenous immunoglobulin for presumed viral myocarditis in children and adults.
       url: https://pubmed.ncbi.nlm.nih.gov/32835416/
     - label: >-
         Intravenous immunoglobulin therapy for patients with idiopathic cardiomyopathy and endomyocardial biopsy-proven
-        high PVB
+        high…
       url: https://pubmed.ncbi.nlm.nih.gov/20386074/
     - label: "US prescribing information: QIVIGY kthm"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f1933e0-240f-48f4-b246-8a30e63a4160
@@ -21199,7 +21127,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/27059887/
     - label: >-
         NCT00765518 · Use of Ixmyelocel-T (Formerly Cardiac Repair Cell [CRC] Treatment) in Patients With Heart Failure
-        Due to D
+        Due to…
       url: https://clinicaltrials.gov/study/NCT00765518
     - label: Product Overview (archived)
       url: https://web.archive.org/web/20111110170946/http://www.aastrom.com:80/cell-therapy/product-overview/
@@ -21293,7 +21221,7 @@
       url: https://clinicaltrials.gov/study/NCT00591799
     - label: >-
         NCT01627821: Evaluation of the Jarvik 2000 Left Ventricular Assist System With Post-Auricular
-        Connector--Destination The
+        Connector--Destination…
       url: https://clinicaltrials.gov/study/NCT01627821
     - label: "Clinical results with Jarvik 2000: Osaka University experience"
       url: https://pubmed.ncbi.nlm.nih.gov/25048655/
@@ -21338,7 +21266,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/38713124/
     - label: >-
         A prospective multicenter feasibility study of a miniaturized implantable continuous flow ventricular assist
-        device in s
+        device in…
       url: https://doi.org/10.1016/j.healun.2024.02.003
     - label: Technology Landscape of Pediatric Mechanical Circulatory Support Devices- A Systematic Review 2010–2021
       url: https://pubmed.ncbi.nlm.nih.gov/35357020/
@@ -21404,9 +21332,7 @@
   regulatoryDetail: Investigational. No approval verified in a regulator record.
   description: Oral investigational drug studied in HFrEF.
   links:
-    - label: >-
-        NCT06017609 · Evaluate Efficacy, Safety and Tolerability of JTT-861 in Subjects With Heart Failure With Reduced
-        Ejection
+    - label: NCT06017609 · Evaluate Efficacy, Safety and Tolerability of JTT-861 in Subjects With Heart Failure With Reduced…
       url: https://clinicaltrials.gov/study/NCT06017609
   curation:
     status: curated
@@ -21468,7 +21394,7 @@
   links:
     - label: >-
         Changes in ventricular remodelling and clinical status during the year following a single administration of
-        stromal cell
+        stromal…
       url: https://pubmed.ncbi.nlm.nih.gov/26056125/
     - label: >-
         NCT01961726 · Study to Evaluate the Safety and Efficacy of JVS-100 Administered to Adults With Ischemic Heart
@@ -21511,11 +21437,9 @@
       url: https://europepmc.org/article/PMC/PMC12415768
     - label: >-
         Mid-Term Outcomes of K-Clip Transcatheter Tricuspid Annuloplasty System in Patients With Severe Functional
-        Tricuspid Reg
+        Tricuspid…
       url: https://doi.org/10.1016/j.jcin.2024.10.007
-    - label: >-
-        NCT05173233 · Confirmatory Clinical Study of Treating Tricuspid Regurgitation With K-Clip TM Transcatheter
-        Annuloplasty 
+    - label: NCT05173233 · Confirmatory Clinical Study of Treating Tricuspid Regurgitation With K-Clip TM Transcatheter…
       url: https://clinicaltrials.gov/study/NCT05173233
     - label: "Innovations in transcatheter tricuspid valve interventions: what has failed, what has worked, what is coming"
       url: https://pubmed.ncbi.nlm.nih.gov/42292595/
@@ -21561,7 +21485,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/24364015/
     - label: >-
         Initial clinical experience with a novel biodegradable ring in patients with  functional tricuspid
-        insufficiency: Kalang
+        insufficiency:…
       url: https://pubmed.ncbi.nlm.nih.gov/17629856/
     - label: "New technology: valve repair using biodegradable rings."
       url: https://pubmed.ncbi.nlm.nih.gov/19229430/
@@ -21680,17 +21604,15 @@
   links:
     - label: NCT04417712 · Lifetech KONAR MFO Post-Market Clinical Follow-Up Study
       url: https://clinicaltrials.gov/study/NCT04417712
-    - label: >-
-        Use of Lifetech&#x2122; Konar-MF, a device for both perimembranous and muscular ventricular septal defects: A
-        multicentr
+    - label: "Use of Lifetech&#x2122; Konar-MF, a device for both perimembranous and muscular ventricular septal defects: A…"
       url: https://pubmed.ncbi.nlm.nih.gov/32122701/
     - label: >-
         Short-term outcomes of transcatheter perimembranous ventricular septal defect closure using the
-        konar-multifunctional oc
+        konar-multifunctional…
       url: https://europepmc.org/article/PMC/PMC12148872
     - label: >-
         Transcatheter Closure of Perimembranous Ventricular Septal Defect Using the Lifetech Konar-Multi Functional
-        Occluder: Ea
+        Occluder:…
       url: https://pubmed.ncbi.nlm.nih.gov/35342698/
   curation:
     status: curated
@@ -21924,7 +21846,7 @@
   mechanism: The anterior mitral leaflet is split so that a transcatheter mitral valve does not obstruct the outflow tract.
   description: Adjunct to transcatheter mitral valve replacement in rings or annular calcification.
   links:
-    - label: "Anterior Leaflet Laceration to Prevent\_Ventricular Outflow Tract\_Obstruction During Transcatheter\_Mitral\_Valve Replaceme"
+    - label: "Anterior Leaflet Laceration to Prevent\_Ventricular Outflow Tract\_Obstruction During Transcatheter\_Mitral\_Valve…"
       url: https://pubmed.ncbi.nlm.nih.gov/31118146/
     - label: Cardiovascular Intervention Treatments and Devices (archived)
       url: >-
@@ -22161,11 +22083,9 @@
   links:
     - label: >-
         Effects of Liraglutide on Clinical Stability Among Patients With Advanced Heart Failure and Reduced Ejection
-        Fraction: A
+        Fraction:…
       url: https://pubmed.ncbi.nlm.nih.gov/27483064/
-    - label: >-
-        Effect of liraglutide, a glucagon-like peptide-1 analogue, on left ventricular function in stable chronic heart
-        failure 
+    - label: Effect of liraglutide, a glucagon-like peptide-1 analogue, on left ventricular function in stable chronic heart…
       url: https://pubmed.ncbi.nlm.nih.gov/27790809/
     - label: "DailyMed prescribing information: VICTOZA"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
@@ -22196,7 +22116,7 @@
   links:
     - label: >-
         First-in-man application of Liwen RF™ ablation system in the treatment of drug-resistant hypertrophic
-        obstructive cardio
+        obstructive…
       url: https://pubmed.ncbi.nlm.nih.gov/36440055/
   curation:
     status: curated
@@ -22223,7 +22143,7 @@
   links:
     - label: >-
         NCT00578695 · THE BALANCE Study: Treatment of Hyponatremia Based on Lixivaptan in NYHA Class III/IV Cardiac
-        Patient Eval
+        Patient…
       url: https://clinicaltrials.gov/study/NCT00578695
     - label: History (archived)
       url: https://web.archive.org/web/20100619133657/http://www.cardiokine.com:80/History.htm
@@ -22256,16 +22176,12 @@
     patients), losartan combined with prednisolone did not improve ejection fraction more than placebo at 16 weeks.
   links:
     - label: >-
-        Efficacy and safety of the angiotensin II receptor blocker losartan for hypertrophic cardiomyopathy: the INHERIT
-        randomi
+        Efficacy and safety of the angiotensin II receptor blocker losartan for hypertrophic cardiomyopathy: the
+        INHERIT…
       url: https://pubmed.ncbi.nlm.nih.gov/25533774/
-    - label: >-
-        Effects of losartan on left ventricular hypertrophy and fibrosis in patients with nonobstructive hypertrophic
-        cardiomyop
+    - label: Effects of losartan on left ventricular hypertrophy and fibrosis in patients with nonobstructive hypertrophic…
       url: https://pubmed.ncbi.nlm.nih.gov/24621999/
-    - label: >-
-        Losartan and prednisolone for post-COVID syndrome and cardiac inflammation: a randomized, double-blind,
-        placebo-controll
+    - label: "Losartan and prednisolone for post-COVID syndrome and cardiac inflammation: a randomized, double-blind,…"
       url: https://pubmed.ncbi.nlm.nih.gov/42533000/
     - label: "DailyMed prescribing information: COZAAR"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39
@@ -22329,7 +22245,7 @@
   links:
     - label: >-
         NCT04790344 · LUX-Dx TRENDS Evaluates Diagnostics Sensors in Heart Failure Patients Receiving Boston
-        Scientific's Invest
+        Scientific's…
       url: https://clinicaltrials.gov/study/NCT04790344
     - label: FDA 510(k) K231328 letter, indications for use and summary, LUX-Dx II and II+ Insertable Cardiac Monitor
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231328.pdf
@@ -22365,9 +22281,7 @@
         AAVrh.10hFXN Gene Therapy for the Cardiomyopathy of Friedreich Ataxia: A Nonrandomized Clinical Trial (full
         text)
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13276668/
-    - label: >-
-        Identification of Safe and Effective Intravenous Dose of AAVrh.10hFXN to Treat the Cardiac Manifestations of
-        Friedreich'
+    - label: Identification of Safe and Effective Intravenous Dose of AAVrh.10hFXN to Treat the Cardiac Manifestations of…
       url: https://pubmed.ncbi.nlm.nih.gov/37166361/
   curation:
     status: curated
@@ -22396,11 +22310,11 @@
       url: https://clinicaltrials.gov/study/NCT06109181
     - label: >-
         Preclinical efficacy and safety of AAVrh10-based plakophilin-2 gene therapy (LX2020) as a treatment for
-        arrhythmogenic c
+        arrhythmogenic…
       url: https://pubmed.ncbi.nlm.nih.gov/40175378/
     - label: >-
         Lexeo Therapeutics Announces Positive Interim Phase I/II Data and Regulatory Update for LX2020 in PKP2
-        Arrhythmogenic Ca
+        Arrhythmogenic…
       url: >-
         https://ir.lexeotx.com/news-releases/news-release-details/lexeo-therapeutics-announces-positive-interim-phase-iii-data-and
   curation:
@@ -22427,9 +22341,7 @@
     study ended 2021.
   description: Macitentan studied for HFpEF with pulmonary vascular disease.
   links:
-    - label: >-
-        Macitentan for Heart Failure With Preserved or Mildly Reduced Ejection Fraction and Pulmonary Vascular Disease:
-        Results 
+    - label: Macitentan for Heart Failure With Preserved or Mildly Reduced Ejection Fraction and Pulmonary Vascular Disease:…
       url: https://pubmed.ncbi.nlm.nih.gov/40066571/
     - label: "DailyMed prescribing information: OPSUMIT"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e484a50-55db-4b85-8c57-6cd1b0353abd
@@ -22460,8 +22372,8 @@
       source: https://clinicaltrials.gov/study/NCT05289622
   links:
     - label: >-
-        NCT05289622 · Stent Implantation of Polyurethane Expandable Valve, by Catheter, in Patients With Pulmonary Valve
-        Dysfunc
+        NCT05289622 · Stent Implantation of Polyurethane Expandable Valve, by Catheter, in Patients With Pulmonary
+        Valve…
       url: https://clinicaltrials.gov/study/NCT05289622
   curation:
     status: curated
@@ -22489,7 +22401,7 @@
   links:
     - label: >-
         Performance of the Mammoth Balloon Catheter in Patients with Severe Aortic Valve Stenosis Undergoing
-        Percutaneous Treatm
+        Percutaneous…
       url: https://europepmc.org/article/PMC/PMC11477653
     - label: "ANVISA open data: health product registrations (TA_PRODUTO_SAUDE_SITE.csv), rows retained by registration number"
       url: https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv
@@ -22632,17 +22544,13 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        Long-term results after the Ross procedure with the decellularized AutoTissue Matrix P® bioprosthesis used for
-        pulmonary
+    - label: Long-term results after the Ross procedure with the decellularized AutoTissue Matrix P® bioprosthesis used for…
       url: https://pubmed.ncbi.nlm.nih.gov/30508165/
-    - label: >-
-        Early and late failure of tissue-engineered pulmonary valve conduits used for right ventricular outflow tract
-        reconstruc
+    - label: Early and late failure of tissue-engineered pulmonary valve conduits used for right ventricular outflow tract…
       url: https://pubmed.ncbi.nlm.nih.gov/22219487/
     - label: >-
         Right ventricular outflow tract reconstruction with decellularized porcine xenografts in patients with
-        congenital heart 
+        congenital…
       url: https://pubmed.ncbi.nlm.nih.gov/21714427/
   curation:
     status: curated
@@ -22713,9 +22621,7 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        Comparison of the novel Medtentia double helix mitral annuloplasty system with  the Carpentier-Edwards Physio
-        annuloplas
+    - label: Comparison of the novel Medtentia double helix mitral annuloplasty system with  the Carpentier-Edwards Physio…
       url: https://pubmed.ncbi.nlm.nih.gov/23566678/
     - label: NCT01678144 registry record
       url: https://clinicaltrials.gov/study/NCT01678144
@@ -22756,13 +22662,11 @@
   links:
     - label: The worldwide mid-term experience with the Medtronic ADVANTAGE bileaflet mechanical heart valve.
       url: https://pubmed.ncbi.nlm.nih.gov/16784081/
-    - label: >-
-        Clinical and echocardiographic assessment of the Medtronic Advantage aortic valve prosthesis: the Scandinavian
-        multicent
+    - label: "Clinical and echocardiographic assessment of the Medtronic Advantage aortic valve prosthesis: the Scandinavian…"
       url: https://pubmed.ncbi.nlm.nih.gov/17065186/
     - label: >-
         Initial experience with the medtronic ADVANTAGE valve prosthesis in the mitral position--clinical outcome and
-        analysis o
+        analysis…
       url: https://pubmed.ncbi.nlm.nih.gov/17410499/
     - label: NCT01264484 · ADVANTAGE® Prosthetic Heart Valve Long-term Follow-up Trial
       url: https://clinicaltrials.gov/study/NCT01264484
@@ -22850,7 +22754,7 @@
       url: https://accessgudid.nlm.nih.gov/devices/search?query=Contegra
     - label: >-
         Multicenter Experience Evaluating Transcatheter Pulmonary Valve Replacement in Bovine Jugular Vein (Contegra)
-        Right Vent
+        Right…
       url: https://pubmed.ncbi.nlm.nih.gov/28600328/
     - label: "The FDA Review Process for Cardiac Medical Devices in Children: A Review for the Clinician"
       url: https://pubmed.ncbi.nlm.nih.gov/22661882/
@@ -22916,6 +22820,7 @@
   name: Duran AnCore annuloplasty ring and band
   company: co-medtronic
   treats:
+    - cond-mr
     - cond-tr
   regulatoryStatus: approved
   regulatoryDetail: >-
@@ -23174,6 +23079,7 @@
   company: co-medtronic
   treats:
     - cond-mr
+    - cond-tr
   regulatoryStatus: approved
   regulatoryDetail: >-
     FDA cleared 510(k) K052970 on January 11, 2006 (US), mitral and tricuspid. Canada: Health Canada licence 71327
@@ -23354,7 +23260,7 @@
   links:
     - label: >-
         Monoclonal antibodies targeting IL-5/5R or IL-4/13 pathways in eosinophilic myocarditis: a single-centre
-        experience and 
+        experience…
       url: https://pubmed.ncbi.nlm.nih.gov/42011880/
     - label: "US prescribing information: Nucala"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fefb887c-e4ac-431e-8893-e9d1a5a63fea
@@ -23396,7 +23302,7 @@
       url: https://www.merillife.com/our-products/cardiac-surgery/dafodil-pericardial-bioprosthesis
     - label: >-
         Clinical outcomes and hemodynamic performance of Dafodil™ aortic and mitral pericardial bioprosthesis: 1-year
-        results fr
+        results…
       url: https://pubmed.ncbi.nlm.nih.gov/32539847/
     - label: >-
         Outcomes of aortic and mitral valve replacement with Dafodil™ pericardial bioprosthesis over 5-years: Dafodil™-1
@@ -23434,7 +23340,7 @@
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21e18c1c-fabb-44a4-a33a-b02a47967d73
     - label: >-
         Metoprolol reverses left ventricular remodeling in patients with asymptomatic systolic dysfunction: the REversal
-        of VEnt
+        of…
       url: https://pubmed.ncbi.nlm.nih.gov/17576868/
   curation:
     status: curated
@@ -23603,7 +23509,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/30598893/
     - label: >-
         NCT04147884 · A Feasibility Study of the Millipede Transcatheter Annuloplasty Ring System in Patients With
-        Functional Mi
+        Functional…
       url: https://clinicaltrials.gov/study/NCT04147884
   curation:
     status: curated
@@ -23728,7 +23634,7 @@
   links:
     - label: >-
         Myeloperoxidase inhibition with mitiperstat in heart failure with preserved or mildly reduced ejection fraction:
-        a rando
+        a…
       url: https://pubmed.ncbi.nlm.nih.gov/42717033/
   curation:
     status: curated
@@ -23834,9 +23740,7 @@
   links:
     - label: "Transcatheter Mitral Valve Replacement for Degenerated Bioprosthetic Valves and\_Failed\_Annuloplasty Rings."
       url: https://pubmed.ncbi.nlm.nih.gov/28838360/
-    - label: >-
-        Transapical transcatheter mitral valve-in-valve implantation for a failed surgically implanted mitral valve
-        bioprosthesi
+    - label: Transapical transcatheter mitral valve-in-valve implantation for a failed surgically implanted mitral valve…
       url: https://www.nice.org.uk/guidance/htg592/chapter/1-recommendations
   curation:
     status: curated
@@ -24039,7 +23943,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P060038
     - label: >-
         Early structural valve deterioration of Mitroflow aortic bioprosthesis: mode, incidence, and impact on outcome
-        in a larg
+        in a…
       url: https://pubmed.ncbi.nlm.nih.gov/25355912/
     - label: Structural valve deterioration in the Mitroflow biological heart valve prosthesis.
       url: https://pubmed.ncbi.nlm.nih.gov/29029140/
@@ -24085,7 +23989,7 @@
   links:
     - label: >-
         NCT05486000 · To Assess the Safety and Efficacy of the Atrial Shunt Implant System in the Treatment of Patients
-        With Chr
+        With…
       url: https://clinicaltrials.gov/study/NCT05486000
   curation:
     status: curated
@@ -24255,7 +24159,7 @@
       url: https://clinicaltrials.gov/study/NCT05237323
     - label: >-
         Comparative Efficacy and Safety of Mycophenolate Mofetil and Azathioprine in Combination with Corticosteroids in
-        the Tre
+        the…
       url: https://pubmed.ncbi.nlm.nih.gov/37568313/
     - label: "US prescribing information: CellCept"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=37241e87-4af4-4dc3-a1aa-ea6f20d8dc40
@@ -24290,7 +24194,7 @@
   links:
     - label: >-
         Calcium upregulation by percutaneous administration of gene therapy in patients with cardiac disease (CUPID 2):
-        a random
+        a…
       url: https://pubmed.ncbi.nlm.nih.gov/26803443/
     - label: >-
         NCT02346422 · A Phase 1/2 Study of High-dose Genetically Targeted Enzyme Replacement Therapy for Advanced Heart
@@ -24329,11 +24233,11 @@
   links:
     - label: >-
         NCT05556343 · A Study to Evaluate the Efficacy, Safety, and Tolerability of MYK-224 in Participants With
-        Symptomatic Obs
+        Symptomatic…
       url: https://clinicaltrials.gov/study/NCT05556343
     - label: >-
         NCT06122779 · Study to Evaluate Safety, Tolerability and Drug Levels of BMS-986435/MYK-224 in Participants With
-        Heart Fa
+        Heart…
       url: https://clinicaltrials.gov/study/NCT06122779
     - label: Programs (archived)
       url: https://web.archive.org/web/20191215021347/https://myokardia.com/programs/
@@ -24365,11 +24269,11 @@
   links:
     - label: >-
         A double-blind, randomized, controlled, multicenter study to assess the safety and cardiovascular effects of
-        skeletal my
+        skeletal…
       url: https://pubmed.ncbi.nlm.nih.gov/21982657/
     - label: >-
         NCT00375817 · Safety and Effects of Implanted (Autologous) Skeletal Myoblasts (MyoCell) Using an Injection
-        Catheter = SE
+        Catheter =…
       url: https://clinicaltrials.gov/study/NCT00375817
     - label: Bioheart product page, MyoCell (archived)
       url: https://web.archive.org/web/20100114225804/http://www.bioheartinc.com:80/prod-myocell.html
@@ -24412,7 +24316,7 @@
   links:
     - label: >-
         Outcomes of the RESTOR-MV Trial (Randomized Evaluation of a Surgical Treatment  for Off-Pump Repair of the
-        Mitral Valve)
+        Mitral…
       url: https://pubmed.ncbi.nlm.nih.gov/21126639/
     - label: >-
         Outcomes of the RESTOR-MV Trial (Randomized Evaluation of a Surgical Treatment for Off-Pump Repair of the Mitral
@@ -24478,11 +24382,11 @@
   links:
     - label: >-
         NCT00626314 · Study to Assess the Efficacy and Safety of Transplanting Autologous Skeletal Myoblasts, Into
-        Infarcted Hea
+        Infarcted…
       url: https://clinicaltrials.gov/study/NCT00626314
     - label: >-
-        One-year follow-up of feasibility and safety of the first U.S., randomized, controlled study using 3-dimensional
-        guided 
+        One-year follow-up of feasibility and safety of the first U.S., randomized, controlled study using
+        3-dimensional…
       url: https://pubmed.ncbi.nlm.nih.gov/19463392/
     - label: Mytogen clinical trials (archived)
       url: https://web.archive.org/web/20070705124141/http://www.mytogen.com:80/mytogenclinicalt.html
@@ -24506,9 +24410,7 @@
   mechanism: Antioxidant.
   description: Tested in a single-center pilot trial for regression of cardiac hypertrophy and fibrosis.
   links:
-    - label: >-
-        Hypertrophy Regression With N-Acetylcysteine in Hypertrophic Cardiomyopathy (HALT-HCM): A Randomized,
-        Placebo-Controlled
+    - label: "Hypertrophy Regression With N-Acetylcysteine in Hypertrophic Cardiomyopathy (HALT-HCM): A Randomized,…"
       url: https://pubmed.ncbi.nlm.nih.gov/29540445/
     - label: "DailyMed prescribing information: ACETADOTE"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=472f158a-5ab9-4308-8e49-1116e6ea3d39
@@ -24544,7 +24446,7 @@
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21cfa4ce-0b05-47ed-b268-339eb1b83b75
     - label: >-
         Effect of n-3 polyunsaturated fatty acids in patients with chronic heart failure (the GISSI-HF trial): a
-        randomised, dou
+        randomised,…
       url: https://pubmed.ncbi.nlm.nih.gov/18757090/
   curation:
     status: curated
@@ -24624,11 +24526,11 @@
       url: https://europepmc.org/article/PMC/PMC12415768
     - label: >-
         Transcatheter Tricuspid Valve Replacement for Treating Severe Tricuspid Regurgitation: Initial Experience With
-        the NaviG
+        the…
       url: https://pubmed.ncbi.nlm.nih.gov/30269838/
     - label: >-
-        A Systematic Review of the Design, Method of Implantation and Early Clinical Outcomes of Transcatheter Tricuspid
-        Prosthe
+        A Systematic Review of the Design, Method of Implantation and Early Clinical Outcomes of Transcatheter
+        Tricuspid…
       url: https://europepmc.org/article/PMC/PMC11262438
     - label: Update on Transcatheter Tricuspid Valve Replacement Therapies
       url: https://pubmed.ncbi.nlm.nih.gov/33659278/
@@ -24667,11 +24569,11 @@
   links:
     - label: >-
         In vivo evaluation of an in-body, tissue-engineered, completely autologous valved conduit (biovalve type VI) as
-        an aorti
+        an…
       url: https://pubmed.ncbi.nlm.nih.gov/23254363/
     - label: >-
         Sutureless aortic valve replacement using a novel autologous tissue heart valve with stent (stent biovalve):
-        proof of co
+        proof of…
       url: https://pubmed.ncbi.nlm.nih.gov/25604149/
   curation:
     status: curated
@@ -24701,7 +24603,7 @@
       url: https://clinicaltrials.gov/study/NCT01385176
     - label: >-
         Chronic vagal stimulation for the treatment of low ejection fraction heart failure: results of the NEural
-        Cardiac TherAp
+        Cardiac…
       url: https://pubmed.ncbi.nlm.nih.gov/25176942/
     - label: Vagal stimulation in heart failure
       url: https://pubmed.ncbi.nlm.nih.gov/34716778/
@@ -24726,13 +24628,11 @@
   regulatoryDetail: Investigational. No approval verified in a regulator record. Last registered study ended 2018.
   description: Partial adenosine A1 agonist that failed two phase 2b trials.
   links:
-    - label: >-
-        Effect of Neladenoson Bialanate on Exercise Capacity Among Patients With Heart Failure With Preserved Ejection
-        Fraction:
+    - label: Effect of Neladenoson Bialanate on Exercise Capacity Among Patients With Heart Failure With Preserved Ejection…
       url: https://pubmed.ncbi.nlm.nih.gov/31162568/
     - label: >-
         Safety and efficacy of the partial adenosine A1 receptor agonist neladenoson bialanate in patients with chronic
-        heart fa
+        heart…
       url: https://pubmed.ncbi.nlm.nih.gov/31523892/
   curation:
     status: curated
@@ -24760,11 +24660,11 @@
   links:
     - label: >-
         NCT05497141 · Dawneo Neoblazar® Transcatheter Tricuspid Valve Edge-to Edge Repair System Pivotal Clinical Trial
-        in Patie
+        in…
       url: https://clinicaltrials.gov/study/NCT05497141
     - label: >-
         Technique and Preliminary Results of Sole-echocardiography-guided Tricuspid Transcatheter Edge-to-edge Repair
-        without th
+        without…
       url: https://pubmed.ncbi.nlm.nih.gov/39618851/
   curation:
     status: curated
@@ -24795,9 +24695,7 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        Novel Transcatheter Edge-to-Edge Repair System for High-Risk Primary Mitral Regurgitation: 2-Year Pivotal Trial
-        Outcomes
+    - label: "Novel Transcatheter Edge-to-Edge Repair System for High-Risk Primary Mitral Regurgitation: 2-Year Pivotal Trial…"
       url: https://pubmed.ncbi.nlm.nih.gov/42360250/
     - label: More to Come
       url: https://europepmc.org/article/PMC/PMC13458908
@@ -24871,9 +24769,7 @@
   links:
     - label: CRISPR-Cas9 Gene Editing with Nexiguran Ziclumeran for ATTR Cardiomyopathy.
       url: https://pubmed.ncbi.nlm.nih.gov/39555828/
-    - label: >-
-        NCT06128629 · MAGNITUDE: A Phase 3 Study of NTLA-2001 in Participants With Transthyretin Amyloidosis With
-        Cardiomyopathy
+    - label: "NCT06128629 · MAGNITUDE: A Phase 3 Study of NTLA-2001 in Participants With Transthyretin Amyloidosis With…"
       url: https://clinicaltrials.gov/study/NCT06128629
     - label: Intellia Therapeutics third quarter 2025 update
       url: >-
@@ -24909,11 +24805,9 @@
     Investigational oral drug studied in symptomatic non-obstructive hypertrophic cardiomyopathy. A phase 2b study
     (FORTITUDE-HCM) is registered.
   links:
-    - label: "Safety and Efficacy of Metabolic Modulation\_With Ninerafaxstat in\_Patients\_With Nonobstructive Hypertrophic Cardiomyopat"
+    - label: "Safety and Efficacy of Metabolic Modulation\_With Ninerafaxstat in\_Patients\_With Nonobstructive Hypertrophic…"
       url: https://pubmed.ncbi.nlm.nih.gov/38599256/
-    - label: >-
-        NCT07023614 · A Trial to Evaluate the Efficacy and Safety of Ninerafaxstat in Patients With Symptomatic
-        Non-obstructive 
+    - label: NCT07023614 · A Trial to Evaluate the Efficacy and Safety of Ninerafaxstat in Patients With Symptomatic…
       url: https://clinicaltrials.gov/study/NCT07023614
   curation:
     status: curated
@@ -24993,7 +24887,7 @@
   links:
     - label: >-
         Mid-term results of transcatheter closure of ventricular septal defect using Nit-Occlud Lê ventricular septal
-        defect coi
+        defect…
       url: https://europepmc.org/article/PMC/PMC6319319
     - label: NCT00390702 · Safety and Effectiveness of the Nit-Occlud® Lê VSD Spiral Coil System
       url: https://clinicaltrials.gov/study/NCT00390702
@@ -25074,7 +24968,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P120009
     - label: >-
         Results of the combined U.S. Multicenter Pivotal Study and the Continuing Access Study of the Nit-Occlud PDA
-        device for 
+        device…
       url: https://pubmed.ncbi.nlm.nih.gov/25523534/
     - label: "FDA unique device identification records: Nit-Occlud PDA (link opens one of 6 records)"
       url: https://accessgudid.nlm.nih.gov/devices/04042301160010
@@ -25127,8 +25021,8 @@
         https://web.archive.org/web/20150103203043/http://www.pfmmedical.com:80/en/productcatalogue/occluder/nit_occludR_pfo/index.html
   links:
     - label: >-
-        NCT00968032 · Procedural Success and Safety of the Nit-Occlud® Patent Foramen Ovale (PFO) Closure Device and Its
-        Applica
+        NCT00968032 · Procedural Success and Safety of the Nit-Occlud® Patent Foramen Ovale (PFO) Closure Device and
+        Its…
       url: https://clinicaltrials.gov/study/NCT00968032
     - label: "MDALL licence 91200 record: NIT-OCCLUD PFO"
       url: https://health-products.canada.ca/api/medical-devices/licence/?type=json&id=91200
@@ -25165,7 +25059,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/26549714/
     - label: >-
         Effect of Inorganic Nitrite vs Placebo on Exercise Capacity Among Patients With Heart Failure With Preserved
-        Ejection Fr
+        Ejection…
       url: https://pubmed.ncbi.nlm.nih.gov/30398602/
     - label: "DailyMed prescribing information: Isosorbide mononitrate extended-release tablets"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=86be0e85-5337-bee4-e053-2a91aa0a8158
@@ -25190,7 +25084,7 @@
   links:
     - label: >-
         NCT07567001 · A Research Study to Look at How Well NNC0487-0111 Works Compared to Placebo in People With Heart
-        Failure a
+        Failure…
       url: https://clinicaltrials.gov/study/NCT07567001
   curation:
     status: curated
@@ -25228,13 +25122,11 @@
   links:
     - label: NCT04339699 · NobleStitch EL STITCH Trial is a PFO Comparative Trial
       url: https://clinicaltrials.gov/study/NCT04339699
-    - label: >-
-        Suture-mediated patent foramen ovale closure with the NobleStitch EL system: a systematic review and single-arm
-        meta-ana
+    - label: "Suture-mediated patent foramen ovale closure with the NobleStitch EL system: a systematic review and single-arm…"
       url: https://europepmc.org/article/PMC/PMC13845837
     - label: >-
         Novel percutaneous suture-mediated patent foramen ovale closure technique: early results of the NobleStitch EL
-        Italian R
+        Italian…
       url: https://doi.org/10.4244/EIJ-D-18-00023
   curation:
     status: curated
@@ -25274,7 +25166,7 @@
       url: https://clinicaltrials.gov/study/NCT06447025
     - label: >-
         NCT07778836 · A Study to Evaluate the Efficacy and Safety of Subcutaneous Nomlabofusp in Subjects With
-        Friedreich's Atax
+        Friedreich's…
       url: https://clinicaltrials.gov/study/NCT07778836
   curation:
     status: curated
@@ -25358,8 +25250,8 @@
   materialsStatus: not_established
   links:
     - label: >-
-        NCT07402239 · HARMONY Trial : To Evaluate a Therapeutic and Monitoring Device(NOVAtria System) for Heart Failure
-        Managem
+        NCT07402239 · HARMONY Trial : To Evaluate a Therapeutic and Monitoring Device(NOVAtria System) for Heart
+        Failure…
       url: https://clinicaltrials.gov/study/NCT07402239
   curation:
     status: curated
@@ -25697,7 +25589,7 @@
       url: https://clinicaltrials.gov/study/NCT05069558
     - label: >-
         Clinical Investigation of the Safety and Effectiveness of the Occlutech Flex II PFO Occluder: Design and
-        Rationale of th
+        Rationale of…
       url: https://europepmc.org/article/PMC/PMC13033797
     - label: "MDALL licence 102654 record: FIGULLA FLEX II PFO"
       url: https://health-products.canada.ca/api/medical-devices/licence/?type=json&id=102654
@@ -25736,7 +25628,7 @@
   links:
     - label: >-
         NCT04034498 · A Multicenter, International, Follow-up Study to Monitor the Efficacy and Safety of the Occlutech®
-        PmVSD O
+        PmVSD…
       url: https://clinicaltrials.gov/study/NCT04034498
     - label: NCT05329350 · Follow-up Study to Monitor the Efficacy and Safety of the Occlutech® mVSD Cases
       url: https://clinicaltrials.gov/study/NCT05329350
@@ -25995,7 +25887,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/29567131/
     - label: >-
         Aortic valve reconstruction with glutaraldehyde-treated autologous pericardium for aortic valve disease
-        (HealthTech guid
+        (HealthTech…
       url: https://www.nice.org.uk/guidance/htg689/chapter/1-recommendations
   curation:
     status: curated
@@ -26021,11 +25913,11 @@
   links:
     - label: >-
         An Implantable Peritoneal Ultrafiltration Device that actively and continuously prevents fluid overload in
-        congestive he
+        congestive…
       url: https://cordis.europa.eu/project/id/874316
     - label: >-
         Percutaneously Delivered Automated Continual Fluid Removal System in Patients With Advanced Diuretic-Resistant
-        Heart Fai
+        Heart…
       url: https://clinicaltrials.gov/study/NCT06689553
   curation:
     status: curated
@@ -26138,7 +26030,7 @@
   links:
     - label: >-
         A multicentre, randomized, double-blind, active and placebo-controlled study of pecavaptan, a dual V1a/V2
-        vasopressin re
+        vasopressin…
       url: https://pubmed.ncbi.nlm.nih.gov/40788619/
   curation:
     status: curated
@@ -26207,7 +26099,7 @@
   links:
     - label: >-
         NCT05646381 · A Multicenter Trial Assessing the Impact of Lipoprotein(a) Lowering With Pelacarsen (TQJ230) on
-        the Progre
+        the…
       url: https://clinicaltrials.gov/study/NCT05646381
   curation:
     status: curated
@@ -26236,7 +26128,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/12034156/
     - label: >-
         Effects of pentoxifylline in patients with chronic Chagas cardiomyopathy: A randomized, double-blind, controlled
-        pilot t
+        pilot…
       url: https://pubmed.ncbi.nlm.nih.gov/41066529/
     - label: "US prescribing information: Pentoxifylline"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2141f08f-1623-4c88-a157-8dc4aebd3bda
@@ -26267,15 +26159,15 @@
   links:
     - label: >-
         Metabolic modulator perhexiline corrects energy deficiency and improves exercise capacity in symptomatic
-        hypertrophic ca
+        hypertrophic…
       url: https://pubmed.ncbi.nlm.nih.gov/20921440/
     - label: >-
         NCT02862600 · Open-Label Study of Perhexiline in Patients With Hypertrophic Cardiomyopathy and Moderate to
-        Severe Heart 
+        Severe…
       url: https://clinicaltrials.gov/study/NCT02862600
     - label: >-
         NCT02431221 · Efficacy, Safety, and Tolerability of Perhexiline in Subjects With Hypertrophic Cardiomyopathy and
-        Heart F
+        Heart…
       url: https://clinicaltrials.gov/study/NCT02431221
   curation:
     status: curated
@@ -26308,9 +26200,7 @@
       category: leaflet
       source: https://pubmed.ncbi.nlm.nih.gov/37972554/
   links:
-    - label: >-
-        Left ventricular remodeling, hemodynamics and early clinical outcomes after aortic valve replacement with the
-        Pericarbon
+    - label: Left ventricular remodeling, hemodynamics and early clinical outcomes after aortic valve replacement with the…
       url: https://pubmed.ncbi.nlm.nih.gov/22066357/
     - label: "The Sorin freedom stentless pericardial valve: clinical and echocardiographic performance at 10 years"
       url: https://pubmed.ncbi.nlm.nih.gov/22661113/
@@ -26432,7 +26322,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P250015
     - label: >-
         The Frontier V Study: Evaluating the Safety and Clinical Performance of a Large-Bore Vascular Closure Device
-        After Femor
+        After…
       url: https://pubmed.ncbi.nlm.nih.gov/40343429/
     - label: FDA PMA P250015 summary of safety and effectiveness data, PerQseal Elite Vascular Closure Device
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/P250015B.pdf
@@ -26580,7 +26470,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K140138
     - label: >-
         Fully automated measurement of aortic root anatomy using Philips HeartNavigator computed tomography software:
-        fast, accu
+        fast,…
       url: https://pubmed.ncbi.nlm.nih.gov/35370499/
     - label: FDA 510(k) K111245 letter, indications for use and summary, HeartNavigator Release 1
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf11/K111245.pdf
@@ -26832,11 +26722,11 @@
   links:
     - label: >-
         NCT06737757 · Clinical Trial Evaluating the Safety and Efficacy of Artificial Polymer Heart Valve for the
-        Treatment of A
+        Treatment of…
       url: https://clinicaltrials.gov/study/NCT06737757
     - label: >-
         NCT06518681 · Evaluating the Safety and Efficacy of Prosthetic Polymer Heart Valves for the Treatment of Aortic
-        Valve Di
+        Valve…
       url: https://clinicaltrials.gov/study/NCT06518681
     - label: NCT07123766 · Clinical Investigation for the PoliaValve Aortic Heart Valve- India
       url: https://clinicaltrials.gov/study/NCT07123766
@@ -26869,7 +26759,7 @@
   links:
     - label: >-
         Fluid dynamic characterization of a polymeric heart valve prototype (Poli-Valve) tested under continuous and
-        pulsatile f
+        pulsatile…
       url: https://pubmed.ncbi.nlm.nih.gov/26689146/
     - label: >-
         PoliValve: Improving patients’ quality of life and reducing healthcare costs through next generation heart
@@ -26975,9 +26865,7 @@
   regulatoryDetail: Investigational. No approval verified in a regulator record. Last registered study ended 2019.
   description: Oral sGC stimulator; its phase 2 HFpEF trial did not meet its primary endpoint.
   links:
-    - label: >-
-        Effect of Praliciguat on Peak Rate of Oxygen Consumption in Patients With Heart Failure With Preserved Ejection
-        Fraction
+    - label: Effect of Praliciguat on Peak Rate of Oxygen Consumption in Patients With Heart Failure With Preserved Ejection…
       url: https://pubmed.ncbi.nlm.nih.gov/33079154/
     - label: Praliciguat topline phase 2 results in diabetic nephropathy (archived)
       url: >-
@@ -27009,15 +26897,13 @@
     Steroid and azathioprine therapy tested mainly in biopsy-proven, virus-negative myocarditis and inflammatory
     cardiomyopathy.
   links:
-    - label: >-
-        Randomized study on the efficacy of immunosuppressive therapy in patients with virus-negative inflammatory
-        cardiomyopath
+    - label: Randomized study on the efficacy of immunosuppressive therapy in patients with virus-negative inflammatory…
       url: https://pubmed.ncbi.nlm.nih.gov/19556262/
     - label: "Immunosuppressive therapy in virus-negative inflammatory cardiomyopathy: 20-year follow-up of the TIMIC trial."
       url: https://pubmed.ncbi.nlm.nih.gov/35831932/
     - label: >-
         Randomized, placebo-controlled study for immunosuppressive treatment of inflammatory dilated cardiomyopathy:
-        two-year fo
+        two-year…
       url: https://pubmed.ncbi.nlm.nih.gov/11435335/
     - label: A clinical trial of immunosuppressive therapy for myocarditis. The Myocarditis Treatment Trial Investigators.
       url: https://pubmed.ncbi.nlm.nih.gov/7596370/
@@ -27104,7 +26990,7 @@
   links:
     - label: >-
         [Preliminary clinical experience of the novel transcatheter aortic valve system Prizvalve(R) for the treatment
-        of severe
+        of…
       url: https://pubmed.ncbi.nlm.nih.gov/35172457/
     - label: "Transcatheter mitral valve replacement to treat rheumatic mitral stenosis: a case series"
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11655449/
@@ -27142,17 +27028,17 @@
   links:
     - label: >-
         Safety and performance of a novel cerebral embolic protection device for transcatheter aortic valve
-        implantation: the PR
+        implantation: the…
       url: https://pubmed.ncbi.nlm.nih.gov/35608032/
     - label: >-
         First-in-Human Use of the Next-generation ProtEmbo Cerebral Embolic Protection System During Transcatheter
-        Aortic Valve-
+        Aortic…
       url: https://pubmed.ncbi.nlm.nih.gov/33786063/
     - label: Protembis home page
       url: https://protembis.com/
     - label: >-
         Safety and performance of a novel cerebral embolic protection device for transcatheter aortic valve
-        implantation: the PR
+        implantation: the…
       url: https://doi.org/10.4244/EIJ-D-22-00238
   curation:
     status: curated
@@ -27182,11 +27068,9 @@
   links:
     - label: >-
         NCT02220335 · Pulmonary Arterial Denervation in Patients With Pulmonary Hypertension Associated With the Left
-        Heart Fail
+        Heart…
       url: https://clinicaltrials.gov/study/NCT02220335
-    - label: >-
-        Pulmonary Artery Denervation Significantly Increases 6-Min Walk Distance for Patients With Combined Pre- and
-        Post-Capill
+    - label: Pulmonary Artery Denervation Significantly Increases 6-Min Walk Distance for Patients With Combined Pre- and…
       url: https://pubmed.ncbi.nlm.nih.gov/30732732/
   curation:
     status: curated
@@ -27225,8 +27109,8 @@
       source: https://pubmed.ncbi.nlm.nih.gov/34227733/
   links:
     - label: >-
-        Durability and Safety of PULSTA Transcatheter Pulmonary Valve: Insights From Five-Year Nationwide Post-Marketing
-        Surveil
+        Durability and Safety of PULSTA Transcatheter Pulmonary Valve: Insights From Five-Year Nationwide
+        Post-Marketing…
       url: https://europepmc.org/article/PMC/PMC13730762
     - label: Mid-term outcomes of the Pulsta transcatheter pulmonary valve for the native right ventricular outflow tract.
       url: https://pubmed.ncbi.nlm.nih.gov/34227733/
@@ -27325,9 +27209,7 @@
   mechanism: Late sodium current inhibition.
   description: Tested in hypertrophic cardiomyopathy for exercise capacity and symptoms.
   links:
-    - label: >-
-        Efficacy of Ranolazine in Patients With Symptomatic Hypertrophic Cardiomyopathy: The RESTYLE-HCM Randomized,
-        Double-Blin
+    - label: "Efficacy of Ranolazine in Patients With Symptomatic Hypertrophic Cardiomyopathy: The RESTYLE-HCM Randomized,…"
       url: https://pubmed.ncbi.nlm.nih.gov/29321131/
     - label: "DailyMed prescribing information: Ranolazine extended-release tablets"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f8cdb4e-1e1a-4c4c-aaa2-78b0c6f32fbc
@@ -27354,11 +27236,11 @@
   links:
     - label: >-
         NCT05949801 · Evaluation of the Effect of Injectable Neucardin on Cardiac Function and Reversal Ventricular
-        Remodeling i
+        Remodeling…
       url: https://clinicaltrials.gov/study/NCT05949801
     - label: >-
         A Phase II, randomized, double-blind, multicenter, based on standard therapy, placebo-controlled study of the
-        efficacy a
+        efficacy…
       url: https://pubmed.ncbi.nlm.nih.gov/20430261/
     - label: Zensun home page (archived)
       url: https://web.archive.org/web/20150107023920/http://www.zensun.com/
@@ -27403,9 +27285,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K150095
     - label: "FDA record K180479: ReDS System"
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K180479
-    - label: >-
-        Evaluation of remote dielectric sensing (ReDS) technology-guided therapy for decreasing heart failure
-        re-hospitalization
+    - label: Evaluation of remote dielectric sensing (ReDS) technology-guided therapy for decreasing heart failure…
       url: https://pubmed.ncbi.nlm.nih.gov/28341372/
     - label: "Remote Dielectric Sensing Before and After Discharge in Patients With ADHF: The ReDS-SAFE HF Trial."
       url: https://pubmed.ncbi.nlm.nih.gov/38430084/
@@ -27511,7 +27391,7 @@
       url: https://clinicaltrials.gov/study/NCT00604903
     - label: >-
         Chronic monitoring of pulmonary artery pressure in patients with severe heart failure: multicentre experience of
-        the PAP
+        the…
       url: https://doi.org/10.1136/hrt.2008.153486
   curation:
     status: curated
@@ -27537,9 +27417,7 @@
   links:
     - label: NCT01392196 · Renal Denervation in Patients With Chronic Heart Failure & Renal Impairment Clinical Trial
       url: https://clinicaltrials.gov/study/NCT01392196
-    - label: >-
-        Sympathetic Response and Outcomes Following Renal Denervation in Patients With Chronic Heart Failure: 12-Month
-        Outcomes 
+    - label: "Sympathetic Response and Outcomes Following Renal Denervation in Patients With Chronic Heart Failure: 12-Month…"
       url: https://doi.org/10.1016/j.cardfail.2017.06.004
   curation:
     status: curated
@@ -27556,7 +27434,6 @@
   company: co-balance-medical
   treats:
     - cond-as
-    - cond-failed-surgical-aortic-bioprosthesis
   regulatoryStatus: approved
   regulatoryDetail: >-
     China: NMPA registration 国械注准20243131529 (August 22, 2024), Renatus Transcatheter Aortic Valve System, for
@@ -27617,7 +27494,7 @@
       url: https://clinicaltrials.gov/study/NCT04591392
     - label: >-
         Transcatheter Closure of Atrial Septal Defect with Carag Bioresorbable Septal Occluder™: First-in-Child
-        Experience with 
+        Experience…
       url: https://pubmed.ncbi.nlm.nih.gov/36684829/
     - label: NCT01960491 · FIH Study With CBSO
       url: https://clinicaltrials.gov/study/NCT01960491
@@ -27649,8 +27526,8 @@
   description: Resveratrol studies in Friedreich ataxia that included echocardiographic measures.
   links:
     - label: >-
-        An open-label trial in Friedreich ataxia suggests clinical benefit with high-dose resveratrol, without effect on
-        frataxi
+        An open-label trial in Friedreich ataxia suggests clinical benefit with high-dose resveratrol, without effect
+        on…
       url: https://pubmed.ncbi.nlm.nih.gov/25845763/
     - label: NCT03933163 · Micronised Resveratrol as a Treatment for Friedreich Ataxia
       url: https://clinicaltrials.gov/study/NCT03933163
@@ -27682,11 +27559,11 @@
   links:
     - label: >-
         Phase 3 Multicenter Study of Revusiran in Patients with Hereditary Transthyretin-Mediated (hATTR) Amyloidosis
-        with Cardi
+        with…
       url: https://pubmed.ncbi.nlm.nih.gov/32062791/
     - label: >-
-        NCT02319005 · ENDEAVOUR: Phase 3 Multicenter Study of Revusiran (ALN-TTRSC) in Patients With Transthyretin (TTR)
-        Mediate
+        NCT02319005 · ENDEAVOUR: Phase 3 Multicenter Study of Revusiran (ALN-TTRSC) in Patients With Transthyretin
+        (TTR)…
       url: https://clinicaltrials.gov/study/NCT02319005
   curation:
     status: curated
@@ -27713,7 +27590,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/36858705/
     - label: >-
         NCT02032004 · Efficacy and Safety of Allogeneic Mesenchymal Precursor Cells (Rexlemestrocel-L) for the Treatment
-        of Hear
+        of…
       url: https://clinicaltrials.gov/study/NCT02032004
     - label: Mesoblast results announcement, February 2026
       url: https://investorsmedia.mesoblast.com/static-files/4e8f46c6-b19e-4696-97ef-7e9db0693715
@@ -27781,9 +27658,7 @@
   mechanism: Stimulates soluble guanylate cyclase, which relaxes blood vessels.
   description: Tested in LEPHT for pulmonary hypertension from systolic left ventricular dysfunction.
   links:
-    - label: >-
-        Riociguat for patients with pulmonary hypertension caused by systolic left ventricular dysfunction: a phase IIb
-        double-b
+    - label: "Riociguat for patients with pulmonary hypertension caused by systolic left ventricular dysfunction: a phase IIb…"
       url: https://pubmed.ncbi.nlm.nih.gov/23775260/
     - label: "DailyMed prescribing information: ADEMPAS"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b57509a-3d5d-41d4-8fed-1471e26372a3
@@ -27863,7 +27738,7 @@
   links:
     - label: >-
         Long-term outcomes after autograft versus homograft aortic root replacement in adults with aortic valve disease:
-        a rando
+        a…
       url: https://pubmed.ncbi.nlm.nih.gov/20684981/
     - label: NCT03798782 · Ross for Valve Replacement in AduLts Trial
       url: https://clinicaltrials.gov/study/NCT03798782
@@ -27888,9 +27763,7 @@
   mechanism: Cholesterol lowering.
   description: The ASTRONOMER trial found no effect on progression.
   links:
-    - label: >-
-        Effect of Lipid lowering with rosuvastatin on progression of aortic stenosis: results of the aortic stenosis
-        progression
+    - label: "Effect of Lipid lowering with rosuvastatin on progression of aortic stenosis: results of the aortic stenosis…"
       url: https://pubmed.ncbi.nlm.nih.gov/20048204/
     - label: "DailyMed prescribing information: CRESTOR"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=325a5d0e-9a72-4015-9fcd-1655fb504cee
@@ -27924,9 +27797,7 @@
       url: https://clinicaltrials.gov/study/NCT00336336
     - label: "DailyMed prescribing information: CRESTOR"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=325a5d0e-9a72-4015-9fcd-1655fb504cee
-    - label: >-
-        Effect of rosuvastatin in patients with chronic heart failure (the GISSI-HF trial): a randomised, double-blind,
-        placebo-
+    - label: "Effect of rosuvastatin in patients with chronic heart failure (the GISSI-HF trial): a randomised, double-blind,…"
       url: https://pubmed.ncbi.nlm.nih.gov/18757089/
   curation:
     status: curated
@@ -27991,13 +27862,11 @@
   mechanism: Delivers a working copy of the plakophilin-2a gene to heart muscle.
   description: Intravenous gene therapy in phase 1 testing for PKP2-associated arrhythmogenic cardiomyopathy.
   links:
-    - label: >-
-        NCT05885412 · A Phase 1, Dose Escalation Trial of RP-A601 in Subjects With PKP2 Variant-Mediated Arrhythmogenic
-        Cardiomy
+    - label: NCT05885412 · A Phase 1, Dose Escalation Trial of RP-A601 in Subjects With PKP2 Variant-Mediated Arrhythmogenic…
       url: https://clinicaltrials.gov/study/NCT05885412
     - label: >-
         AAV-Mediated Delivery of Plakophilin-2a Arrests Progression of Arrhythmogenic Right Ventricular Cardiomyopathy
-        in Murine
+        in…
       url: https://pubmed.ncbi.nlm.nih.gov/38288614/
     - label: Rocket Pharmaceuticals Reports Third Quarter 2026 Financial Results and Highlights Recent Progress
       url: >-
@@ -28026,7 +27895,7 @@
   links:
     - label: >-
         NCT07137338 · A Phase 1 AAV Gene Therapy Trial Evaluating Safety and Preliminary Efficacy of RP-A701 in Subjects
-        With BA
+        With…
       url: https://clinicaltrials.gov/study/NCT07137338
   curation:
     status: curated
@@ -28080,9 +27949,7 @@
   mechanism: Blocks JAK1 and JAK2 cytokine signalling.
   description: Oral JAK inhibitor combined with abatacept for severe checkpoint inhibitor myocarditis.
   links:
-    - label: >-
-        Abatacept/Ruxolitinib and Screening for Concomitant Respiratory Muscle Failure to Mitigate Fatality of
-        Immune-Checkpoint
+    - label: Abatacept/Ruxolitinib and Screening for Concomitant Respiratory Muscle Failure to Mitigate Fatality of…
       url: https://pubmed.ncbi.nlm.nih.gov/36815259/
     - label: "US prescribing information: JAKAFI"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1c82580-87ae-11e0-bc84-0002a5d5c51b
@@ -28116,7 +27983,7 @@
   links:
     - label: >-
         Novel Transthoracic Pulmonary Valve Implantation Using Self-Expanding Salus Valve: A Prospective Study of Safety
-        and Mid
+        and…
       url: https://pubmed.ncbi.nlm.nih.gov/40098063/
   curation:
     status: curated
@@ -28185,7 +28052,7 @@
       url: https://doi.org/10.4244/EIJ-D-18-01052
     - label: >-
         The Technological Basis of a Balloon-Expandable TAVR System: Non-occlusive Deployment, Anchorage in the Absence
-        of Calci
+        of…
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8928444/
     - label: Strait Access Technologies for healthcare professionals (archived)
       url: https://web.archive.org/web/20240717105634/https://straitaccesstechnologies.com/for-healthcare-professionals/
@@ -28247,15 +28114,11 @@
   links:
     - label: NCT04592445 · Endovascular Ablation of the Right Greater Splanchnic Nerve in Subjects Having HFpEF
       url: https://clinicaltrials.gov/study/NCT04592445
-    - label: >-
-        Endovascular Ablation of the Greater Splanchnic Nerve in Heart Failure With Preserved Ejection Fraction: The
-        REBALANCE-H
+    - label: "Endovascular Ablation of the Greater Splanchnic Nerve in Heart Failure With Preserved Ejection Fraction: The…"
       url: https://pubmed.ncbi.nlm.nih.gov/39356530/
     - label: "Axon Therapies home page: Satera Ablation System"
       url: https://axontherapies.com/
-    - label: >-
-        Endovascular Ablation of the Greater Splanchnic Nerve in Heart Failure With Preserved Ejection Fraction: The
-        REBALANCE-H
+    - label: "Endovascular Ablation of the Greater Splanchnic Nerve in Heart Failure With Preserved Ejection Fraction: The…"
       url: https://doi.org/10.1001/jamacardio.2024.2612
   curation:
     status: curated
@@ -28419,9 +28282,7 @@
   links:
     - label: NCT06099106 · Safety and Performance of ENDOMATIC SEPIOLA Left Atrial Appendage (LAA) Closure Device
       url: https://clinicaltrials.gov/study/NCT06099106
-    - label: >-
-        Endocardial Left Atrial Appendage Occlusion in Atrial Fibrillation: Device Design, Clinical Evidence, and
-        Postprocedural
+    - label: "Endocardial Left Atrial Appendage Occlusion in Atrial Fibrillation: Device Design, Clinical Evidence, and…"
       url: https://pubmed.ncbi.nlm.nih.gov/42796251/
   curation:
     status: curated
@@ -28481,9 +28342,7 @@
     worsening heart failure at 5 days. The EU committee recommended refusing marketing authorisation in January 2014 and
     confirmed the refusal in May 2014.
   links:
-    - label: >-
-        Serelaxin, recombinant human relaxin-2, for treatment of acute heart failure (RELAX-AHF): a randomised,
-        placebo-controll
+    - label: "Serelaxin, recombinant human relaxin-2, for treatment of acute heart failure (RELAX-AHF): a randomised,…"
       url: https://pubmed.ncbi.nlm.nih.gov/23141816/
     - label: Effects of Serelaxin in Patients with Acute Heart Failure.
       url: https://pubmed.ncbi.nlm.nih.gov/31433919/
@@ -28519,7 +28378,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/38471643/
     - label: >-
         Transcatheter Myotomy to Relieve Left Ventricular Outflow Tract Obstruction: The Septal Scoring Along the
-        Midline Endoca
+        Midline…
       url: https://pubmed.ncbi.nlm.nih.gov/35378990/
   curation:
     status: curated
@@ -28593,7 +28452,7 @@
   links:
     - label: >-
         Deleterious outcome of No-React-treated stentless valved conduits after aortic root replacement: why were
-        warnings ignor
+        warnings…
       url: https://pubmed.ncbi.nlm.nih.gov/18603053/
     - label: Long-term follow-up after implantation of the Shelhigh® No-React® complete biological aortic valved conduit.
       url: https://pubmed.ncbi.nlm.nih.gov/26719402/
@@ -28601,7 +28460,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/12754023/
     - label: >-
         Long-term follow-up of the Shelhigh™ superstentless bioprosthesis aortic valve and valved conduit in a
-        monocentric exper
+        monocentric…
       url: https://pubmed.ncbi.nlm.nih.gov/32558524/
   curation:
     status: curated
@@ -28657,7 +28516,7 @@
   links:
     - label: >-
         Effect of phosphodiesterase-5 inhibition on exercise capacity and clinical status in heart failure with
-        preserved ejecti
+        preserved…
       url: https://pubmed.ncbi.nlm.nih.gov/23478662/
     - label: "DailyMed prescribing information: REVATIO"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3bb9363e-b28d-4019-8aae-539233dca214
@@ -28789,7 +28648,7 @@
       url: https://www.ema.europa.eu/en/medicines/human/EPAR/thelin
     - label: >-
         Randomized, double-blind, placebo-controlled study of sitaxsentan to improve impaired exercise tolerance in
-        patients wit
+        patients…
       url: https://pubmed.ncbi.nlm.nih.gov/24720918/
   curation:
     status: curated
@@ -29119,11 +28978,11 @@
   links:
     - label: >-
         The Myoblast Autologous Grafting in Ischemic Cardiomyopathy (MAGIC) trial: first randomized placebo-controlled
-        study of 
+        study…
       url: https://pubmed.ncbi.nlm.nih.gov/18285565/
     - label: >-
         NCT00102128 · Study to Examine the Safety and Effectiveness of Implanted Skeletal Muscle Cells (Cells Removed
-        From the T
+        From the…
       url: https://clinicaltrials.gov/study/NCT00102128
     - label: Genzyme Corporate Pipeline (archived)
       url: https://web.archive.org/web/20050114042607/http://www.genzyme.com/research/pipeline/pipe_home.asp
@@ -29177,7 +29036,9 @@
   links:
     - label: "DailyMed prescribing information: LOKELMA"
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=90bf8e28-748d-4e4b-a19f-9cf483370eff
-    - label: "Sodium Zirconium Cyclosilicate for Management of Hyperkalemia During Spironolactone Optimization in Patients With Heart\_"
+    - label: >-
+        Sodium Zirconium Cyclosilicate for Management of Hyperkalemia During Spironolactone Optimization in Patients
+        With…
       url: https://pubmed.ncbi.nlm.nih.gov/39566872/
     - label: FDA drug approval record NDA207078
       url: https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207078
@@ -29281,9 +29142,7 @@
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a46614e-05f6-421a-b6f4-d6f8760d643a
     - label: FDA drug approval record NDA216203
       url: https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216203
-    - label: >-
-        NCT06481891 · A Study to Evaluate the Efficacy and Safety of Sotagliflozin in Symptomatic Obstructive and
-        Non-obstructiv
+    - label: NCT06481891 · A Study to Evaluate the Efficacy and Safety of Sotagliflozin in Symptomatic Obstructive and…
       url: https://clinicaltrials.gov/study/NCT06481891
     - label: NCT06433050 · Sodium Glucose Co-transporter (SGLT) Inhibitors in Nonobstructive Hypertrophic Cardiomyopathy
       url: https://clinicaltrials.gov/study/NCT06433050
@@ -29318,15 +29177,13 @@
   links:
     - label: NCT04945460 · A Study of Sotatercept for the Treatment of Cpc-PH Due to HFpEF (MK-7962-007/A011-16)
       url: https://clinicaltrials.gov/study/NCT04945460
-    - label: >-
-        NCT07839585 · A Clinical Study of Sotatercept (MK-7962) in People With Combined Postcapillary and Precapillary
-        Pulmonary
+    - label: NCT07839585 · A Clinical Study of Sotatercept (MK-7962) in People With Combined Postcapillary and Precapillary…
       url: https://clinicaltrials.gov/study/NCT07839585
     - label: Winrevair (sotatercept) prescribing information
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21693ee2-cd23-4137-ac67-066bb3a4a9b7
     - label: >-
         Sotatercept for Combined Post- and Precapillary Pulmonary Hypertension Associated With Heart Failure: Results
-        From the P
+        From the…
       url: https://pubmed.ncbi.nlm.nih.gov/41904795/
   curation:
     status: curated
@@ -29391,11 +29248,11 @@
       url: https://clinicaltrials.gov/study/NCT01112579
     - label: >-
         Determining the Feasibility of Spinal Cord Neuromodulation for the Treatment of Chronic Systolic Heart Failure:
-        The DEFE
+        The…
       url: https://pubmed.ncbi.nlm.nih.gov/26682789/
     - label: >-
         Determining the Feasibility of Spinal Cord Neuromodulation for the Treatment of Chronic Systolic Heart Failure:
-        The DEFE
+        The…
       url: https://doi.org/10.1016/j.jchf.2015.10.006
   curation:
     status: curated
@@ -29449,12 +29306,12 @@
   description: Video-assisted thoracoscopic procedure tested in a small HFpEF study.
   links:
     - label: >-
-        NCT03715543 · Surgical Resection of the Greater Splanchnic Nerve in Subjects Having Heart Failure With Preserved
-        Ejectio
+        NCT03715543 · Surgical Resection of the Greater Splanchnic Nerve in Subjects Having Heart Failure With
+        Preserved…
       url: https://clinicaltrials.gov/study/NCT03715543
     - label: >-
         Surgical ablation of the right greater splanchnic nerve for the treatment of heart failure with preserved
-        ejection fract
+        ejection…
       url: https://pubmed.ncbi.nlm.nih.gov/33932262/
   curation:
     status: curated
@@ -29506,7 +29363,7 @@
       url: https://clinicaltrials.gov/study/NCT06605313
     - label: >-
         Technique and Preliminary Results of Sole-echocardiography-guided Tricuspid Transcatheter Edge-to-edge Repair
-        without th
+        without…
       url: https://pubmed.ncbi.nlm.nih.gov/39618851/
   curation:
     status: curated
@@ -29560,12 +29417,12 @@
   description: Sardocor SERCA2a gene therapy in studies of HFrEF, HFpEF and Duchenne cardiomyopathy.
   links:
     - label: >-
-        NCT04703842 · Modulation of SERCA2a of Intra-myocytic Calcium Trafficking in Heart Failure With Reduced Ejection
-        Fractio
+        NCT04703842 · Modulation of SERCA2a of Intra-myocytic Calcium Trafficking in Heart Failure With Reduced
+        Ejection…
       url: https://clinicaltrials.gov/study/NCT04703842
     - label: >-
         NCT06061549 · Modulation of SERCA2a of Intra-myocytic Calcium Trafficking in Heart Failure With Preserved
-        Ejection Fract
+        Ejection…
       url: https://clinicaltrials.gov/study/NCT06061549
   curation:
     status: curated
@@ -29706,9 +29563,7 @@
       category: frame
       source: https://pubmed.ncbi.nlm.nih.gov/34157041/
   links:
-    - label: >-
-        Demonstration of proof-of-concept of StrokeShield system for complete closure and occlusion of the left atrial
-        appendage
+    - label: Demonstration of proof-of-concept of StrokeShield system for complete closure and occlusion of the left atrial…
       url: https://pubmed.ncbi.nlm.nih.gov/34157041/
   curation:
     status: curated
@@ -29870,7 +29725,7 @@
   links:
     - label: >-
         NCT07265349 · A Phase I/II Clinical Trial of Intramyocardial Injection of HucMSCs for the Treatment of Chronic
-        Heart Fai
+        Heart…
       url: https://clinicaltrials.gov/study/NCT07265349
   curation:
     status: curated
@@ -30046,8 +29901,8 @@
     - label: Peijia Medical Limited global offering prospectus
       url: https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0505/2020050500011.pdf
     - label: >-
-        Twelve-month outcomes of the TaurusOne valve for transcatheter aortic valve implantation in patients with severe
-        aortic 
+        Twelve-month outcomes of the TaurusOne valve for transcatheter aortic valve implantation in patients with
+        severe…
       url: https://doi.org/10.4244/EIJ-D-21-00040
     - label: NMPA list of approved innovative medical devices (through March 2026), text of the official table
       url: https://www.cmde.org.cn/directory/web/cmde/images/1773384868736059865.docx
@@ -30080,7 +29935,7 @@
   links:
     - label: >-
         NCT06101888 · Safety and Effectiveness of TaurusTrio™ Heart Valve System in Patients With Severe Aortic
-        Regurgitation (A
+        Regurgitation…
       url: https://clinicaltrials.gov/study/NCT06101888
     - label: "Transcatheter aortic valve implantation in bicuspid aortic valve regurgitation: a case report"
       url: https://pubmed.ncbi.nlm.nih.gov/42995631/
@@ -30258,6 +30113,7 @@
       - https://pubmed.ncbi.nlm.nih.gov/24556094/
       - https://pubmed.ncbi.nlm.nih.gov/25443704/
       - https://europepmc.org/article/PMC/PMC13681998
+      - https://clinicaltrials.gov/study/NCT02276547
       - https://web.archive.org/web/20220123031425/https://neovasc.com/products/neovasc-tiara/
     notes: Facts are limited to the configurations, jurisdictions and dates in the cited records.
 - id: rx-tideglusib-acm
@@ -30329,7 +30185,7 @@
       url: https://clinicaltrials.gov/study/NCT00962702
     - label: >-
         Epicardial left atrial appendage occlusion with a new medical device: assessment of procedural feasibility,
-        safety and e
+        safety and…
       url: https://pubmed.ncbi.nlm.nih.gov/32245388/
   curation:
     status: curated
@@ -30363,11 +30219,11 @@
   links:
     - label: >-
         Efficacy of telemedical interventional management in patients with heart failure (TIM-HF2): a randomised,
-        controlled, pa
+        controlled,…
       url: https://pubmed.ncbi.nlm.nih.gov/30153985/
     - label: >-
         Impact of remote telemedical management on mortality and hospitalizations in ambulatory patients with chronic
-        heart fail
+        heart…
       url: https://pubmed.ncbi.nlm.nih.gov/21444883/
   curation:
     status: curated
@@ -30449,11 +30305,11 @@
   links:
     - label: >-
         NCT05836259 · Multi-center, Open-label, Single-ascending Dose Study of Safety and Tolerability of TN-201 in
-        Adults With 
+        Adults…
       url: https://clinicaltrials.gov/study/NCT05836259
     - label: >-
         First-in-human study of TN-201, an AAV9 gene replacement therapy in MYBPC3-associated hypertrophic
-        cardiomyopathy: initi
+        cardiomyopathy:…
       url: https://pubmed.ncbi.nlm.nih.gov/41206746/
   curation:
     status: curated
@@ -30480,8 +30336,8 @@
     arrhythmogenic right ventricular cardiomyopathy caused by PKP2 variants.
   links:
     - label: >-
-        NCT06228924 · Open-label, Dose Escalation Study of Safety and Preliminary Efficacy of TN-401 in Adults With PKP2
-        Mutatio
+        NCT06228924 · Open-label, Dose Escalation Study of Safety and Preliminary Efficacy of TN-401 in Adults With
+        PKP2…
       url: https://clinicaltrials.gov/study/NCT06228924
     - label: Tenaya Therapeutics Reports Second Quarter 2026 Financial Results and Provides Business Update
       url: >-
@@ -30515,7 +30371,7 @@
       url: https://clinicaltrials.gov/study/NCT05983250
     - label: >-
         Levosimendan Improves Hemodynamics and Exercise Tolerance in PH-HFpEF: Results of the Randomized
-        Placebo-Controlled HELP
+        Placebo-Controlled…
       url: https://pubmed.ncbi.nlm.nih.gov/33839076/
   curation:
     status: curated
@@ -30604,7 +30460,7 @@
   links:
     - label: >-
         NCT00709865 · Study to Assess the Safety and Tolerability of IV Tonapofylline in Subjects With Acute
-        Decompensated Heart
+        Decompensated…
       url: https://clinicaltrials.gov/study/NCT00709865
     - label: "Tonapofylline: a selective adenosine-1 receptor antagonist for the treatment of heart failure."
       url: https://pubmed.ncbi.nlm.nih.gov/20807184/
@@ -30628,7 +30484,7 @@
   links:
     - label: >-
         Effect of Torsemide vs Furosemide After Discharge on All-Cause Mortality in Patients Hospitalized With Heart
-        Failure: Th
+        Failure:…
       url: https://pubmed.ncbi.nlm.nih.gov/36648467/
     - label: Torsemide tablets prescribing information
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a3d68763-95e0-4ad6-89c2-c4b1c0b43948
@@ -30765,7 +30621,7 @@
   links:
     - label: >-
         Comparison between transcatheter and surgical closure of secundum atrial septal defect in children and adults:
-        results o
+        results…
       url: https://pubmed.ncbi.nlm.nih.gov/12039500/
   curation:
     status: curated
@@ -30807,9 +30663,7 @@
   links:
     - label: "Cryptogenic Stroke and High-Risk Patent Foramen Ovale: The DEFENSE-PFO Trial."
       url: https://pubmed.ncbi.nlm.nih.gov/29544871/
-    - label: >-
-        Percutaneous closure of patent foramen ovale to prevent recurrent cerebral embolic events (HealthTech guidance
-        HTG325), 
+    - label: Percutaneous closure of patent foramen ovale to prevent recurrent cerebral embolic events (HealthTech guidance…
       url: https://www.nice.org.uk/guidance/htg325/chapter/1-recommendations
   curation:
     status: curated
@@ -30832,11 +30686,11 @@
   links:
     - label: >-
         Predictors of Clinical Success After Transcatheter Paravalvular Leak Closure: An International Prospective
-        Multicenter R
+        Multicenter…
       url: https://pubmed.ncbi.nlm.nih.gov/36256693/
     - label: >-
         Percutaneous insertion of a closure device to repair a paravalvular leak around a replaced mitral or aortic
-        valve (Healt
+        valve…
       url: https://www.nice.org.uk/guidance/htg585/chapter/1-recommendations
   curation:
     status: curated
@@ -30857,13 +30711,9 @@
   mechanism: A catheter-delivered occluder closes a ventricular septal defect.
   description: Device closure as an alternative to surgical repair.
   links:
-    - label: >-
-        Transcatheter versus surgical closure of perimembranous ventricular septal defects in children: a randomized
-        controlled 
+    - label: "Transcatheter versus surgical closure of perimembranous ventricular septal defects in children: a randomized…"
       url: https://pubmed.ncbi.nlm.nih.gov/24509270/
-    - label: >-
-        Transcatheter endovascular closure of perimembranous ventricular septal defect (HealthTech guidance HTG213),
-        recommendat
+    - label: Transcatheter endovascular closure of perimembranous ventricular septal defect (HealthTech guidance HTG213),…
       url: https://www.nice.org.uk/guidance/htg213/chapter/1-recommendations
   curation:
     status: curated
@@ -30888,7 +30738,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/27989885/
     - label: >-
         NCT03432494 · Transmural Systems Transcaval Closure Device for Transcaval Access Ports During Transcatheter
-        Aortic Valve
+        Aortic…
       url: https://clinicaltrials.gov/study/NCT03432494
   curation:
     status: curated
@@ -31166,19 +31016,15 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        Safety and performance of a novel embolic deflection device in patients undergoing transcatheter aortic valve
-        replacemen
+    - label: Safety and performance of a novel embolic deflection device in patients undergoing transcatheter aortic valve…
       url: https://pubmed.ncbi.nlm.nih.gov/25868876/
     - label: Periprocedural Strategies for Stroke Prevention in Patients Undergoing Transcatheter Aortic Valve Implantation
       url: https://europepmc.org/article/PMC/PMC9086549
     - label: >-
         Randomized Evaluation of TriGuard 3 Cerebral Embolic Protection After Transcatheter Aortic Valve Replacement:
-        REFLECT II
+        REFLECT…
       url: https://pubmed.ncbi.nlm.nih.gov/33663779/
-    - label: >-
-        Safety and performance of a novel embolic deflection device in patients undergoing transcatheter aortic valve
-        replacemen
+    - label: Safety and performance of a novel embolic deflection device in patients undergoing transcatheter aortic valve…
       url: https://doi.org/10.4244/EIJY15M04_01
   curation:
     status: curated
@@ -31265,8 +31111,8 @@
   materialsStatus: not_established
   links:
     - label: >-
-        NCT02772146 · A Clinical Study of the Safety and Efficacy of a Wearable Device (CLS UF) That Delivers Continuous
-        Adminis
+        NCT02772146 · A Clinical Study of the Safety and Efficacy of a Wearable Device (CLS UF) That Delivers
+        Continuous…
       url: https://clinicaltrials.gov/study/NCT02772146
     - label: Carry Life Cardio (archived)
       url: https://web.archive.org/web/20160627191841/http://triomed.se:80/cardio/
@@ -31343,11 +31189,11 @@
   links:
     - label: >-
         Early outcomes of tricuspid valve replacement in patients with tricuspid regurgitation: the Trisol Early
-        Feasibility Stu
+        Feasibility…
       url: https://doi.org/10.4244/EIJ-D-26-00541
     - label: >-
         Early outcomes of tricuspid valve replacement in patients with tricuspid regurgitation: the Trisol Early
-        Feasibility Stu
+        Feasibility…
       url: https://pubmed.ncbi.nlm.nih.gov/43043451/
     - label: "Innovations in transcatheter tricuspid valve interventions: what has failed, what has worked, what is coming"
       url: https://pubmed.ncbi.nlm.nih.gov/42292595/
@@ -31387,7 +31233,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K142083
     - label: >-
         Long-term Results of Perfusion-Balloon Valvuloplasty, Without Rapid Pacing, in High-Risk Elderly Patients With
-        Severe Ao
+        Severe…
       url: https://pubmed.ncbi.nlm.nih.gov/35593543/
     - label: "MDALL licence 103349 record: TRUE DILATATION BALLOON VALVULOPLASTY CATHETER"
       url: https://health-products.canada.ca/api/medical-devices/licence/?type=json&id=103349
@@ -31490,7 +31336,7 @@
   links:
     - label: >-
         Biased ligand of the angiotensin II type 1 receptor in patients with acute heart failure: a randomized,
-        double-blind, pl
+        double-blind,…
       url: https://pubmed.ncbi.nlm.nih.gov/28459958/
   curation:
     status: curated
@@ -31552,7 +31398,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/42173817/
     - label: >-
         NCT06616974 · A Study of TX000045 in Patients With Pulmonary Hypertension Secondary to Heart Failure With
-        Preserved Ejec
+        Preserved…
       url: https://clinicaltrials.gov/study/NCT06616974
   curation:
     status: curated
@@ -31683,7 +31529,7 @@
       url: https://pubmed.ncbi.nlm.nih.gov/42669735/
     - label: >-
         NCT06793371 · AMBER-HFpEF: Assessment of CK-4021586 in a Multi-Center, Blinded Evaluation of Safety and
-        Tolerability Res
+        Tolerability…
       url: https://clinicaltrials.gov/study/NCT06793371
   curation:
     status: curated
@@ -31792,9 +31638,7 @@
   mechanism: Donor umbilical cord cells are infused into a vein.
   description: Academic cell therapy tested in chronic heart failure in Chile.
   links:
-    - label: >-
-        Safety and Efficacy of the Intravenous Infusion of Umbilical Cord Mesenchymal Stem Cells in Patients With Heart
-        Failure:
+    - label: Safety and Efficacy of the Intravenous Infusion of Umbilical Cord Mesenchymal Stem Cells in Patients With Heart…
       url: https://pubmed.ncbi.nlm.nih.gov/28974553/
   curation:
     status: curated
@@ -31825,11 +31669,11 @@
   links:
     - label: >-
         NCT05895487 · Study on Efficacy, Safety and Durability of the UniLine Prosthesis in the Treatment of Aortic and
-        Mitral V
+        Mitral…
       url: https://clinicaltrials.gov/study/NCT05895487
     - label: >-
         NCT06025149 · The Study on the Use of "UniLine" Bioprosthesis in the Treatment of Isolated Aortic and Mitral
-        Valve Disea
+        Valve…
       url: https://clinicaltrials.gov/study/NCT06025149
     - label: UniLine aortic bioprosthesis (archived
       url: https://web.archive.org/web/20190817111845/https://neocor.ru/aortalnyy-klapan
@@ -31893,9 +31737,7 @@
   links:
     - label: FDA 510(k) K123111 summary, V8 Transluminal BAV Catheter
       url: https://www.accessdata.fda.gov/cdrh_docs/pdf12/K123111.pdf
-    - label: >-
-        Improvement in Aortic Valve Area in Patients With Aortic Stenosis Through Use of a New "Hourglass-Shaped"
-        Valvuloplasty 
+    - label: Improvement in Aortic Valve Area in Patients With Aortic Stenosis Through Use of a New "Hourglass-Shaped"…
       url: https://pubmed.ncbi.nlm.nih.gov/29207363/
     - label: "FDA unique device identification records: V8 (link opens one of 12 records)"
       url: https://accessgudid.nlm.nih.gov/devices/00859945004174
@@ -31942,7 +31784,7 @@
         https://web.archive.org/web/20240808125738/https://osypka.de/en/produkte/valvuloplastie/valvuloplastie-ballonkatheter-gen-2/
     - label: >-
         Performance of the Mammoth Balloon Catheter in Patients with Severe Aortic Valve Stenosis Undergoing
-        Percutaneous Treatm
+        Percutaneous…
       url: https://europepmc.org/article/PMC/PMC11477653
   curation:
     status: curated
@@ -31997,7 +31839,7 @@
   links:
     - label: >-
         A multicentre, propensity score matched analysis comparing a valve-sparing approach to valve replacement in
-        aortic root 
+        aortic…
       url: https://pubmed.ncbi.nlm.nih.gov/36308450/
     - label: Remodeling root repair with an external aortic ring annuloplasty.
       url: https://pubmed.ncbi.nlm.nih.gov/28187973/
@@ -32106,7 +31948,7 @@
       url: https://clinicaltrials.gov/study/NCT05021614
     - label: >-
         Comparison on the efficacy of Chinese-made mechanical-locked and elastic self-locked transcatheter edge-to-edge
-        repair s
+        repair…
       url: https://pubmed.ncbi.nlm.nih.gov/37583331/
   curation:
     status: curated
@@ -32304,7 +32146,7 @@
   links:
     - label: >-
         NCT03746938 · First in Humans to Evaluate Collagen Patches With Stem Cells in Patients With Ischemic Left
-        Ventricular Dy
+        Ventricular…
       url: https://clinicaltrials.gov/study/NCT03746938
   curation:
     status: curated
@@ -32329,9 +32171,7 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        NCT02671799 · Evaluation of the Minimally Invasive VenTouch™ System in the Treatment of Functional Mitral Valve
-        Regurgit
+    - label: NCT02671799 · Evaluation of the Minimally Invasive VenTouch™ System in the Treatment of Functional Mitral Valve…
       url: https://clinicaltrials.gov/study/NCT02671799
     - label: The VenTouch System (archived)
       url: https://web.archive.org/web/20130123031755/http://www.mardil.com/the-ventouch-system/
@@ -32395,8 +32235,8 @@
   materialsStatus: not_established
   links:
     - label: >-
-        NCT05941455 · A Prospective Multicenter Pivotal Study to Evaluate Safety and Effectiveness of Venus-Neo Surgical
-        Aortic 
+        NCT05941455 · A Prospective Multicenter Pivotal Study to Evaluate Safety and Effectiveness of Venus-Neo
+        Surgical…
       url: https://clinicaltrials.gov/study/NCT05941455
   curation:
     status: curated
@@ -32438,12 +32278,12 @@
       source: https://europepmc.org/article/PMC/PMC13020881
   links:
     - label: >-
-        Evaluation of the Venus P-valve for transcatheter pulmonary valve replacement in patients with right ventricular
-        outflow
+        Evaluation of the Venus P-valve for transcatheter pulmonary valve replacement in patients with right
+        ventricular…
       url: https://europepmc.org/article/PMC/PMC13020881
     - label: >-
-        Evaluation of the Venus P-valve for transcatheter pulmonary valve replacement in patients with right ventricular
-        outflow
+        Evaluation of the Venus P-valve for transcatheter pulmonary valve replacement in patients with right
+        ventricular…
       url: https://pubmed.ncbi.nlm.nih.gov/41805132/
     - label: >-
         Early clinical experience with the straight design of Venus P-valve™ in dysfunctional right ventricular outflow
@@ -32525,11 +32365,11 @@
       url: https://clinicaltrials.gov/study/NCT06424288
     - label: >-
         NCT06935370 · A Study to Test Whether Vicadrostat (BI 690517) in Combination With Empagliflozin Helps People
-        With Heart 
+        With…
       url: https://clinicaltrials.gov/study/NCT06935370
     - label: >-
         The potential for improving cardio-renal outcomes in chronic kidney disease with the aldosterone synthase
-        inhibitor vica
+        inhibitor…
       url: https://pubmed.ncbi.nlm.nih.gov/39533115/
   curation:
     status: curated
@@ -32603,16 +32443,16 @@
       source: https://doi.org/10.1016/j.amjcard.2023.07.109
   links:
     - label: >-
-        Early Safety and Performance of the Premounted Dry-Pericardium Vienna Self-Expandable Transcatheter Aortic Valve
-        System:
+        Early Safety and Performance of the Premounted Dry-Pericardium Vienna Self-Expandable Transcatheter Aortic
+        Valve…
       url: https://pubmed.ncbi.nlm.nih.gov/37567022/
     - label: >-
         One-year initial efficacy and safety outcomes of the premounted dry-pericardium Vienna self-expandable
-        transcatheter aor
+        transcatheter…
       url: https://pubmed.ncbi.nlm.nih.gov/38591535/
     - label: >-
-        Early Safety and Performance of the Premounted Dry-Pericardium Vienna Self-Expandable Transcatheter Aortic Valve
-        System:
+        Early Safety and Performance of the Premounted Dry-Pericardium Vienna Self-Expandable Transcatheter Aortic
+        Valve…
       url: https://doi.org/10.1016/j.amjcard.2023.07.109
   curation:
     status: curated
@@ -32646,7 +32486,7 @@
       url: https://clinicaltrials.gov/study/NCT06552637
     - label: >-
         Synchronized Diaphragmatic Stimulation for Heart Failure With a Reduced Left Ventricular Ejection Fraction Using
-        the Vis
+        the…
       url: https://pubmed.ncbi.nlm.nih.gov/37288118/
     - label: "VisCardia home page: VisONE and RECOVER-HF"
       url: https://viscardia.com/
@@ -32732,9 +32572,7 @@
   links:
     - label: NCT03425422 · ANTHEM-HFrEF Pivotal Study
       url: https://clinicaltrials.gov/study/NCT03425422
-    - label: >-
-        Autonomic Regulation Therapy via Left or Right Cervical Vagus Nerve Stimulation in Patients With Chronic Heart
-        Failure: 
+    - label: Autonomic Regulation Therapy via Left or Right Cervical Vagus Nerve Stimulation in Patients With Chronic Heart…
       url: https://doi.org/10.1016/j.cardfail.2014.08.009
   curation:
     status: curated
@@ -32814,7 +32652,7 @@
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=QUO
     - label: >-
         Screening Patients for Elevated Left Ventricular End-Diastolic Pressure Using a Novel Noninvasive Brachial
-        Cuff-ECG Syst
+        Cuff-ECG…
       url: https://pubmed.ncbi.nlm.nih.gov/41404757/
   curation:
     status: curated
@@ -32903,13 +32741,9 @@
   materials: []
   materialsStatus: not_established
   links:
-    - label: >-
-        A novel ventricular septal reconstruction device for post-myocardial infarction ventricular septal rupture:
-        preclinical 
+    - label: A novel ventricular septal reconstruction device for post-myocardial infarction ventricular septal rupture:…
       url: https://pubmed.ncbi.nlm.nih.gov/42780955/
-    - label: >-
-        A novel ventricular septal reconstruction device for post-myocardial infarction ventricular septal rupture:
-        preclinical 
+    - label: A novel ventricular septal reconstruction device for post-myocardial infarction ventricular septal rupture:…
       url: https://europepmc.org/article/PMC/PMC13597882
   curation:
     status: curated
@@ -32996,7 +32830,7 @@
       url: https://clinicaltrials.gov/study/NCT06978660
     - label: >-
         Determining Efficacy of an Artificial Intelligence-based System for Heart Failure Detection Through
-        Interpretation of El
+        Interpretation of…
       url: https://clinicaltrials.gov/study/NCT07113223
   curation:
     status: curated
@@ -33048,7 +32882,7 @@
   links:
     - label: >-
         NCT07660185 · A Clinical Study of X-Clip Mitral Valve Clip System and Steerable Guide System for Transcatheter
-        Mitral Va
+        Mitral…
       url: https://clinicaltrials.gov/study/NCT07660185
   curation:
     status: curated
@@ -33073,7 +32907,7 @@
   links:
     - label: >-
         Effects of Xanthine Oxidase Inhibition in Hyperuricemic Heart Failure Patients: The Xanthine Oxidase Inhibition
-        for Hype
+        for…
       url: https://pubmed.ncbi.nlm.nih.gov/25986447/
     - label: Impact of oxypurinol in patients with symptomatic heart failure. Results of the OPT-CHF study.
       url: https://pubmed.ncbi.nlm.nih.gov/18549913/
@@ -33122,7 +32956,7 @@
   links:
     - label: >-
         Early experience with a novel transapical transcatheter aortic valve system in patients with severe aortic
-        stenosis: a p
+        stenosis: a…
       url: https://pubmed.ncbi.nlm.nih.gov/40190466/
   curation:
     status: curated
@@ -33171,7 +33005,7 @@
   links:
     - label: >-
         A novel biodegradable occluder for the closure of ventricular septal defects: immediate and medium-term results
-        in a can
+        in a…
       url: https://pubmed.ncbi.nlm.nih.gov/31321421/
   curation:
     status: curated
@@ -33214,7 +33048,7 @@
   links:
     - label: >-
         NCT06831825 · Study Assessing Left Ventricular Administration of a Genetic Medicine Directing Organ Regeneration
-        in Hear
+        in…
       url: https://clinicaltrials.gov/study/NCT06831825
   curation:
     status: curated
@@ -33235,9 +33069,7 @@
   mechanism: Not disclosed in the trial registry record.
   description: Studied in hereditary ATTR with polyneuropathy or cardiomyopathy.
   links:
-    - label: >-
-        NCT06539208 · A Phase I/IIa，Open-label, Single Ascending Dose and Dose-expansion Clinical Study to Evaluate the
-        Safety, 
+    - label: NCT06539208 · A Phase I/IIa，Open-label, Single Ascending Dose and Dose-expansion Clinical Study to Evaluate the…
       url: https://clinicaltrials.gov/study/NCT06539208
   curation:
     status: curated
@@ -33263,7 +33095,7 @@
   links:
     - label: >-
         Safety and Feasibility of a Novel Split Design Left Atrial Appendage Occluder: From Preclinical Investigations
-        to First-
+        to…
       url: https://pubmed.ncbi.nlm.nih.gov/42046172/
   curation:
     status: curated
@@ -33287,15 +33119,13 @@
   links:
     - label: >-
         Ziltivekimab in heart failure with preserved and mildly reduced ejection fraction: rationale and design of the
-        ATHENA an
+        ATHENA…
       url: https://pubmed.ncbi.nlm.nih.gov/42106986/
     - label: >-
         NCT05636176 · A Research Study to Look at How Ziltivekimab Works Compared to Placebo in People With Heart
-        Failure and In
+        Failure and…
       url: https://clinicaltrials.gov/study/NCT05636176
-    - label: >-
-        The Comorbidity-Driven Interleukin-6-Mediated Systemic Inflammation Hypothesis of Heart Failure With Preserved
-        Ejection 
+    - label: The Comorbidity-Driven Interleukin-6-Mediated Systemic Inflammation Hypothesis of Heart Failure With Preserved…
       url: https://pubmed.ncbi.nlm.nih.gov/42833572/
   curation:
     status: curated
@@ -33361,7 +33191,7 @@
   links:
     - label: >-
         Transcatheter implantation of homologous "off-the-shelf" tissue-engineered heart valves with self-repair
-        capacity: long-
+        capacity:…
       url: https://pubmed.ncbi.nlm.nih.gov/24361320/
     - label: Living autologous heart valves for minimally invasive implantable procedures
       url: https://cordis.europa.eu/project/id/242008

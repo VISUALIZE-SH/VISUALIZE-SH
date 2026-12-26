@@ -382,9 +382,6 @@ sources:
     url: https://web.archive.org/web/20140920223432/valtechcardio.com/products/cardinal
     kind: manufacturer
     publisher: Valtech Cardio
-    publishedAt:
-      value: "2014-09-20"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-r-arch-c-vt-card15
@@ -392,9 +389,6 @@ sources:
     url: https://web.archive.org/web/20150905212156/valtechcardio.com/our-products/cardinal/
     kind: manufacturer
     publisher: Valtech Cardio
-    publishedAt:
-      value: "2015-09-05"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-k011395
@@ -875,9 +869,6 @@ sources:
     url: https://web.archive.org/web/20090129093016/http://www.medtronic.com:80/cardsurgery/products/simplici-t.html
     kind: manufacturer
     publisher: Medtronic
-    publishedAt:
-      value: "2009-01-29"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-k052970
@@ -1231,9 +1222,6 @@ sources:
     url: https://web.archive.org/web/20041028034009/http://www.carbomedics.com/professional_products_annuloflo.asp
     kind: manufacturer
     publisher: CarboMedics
-    publishedAt:
-      value: "2004-10-28"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-genflex
@@ -1260,9 +1248,6 @@ sources:
       https://web.archive.org/web/20181113090014/http://www.geneseebiomedical.com:80/products/flexform-annuloplasty-rings-and-bands/
     kind: manufacturer
     publisher: Genesee BioMedical
-    publishedAt:
-      value: "2018-11-13"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-gentfk
@@ -1325,9 +1310,6 @@ sources:
       https://web.archive.org/web/20220517194817/https://geneseebiomedical.com/project/truform-sievers-annuloplasty-ring/
     kind: manufacturer
     publisher: Genesee BioMedical
-    publishedAt:
-      value: "2022-05-17"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-genwfi
@@ -1354,9 +1336,6 @@ sources:
       https://web.archive.org/web/20230921152555/https://geneseebiomedical.com/project/wellsform-tricuspid-annuloplasty-band/
     kind: manufacturer
     publisher: Genesee BioMedical
-    publishedAt:
-      value: "2023-09-21"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-r-fda-rings-k190506
@@ -1459,9 +1438,6 @@ sources:
     url: https://web.archive.org/web/20131126120048/http://medtentia.com/pipeline.html
     kind: manufacturer
     publisher: Medtentia
-    publishedAt:
-      value: "2013-11-26"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-r-arch-27-mt-mar16
@@ -1470,9 +1446,6 @@ sources:
       https://web.archive.org/web/20181103035056/http://medtentia.com/clinical-study-results-reveal-improved-heart-condition-with-medtentia-annuloplasty-ring-mar/
     kind: manufacturer
     publisher: Medtentia
-    publishedAt:
-      value: "2018-11-03"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-r-surgical-p3681631
@@ -1507,9 +1480,6 @@ sources:
     url: https://web.archive.org/web/20180722082533/http://www.kephalios.eu/
     kind: manufacturer
     publisher: Kephalios
-    publishedAt:
-      value: "2018-07-22"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-r-arch-28-affl22
@@ -1517,9 +1487,6 @@ sources:
     url: https://web.archive.org/web/20221204081734/https://www.affluentmedical.com/kalios/
     kind: manufacturer
     publisher: Affluent Medical
-    publishedAt:
-      value: "2022-12-04"
-      precision: day
     retrievedAt: "2026-12-24"
     access: public
   - id: src-ty26-annuloplasty-surgical-repair-k163608
@@ -2140,6 +2107,7 @@ families:
     entityIds:
       - dev-medtronic-duran-ancore
     conditionIds:
+      - cond-mr
       - cond-tr
     description: Medtronic Duran AnCore ring and band for surgical annuloplasty.
   - id: family-medtronic-profile-3d
@@ -2205,6 +2173,7 @@ families:
       - dev-medtronic-simplici-t
     conditionIds:
       - cond-mr
+      - cond-tr
     description: >-
       Flexible 100 mm polyester band for mitral or tricuspid repair; a published series of mitral repairs secured it
       from trigone to trigone without predetermining its length.
@@ -2267,6 +2236,7 @@ families:
       - dev-carbomedics-annuloflex
     conditionIds:
       - cond-mr
+      - cond-tr
     description: Flexible ring, implantable as a full or partial ring, now listed by Corcym.
   - id: family-carbomedics-annuloflo
     name: CarboMedics AnnuloFlo annuloplasty ring
@@ -2318,7 +2288,6 @@ families:
       - dev-genesee-neoform
     conditionIds:
       - cond-mr
-      - cond-tr
     description: >-
       Rigid mitral annuloplasty ring with a titanium alloy core, cleared in 2019 with the Edwards GeoForm ring as its
       predicate.
