@@ -33,6 +33,8 @@ function outline(ctx: CanvasRenderingContext2D, shape: GroupShape, x: number, y:
   else ctx.rect(x - r * 0.78, y - r * 0.78, r * 1.56, r * 1.56)
 }
 
+export const SPRITE_MAX = 24
+
 /** Small pictures of each kind of entry, drawn once per size and reused. */
 export class Sprites {
   private cache = new Map<string, HTMLCanvasElement>()
@@ -46,17 +48,21 @@ export class Sprites {
     if (!sprite) {
       sprite = document.createElement('canvas')
       sprite.width = sprite.height = Math.ceil(size * 2 + 6)
-      const ctx = sprite.getContext('2d')!, middle = sprite.width / 2
-      const meta = GROUP_META[node.group]
-      outline(ctx, meta.shape, middle, middle, size * (meta.shape === 'star' ? 1.12 : 1))
-      ctx.fillStyle = meta.color
-      ctx.fill()
-      if (alert) { ctx.strokeStyle = this.colors.alert; ctx.lineWidth = Math.max(1, size * 0.32); ctx.stroke() }
-      else if (node.isDraft && size > 5) { ctx.strokeStyle = this.colors.ink; ctx.setLineDash([size * 0.4, size * 0.3]); ctx.lineWidth = Math.max(1, size * 0.16); ctx.stroke() }
-      else if (size > 3.5) { ctx.strokeStyle = this.colors.shapeEdge; ctx.lineWidth = Math.max(0.6, size * 0.09); ctx.stroke() }
+      this.paint(sprite.getContext('2d')!, node, sprite.width / 2, sprite.width / 2, size)
       this.cache.set(key, sprite)
     }
     return sprite
+  }
+
+  /** Draws the shape itself. Large shapes are few and are never kept as pictures. */
+  paint(ctx: CanvasRenderingContext2D, node: GraphNodeData, x: number, y: number, size: number) {
+    const meta = GROUP_META[node.group]
+    outline(ctx, meta.shape, x, y, size * (meta.shape === 'star' ? 1.12 : 1))
+    ctx.fillStyle = meta.color
+    ctx.fill()
+    if (node.isHalted || node.isRetired) { ctx.strokeStyle = this.colors.alert; ctx.lineWidth = Math.max(1, size * 0.32); ctx.stroke() }
+    else if (node.isDraft && size > 5) { ctx.strokeStyle = this.colors.ink; ctx.setLineDash([size * 0.4, size * 0.3]); ctx.lineWidth = Math.max(1, size * 0.16); ctx.stroke(); ctx.setLineDash([]) }
+    else if (size > 3.5) { ctx.strokeStyle = this.colors.shapeEdge; ctx.lineWidth = Math.max(0.6, size * 0.09); ctx.stroke() }
   }
 }
 

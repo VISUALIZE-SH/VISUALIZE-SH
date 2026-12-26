@@ -43,6 +43,9 @@ function useSameSet(next: Set<string>): Set<string> {
   return kept.current
 }
 
+/** Kept with a browser history entry made on the map: the subject before it, empty for the whole map. */
+interface MapStep { from: string }
+
 export default function App() {
   const [graph, setGraph] = useState<GraphData | null>(null)
   // The Atlas starts from its small index; full records replace it a moment later.
@@ -123,7 +126,7 @@ export default function App() {
     applyResolvedTheme(darkMode)
   }, [themePreference, darkMode])
 
-  function navigate(patch: Partial<WorkspaceState>, hash = '') {
+  function navigate(patch: Partial<WorkspaceState>, hash = '', state: MapStep | null = null) {
     // Serialize every shareable choice through one URL boundary so browser
     // history and copied links restore the same workspace state.
     const next = { ...workspace, ...patch }
@@ -139,7 +142,7 @@ export default function App() {
     }
     url.search = workspaceQuery(next)
     url.hash = hash
-    window.history.pushState(null, '', url)
+    window.history.pushState(state, '', url)
     setLeftOpen(false)
   }
 
@@ -184,7 +187,7 @@ export default function App() {
     setWorkspace(next)
     const url = new URL(window.location.href)
     url.search = workspaceQuery(next)
-    window.history.replaceState(null, '', url)
+    window.history.replaceState(window.history.state, '', url)
   }, [scoped, eligibleCompareCategory, compareVersionIds, compareConfigurationIds, workspace])
   const selectedVersion = scoped?.versions.find(version => version.id === workspace.versionId)
   const versionId = selectedVersion?.id ?? null
@@ -222,13 +225,14 @@ export default function App() {
     return entity.id === workspace.conditionId || (entity.type === 'therapy' && (entity.treats.includes(workspace.conditionId) || reviewedVisibleEdges.some(edge => edge.source === entity.id && edge.target === workspace.conditionId && ['treats', 'investigated_for'].includes(edge.relationship)))) || (entity.type === 'trial' && entity.conditions.includes(workspace.conditionId))
   }).map(node => node.id)), [nodes, reviewedVisibleEdges, workspace.conditionId])
   // Graph visibility is a separate projection from the evidence scope above:
-  // hiding a node must not silently remove an intelligence record.
+  // hiding a node must not silently remove an intelligence record. A chosen condition
+  // is the subject of the map, not a filter on it.
   const visibleIds = useSameSet(useMemo(() => new Set(nodes.filter(node => {
-    if (!conditionMatches.has(node.id) || !activeGroups.has(node.group) || (node.isDraft && !showDrafts)) return false
+    if (!activeGroups.has(node.group) || (node.isDraft && !showDrafts)) return false
     if (normalizedMaterialQuery && !materialMatches.has(node.id)) return false
     if (workspace.atlasTopic && !atlasTopicMatchIds.has(node.id)) return false
     return node.entity.type !== 'therapy' || activeRegulatory.has(node.entity.regulatoryStatus)
-  }).map(node => node.id)), [nodes, conditionMatches, activeGroups, showDrafts, normalizedMaterialQuery, materialMatches, workspace.atlasTopic, atlasTopicMatchIds, activeRegulatory]))
+  }).map(node => node.id)), [nodes, activeGroups, showDrafts, normalizedMaterialQuery, materialMatches, workspace.atlasTopic, atlasTopicMatchIds, activeRegulatory]))
   // The map depends on ids, labels, links and dates only, which the index and the full records share.
   const mapKey = graph ? `${graph.meta.generatedAt}:${nodes.length}:${reviewedVisibleEdges.length}` : ''
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -318,8 +322,9 @@ export default function App() {
     navigate({ compareConfigurationIds: compareVersionIds.flatMap(id => selectedByVersion.get(id) ? [selectedByVersion.get(id)!] : []) })
   }
   function handleSelect(id: string | null) {
+    if (id === selectedId) return
     setSelectedId(id)
-    navigate({ nodeId: id ?? '', isolateNode: false })
+    navigate({ nodeId: id ?? '', isolateNode: false }, '', graphView ? { from: focusId ?? '' } : null)
   }
   function handleSearch(id: string) {
     setSelectedId(id)
@@ -340,6 +345,8 @@ export default function App() {
   function handleMapHome() { setSelectedId(null); navigate({ nodeId: '', conditionId: '', isolateNode: false }) }
   function handleMapBack() {
     const previous = trail[trail.length - 2]
+    // Stepping back over the last step keeps the browser's own Back in line with the path.
+    if ((window.history.state as MapStep | null)?.from === (previous ?? '')) { window.history.back(); return }
     if (!previous) { handleMapHome(); return }
     handleSelect(previous === workspace.conditionId ? null : previous)
   }

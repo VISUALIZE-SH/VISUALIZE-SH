@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AtlasEngine } from '../atlas/engine'
-import { companiesBehind, nodeName, SECTOR_ORDER, SECTOR_TITLE, type AtlasModel } from '../atlas/model'
+import { COMPANIES_BEHIND, companiesBehind, nodeName, SECTOR_ORDER, SECTOR_TITLE, type AtlasModel } from '../atlas/model'
 import type { LayoutName } from '../graph/layouts'
 import { GROUP_META } from '../graph/palette'
 import type { NodeGroup } from '../types/entities'
@@ -32,14 +32,16 @@ export default function AtlasMap(props: Props) {
   const engineRef = useRef<AtlasEngine | null>(null)
   const latest = useRef(props)
   latest.current = props
-  const [emphasis, setEmphasis] = useState<Emphasis>(null)
+  const [chosen, setEmphasis] = useState<Emphasis>(null)
   const [withCompanies, setWithCompanies] = useState(false)
   useEffect(() => setEmphasis(null), [focusId, layoutName])
+  // Showing the companies is a choice for one condition, not a standing setting.
+  useEffect(() => setWithCompanies(false), [focusId])
 
   const { direct, behind, neighborIds, indirectIds } = useMemo(() => {
     const links = focusId ? [...model.links.get(focusId)?.keys() ?? []] : []
     const direct = links.filter(id => visibleIds.has(id))
-    const behind = focusId ? companiesBehind(model, focusId).filter(id => visibleIds.has(id)) : []
+    const behind = focusId ? companiesBehind(model, focusId, visibleIds).filter(id => visibleIds.has(id)) : []
     return { direct, behind, neighborIds: withCompanies ? [...direct, ...behind] : direct, indirectIds: new Set(withCompanies ? behind : []) }
   }, [model, focusId, visibleIds, withCompanies])
   const chips = useMemo(() => {
@@ -50,6 +52,9 @@ export default function AtlasMap(props: Props) {
   }, [model, focusId, direct])
   const sharedCount = useMemo(() => focusId && model.nodesById.get(focusId)?.group === 'condition'
     ? direct.filter(id => model.conditionsOf.get(id)!.some(condition => condition !== focusId)).length : 0, [model, focusId, direct])
+
+  // A type that a filter has emptied can no longer be picked out.
+  const emphasis = chosen && (chosen.shared ? sharedCount : chips.find(chip => chip.group === chosen.group)?.shown) ? chosen : null
 
   useEffect(() => {
     const engine = new AtlasEngine(boxRef.current!, {
@@ -80,7 +85,7 @@ export default function AtlasMap(props: Props) {
   const press = (next: NonNullable<Emphasis>) => setEmphasis(current => current?.group === next.group && current?.shared === next.shared ? null : next)
   const undated = layoutName === 'timeline' && focus && neighborIds.length > 60 && neighborIds.some(id => ['condition', 'company'].includes(model.nodesById.get(id)!.group))
   return <>
-    <AtlasContents model={model} visibleIds={visibleIds} focusId={focusId} neighborIds={neighborIds} onSelect={onSelect} onBack={onBack} onHome={onHome} />
+    <AtlasContents model={model} visibleIds={visibleIds} focusId={focusId} neighborIds={neighborIds} indirect={indirectIds.size > 0} onSelect={onSelect} onBack={onBack} onHome={onHome} />
     {focus && <div className="atlas-focus-bar">
       <nav aria-label="Path on the map"><ol>
         <li><button type="button" onClick={onHome}>Whole map</button></li>
@@ -91,7 +96,7 @@ export default function AtlasMap(props: Props) {
           <i style={{ background: GROUP_META[group].color }} />{SECTOR_TITLE[group]} <b>{shown === total ? total : `${shown} of ${total}`}</b>
         </button>)}
         {sharedCount > 0 && <button type="button" aria-pressed={Boolean(emphasis?.shared)} onClick={() => press({ shared: true })} title="Pick out entries that are also recorded for another condition">Also in other conditions <b>{sharedCount}</b></button>}
-        {behind.length > 0 && <button type="button" className="indirect" aria-pressed={withCompanies} onClick={() => setWithCompanies(value => !value)} title="Companies are linked to the products, not to the condition itself">{withCompanies ? '−' : '+'} Companies behind the products <b>{behind.length}</b></button>}
+        {behind.length > 0 && <button type="button" className="indirect" aria-pressed={withCompanies} onClick={() => setWithCompanies(value => !value)} title="Companies are linked to the products, not to the condition itself">{withCompanies ? '−' : '+'} {COMPANIES_BEHIND} <b>{behind.length}</b></button>}
       </div>
       {undated && <small>Conditions and companies have no date, so Timeline leaves them out here.</small>}
     </div>}

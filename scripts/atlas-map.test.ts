@@ -96,6 +96,7 @@ test('companies behind the products of a condition are never presented as its ow
   for (const id of behind) assert.ok(!model.links.get('cond-as')!.has(id), id)
   assert.deepEqual(linkStyle(undefined, 'line').dash, [2, 4])
   assert.deepEqual(companiesBehind(model, 'dev-sapien-3'), [])
+  assert.deepEqual(companiesBehind(model, 'cond-as', new Set(['co-edwards'])), [], 'a hidden product brings no company')
 })
 
 test('Timeline puts every dated entry in its year and shows the undated ones too', () => {

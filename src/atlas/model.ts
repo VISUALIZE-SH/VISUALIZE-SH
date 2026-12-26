@@ -70,6 +70,7 @@ export function buildAtlasModel(nodes: GraphNodeData[], edges: GraphEdgeData[]):
   return { nodesById, links, conditionsOf, homeOf, byImportance }
 }
 
+export const COMPANIES_BEHIND = 'Companies behind the products'
 export const conditionShort = (node: GraphNodeData) => (node.entity.type === 'condition' && node.entity.abbreviation) || node.label
 export const nodeName = (node: GraphNodeData) => node.group === 'condition' ? islandConditionLabel(node) : node.label
 
@@ -79,11 +80,12 @@ export function targetNote(model: AtlasModel, node: GraphNodeData): string {
 }
 
 /** Companies behind the products recorded for a condition. They have no link of their own to it. */
-export function companiesBehind(model: AtlasModel, conditionId: string): string[] {
+export function companiesBehind(model: AtlasModel, conditionId: string, visibleIds?: Set<string>): string[] {
   const direct = model.links.get(conditionId)
   if (!direct || model.nodesById.get(conditionId)?.group !== 'condition') return []
   const companies = new Set<string>()
   for (const product of direct.keys()) {
+    if (visibleIds && !visibleIds.has(product)) continue
     for (const [id, edge] of model.links.get(product)!) if (edge.relationship === 'made_by' && edge.source === product && !direct.has(id)) companies.add(id)
   }
   return [...companies]

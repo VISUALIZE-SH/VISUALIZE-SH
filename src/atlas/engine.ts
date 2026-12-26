@@ -1,9 +1,9 @@
 import { GROUP_META } from '../graph/palette'
 import type { LayoutName } from '../graph/layouts'
 import type { GraphNodeData, NodeGroup } from '../types/entities'
-import { FONT, LabelGrid, roundedBox, shorten, Sprites, themeColors, wrapText, type Theme } from './draw'
+import { FONT, LabelGrid, SPRITE_MAX, roundedBox, shorten, Sprites, themeColors, wrapText, type Theme } from './draw'
 import { layoutFocus, layoutMap, layoutTimelineFocus, SPACIOUS_MAX, type Placement } from './layout'
-import { linkStyle, nodeName, SECTOR_TITLE, targetNote, type AtlasModel } from './model'
+import { COMPANIES_BEHIND, linkStyle, nodeName, SECTOR_TITLE, targetNote, type AtlasModel } from './model'
 
 export interface MapView {
   model: AtlasModel
@@ -85,6 +85,10 @@ export class AtlasEngine {
   private drawn = false
   private userMoved = false
   private observer: ResizeObserver
+  /** Where each name in the focused view was last drawn, for selecting it. */
+  private nameBoxes: { id: string; x1: number; x2: number; y1: number; y2: number }[] = []
+  private lastClick = { x: 0, y: 0, at: 0 }
+  private repacked = false
   private noteCache = new Map<string, string>()
 
   constructor(private box: HTMLElement, private handlers: Handlers) {
@@ -119,6 +123,8 @@ export class AtlasEngine {
 
   show(view: MapView) {
     const before = this.view
+    // An entry being dragged is put down before its view is replaced.
+    if (before && this.drag && (before.focusId !== view.focusId || before.layout !== view.layout)) this.drop()
     this.view = view
     if (!before || before.dark !== view.dark) {
       this.colors = themeColors(view.dark)
@@ -128,12 +134,12 @@ export class AtlasEngine {
     if (before?.model !== view.model) { this.noteCache.clear(); this.mapKey = '' }
     if (!this.sizeKnown) this.measure()
     const mapChanged = !before || before.model !== view.model || before.layout !== view.layout || before.visibleIds !== view.visibleIds
-    if (mapChanged) this.placeMap()
+    const rearranged = mapChanged && this.placeMap()
     const focusChanged = mapChanged || before.focusId !== view.focusId || before.neighborIds !== view.neighborIds
     if (focusChanged) {
       this.placeFocus()
       // A small change of filters keeps the current view; a new subject gets its own.
-      if (!before || before.focusId !== view.focusId || before.layout !== view.layout || before.neighborIds.length !== view.neighborIds.length || (mapChanged && !this.userMoved)) this.fit(Boolean(before) && before!.layout === view.layout)
+      if (!before || before.focusId !== view.focusId || before.layout !== view.layout || before.neighborIds.length !== view.neighborIds.length || rearranged || (mapChanged && !this.userMoved)) this.fit(Boolean(before) && before!.layout === view.layout && !rearranged)
     }
     if (mapChanged || before?.dark !== view.dark) this.paintMap()
     this.setTip(null)
@@ -141,7 +147,9 @@ export class AtlasEngine {
     this.draw()
   }
 
-  private get viewKey() { return `${this.view!.layout}:${this.view!.focusId ?? ''}` }
+  /** The whole map and its rearranged, filtered form each keep their own moved entries. */
+  private get mapMovesKey() { return `${this.view!.layout}:${this.repacked ? '*' : ''}` }
+  private get viewKey() { return this.view!.focusId ? `${this.view!.layout}:${this.view!.focusId}` : this.mapMovesKey }
   private movedHere(create = false) {
     let places = this.moved.get(this.viewKey)
     if (!places && create) this.moved.set(this.viewKey, places = new Map())
@@ -149,20 +157,24 @@ export class AtlasEngine {
   }
   private reportMoved() { this.handlers.onMoved(this.movedHere()?.size ?? 0) }
 
-  private placeMap() {
+  /** Lays out the whole map when needed; true when entries now stand elsewhere. */
+  private placeMap(): boolean {
     const { model, layout, visibleIds } = this.view!
     // Filters leave gaps, so places stay familiar, until only a small part of the map is left.
     const repack = visibleIds.size < REPACK_BELOW
     const key = repack ? '' : layout
-    if (key && key === this.mapKey) return
+    if (key && key === this.mapKey) return false
     this.mapKey = key
+    this.repacked = repack
+    if (repack) this.moved.delete(`${layout}:*`)
     this.map = layoutMap(model, layout, repack ? visibleIds : model.nodesById.keys())
     this.mapIndex = new Map(this.map.places.map((place, index) => [place.id, index]))
     this.paintOrder = model.byImportance.flatMap(id => this.mapIndex.get(id) ?? [])
+    return true
   }
 
   private home(id: string): { x: number; y: number; r: number } | null {
-    const moved = this.moved.get(`${this.view!.layout}:`)?.get(id)
+    const moved = this.moved.get(this.mapMovesKey)?.get(id)
     const index = this.mapIndex.get(id)
     const island = this.map!.islands.find(item => item.id === id)
     const place = index !== undefined ? this.map!.places[index] : island && { ...island, r: island.hub }
@@ -180,7 +192,7 @@ export class AtlasEngine {
     const kept = new Set<string>(), moved = this.movedHere()
     for (const place of this.focus?.places ?? []) {
       kept.add(place.id)
-      const at = moved?.get(place.id) ?? { x: this.origin.x + place.x, y: this.origin.y + place.y }
+      const offset = moved?.get(place.id) ?? place, at = { x: this.origin.x + offset.x, y: this.origin.y + offset.y }
       const from = this.actors.get(place.id) ?? this.home(place.id) ?? { ...at, r: place.r }
       const start = still ? now - 10000 : now + (place.id === focusId ? 0 : 60 + place.wave * WAVE_MS)
       this.actors.set(place.id, { id: place.id, node: model.nodesById.get(place.id)!, x: from.x, y: from.y, r: from.r, fromX: from.x, fromY: from.y, fromR: from.r, toX: at.x, toY: at.y, toR: place.r, start, leaving: false })
@@ -285,7 +297,7 @@ export class AtlasEngine {
     const target = first ? this.mapCanvas : Object.assign(document.createElement('canvas'), { width: this.mapCanvas.width, height: this.mapCanvas.height })
     const ctx = target.getContext('2d')!
     if (first) { this.painted = camera; this.mapCanvas.style.transform = '' }
-    const moved = this.moved.get(`${view.layout}:`)
+    const moved = this.moved.get(this.mapMovesKey)
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
     ctx.clearRect(0, 0, width, height)
     const sx = (x: number) => (x - camera.x) * camera.zoom + width / 2, sy = (y: number) => (y - camera.y) * camera.zoom + height / 2
@@ -307,7 +319,9 @@ export class AtlasEngine {
         if (this.drag?.id === place.id && !this.focus) continue
         const at = moved?.get(place.id) ?? place, x = sx(at.x), y = sy(at.y), r = Math.max(1.1, drawnSize(place.r, camera.zoom))
         if (x < -r || y < -r || x > width + r || y > height + r) continue
-        const sprite = this.sprites.get(view.model.nodesById.get(place.id)!, r * ratio)
+        const node = view.model.nodesById.get(place.id)!
+        if (r * ratio > SPRITE_MAX) { this.sprites.paint(ctx, node, x * ratio, y * ratio, r * ratio); continue }
+        const sprite = this.sprites.get(node, r * ratio)
         ctx.drawImage(sprite, Math.round(x * ratio - sprite.width / 2), Math.round(y * ratio - sprite.height / 2))
       }
       spent += performance.now() - start
@@ -382,6 +396,7 @@ export class AtlasEngine {
     ctx.fillStyle = color; ctx.fillText(text, x, y)
   }
   private shape(ctx: CanvasRenderingContext2D, node: GraphNodeData, x: number, y: number, r: number) {
+    if (r * this.ratio > SPRITE_MAX) { this.sprites.paint(ctx, node, x, y, r); return }
     const sprite = this.sprites.get(node, r * this.ratio), size = sprite.width / this.ratio
     ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size)
   }
@@ -401,7 +416,7 @@ export class AtlasEngine {
 
   private drawMapNames(ctx: CanvasRenderingContext2D) {
     const { view, map } = this, { model, visibleIds } = view!, zoom = this.camera.zoom, grid = new LabelGrid()
-    const moved = this.moved.get(`${view!.layout}:`), big = view!.largeText ? 1.25 : 1
+    const moved = this.moved.get(this.mapMovesKey), big = view!.largeText ? 1.25 : 1
     if (map!.axis) { this.drawYears(ctx, map!); this.drawLaneNames(ctx, map!) }
     // Links of the entry under the pointer, or the one being moved.
     const lit = this.drag?.id ?? this.hover
@@ -495,11 +510,22 @@ export class AtlasEngine {
     const litLinks = lit && lit !== focusId ? model.links.get(lit) : undefined
     if (center && focus!.spokes) {
       for (const actor of this.actors.values()) {
-        if (actor.leaving || actor === center || !this.picked(actor)) continue
+        if (actor.leaving || actor === center || indirectIds.has(actor.id) || !this.picked(actor)) continue
         const { color, dash } = this.strokeFor(focusId!, actor.id)
         ctx.strokeStyle = color; ctx.setLineDash(dash); ctx.lineWidth = lit === actor.id ? 2.4 : 1.2
         ctx.globalAlpha = shown * (lit && lit !== focusId ? lit === actor.id ? 1 : 0.18 : 0.5)
         ctx.beginPath(); ctx.moveTo(this.sx(center.x), this.sy(center.y)); ctx.lineTo(this.sx(actor.x), this.sy(actor.y)); ctx.stroke()
+      }
+      // Companies behind the products are tied to those products, never to the condition itself.
+      ctx.lineWidth = 1; ctx.globalAlpha = shown * 0.45; ctx.strokeStyle = this.colors.muted; ctx.setLineDash([2, 4])
+      for (const id of indirectIds) {
+        const company = this.actors.get(id)
+        if (!company || company.leaving || !this.picked(company)) continue
+        for (const other of model.links.get(id)!.keys()) {
+          const product = this.actors.get(other)
+          if (!product || product.leaving || product === center) continue
+          ctx.beginPath(); ctx.moveTo(this.sx(company.x), this.sy(company.y)); ctx.lineTo(this.sx(product.x), this.sy(product.y)); ctx.stroke()
+        }
       }
       ctx.setLineDash([]); ctx.globalAlpha = 1
     }
@@ -538,6 +564,7 @@ export class AtlasEngine {
   private drawCaptions(ctx: CanvasRenderingContext2D, now: number, lit: string | null, litLinks: Map<string, unknown> | undefined, big: number) {
     const { focus, origin, view } = this, zoom = this.camera.zoom, moved = this.movedHere()
     const wide = 200
+    this.nameBoxes = []
     for (const caption of focus!.captions) {
       const actor = caption.id ? this.actors.get(caption.id) : undefined
       if (caption.id && (!actor || now < actor.start + FLIGHT_MS * 0.6)) continue
@@ -551,7 +578,8 @@ export class AtlasEngine {
       ctx.globalAlpha = on ? 1 : 0.22
       ctx.font = this.font(size, caption.bold || caption.id === lit ? 700 : 400)
       ctx.textAlign = caption.align
-      const text = caption.pill ? caption.text : shorten(ctx, caption.text, (focus!.axis ? 320 : wide) * zoom * big)
+      const words = !caption.id && caption.group === 'company' && view!.indirectIds.size ? caption.text.replace(SECTOR_TITLE.company, COMPANIES_BEHIND) : caption.text
+      const text = caption.pill ? words : shorten(ctx, words, (focus!.axis ? 320 : wide) * zoom * big)
       if (caption.pill) {
         const width = ctx.measureText(text).width + 12
         ctx.fillStyle = this.colors.paper; ctx.globalAlpha *= 0.92
@@ -562,6 +590,10 @@ export class AtlasEngine {
         ctx.beginPath(); ctx.moveTo(x + reach * 4, y); ctx.lineTo(x + reach * 14 * zoom, y); ctx.lineTo(this.sx(actor.x), this.sy(actor.y))
         ctx.strokeStyle = GROUP_META[actor.node.group].color; ctx.lineWidth = caption.id === lit ? 1.8 : 0.8
         const alpha = ctx.globalAlpha; ctx.globalAlpha = alpha * (caption.id === lit ? 1 : 0.4); ctx.stroke(); ctx.globalAlpha = alpha
+      }
+      if (caption.id) {
+        const long = ctx.measureText(text).width, high = Math.max(size * 0.65, Math.min(9, 9.25 * zoom)), x1 = caption.align === 'right' ? x - long : x
+        this.nameBoxes.push({ id: caption.id, x1: x1 - 4, x2: x1 + long + 4, y1: y - high, y2: y + high })
       }
       this.text(ctx, text, x, y, caption.group ? this.sectionColor(caption.group) : this.colors.ink)
     }
@@ -608,21 +640,16 @@ export class AtlasEngine {
     const zoom = this.camera.zoom, reach = touch ? 20 : 7
     let best: string | null = null, distance = Infinity
     const near = (id: string, x: number, y: number, r: number) => {
-      const away = Math.hypot(this.sx(x) - sx, this.sy(y) - sy) - r * zoom
+      const away = Math.hypot(this.sx(x) - sx, this.sy(y) - sy) - r
       if (away < reach && away < distance) { best = id; distance = away }
     }
     if (this.focus) {
-      for (const actor of this.actors.values()) if (!actor.leaving) near(actor.id, actor.x, actor.y, actor.r)
+      for (const actor of this.actors.values()) if (!actor.leaving) near(actor.id, actor.x, actor.y, actor.r * zoom)
       if (best && distance < 3) return best
       // Names can be selected as well as shapes.
-      for (const caption of this.focus.captions) {
-        if (!caption.id) continue
-        const x = this.sx(this.origin.x + caption.x), y = this.sy(this.origin.y + caption.y), long = Math.min(200, caption.text.length * 6.4) * zoom
-        if (Math.abs(sy - y) < 10 * zoom && (caption.align === 'right' ? sx > x - long && sx < x + 4 : sx < x + long && sx > x - 4)) return caption.id
-      }
-      return best
+      return this.nameBoxes.find(box => sx > box.x1 && sx < box.x2 && sy > box.y1 && sy < box.y2)?.id ?? best
     }
-    const moved = this.moved.get(`${this.view.layout}:`)
+    const moved = this.moved.get(this.mapMovesKey)
     for (const island of this.map.islands) {
       const at = moved?.get(island.id) ?? island, away = Math.hypot(this.sx(at.x) - sx, this.sy(at.y) - sy)
       if (this.view.model.nodesById.has(island.id) && away < Math.max(12, island.hub * zoom)) return island.id
@@ -632,7 +659,7 @@ export class AtlasEngine {
       const at = this.toWorld(sx, sy), island = this.map.islands.find(item => Math.hypot(item.x - at.x, item.y - at.y) < item.r)
       if (island?.id) return island.id
     }
-    for (const place of this.map.places) if (this.view.visibleIds.has(place.id)) { const at = moved?.get(place.id) ?? place; near(place.id, at.x, at.y, place.r) }
+    for (const place of this.map.places) if (this.view.visibleIds.has(place.id)) { const at = moved?.get(place.id) ?? place; near(place.id, at.x, at.y, drawnSize(place.r, zoom)) }
     return best
   }
 
@@ -697,6 +724,10 @@ export class AtlasEngine {
     window.clearTimeout(press.hold)
     if (this.drag) { this.drop(); return }
     if (press.moved) return
+    // The second half of a double click would land on whatever has just arrived there.
+    const last = this.lastClick, again = event.timeStamp - last.at < 350 && Math.hypot(event.clientX - last.x, event.clientY - last.y) < 8
+    this.lastClick = { x: event.clientX, y: event.clientY, at: event.timeStamp }
+    if (again) return
     if (press.id) this.handlers.onSelect(press.id)
     else if (this.focus) this.handlers.onBack()
   }
@@ -729,7 +760,9 @@ export class AtlasEngine {
   }
   private carry(at: { x: number; y: number }) {
     const { id, dx, dy } = this.drag!, pointer = this.toWorld(at.x, at.y), x = pointer.x + dx, y = pointer.y + dy
-    this.movedHere(true)!.set(id, { x, y })
+    // In a focused view places are kept relative to the entry in the middle.
+    const from = this.focus ? this.origin : { x: 0, y: 0 }
+    this.movedHere(true)!.set(id, { x: x - from.x, y: y - from.y })
     const actor = this.actors.get(id)
     if (actor) Object.assign(actor, { x, y, fromX: x, fromY: y, toX: x, toY: y, start: 0 })
     this.draw()
@@ -738,7 +771,7 @@ export class AtlasEngine {
     const { id } = this.drag!
     this.drag = null
     this.box.style.cursor = ''
-    if (!this.focus) { this.paintMap(); window.setTimeout(() => { if (!this.focus && !this.drag) { this.actors.delete(id); this.draw() } }, 250) }
+    if (!this.focus) { this.paintMap(); window.setTimeout(() => { if (!this.focus && this.drag?.id !== id) { this.actors.delete(id); this.draw() } }, 250) }
     this.reportMoved()
     this.draw()
   }
