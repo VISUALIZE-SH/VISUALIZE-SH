@@ -73,6 +73,17 @@ test('Data renders unillustrated therapies and unresolved families with the shar
       onCompareCategoryChange() {}, onCompareVersionIdsChange() {}, onCompareConfigurationIdsChange() {},
     }
     const render = (patch = {}) => renderToStaticMarkup(createElement(DataWorkspace, { ...props, ...patch }))
+    const exports = (html: string) => (html.match(/<button[^>]*class="intel-export"[^>]*>/g) ?? []).map(button => button.includes('disabled'))
+    const waiting = render({ therapyNodes: null })
+    assert.match(waiting, /Loading therapy snapshots/)
+    assert.doesNotMatch(waiting, /No matches/, 'An unfinished search is not an empty one')
+    assert.deepEqual(exports(waiting), [true, true], 'An incomplete export is not offered')
+    Object.defineProperty(globalThis, 'window', { configurable: true, value: { location: { href: 'https://example.test/?mode=data' } } })
+    let failed: string
+    try { failed = render({ therapyNodes: null, recordsFailed: true, initialQuery: 'SAPIEN' }) } finally { Reflect.deleteProperty(globalThis, 'window') }
+    assert.match(failed, /Therapy snapshots could not be loaded/)
+    assert.match(failed, /intel-spec-table/, 'The tables stay when the full records fail')
+    assert.deepEqual(exports(failed), [false, false])
     assert.match(render(), /dev-hemotag-orthographic.svg/)
     // Exercise the graph-only fallback independently of the live profile inventory.
     assert.match(render({ data: { ...data, versions: [] }, catalogData: { ...data, versions: [] }, initialQuery: 'Approxima' }), /Illustration unavailable for Approxima/)

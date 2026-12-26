@@ -68,7 +68,7 @@
 
 /* Dark tokens are intentionally near-black rather than inverted purple. Every
    module consumes the same variables; the map canvas receives its equivalent palette
-   through buildStylesheet() because canvas-rendered text cannot read CSS vars. */
+   through themeColors() in src/atlas/draw.ts because canvas-rendered text cannot read CSS vars. */
 :root[data-theme='dark'] {
   --brand: #74268e;
   --brand-dark: #591c70;

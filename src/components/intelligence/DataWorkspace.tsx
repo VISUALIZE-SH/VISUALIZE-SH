@@ -33,6 +33,8 @@ export interface DataWorkspaceProps {
   catalogData: IntelligenceData
   /** Null until the full records arrive. */
   therapyNodes: GraphNodeData[] | null
+  /** The full records did not load, so the snapshots will not arrive. */
+  recordsFailed: boolean
   nodesById: Map<string, GraphNodeData>
   conditionId: string
   versionId: string | null
@@ -126,7 +128,7 @@ function GroupedTabs<Row>({ groups, render }: { groups: Grouped<Row>[]; render: 
 }
 
 export default function DataWorkspace({
-  data, catalogData, therapyNodes, nodesById, conditionId, versionId, onOpenAtlas, jurisdiction, asOf, dataView, initialQuery, compareCategory, compareVersionIds, compareConfigurationIds,
+  data, catalogData, therapyNodes, recordsFailed, nodesById, conditionId, versionId, onOpenAtlas, jurisdiction, asOf, dataView, initialQuery, compareCategory, compareVersionIds, compareConfigurationIds,
   onDataViewChange, onCompareCategoryChange, onCompareVersionIdsChange, onCompareConfigurationIdsChange,
 }: DataWorkspaceProps) {
   const [tab, setTab] = useState<DataTab>('specs')
@@ -208,6 +210,9 @@ export default function DataWorkspace({
   const activeTab = available.some(({ id }) => id === tab) ? tab : 'specs'
   useEffect(() => { if (activeTab !== tab) setTab(activeTab) }, [activeTab, tab])
   const activeCount = tabs.find(({ id }) => id === activeTab)?.count ?? 0
+  // Without the snapshots, a specs count, search or export would look complete when it is not.
+  const snapshotsMissing = activeTab === 'specs' && !therapyNodes && !versionId && !asOf
+  const canExport = activeCount > 0 && (!snapshotsMissing || recordsFailed)
   const hasDraft = activeTab === 'specs' && specTables.some(table => table.rows.some(row => [...row.cells.flat(), ...row.extra].some(claim => claim.reviewStatus === 'draft')))
 
   function exportRows(format: 'csv' | 'json') {
@@ -247,14 +252,16 @@ export default function DataWorkspace({
         {available.map(({ id, label, count }) => <button type="button" key={id} role="tab" aria-selected={activeTab === id} className={activeTab === id ? 'is-active' : ''} onClick={() => setTab(id)}>{label}<span>{count}</span></button>)}
         <span className="intel-tab-spacer" />
         <input className="intel-data-find" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Filter…" aria-label="Filter data" />
-        <button type="button" className="intel-export" disabled={!activeCount} onClick={() => exportRows('csv')}>CSV</button>
-        <button type="button" className="intel-export" disabled={!activeCount} onClick={() => exportRows('json')}>JSON</button>
+        <button type="button" className="intel-export" disabled={!canExport} onClick={() => exportRows('csv')}>CSV</button>
+        <button type="button" className="intel-export" disabled={!canExport} onClick={() => exportRows('json')}>JSON</button>
       </div>
       {hasDraft && <p className="intel-data-result-note">Draft values — confirm against the cited source. Select a product or value for sources.</p>}
-      {activeTab === 'specs' && !therapyNodes && !versionId && !asOf && <p className="intel-data-result-note" role="status">Loading therapy snapshots…</p>}
+      {snapshotsMissing && (recordsFailed
+        ? <p className="intel-data-result-note" role="alert">Therapy snapshots could not be loaded, so they are missing here and in exports. <button type="button" className="text-btn" onClick={() => window.location.reload()}>Retry</button></p>
+        : <p className="intel-data-result-note" role="status">Loading therapy snapshots…</p>)}
       {activeTab === 'specs' && snapshots.length > 0 && <p className="intel-data-result-note"><a href="#data-therapy-snapshots">Therapy snapshots ({snapshots.length}) ↓</a></p>}
 
-      {activeCount === 0 ? <div className="intel-empty"><h3>No matches</h3><p>Try another product, date, or filter.</p></div>
+      {activeCount === 0 ? !snapshotsMissing && <div className="intel-empty"><h3>No matches</h3><p>Try another product, date, or filter.</p></div>
         : activeTab === 'specs' ? <><SpecTables data={data} tables={specTables} onOpenAtlas={handleOpenAtlas} /><TherapySnapshots data={data} rows={snapshots} initialRows={specTables.length ? 0 : FIRST_ROWS} /></>
           : activeTab === 'outcomes' ? <GroupedTabs groups={outcomeGroups} render={(group, initialRows) => <GroupedTable<OutcomeRow> key={group.id} id={group.id} label={group.label} rows={group.rows} initialRows={initialRows}
             rowKey={row => row.id} product={outcomeProduct} sources={row => sourcesFor(data, splitIds(row.sourceIds))}

@@ -239,7 +239,7 @@ export class AtlasEngine {
     this.paintMap(); this.draw()
   }
 
-  private fitted(): Camera {
+  private fitted(whole = false): Camera {
     const place = this.focus ?? this.map!
     const { x1, y1, x2, y2 } = place.bounds
     const margin = this.width < 620 ? 6 : 16, top = this.width < 620 ? 6 : 10
@@ -248,15 +248,16 @@ export class AtlasEngine {
     // A phone reads the column of names from the top; Timeline opens on recent years.
     let zoom = Math.min(across, down, place === this.map ? 1.6 : 1.35)
     if (column) zoom = Math.min(across, 1.1)
-    if (place.axis) zoom = Math.max(zoom, place.captions.length ? 0.68 : Math.min(phone ? 0.62 : 0.55, down))
+    if (place.axis && !whole) zoom = Math.max(zoom, place.captions.length ? 0.68 : Math.min(phone ? 0.62 : 0.44, down))
     const x = place.axis && zoom > across ? x2 - (this.width / 2 - margin) / zoom : (x1 + x2) / 2
     const y = zoom > down ? y1 + (this.height / 2 - top) / zoom : (y1 + y2) / 2
     return { x: x + (this.focus ? this.origin.x : 0), y: y + (this.focus ? this.origin.y : 0) - (zoom > down ? 0 : (top - margin) / 2 / zoom), zoom }
   }
-  fit(animate = true) {
+  /** `whole` shows everything, however small; otherwise Timeline keeps a readable size. */
+  fit(animate = true, whole = false) {
     if (!this.map || !this.sizeKnown) return
     this.userMoved = false
-    this.goTo(this.fitted(), animate)
+    this.goTo(this.fitted(whole), animate)
   }
   private goTo(to: Camera, animate: boolean) {
     if (animate && !calm()) this.flight = { from: { ...this.camera }, to, start: performance.now() }
@@ -563,7 +564,7 @@ export class AtlasEngine {
 
   private drawCaptions(ctx: CanvasRenderingContext2D, now: number, lit: string | null, litLinks: Map<string, unknown> | undefined, big: number) {
     const { focus, origin, view } = this, zoom = this.camera.zoom, moved = this.movedHere()
-    const wide = 200
+    const wide = 200, pills = new LabelGrid()
     this.nameBoxes = []
     for (const caption of focus!.captions) {
       const actor = caption.id ? this.actors.get(caption.id) : undefined
@@ -582,6 +583,8 @@ export class AtlasEngine {
       const text = caption.pill ? words : shorten(ctx, words, (focus!.axis ? 320 : wide) * zoom * big)
       if (caption.pill) {
         const width = ctx.measureText(text).width + 12
+        // On a small screen the rings are closer together than their names.
+        if (!pills.claim(x - width / 2, y - size * 0.75, width, size * 1.5)) continue
         ctx.fillStyle = this.colors.paper; ctx.globalAlpha *= 0.92
         ctx.beginPath(); roundedBox(ctx, x - width / 2, y - size * 0.75, width, size * 1.5, size); ctx.fill()
       }

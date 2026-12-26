@@ -28,8 +28,9 @@ presentation logic.
 - `src/data/workspace-state.ts` is the only URL parse/serialize boundary. New
   shareable filters belong there and need round-trip tests.
 - `src/theme.ts` owns System/Light/Dark resolution. CSS consumes semantic tokens;
-  the map canvas reads the resolved token values, because a canvas cannot use CSS
-  custom properties directly.
+  the map canvas has its own copy of the palette (`themeColors` in
+  `src/atlas/draw.ts`), because a canvas cannot use CSS custom properties
+  directly. Change both together.
 - `src/components/intelligence/NewsWorkspace.tsx` presents authored summaries and
   citations. It links to Atlas context but does not infer clinical facts.
 - `src/components/intelligence/ProfileCatalog.tsx` exposes the full graph therapy
@@ -51,7 +52,7 @@ presentation logic.
   comparability state for display and export; uncurated cells remain gaps.
 - `src/atlas/` owns the Atlas map: relationships (`model.ts`), positions
   (`layout.ts`), drawing and interaction (`engine.ts`). `src/graph/` keeps the
-  palette and the fixed island and year positions. A focused entry shows its
+  palette, the order of conditions, and dates. A focused entry shows its
   recorded relationships and nothing else. Companies reached through a product are
   an explicit reader choice, drawn dashed and never counted as direct links. The
   map may highlight relationships; it must not manufacture evidence.

@@ -182,7 +182,7 @@ docs/        handoff, architecture, curation policy, operations, plans
 DESIGN.md    design system
 src/
   atlas/       Atlas map: relationships, positions, canvas engine
-  graph/       palette, island and year positions
+  graph/       palette, order of conditions, dates
   components/  workspaces, graph canvas, header, filters, detail panel, about
   components/scenes/  device-class illustration viewer, opened from Data class headings
   data/        payload loading, comparison projection, URL workspace state

@@ -68,7 +68,7 @@ export default function AtlasMap(props: Props) {
   useEffect(() => {
     engineRef.current?.show({ model, layout: layoutName, visibleIds, focusId, neighborIds, indirectIds, emphasis, dark: darkMode, largeText: accessibilityMode })
   }, [model, layoutName, visibleIds, focusId, neighborIds, indirectIds, emphasis, darkMode, accessibilityMode])
-  useEffect(() => { if (fitRequest) engineRef.current?.fit() }, [fitRequest])
+  useEffect(() => { if (fitRequest) engineRef.current?.fit(true, true) }, [fitRequest])
   useEffect(() => { if (resetRequest) engineRef.current?.resetMoved() }, [resetRequest])
 
   useEffect(() => {
