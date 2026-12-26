@@ -241,3 +241,26 @@ filing.
   the built site ends with a result to copy; `npm run validate:local` and
   `VITE_BASE=/ npm run build` pass. Branch `clara/project-thread-femgbx`. Linear did
   not expose team `WOR` from the connected workspace on 2026-12-24.
+- **2026-12-26, visualize-sh-webapp (`P-WOR-1`), Atlas, High: draw the Atlas
+  progressively and show an entry's connections on demand.** Owner request. The
+  Atlas froze for seconds after the catalog grew to about 3,500 entries. Replaces
+  the graph library with a small canvas engine: every entry is on the map, a click
+  brings in exactly the recorded connections, dragging moves one entry only, and a
+  small index loads before the full records. No factual record changes.
+  Paths: `src/atlas/`, `src/components/AtlasMap.tsx`,
+  `src/components/AtlasContents.tsx`, `src/App.tsx`, `src/data/atlas-index.ts`,
+  `scripts/build-data.ts`, `public/atlas-index.json`. Acceptance: the first
+  condition is drawn within 10 seconds on a slow computer in both layouts; a focus
+  shows every recorded connection and no other entry; dragging leaves all other
+  entries in place; `npm run validate:local` and `VITE_BASE=/ npm run build` pass.
+  Branch `clara/project-thread-i0241i`. Linear did not expose team `WOR` from the
+  connected workspace on 2026-12-26.
+- **2026-12-26, visualize-sh-webapp (`P-WOR-1`), Data, Medium: draw the Data view at
+  least twice as fast.** Owner request. All 1,135 rows were built before anything
+  appeared. Builds the first rows at once and the rest progressively, indexes record
+  lookups, and shows the tables before the full graph records arrive. No change to
+  the tables or records. Paths: `src/components/intelligence/`, `src/data/`,
+  `src/App.tsx`. Acceptance: finished tables have the same markup as before;
+  first rows and tab changes take at most half the time; `npm run validate:local`
+  and `VITE_BASE=/ npm run build` pass. Branch `clara/project-thread-i0241i`. Linear
+  did not expose team `WOR` from the connected workspace on 2026-12-26.

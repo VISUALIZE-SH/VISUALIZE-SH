@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { EvidenceMedia, IntelligenceData, LineageEdge } from '../../types/intelligence'
 import type { GraphNodeData } from '../../types/entities'
 import { therapySnapshots } from '../../data/therapy-snapshots'
 import TherapySnapshots from './TherapySnapshots'
 import {
+  byId,
   formatEvidenceDate,
   isOnOrBefore,
   lineageVisibleAsOf,
@@ -21,7 +22,7 @@ import {
 import { projectSpecTables, versionPlacement, type Placement } from '../../data/spec-tables'
 import ComparisonView from './ComparisonView'
 import EvidenceReferences from './EvidenceReferences'
-import { GroupedTable, JumpNav, SpecTables, WIDTH, productInfo, sourcesFor } from './DataTables'
+import { FIRST_ROWS, GroupedTable, JumpNav, SpecTables, WIDTH, productInfo, sourcesFor } from './DataTables'
 import './intelligence.css'
 
 type DataTab = 'specs' | 'outcomes' | 'history' | 'figures'
@@ -30,7 +31,10 @@ type OutcomeRow = ReturnType<typeof outcomeRows>[number]
 export interface DataWorkspaceProps {
   data: IntelligenceData
   catalogData: IntelligenceData
-  therapyNodes: GraphNodeData[]
+  /** Null until the full records arrive. */
+  therapyNodes: GraphNodeData[] | null
+  /** The full records did not load, so the snapshots will not arrive. */
+  recordsFailed: boolean
   nodesById: Map<string, GraphNodeData>
   conditionId: string
   versionId: string | null
@@ -119,22 +123,26 @@ function assetUrl(path: string): string {
   return `${base}${path.replace(/^\/+/, '')}`
 }
 
-function GroupedTabs<Row>({ groups, render }: { groups: Grouped<Row>[]; render: (group: Grouped<Row>) => ReactNode }) {
-  return <div className="intel-spec-tables"><JumpNav groups={groups.map(group => ({ id: group.id, label: group.label, count: group.rows.length }))} />{groups.map(render)}</div>
+function GroupedTabs<Row>({ groups, render }: { groups: Grouped<Row>[]; render: (group: Grouped<Row>, initialRows: number) => ReactNode }) {
+  return <div className="intel-spec-tables"><JumpNav groups={groups.map(group => ({ id: group.id, label: group.label, count: group.rows.length }))} />{groups.map((group, index) => render(group, index ? 0 : FIRST_ROWS))}</div>
 }
 
 export default function DataWorkspace({
-  data, catalogData, therapyNodes, nodesById, conditionId, versionId, onOpenAtlas, jurisdiction, asOf, dataView, initialQuery, compareCategory, compareVersionIds, compareConfigurationIds,
+  data, catalogData, therapyNodes, recordsFailed, nodesById, conditionId, versionId, onOpenAtlas, jurisdiction, asOf, dataView, initialQuery, compareCategory, compareVersionIds, compareConfigurationIds,
   onDataViewChange, onCompareCategoryChange, onCompareVersionIdsChange, onCompareConfigurationIdsChange,
 }: DataWorkspaceProps) {
   const [tab, setTab] = useState<DataTab>('specs')
   const [query, setQuery] = useState(initialQuery)
   useEffect(() => setQuery(initialQuery), [initialQuery])
-  const normalizedQuery = query.trim().toLowerCase()
+  // Typing stays ahead of the tables, which follow a moment later.
+  const normalizedQuery = useDeferredValue(query.trim().toLowerCase())
+  const openAtlas = useRef(onOpenAtlas)
+  openAtlas.current = onOpenAtlas
+  const handleOpenAtlas = useCallback((id: string) => openAtlas.current(id), [])
 
   const specTables = useMemo(() => projectSpecTables(data, { versionId, asOf, jurisdiction, query: normalizedQuery }), [data, versionId, asOf, jurisdiction, normalizedQuery])
   // Undated graph snapshots cannot establish a historical version.
-  const snapshots = useMemo(() => versionId || asOf ? [] : therapySnapshots(catalogData, therapyNodes, normalizedQuery, nodesById), [catalogData, therapyNodes, nodesById, normalizedQuery, versionId, asOf])
+  const snapshots = useMemo(() => versionId || asOf || !therapyNodes ? [] : therapySnapshots(catalogData, therapyNodes, normalizedQuery, nodesById), [catalogData, therapyNodes, nodesById, normalizedQuery, versionId, asOf])
   const outcomeRowsAll = useMemo(() => outcomeRows(data, versionId, asOf), [data, versionId, asOf])
   const mediaRows = useMemo<EvidenceMedia[]>(() => mediaForVersion(data, versionId), [data, versionId])
 
@@ -183,7 +191,7 @@ export default function DataWorkspace({
     return { name: family ? `${family.name} family` : row.trial, maker: family ? `${family.manufacturer} · generation unresolved` : 'Product not resolved', isDevice: familyVersion?.kind === 'device' }
   }
   const isTrialHalted = (trialId: string) => {
-    const trialLifecycle = (data.trials.find(trial => trial.id === trialId) as (typeof data.trials)[number] & { lifecycleStatus?: string } | undefined)?.lifecycleStatus
+    const trialLifecycle = (byId(data.trials).get(trialId) as (typeof data.trials)[number] & { lifecycleStatus?: string } | undefined)?.lifecycleStatus
     if (trialLifecycle === 'halted') return true
     const status = data.trialSnapshots.filter(snapshot => snapshot.trialId === trialId).sort((a, b) => b.observedAt.localeCompare(a.observedAt))[0]?.status.trim()
     return /^(terminated|suspended|halted)\b/i.test(status ?? '')
@@ -202,6 +210,9 @@ export default function DataWorkspace({
   const activeTab = available.some(({ id }) => id === tab) ? tab : 'specs'
   useEffect(() => { if (activeTab !== tab) setTab(activeTab) }, [activeTab, tab])
   const activeCount = tabs.find(({ id }) => id === activeTab)?.count ?? 0
+  // Without the snapshots, a specs count, search or export would look complete when it is not.
+  const snapshotsMissing = activeTab === 'specs' && !therapyNodes && !versionId && !asOf
+  const canExport = activeCount > 0 && (!snapshotsMissing || recordsFailed)
   const hasDraft = activeTab === 'specs' && specTables.some(table => table.rows.some(row => [...row.cells.flat(), ...row.extra].some(claim => claim.reviewStatus === 'draft')))
 
   function exportRows(format: 'csv' | 'json') {
@@ -241,15 +252,18 @@ export default function DataWorkspace({
         {available.map(({ id, label, count }) => <button type="button" key={id} role="tab" aria-selected={activeTab === id} className={activeTab === id ? 'is-active' : ''} onClick={() => setTab(id)}>{label}<span>{count}</span></button>)}
         <span className="intel-tab-spacer" />
         <input className="intel-data-find" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Filter…" aria-label="Filter data" />
-        <button type="button" className="intel-export" disabled={!activeCount} onClick={() => exportRows('csv')}>CSV</button>
-        <button type="button" className="intel-export" disabled={!activeCount} onClick={() => exportRows('json')}>JSON</button>
+        <button type="button" className="intel-export" disabled={!canExport} onClick={() => exportRows('csv')}>CSV</button>
+        <button type="button" className="intel-export" disabled={!canExport} onClick={() => exportRows('json')}>JSON</button>
       </div>
       {hasDraft && <p className="intel-data-result-note">Draft values — confirm against the cited source. Select a product or value for sources.</p>}
+      {snapshotsMissing && (recordsFailed
+        ? <p className="intel-data-result-note" role="alert">Therapy snapshots could not be loaded, so they are missing here and in exports. <button type="button" className="text-btn" onClick={() => window.location.reload()}>Retry</button></p>
+        : <p className="intel-data-result-note" role="status">Loading therapy snapshots…</p>)}
       {activeTab === 'specs' && snapshots.length > 0 && <p className="intel-data-result-note"><a href="#data-therapy-snapshots">Therapy snapshots ({snapshots.length}) ↓</a></p>}
 
-      {activeCount === 0 ? <div className="intel-empty"><h3>No matches</h3><p>Try another product, date, or filter.</p></div>
-        : activeTab === 'specs' ? <><SpecTables data={data} tables={specTables} onOpenAtlas={onOpenAtlas} /><TherapySnapshots data={data} rows={snapshots} /></>
-          : activeTab === 'outcomes' ? <GroupedTabs groups={outcomeGroups} render={group => <GroupedTable<OutcomeRow> key={group.id} id={group.id} label={group.label} rows={group.rows}
+      {activeCount === 0 ? !snapshotsMissing && <div className="intel-empty"><h3>No matches</h3><p>Try another product, date, or filter.</p></div>
+        : activeTab === 'specs' ? <><SpecTables data={data} tables={specTables} onOpenAtlas={handleOpenAtlas} /><TherapySnapshots data={data} rows={snapshots} initialRows={specTables.length ? 0 : FIRST_ROWS} /></>
+          : activeTab === 'outcomes' ? <GroupedTabs groups={outcomeGroups} render={(group, initialRows) => <GroupedTable<OutcomeRow> key={group.id} id={group.id} label={group.label} rows={group.rows} initialRows={initialRows}
             rowKey={row => row.id} product={outcomeProduct} sources={row => sourcesFor(data, splitIds(row.sourceIds))}
             detail={row => <><OutcomeDetail row={row} /><div className="intel-reference-grid">{(row.versionIds.length ? row.versionIds : data.versions.filter(version => version.familyId === outcomeFamily(row)?.id).map(version => version.id)).map(id => <article key={id}><h3>{versionName(data, id)}</h3><EvidenceReferences data={data} versionId={id} name={versionName(data, id)} compact /></article>)}</div></>}
             columns={[
@@ -259,7 +273,7 @@ export default function DataWorkspace({
               { id: 'effect', label: 'Effect', width: WIDTH.cell, cell: row => ({ gap: row.effect === 'Not reported', content: row.effect === 'Not reported' ? '—' : <>{row.effect}{row.ci && row.ci !== 'Not reported' && <small>{row.ci}</small>}</> }) },
               { id: 'follow-up', label: 'Cohort · follow-up', width: WIDTH.cell, cell: row => ({ content: <>{row.cohort}<small>{row.followUp}</small></> }) },
             ]} />} />
-            : activeTab === 'history' ? <GroupedTabs groups={historyGroups} render={group => <GroupedTable<HistoryItem> key={group.id} id={group.id} label={group.label} rows={group.rows}
+            : activeTab === 'history' ? <GroupedTabs groups={historyGroups} render={(group, initialRows) => <GroupedTable<HistoryItem> key={group.id} id={group.id} label={group.label} rows={group.rows} initialRows={initialRows}
               rowKey={row => `${row.id}:${row.versionId}`} product={row => productInfo(data, versionById(data, row.versionId))} sources={row => sourcesFor(data, splitIds(row.sourceIds))}
               detail={row => <EvidenceReferences data={data} versionId={row.versionId} name={versionName(data, row.versionId)} />}
               columns={[
@@ -268,7 +282,7 @@ export default function DataWorkspace({
                 { id: 'change', label: 'Change', width: WIDTH.cell, cell: row => ({ content: <>{row.change}{row.recordType === 'lineage' && <small>{row.products}</small>}</> }) },
                 { id: 'summary', label: 'Summary', width: WIDTH.wide + WIDTH.cell, cell: row => ({ content: row.explanation }) },
               ]} />} />
-              : <GroupedTabs groups={figureGroups} render={group => <GroupedTable<FigureItem> key={group.id} id={group.id} label={group.label} rows={group.rows}
+              : <GroupedTabs groups={figureGroups} render={(group, initialRows) => <GroupedTable<FigureItem> key={group.id} id={group.id} label={group.label} rows={group.rows} initialRows={initialRows}
                 rowKey={row => `${row.media.id}:${row.versionId}`} product={row => productInfo(data, versionById(data, row.versionId))} sources={row => sourcesFor(data, row.media.sourceRefs.map(ref => ref.sourceId))}
                 detail={row => <EvidenceReferences data={data} versionId={row.versionId} name={versionName(data, row.versionId)} />}
                 columns={[

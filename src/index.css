@@ -67,8 +67,8 @@
 }
 
 /* Dark tokens are intentionally near-black rather than inverted purple. Every
-   module consumes the same variables; Cytoscape receives its equivalent palette
-   through buildStylesheet() because canvas-rendered text cannot read CSS vars. */
+   module consumes the same variables; the map canvas receives its equivalent palette
+   through themeColors() in src/atlas/draw.ts because canvas-rendered text cannot read CSS vars. */
 :root[data-theme='dark'] {
   --brand: #74268e;
   --brand-dark: #591c70;
@@ -765,19 +765,21 @@ button {
   bottom: 8px;
   z-index: 12;
   max-width: calc(100% - 28px);
-  padding: 0;
+  padding: 2px 8px;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   color: var(--text-2);
   font-size: var(--fs-11);
   line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 0 1px 0 var(--canvas-text-shadow);
   box-shadow: none;
   pointer-events: none;
+}
+@media (max-width: 860px) {
+  .canvas-disclaimer { white-space: normal; border-radius: 10px; }
 }
 .timeline-note {
   position: absolute;

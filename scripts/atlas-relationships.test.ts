@@ -3,10 +3,8 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
-import cytoscape from 'cytoscape'
 import { relationshipEndpointIssues } from './graph-relationships'
 import { atlasTargetLabels } from '../src/data/atlas-targets'
-import { buildStylesheet } from '../src/graph/cytoscapeStyles'
 import type { Entity, GraphData, SourcedRelationship } from '../src/types/entities'
 
 const ajv = new Ajv({ allErrors: true })
@@ -59,23 +57,4 @@ test('research additions preserve scoped targets and distinguish investigation f
   assert.ok(edges.find(edge => edge.source === 'dev-tendyne' && edge.target === 'cond-ms')!.evidence!.scope.includes('MAC'))
   assert.ok(!edges.some(edge => edge.source === 'co-edwards' && edge.target === 'co-jenavalve' && edge.relationship === 'acquired'))
   assert.ok(atlasTargetLabels(byId.get('dev-pascal')!, byId, studyOnly.filter(edge => !edge.isDraft)).label.includes('TR (study)'))
-})
-
-test('Islands and Timeline distinguish reviewed, draft and investigation edges', () => {
-  for (const stableIslands of [true, false]) {
-    const cy = cytoscape({ headless: true, styleEnabled: true, elements: graph.elements, style: buildStylesheet({ stableIslands }) })
-    try {
-      for (const edge of edges.filter(edge => edge.evidence)) {
-        const dotted = ['investigated_for', 'option_to_acquire', 'terminated_acquisition'].includes(edge.relationship)
-          || (stableIslands && ['invested_in', 'acquired', 'portfolio_includes'].includes(edge.relationship))
-        assert.equal(cy.getElementById(edge.id).style('line-style'), dotted ? 'dotted' : 'solid', `${stableIslands ? 'Islands' : 'Timeline'}: ${edge.id}`)
-      }
-      const reviewedEdge = edges.find(edge => edge.evidence && edge.relationship === 'used_in')!
-      const draft = { ...reviewedEdge, id: 'fixture-draft-edge', isDraft: true }
-      cy.add({ data: draft })
-      assert.equal(cy.getElementById(draft.id).style('line-style'), 'dashed')
-    } finally {
-      cy.destroy()
-    }
-  }
 })

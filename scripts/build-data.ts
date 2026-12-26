@@ -8,7 +8,7 @@
  *      the correct entity type, therapy id prefix matches therapyType).
  *   4. Derive graph nodes + edges, compute node degree.
  *   5. Validate data/news.yaml and verify all of its node references resolve.
- *   6. Write public/graph.json with graph metadata and every published news
+ *   6. Write public/atlas-index.json (the map alone) and public/graph.json with graph metadata and every published news
  *      item. The app shows the newest NEWS_PAGE_LIMIT on News and the older
  *      ones on the News Archive page.
  *
@@ -35,6 +35,7 @@ import type {
 } from '../src/types/entities'
 import { atlasLifecycleFlags } from '../src/data/lifecycle'
 import { orderNews, splitNewsArchive } from '../src/data/news-archive'
+import { toAtlasIndex } from '../src/data/atlas-index'
 import { newsDateIssues } from './news-validation'
 import { relationshipEndpointIssues } from './graph-relationships'
 import { trialIssues } from './trial-validation'
@@ -44,6 +45,7 @@ const ROOT = resolve(__dirname, '..')
 const DATA_DIR = join(ROOT, 'data')
 const SCHEMA_DIR = join(ROOT, 'schema')
 const OUT_FILE = join(ROOT, 'public', 'graph.json')
+const INDEX_FILE = join(ROOT, 'public', 'atlas-index.json')
 
 const errors: string[] = []
 const warnings: string[] = []
@@ -365,7 +367,9 @@ const graph: GraphData = {
 mkdirSync(dirname(OUT_FILE), { recursive: true })
 writeFileSync(OUT_FILE, JSON.stringify(graph, null, 2) + '\n', 'utf8')
 
-console.log('✓ build-data: wrote public/graph.json')
+writeFileSync(INDEX_FILE, JSON.stringify(toAtlasIndex(graph)) + '\n', 'utf8')
+
+console.log('✓ build-data: wrote public/graph.json and public/atlas-index.json')
 console.log(
   `  nodes: ${nodes.length}  edges: ${edges.length}  drafts: ${draftCount}  pulse-scored: ${scoredCount}`,
 )

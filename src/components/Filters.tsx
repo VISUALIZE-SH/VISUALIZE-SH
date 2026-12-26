@@ -16,6 +16,9 @@ interface Props {
   onMaterialQueryChange: (query: string) => void
   materialMatchCount: number
   materialSuggestions: string[]
+  /** Materials come with the full records, a moment after the map. */
+  materialsReady: boolean
+  materialsFailed: boolean
   onReset: () => void
 }
 
@@ -39,6 +42,8 @@ export default function Filters({
   onMaterialQueryChange,
   materialMatchCount,
   materialSuggestions,
+  materialsReady,
+  materialsFailed,
   onReset,
 }: Props) {
   return (
@@ -90,6 +95,7 @@ export default function Filters({
             list="material-suggestions"
             placeholder="Nitinol, bovine pericardium…"
             value={materialQuery}
+            disabled={!materialsReady}
             onChange={(event) => onMaterialQueryChange(event.target.value)}
             aria-label="Filter by implant material"
           />
@@ -109,7 +115,9 @@ export default function Filters({
           ))}
         </datalist>
         <p className="filter-note material-filter-note">
-          {materialQuery
+          {!materialsReady
+            ? materialsFailed ? 'Materials could not be loaded. Reload the page to try again.' : 'Loading materials…'
+            : materialQuery
             ? `${materialMatchCount} matching ${materialMatchCount === 1 ? 'device' : 'devices'}`
             : 'Filters devices by frame, tissue, fabric, coating, sensor, or anchor material.'}
         </p>

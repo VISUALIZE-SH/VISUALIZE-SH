@@ -1,6 +1,6 @@
 /**
  * Color-theme preferences live outside individual workspaces so News, Atlas,
- * Data, modals, and the Cytoscape canvas always resolve the same mode.
+ * Data, modals, and the Atlas canvas always resolve the same mode.
  */
 export type ThemePreference = 'system' | 'light' | 'dark'
 

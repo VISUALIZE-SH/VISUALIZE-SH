@@ -36,7 +36,7 @@ checkout may hold uncommitted work.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` / `npm run serve` | Build data, start the Vite dev server |
-| `npm run build:graph` | Validate graph and news YAML, write `public/graph.json` |
+| `npm run build:graph` | Validate graph and news YAML, write `public/graph.json` and `public/atlas-index.json` |
 | `npm run build:intelligence` | Validate the evidence catalog, write `public/intelligence.json` |
 | `npm run build:data` | Both of the above |
 | `npm run build` | `build:data`, app typecheck, production build to `dist/` |
@@ -67,7 +67,8 @@ data/news.yaml ──(build:graph)──► public/graph.json news (News: newest
   reference each other by `id`.
 - `scripts/build-data.ts` validates every entity against `schema/*.schema.json`,
   checks referential integrity (including trial cross-checks in
-  `scripts/trial-validation.ts`), derives graph edges and writes `public/graph.json`.
+  `scripts/trial-validation.ts`), derives graph edges and writes `public/graph.json`
+  plus the small `public/atlas-index.json` that the Atlas draws first.
   Generated payloads are committed so the site needs no server.
 - `scripts/build-intelligence.ts` validates the versioned evidence records
   (claims, events, readouts, outcomes with review status and explicit missingness)
@@ -83,14 +84,28 @@ data/news.yaml ──(build:graph)──► public/graph.json news (News: newest
   with Outcomes, History and Figures tabs; Compare aligns two to four exact
   versions. Column order and evidence date live in the URL; rows export to CSV or
   JSON with source locators and gap states.
-- **Graph rendering** (Cytoscape.js): color/shape encode entity type, node size
-  encodes connectedness, label size encodes `pulse` (recent news attention, 0–10),
-  and a dashed outline marks draft records. Layout helpers in `src/graph/`:
-  `elasticPull.ts` (d3-force spring on drag), `clusterByCondition.ts` (islands
-  around condition anchors), `declutter.ts` (label-aware collision pass with a
-  simplex-noise warp), `layouts.ts` (clustered overview and timeline).
-- **Bundle.** Vite splits vendor chunks (`react`, `cytoscape`, `force`) and lazily
-  loads workspace views and the graph canvas (`vite.config.ts`). Vite scans only
+  The first rows are built at once and the others follow a few at a time, nearest the
+  screen first (`src/components/intelligence/progressive.ts`); tables away from the
+  screen are not laid out. A link straight to Data shows the tables as soon as
+  `intelligence.json` arrives, and the therapy snapshots join when `graph.json` does.
+- **Graph rendering** (own canvas engine, no graph library): color/shape encode
+  entity type and a dashed outline marks draft records. The whole map draws every
+  entry once, on the island of its first recorded condition. Selecting an entry
+  brings in exactly the entries recorded as connected to it, a group at a time, and
+  a trail leads back. In `src/atlas/`: `model.ts` (relationships, ordering, status
+  groups) and `layout.ts` (every position; both pure, no browser needed), `draw.ts`
+  (shapes and text) and `engine.ts` (two canvases, motion, camera, pointer).
+  - The lower canvas holds the whole map and is painted in short steps, condition
+    names first. Panning and zooming reuse that picture until the map rests.
+  - The upper canvas holds names, the focused entry and the entry being dragged.
+    Dragging therefore redraws one entry and its links; nothing else moves.
+  - Layouts are deterministic. There is no force simulation to settle.
+  - `AtlasContents.tsx` is the same map as a keyboard and screen-reader list.
+- **First load.** The Atlas draws from `public/atlas-index.json`, a small extract
+  with only the fields the map needs. The full `graph.json` and `intelligence.json`
+  load after the first drawing, for record panels, search and News.
+- **Bundle.** Vite splits the `react` vendor chunk and lazily
+  loads workspace views and the Atlas map (`vite.config.ts`). Vite scans only
   `index.html` for dependencies.
 
 More: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md),
@@ -166,7 +181,8 @@ prompts/     News Insights drafting template
 docs/        handoff, architecture, curation policy, operations, plans
 DESIGN.md    design system
 src/
-  graph/       Cytoscape setup, styles, layouts, palette, force helpers
+  atlas/       Atlas map: relationships, positions, canvas engine
+  graph/       palette, order of conditions, dates
   components/  workspaces, graph canvas, header, filters, detail panel, about
   components/scenes/  device-class illustration viewer, opened from Data class headings
   data/        payload loading, comparison projection, URL workspace state

@@ -10,15 +10,17 @@ study cohort, or regulatory decision.
 ## Runtime flow
 
 ```text
-data/*.yaml ── build:graph ──> public/graph.json ──> relationship graph + news
+data/*.yaml ─┬ build:graph ──> public/atlas-index.json ──> first drawing of the Atlas
+             └ build:graph ──> public/graph.json ──> record panels, search + news
 data/intelligence/{pilot,taxonomy,comparative-pilot}.yaml + catalog/*.yaml
            └─ build:intelligence ─> public/intelligence.json ─> profiles + evidence
 
 URL workspace state ─> App orchestration ─> News | Atlas | Data
-system theme + saved override ─────────────> DOM tokens + Cytoscape stylesheet
+system theme + saved override ─────────────> DOM tokens + map canvas colors
 ```
 
-`src/App.tsx` is the composition root. It loads both static payloads, owns URL
+`src/App.tsx` is the composition root. It loads the small Atlas
+index first and the two full payloads after the map is drawn, owns URL
 workspace state, shares product/condition context across modes, and coordinates
 graph selection. It should not acquire evidence or contain record-specific
 presentation logic.
@@ -26,8 +28,9 @@ presentation logic.
 - `src/data/workspace-state.ts` is the only URL parse/serialize boundary. New
   shareable filters belong there and need round-trip tests.
 - `src/theme.ts` owns System/Light/Dark resolution. CSS consumes semantic tokens;
-  Cytoscape receives the resolved theme because canvas styles cannot read CSS
-  custom properties reliably.
+  the map canvas has its own copy of the palette (`themeColors` in
+  `src/atlas/draw.ts`), because a canvas cannot use CSS custom properties
+  directly. Change both together.
 - `src/components/intelligence/NewsWorkspace.tsx` presents authored summaries and
   citations. It links to Atlas context but does not infer clinical facts.
 - `src/components/intelligence/ProfileCatalog.tsx` exposes the full graph therapy
@@ -47,8 +50,12 @@ presentation logic.
   `data/intelligence/comparative-pilot.yaml` when the reader selects a curated
   configuration. The projection preserves method, source, review, and
   comparability state for display and export; uncurated cells remain gaps.
-- `src/graph/` owns Cytoscape layout, styling, clustering, and interaction. Graph
-  rendering may highlight relationships; it must not manufacture evidence.
+- `src/atlas/` owns the Atlas map: relationships (`model.ts`), positions
+  (`layout.ts`), drawing and interaction (`engine.ts`). `src/graph/` keeps the
+  palette, the order of conditions, and dates. A focused entry shows its
+  recorded relationships and nothing else. Companies reached through a product are
+  an explicit reader choice, drawn dashed and never counted as direct links. The
+  map may highlight relationships; it must not manufacture evidence.
 
 ## Build and validation boundaries
 

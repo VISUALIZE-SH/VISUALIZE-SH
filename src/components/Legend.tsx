@@ -8,25 +8,17 @@ export default function Legend({ stableIslands = false }: { stableIslands?: bool
           <span className="legend-swatch node-size" /> Node size = connections
         </li>
         <li>
-          <span className="legend-swatch pulse">A<small>a</small></span> Label size = pulse (recent news attention)
-        </li>
-        <li>
           <span className="legend-swatch dashed" /> Dashed = draft / uncurated
         </li>
         <li>
           <span className="legend-swatch lifecycle" /> Red outline = halted / retired / recalled
         </li>
-        <li>
-          <span className="legend-swatch arrow">→</span> Arrow = relationship
-          direction
-        </li>
       </ul>
       <p className="filter-note">
-        Click a node to focus its neighborhood; click empty space to reset.{' '}
-        {stableIslands ? 'Condition hubs stay fixed. Shared therapy labels list their targets; “study” marks investigation and * marks a source-scoped target.' : 'Drag a node to pull its neighbors along.'}
-        {' '}Select a node for relationship evidence. Zoom in for more labels.
+        {stableIslands ? 'Every shape is one entry. It sits with its first recorded condition; entries shared with other conditions are at the edge of that island.' : 'Every dot is one entry, stacked in its year. Each row is a type or trial status.'}
+        {' '}Select an entry to bring in all of its connections, and one of those to continue. Drag an entry to move it; nothing else moves.
       </p>
-      {stableIslands && <p className="filter-note">Purple links = targets. Teal = procedure use. Gold links = corporate context. Dashed links = draft evidence; dotted links mark investigation, options and terminated agreements. Companies and trials remain visible.</p>}
+      <p className="filter-note">Purple lines = recorded links. Teal = procedure use. Gold = corporate context. Dashed lines = draft evidence; dotted lines mark investigation, options and terminated agreements.</p>
     </section>
   )
 }

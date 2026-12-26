@@ -1,5 +1,5 @@
 // Single source of truth for node visual encoding (color + shape per group) and
-// relationship labels. Used by both the Cytoscape stylesheet and the Legend so
+// relationship labels. Used by both the Atlas map and the Legend so
 // they never drift.
 import type { NodeGroup, EdgeRelationship } from '../types/entities'
 
@@ -8,7 +8,7 @@ export type GroupShape = 'ellipse' | 'hexagon' | 'round-rectangle' | 'round-tria
 export interface GroupMeta {
   label: string
   color: string
-  /** Cytoscape node shape name. */
+  /** Shape drawn on the map. */
   shape: GroupShape
 }
 
