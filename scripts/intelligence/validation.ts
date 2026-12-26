@@ -153,7 +153,7 @@ function validateSemantics(data: IntelligenceData, legacyIds: ReadonlySet<string
       else {
         if (version.kind !== category.versionKind) issues.push(`${category.id} includes ${versionId}, whose kind ${version.kind} does not match ${category.versionKind}`)
         const family = families.get(version.familyId)
-        if (family && !family.conditionIds.includes(category.conditionId)) issues.push(`${category.id} includes ${versionId}, whose family is not associated with ${category.conditionId}`)
+        if (family && ![category.conditionId, ...((category as { alsoConditionIds?: string[] }).alsoConditionIds ?? [])].some(id => family.conditionIds.includes(id))) issues.push(`${category.id} includes ${versionId}, whose family is not associated with ${category.conditionId}`)
       }
     }
   }

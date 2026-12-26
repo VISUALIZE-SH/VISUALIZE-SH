@@ -167,7 +167,14 @@ export default function DataWorkspace({
 
   const place = useMemo(() => versionPlacement(data), [data])
   // Outcomes are attributed to a product family unless a readout names the exact version.
-  const outcomeFamily = (row: OutcomeRow) => data.families.find(family => data.trials.find(trial => trial.id === row.trialId)?.familyIds?.includes(family.id))
+  const trialFamilies = useMemo(() => {
+    const trials = new Map(data.trials.map(trial => [trial.id, trial]))
+    return new Map([...new Set(outcomeRowsAll.map(row => row.trialId))].map(id => {
+      const familyIds = new Set(trials.get(id)?.familyIds)
+      return [id, familyIds.size ? data.families.find(family => familyIds.has(family.id)) : undefined]
+    }))
+  }, [data, outcomeRowsAll])
+  const outcomeFamily = (row: OutcomeRow) => trialFamilies.get(row.trialId)
   const outcomeVersion = (row: OutcomeRow) => row.versionIds[0] ?? data.versions.find(version => version.familyId === outcomeFamily(row)?.id)?.id
   const outcomeProduct = (row: OutcomeRow) => {
     if (row.versionIds.length) return productInfo(data, versionById(data, row.versionIds[0]))

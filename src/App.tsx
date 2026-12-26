@@ -5,7 +5,7 @@ import type { AppMode, IntelligenceData } from './types/intelligence'
 import { loadGraph } from './data/loadGraph'
 import { orderNews, splitNewsArchive } from './data/news-archive'
 import { loadIntelligence } from './data/intelligence'
-import { atlasTopicNodeIds, normalizeAtlasTopic } from './data/atlas-topic'
+import { atlasTopicNodeIds, hasAtlasTopic, normalizeAtlasTopic } from './data/atlas-topic'
 import { versionForGraphEntities, versionsForGraphEntity } from './data/atlas-navigation'
 import { parseWorkspace, scopeToCondition, workspaceQuery, type WorkspaceState } from './data/workspace-state'
 import { GROUP_ORDER } from './graph/palette'
@@ -18,8 +18,7 @@ import About from './components/About'
 import NewsletterSignup from './components/NewsletterSignup'
 import EditorialPrompt from './components/EditorialPrompt'
 import LocalArticlePage from './components/LocalArticlePage'
-import ProfileCatalog from './components/intelligence/ProfileCatalog'
-import { therapyIllustrationFor } from './data/device-illustrations'
+import { therapyIllustrationFor } from './data/therapy-illustrations'
 import AtlasGraphBoundary from './components/AtlasGraphBoundary'
 import { localArticleContentPath } from './editorial/local-articles'
 import './workspace.css'
@@ -28,6 +27,8 @@ import './workspace.css'
 // and navigation, while each workspace owns its evidence presentation.
 const GraphCanvas = lazy(() => import('./components/GraphCanvas'))
 const AtlasEvidence = lazy(() => import('./components/intelligence/AtlasEvidence'))
+// The device illustration notes are large: only the workspaces that show them load them.
+const ProfileCatalog = lazy(() => import('./components/intelligence/ProfileCatalog'))
 const DataWorkspace = lazy(() => import('./components/intelligence/DataWorkspace'))
 const NewsWorkspace = lazy(() => import('./components/intelligence/NewsWorkspace'))
 const ALL_REGULATORY: RegulatoryStatus[] = ['approved', 'investigational', 'discontinued', 'unknown']
@@ -176,9 +177,10 @@ export default function App() {
   const normalizedMaterialQuery = materialQuery.trim().toLowerCase()
   const atlasTopicMatchIds = useMemo(() => workspace.atlasTopic ? atlasTopicNodeIds(nodes, workspace.atlasTopic) : NO_HIGHLIGHTS, [nodes, workspace.atlasTopic])
   const atlasTopics = useMemo(() => {
+    if (workspace.mode !== 'news') return NO_HIGHLIGHTS // only News links topics
     const topics = new Set((graph?.news ?? []).flatMap((item) => item.topicTags))
-    return new Set([...topics].filter((topic) => atlasTopicNodeIds(nodes, topic).size > 0).map(normalizeAtlasTopic))
-  }, [graph, nodes])
+    return new Set([...topics].filter((topic) => hasAtlasTopic(nodes, topic)).map(normalizeAtlasTopic))
+  }, [graph, nodes, workspace.mode])
   const materialMatches = useMemo(() => new Set(nodes.filter(node => node.entity.type === 'therapy' && node.entity.materials?.some(material => [material.name, material.role, material.category, material.note].join(' ').toLowerCase().includes(normalizedMaterialQuery))).map(node => node.id)), [nodes, normalizedMaterialQuery])
   const conditionMatches = useMemo(() => new Set(nodes.filter(node => {
     if (!workspace.conditionId) return true

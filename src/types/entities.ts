@@ -46,6 +46,8 @@ export interface EnrollmentCount {
 export type ResultStatus =
   | 'positive'
   | 'mixed'
+  /** Two accepted treatments compared, with no significant difference in the primary endpoint. */
+  | 'neutral'
   | 'negative'
   | 'ongoing'
   | 'terminated'

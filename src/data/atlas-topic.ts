@@ -61,13 +61,32 @@ function searchableNodeText(node: GraphNodeData): string {
   ].filter(Boolean).join(' ')
 }
 
-export function atlasTopicNodeIds(nodes: GraphNodeData[], topic: string): Set<string> {
-  const normalizedTopic = normalizeAtlasTopic(topic)
-  if (!normalizedTopic) return new Set()
-  const terms = [normalizedTopic, ...(TOPIC_ALIASES[normalizedTopic] ?? []).map(normalizeAtlasTopic)]
+// Graph nodes do not change after loading, so each node's text is normalized once.
+const normalizedText = new WeakMap<GraphNodeData, string>()
+function normalizedNodeText(node: GraphNodeData): string {
+  let value = normalizedText.get(node)
+  if (value === undefined) { value = ` ${normalizeAtlasTopic(searchableNodeText(node))} `; normalizedText.set(node, value) }
+  return value
+}
 
-  return new Set(nodes.filter((node) => {
-    const searchable = ` ${normalizeAtlasTopic(searchableNodeText(node))} `
-    return terms.some((term) => searchable.includes(` ${term} `))
-  }).map((node) => node.id))
+/** Matcher for one topic; undefined when the topic has no searchable text. */
+function topicMatcher(topic: string): ((node: GraphNodeData) => boolean) | undefined {
+  const normalizedTopic = normalizeAtlasTopic(topic)
+  if (!normalizedTopic) return undefined
+  const terms = [normalizedTopic, ...(TOPIC_ALIASES[normalizedTopic] ?? []).map(normalizeAtlasTopic)].map(term => ` ${term} `)
+  return (node) => {
+    const searchable = normalizedNodeText(node)
+    return terms.some((term) => searchable.includes(term))
+  }
+}
+
+export function atlasTopicNodeIds(nodes: GraphNodeData[], topic: string): Set<string> {
+  const matches = topicMatcher(topic)
+  return new Set(matches ? nodes.filter(matches).map((node) => node.id) : [])
+}
+
+/** Whether any node matches, without scanning past the first one. */
+export function hasAtlasTopic(nodes: GraphNodeData[], topic: string): boolean {
+  const matches = topicMatcher(topic)
+  return Boolean(matches && nodes.some(matches))
 }

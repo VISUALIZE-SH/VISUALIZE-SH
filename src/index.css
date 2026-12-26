@@ -1048,6 +1048,7 @@ button {
 }
 .fact-value {
   flex: 1 1 auto;
+  white-space: pre-line;
 }
 .pulse-row {
   display: flex;
@@ -1215,6 +1216,10 @@ button {
 .result-terminated {
   background: #eef0f3;
   color: var(--muted);
+}
+.result-neutral {
+  background: #e8f1f4;
+  color: #2f5b69;
 }
 .result-mixed {
   background: #fdf2e2;
@@ -1425,6 +1430,10 @@ button {
   .header-search {
     max-width: 320px;
   }
+  .updated { display: none; }
+}
+/* The date line would push the tools over the News / Atlas / Data switch. */
+@media (min-width: 1321px) and (max-width: 1560px) {
   .updated { display: none; }
 }
 @media (min-width: 861px) and (max-width: 1120px) {
