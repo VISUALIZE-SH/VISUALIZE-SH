@@ -277,8 +277,9 @@ families:
   name: GORE CARDIOFORM
   manufacturer: W. L. Gore & Associates
   entityIds:
-  - dev-gore-cardioform-septal
-  - dev-gore-cardioform-asd
+    - dev-gore-cardioform-septal
+    - dev-gore-cardioform-asd
+    - dev-gore-helex
   conditionIds:
   - cond-pfo
   - cond-asd
@@ -288,7 +289,8 @@ families:
   name: Amplatzer Septal Occluder
   manufacturer: Abbott
   entityIds:
-  - dev-amplatzer-asd
+    - dev-amplatzer-asd
+    - dev-amplatzer-cribriform
   conditionIds:
   - cond-asd
   description: Long-established double-disc ASD occluder family; original 2001 PMA.
@@ -305,7 +307,9 @@ families:
   name: Amplatzer Muscular VSD Occluder
   manufacturer: Abbott
   entityIds:
-  - dev-amplatzer-vsd
+    - dev-amplatzer-vsd
+    - dev-amplatzer-membranous-vsd
+    - dev-amplatzer-pivsd
   conditionIds:
   - cond-vsd
   description: Standalone PMA (P040040) for high-risk muscular VSD closure; verify against therapies.yaml,
