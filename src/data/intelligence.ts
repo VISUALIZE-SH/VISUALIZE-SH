@@ -19,6 +19,36 @@ export async function loadIntelligence(): Promise<IntelligenceData> {
   return (await response.json()) as IntelligenceData
 }
 
+const idIndexes = new WeakMap<object, Map<string, unknown>>()
+
+/** Record lookup by id. The first record wins, and each collection is indexed once. */
+export function byId<Item extends { id: string }>(items: Item[]): Map<string, Item> {
+  let index = idIndexes.get(items) as Map<string, Item> | undefined
+  if (!index) {
+    index = new Map()
+    for (const item of items) if (!index.has(item.id)) index.set(item.id, item)
+    idIndexes.set(items, index)
+  }
+  return index
+}
+
+const versionIndexes = new WeakMap<object, Map<string, unknown[]>>()
+
+/** Records that name a version, in recorded order. */
+export function forVersion<Item extends { versionIds: string[] }>(items: Item[], versionId: string): Item[] {
+  let index = versionIndexes.get(items) as Map<string, Item[]> | undefined
+  if (!index) {
+    index = new Map()
+    for (const item of items) for (const id of new Set(item.versionIds)) {
+      const own = index.get(id)
+      if (own) own.push(item)
+      else index.set(id, [item])
+    }
+    versionIndexes.set(items, index)
+  }
+  return index.get(versionId) ?? []
+}
+
 export function dateValue(value: EvidenceDate | string | undefined): string {
   return typeof value === 'string' ? value : value?.value ?? ''
 }
@@ -35,15 +65,15 @@ export function isOnOrBefore(value: EvidenceDate | string | undefined, asOf?: st
   return Boolean(date) && date.slice(0, 10) <= asOf.slice(0, 10)
 }
 
+// Making a formatter is slow, and tables format thousands of dates.
+const dayFormat = new Intl.DateTimeFormat(undefined, { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })
+
 export function formatEvidenceDate(value: EvidenceDate | string | undefined): string {
   const raw = dateValue(value)
   if (!raw) return 'Not reported'
   const [year, month, day] = raw.split('-').map(Number)
   if (!year) return raw
-  const date = new Date(Date.UTC(year, (month || 1) - 1, day || 1))
-  const formatted = new Intl.DateTimeFormat(undefined, {
-    timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric',
-  }).format(date)
+  const formatted = dayFormat.format(new Date(Date.UTC(year, (month || 1) - 1, day || 1)))
   if (typeof value !== 'string' && value && value.precision !== 'day') {
     return value.precision === 'year' ? String(year) : formatted.replace(/\s\d{1,2},/, '')
   }
@@ -51,16 +81,16 @@ export function formatEvidenceDate(value: EvidenceDate | string | undefined): st
 }
 
 export function sourceFor(data: IntelligenceData, refs: SourceRef[]): string {
-  const source = refs.map((ref) => data.sources.find((item) => item.id === ref.sourceId)).find(Boolean)
+  const source = refs.map((ref) => byId(data.sources).get(ref.sourceId)).find(Boolean)
   return source ? `${source.publisher} · ${refs[0]?.locator ?? 'source record'}` : 'Source not linked'
 }
 
 export function sourceUrl(data: IntelligenceData, refs: SourceRef[]): string | undefined {
-  return refs.map((ref) => data.sources.find((item) => item.id === ref.sourceId)?.url).find(Boolean)
+  return refs.map((ref) => byId(data.sources).get(ref.sourceId)?.url).find(Boolean)
 }
 
 export function sourceUrls(data: IntelligenceData, refs: SourceRef[]): string {
-  return refs.map((ref) => data.sources.find((item) => item.id === ref.sourceId)?.url).filter((url): url is string => Boolean(url)).join('; ')
+  return refs.map((ref) => byId(data.sources).get(ref.sourceId)?.url).filter((url): url is string => Boolean(url)).join('; ')
 }
 
 export function availabilityLabel(value: string): string {
@@ -199,7 +229,7 @@ export function sourceProvenance(refs: SourceRef[]): { sourceIds: string; locato
 
 export function lineageVisibleAsOf(data: IntelligenceData, edge: LineageEdge, asOf?: string): boolean {
   if (!asOf) return true
-  return edge.sourceRefs.some((ref) => isOnOrBefore(data.sources.find((source) => source.id === ref.sourceId)?.publishedAt, asOf))
+  return edge.sourceRefs.some((ref) => isOnOrBefore(byId(data.sources).get(ref.sourceId)?.publishedAt, asOf))
 }
 
 /** Labels read left-to-right from an authored predecessor/basis to its successor. */
@@ -226,11 +256,11 @@ export function eventVersionAssociation(data: IntelligenceData, event: Intellige
 }
 
 export function versionName(data: IntelligenceData, id: string): string {
-  return data.versions.find((version) => version.id === id)?.name ?? id
+  return byId(data.versions).get(id)?.name ?? id
 }
 
 export function versionById(data: IntelligenceData, id: string | null | undefined): ProductVersion | undefined {
-  return id ? data.versions.find((version) => version.id === id) : undefined
+  return id ? byId(data.versions).get(id) : undefined
 }
 
 /** Media is opt-in during the pipeline migration, so an absent collection is safely empty. */

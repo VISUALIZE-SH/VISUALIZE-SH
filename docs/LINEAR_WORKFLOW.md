@@ -255,3 +255,12 @@ filing.
   entries in place; `npm run validate:local` and `VITE_BASE=/ npm run build` pass.
   Branch `clara/project-thread-i0241i`. Linear did not expose team `WOR` from the
   connected workspace on 2026-12-26.
+- **2026-12-26, visualize-sh-webapp (`P-WOR-1`), Data, Medium: draw the Data view at
+  least twice as fast.** Owner request. All 1,135 rows were built before anything
+  appeared. Builds the first rows at once and the rest progressively, indexes record
+  lookups, and shows the tables before the full graph records arrive. No change to
+  the tables or records. Paths: `src/components/intelligence/`, `src/data/`,
+  `src/App.tsx`. Acceptance: finished tables have the same markup as before;
+  first rows and tab changes take at most half the time; `npm run validate:local`
+  and `VITE_BASE=/ npm run build` pass. Branch `clara/project-thread-i0241i`. Linear
+  did not expose team `WOR` from the connected workspace on 2026-12-26.

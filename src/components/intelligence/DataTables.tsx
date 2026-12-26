@@ -1,12 +1,13 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, memo, useCallback, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import type { EvidenceClaim, IntelligenceData, ProductVersion, SourceDocument } from '../../types/intelligence'
 import type { SpecRow, SpecTable } from '../../data/spec-tables'
 import { approvalLabel, compactCitation } from '../../data/spec-tables'
-import { availabilityLabel, displayValue, formatEvidenceDate, sourceFor, sourceUrl } from '../../data/intelligence'
+import { availabilityLabel, byId, displayValue, formatEvidenceDate, sourceFor, sourceUrl } from '../../data/intelligence'
 import EvidenceReferences from './EvidenceReferences'
 import { MediaSourceLinks } from './EvidenceMediaGallery'
 import { deviceIllustrationFor, type DeviceIllustration } from '../../data/device-illustrations'
 import ProductThumbnail from './ProductThumbnail'
+import { useProgressiveRows } from './progressive'
 import DeviceSketchViews, { SketchSources } from './DeviceSketchViews'
 import { ClassVisualizationLink } from '../scenes/SceneEntry'
 
@@ -30,20 +31,15 @@ function publicAssetPath(path: string): string {
 
 export function productInfo(data: IntelligenceData, version: ProductVersion | undefined, fallback = 'Product not resolved'): ProductInfo {
   if (!version) return { name: fallback, maker: '' }
-  const maker = data.families.find(family => family.id === version.familyId)?.manufacturer ?? ''
+  const maker = byId(data.families).get(version.familyId)?.manufacturer ?? ''
   const lifecycleVersion = version as ProductVersion & { lifecycleStatus?: ProductInfo['lifecycleStatus']; lifecycleDetail?: string }
   return { name: version.name, maker, thumb: deviceIllustrationFor(version.id), lifecycleStatus: lifecycleVersion.lifecycleStatus, lifecycleDetail: lifecycleVersion.lifecycleDetail }
 }
 
 /** Distinct source documents for a set of source IDs, in first-seen order. */
 export function sourcesFor(data: IntelligenceData, ids: Iterable<string>): SourceDocument[] {
-  const seen = new Set<string>()
-  return [...ids].flatMap(id => {
-    if (seen.has(id)) return []
-    seen.add(id)
-    const source = data.sources.find(item => item.id === id)
-    return source ? [source] : []
-  })
+  const index = byId(data.sources)
+  return [...new Set(ids)].flatMap(id => index.get(id) ?? [])
 }
 
 function Citations({ sources }: { sources: SourceDocument[] }) {
@@ -55,19 +51,58 @@ function Citations({ sources }: { sources: SourceDocument[] }) {
   </ul>
 }
 
-/** Category-grouped table with the product in the first column and citations in the last. */
-export function GroupedTable<Row>({ id, label, rows, columns, rowKey, product, sources, detail }: {
+interface RowProps<Row> {
+  row: Row
   id: string
-  label: string
-  rows: Row[]
   columns: Column<Row>[]
-  rowKey: (row: Row) => string
   product: (row: Row) => ProductInfo
   sources: (row: Row) => SourceDocument[]
   detail?: (row: Row, focus: string | null) => ReactNode
+  isOpen: boolean
+  focus: string | null
+  onToggle: (key: string, focus: string | null) => void
+}
+
+function TableRow<Row>({ row, id, columns, product, sources, detail, isOpen, focus, onToggle }: RowProps<Row>) {
+  const info = product(row)
+  const name = <><ProductThumbnail key={info.thumb?.assetPath ?? info.name} illustration={info.thumb} name={info.name} /><span className="intel-product-text"><span className="intel-spec-name">{info.name}{info.lifecycleStatus && <span className="intel-lifecycle-tag" title={info.lifecycleDetail}>{info.lifecycleStatus === 'halted' ? 'Halted' : info.lifecycleStatus === 'retired' ? 'Retired' : 'Recalled'}</span>}</span>{info.maker && <span className="intel-spec-maker">{info.maker}</span>}</span></>
+  return <Fragment>
+    <tr className={isOpen ? 'is-open' : undefined}>
+      <th scope="row">{detail
+        ? <button type="button" className="intel-product" aria-expanded={isOpen} onClick={() => onToggle(id, null)}>{name}</button>
+        : <span className="intel-product">{name}</span>}</th>
+      {columns.map(column => {
+        const { content, gap, title } = column.cell(row, focus => onToggle(id, focus))
+        return <td key={column.id} className={gap ? 'is-gap' : undefined} title={title}>{content}</td>
+      })}
+      <td><Citations sources={sources(row)} /></td>
+    </tr>
+    {isOpen && detail && <tr className="intel-spec-detail"><td colSpan={columns.length + 2}>{detail(row, focus)}</td></tr>}
+  </Fragment>
+}
+/** Opening one row, or adding rows below, leaves the rows already on the page alone. */
+const Row = memo(TableRow) as typeof TableRow
+
+/** Typical row height, used to hold the place of rows that are not built yet. */
+const ROW_HEIGHT = 97
+/** Rows of the first table built at once: enough to fill a tall screen. */
+export const FIRST_ROWS = 12
+
+/** Category-grouped table with the product in the first column and citations in the last. */
+export function GroupedTable<Item>({ id, label, rows, columns, rowKey, product, sources, detail, initialRows = 0 }: {
+  id: string
+  label: string
+  rows: Item[]
+  columns: Column<Item>[]
+  rowKey: (row: Item) => string
+  product: (row: Item) => ProductInfo
+  sources: (row: Item) => SourceDocument[]
+  detail?: (row: Item, focus: string | null) => ReactNode
+  initialRows?: number
 }) {
   const [open, setOpen] = useState<{ key: string; focus: string | null } | null>(null)
-  const toggle = (key: string, focus: string | null) => setOpen(open?.key === key && open.focus === focus ? null : { key, focus })
+  const toggle = useCallback((key: string, focus: string | null) => setOpen(open => open?.key === key && open.focus === focus ? null : { key, focus }), [])
+  const { built, marker } = useProgressiveRows(rows.length, initialRows)
   const spans = columns.reduce<Array<{ section: string; span: number }>>((all, column) => {
     const section = column.section ?? ''
     const last = all[all.length - 1]
@@ -76,34 +111,22 @@ export function GroupedTable<Row>({ id, label, rows, columns, rowKey, product, s
     return all
   }, [])
   const width = WIDTH.product + WIDTH.sources + columns.reduce((sum, column) => sum + column.width, 0)
-  return <section className="intel-spec-group" id={`data-${id}`} aria-labelledby={`data-title-${id}`}>
+  return <section className="intel-spec-group" id={`data-${id}`} aria-labelledby={`data-title-${id}`} style={{ '--intel-group-height': `${70 + rows.length * ROW_HEIGHT}px` } as CSSProperties}>
     <div className="scene-class-heading"><h3 id={`data-title-${id}`}>{label} <span>{rows.length}</span></h3><ClassVisualizationLink classId={id} title={label} /></div>
     <div className="intel-spec-scroll" role="region" aria-label={label} tabIndex={0}>
-      <table className="intel-spec-table" style={{ width }}>
+      <table className="intel-spec-table" style={{ width }} aria-rowcount={built < rows.length ? rows.length + 1 : undefined}>
         <colgroup><col style={{ width: WIDTH.product }} />{columns.map(column => <col key={column.id} style={{ width: column.width }} />)}<col style={{ width: WIDTH.sources }} /></colgroup>
         <thead>
           {spans.some(span => span.section) && <tr className="intel-spec-sections"><th aria-hidden="true" />{spans.map((span, index) => <th key={`${span.section}-${index}`} colSpan={span.span} scope="colgroup">{span.section}</th>)}<th aria-hidden="true" /></tr>}
           <tr><th scope="col">Product</th>{columns.map(column => <th scope="col" key={column.id}>{column.label}</th>)}<th scope="col">Sources</th></tr>
         </thead>
-        <tbody>{rows.map(row => {
-          const key = rowKey(row)
-          const isOpen = open?.key === key
-          const info = product(row)
-          const name = <><ProductThumbnail key={info.thumb?.assetPath ?? info.name} illustration={info.thumb} name={info.name} /><span className="intel-product-text"><span className="intel-spec-name">{info.name}{info.lifecycleStatus && <span className="intel-lifecycle-tag" title={info.lifecycleDetail}>{info.lifecycleStatus === 'halted' ? 'Halted' : info.lifecycleStatus === 'retired' ? 'Retired' : 'Recalled'}</span>}</span>{info.maker && <span className="intel-spec-maker">{info.maker}</span>}</span></>
-          return <Fragment key={key}>
-            <tr className={isOpen ? 'is-open' : undefined}>
-              <th scope="row">{detail
-                ? <button type="button" className="intel-product" aria-expanded={isOpen} onClick={() => toggle(key, null)}>{name}</button>
-                : <span className="intel-product">{name}</span>}</th>
-              {columns.map(column => {
-                const { content, gap, title } = column.cell(row, focus => toggle(key, focus))
-                return <td key={column.id} className={gap ? 'is-gap' : undefined} title={title}>{content}</td>
-              })}
-              <td><Citations sources={sources(row)} /></td>
-            </tr>
-            {isOpen && detail && <tr className="intel-spec-detail"><td colSpan={columns.length + 2}>{detail(row, open?.focus ?? null)}</td></tr>}
-          </Fragment>
-        })}</tbody>
+        <tbody>
+          {rows.slice(0, built).map(row => {
+            const key = rowKey(row), isOpen = open?.key === key
+            return <Row key={key} id={key} row={row} columns={columns} product={product} sources={sources} detail={detail} isOpen={isOpen} focus={isOpen ? open.focus : null} onToggle={toggle} />
+          })}
+          {built < rows.length && <tr ref={marker} aria-hidden="true" style={{ height: (rows.length - built) * ROW_HEIGHT }}><td colSpan={columns.length + 2} /></tr>}
+        </tbody>
       </table>
     </div>
   </section>
@@ -125,7 +148,7 @@ function cellText(claims: EvidenceClaim[]): { text: string; gap: boolean } {
 
 /** Publisher plus every distinct locator; `sourceFor` names only the first. */
 function sourceLabel(data: IntelligenceData, claim: EvidenceClaim): string {
-  const source = data.sources.find(item => item.id === claim.sourceRefs[0]?.sourceId)
+  const source = byId(data.sources).get(claim.sourceRefs[0]?.sourceId)
   return `${source ? compactCitation(source) : 'Source'} · ${[...new Set(claim.sourceRefs.map(ref => ref.locator))].join('; ')}`
 }
 
@@ -173,34 +196,41 @@ function SpecSheet({ data, row, table, focus, onOpenAtlas }: { data: Intelligenc
   </div>
 }
 
+const SpecGroup = memo(function SpecGroup({ data, table, first, onOpenAtlas }: { data: IntelligenceData; table: SpecTable; first: boolean; onOpenAtlas: (versionId: string) => void }) {
+  const shared = useMemo(() => {
+    const columns: Column<SpecRow>[] = [
+      {
+        id: 'us-approval', label: 'US authorization', width: WIDTH.narrow,
+        cell: row => ({
+          gap: !row.approval,
+          title: row.approval ? `${row.approval.identifier} · ${formatEvidenceDate(row.approval.date)} · ${row.approval.changeType.replace(/_/g, ' ')}` : 'No US decision recorded',
+          content: <>{approvalLabel(row.approval) || '—'}{row.approval?.changeType === 'indication' && <small>indication</small>}</>,
+        }),
+      },
+      ...table.columns.map((column, index): Column<SpecRow> => ({
+        id: column.id, label: column.label, section: column.section, width: WIDTH.cell,
+        cell: (row, open) => {
+          const claims = row.cells[index]
+          const { text, gap } = cellText(claims)
+          const title = claims.map(claim => `${displayValue(claim.value, claim.unit, claim.availability)}\n${sourceLabel(data, claim)}${claim.reviewStatus === 'draft' ? ' · draft' : ''}`).join('\n\n') || 'Not curated yet'
+          return { gap, title, content: claims.length ? <button type="button" className="intel-cell-button" onClick={() => open(column.id)}>{text}</button> : text }
+        },
+      })),
+    ]
+    return {
+      columns,
+      rowKey: (row: SpecRow) => row.version.id,
+      product: (row: SpecRow) => ({ ...productInfo(data, row.version), maker: row.manufacturer }),
+      sources: (row: SpecRow) => sourcesFor(data, [...row.cells.flat(), ...row.extra].flatMap(claim => claim.sourceRefs.map(ref => ref.sourceId)).concat(row.approval?.sourceRefs.map(ref => ref.sourceId) ?? [])),
+      detail: (row: SpecRow, focus: string | null) => <SpecSheet data={data} row={row} table={table} focus={focus} onOpenAtlas={onOpenAtlas} />,
+    }
+  }, [data, table, onOpenAtlas])
+  return <GroupedTable<SpecRow> id={table.id} label={table.label} rows={table.rows} initialRows={first ? FIRST_ROWS : 0} {...shared} />
+})
+
 export function SpecTables({ data, tables, onOpenAtlas }: { data: IntelligenceData; tables: SpecTable[]; onOpenAtlas: (versionId: string) => void }) {
   return <div className="intel-spec-tables">
     <JumpNav groups={tables.map(table => ({ id: table.id, label: table.label, count: table.rows.length }))} />
-    {tables.map(table => {
-      const columns: Column<SpecRow>[] = [
-        {
-          id: 'us-approval', label: 'US authorization', width: WIDTH.narrow,
-          cell: row => ({
-            gap: !row.approval,
-            title: row.approval ? `${row.approval.identifier} · ${formatEvidenceDate(row.approval.date)} · ${row.approval.changeType.replace(/_/g, ' ')}` : 'No US decision recorded',
-            content: <>{approvalLabel(row.approval) || '—'}{row.approval?.changeType === 'indication' && <small>indication</small>}</>,
-          }),
-        },
-        ...table.columns.map((column, index): Column<SpecRow> => ({
-          id: column.id, label: column.label, section: column.section, width: WIDTH.cell,
-          cell: (row, open) => {
-            const claims = row.cells[index]
-            const { text, gap } = cellText(claims)
-            const title = claims.map(claim => `${displayValue(claim.value, claim.unit, claim.availability)}\n${sourceLabel(data, claim)}${claim.reviewStatus === 'draft' ? ' · draft' : ''}`).join('\n\n') || 'Not curated yet'
-            return { gap, title, content: claims.length ? <button type="button" className="intel-cell-button" onClick={() => open(column.id)}>{text}</button> : text }
-          },
-        })),
-      ]
-      return <GroupedTable<SpecRow> key={table.id} id={table.id} label={table.label} rows={table.rows} columns={columns}
-        rowKey={row => row.version.id}
-        product={row => ({ ...productInfo(data, row.version), maker: row.manufacturer })}
-        sources={row => sourcesFor(data, [...row.cells.flat(), ...row.extra].flatMap(claim => claim.sourceRefs.map(ref => ref.sourceId)).concat(row.approval?.sourceRefs.map(ref => ref.sourceId) ?? []))}
-        detail={(row, focus) => <SpecSheet data={data} row={row} table={table} focus={focus} onOpenAtlas={onOpenAtlas} />} />
-    })}
+    {tables.map((table, index) => <SpecGroup key={table.id} data={data} table={table} first={index === 0} onOpenAtlas={onOpenAtlas} />)}
   </div>
 }

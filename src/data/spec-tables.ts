@@ -7,7 +7,7 @@ import type {
   RegulatoryDecision,
   SourceDocument,
 } from '../types/intelligence'
-import { dateValue, isOnOrBefore } from './intelligence'
+import { dateValue, forVersion, isOnOrBefore } from './intelligence'
 
 /** A table column: a standard attribute, or a claim key for uncategorized versions. */
 export interface SpecColumn { id: string; label: string; section: string }
@@ -23,12 +23,13 @@ export interface SpecRow {
 }
 export interface SpecTable { id: string; label: string; category?: ComparisonCategory; columns: SpecColumn[]; rows: SpecRow[] }
 
+const NO_MEDIA: EvidenceMedia[] = []
 const IDENTITY = new Set(['manufacturer', 'family', 'exact-version'])
 
 /** Earliest authorization recorded for a version in scope; later supplements stay in History. */
 export function firstDecision(data: IntelligenceData, versionId: string, jurisdiction = '', asOf = ''): RegulatoryDecision | undefined {
-  return data.decisions
-    .filter(decision => decision.versionIds.includes(versionId) && (!jurisdiction || decision.jurisdiction === jurisdiction) && isOnOrBefore(decision.date, asOf))
+  return forVersion(data.decisions, versionId)
+    .filter(decision => (!jurisdiction || decision.jurisdiction === jurisdiction) && isOnOrBefore(decision.date, asOf))
     .sort((left, right) => dateValue(left.date).localeCompare(dateValue(right.date)))[0]
 }
 
@@ -120,7 +121,7 @@ export function projectSpecTables(
       approval: firstDecision(data, version.id, jurisdiction, asOf),
       cells,
       extra: own.filter(claim => !shown.has(claim.id)),
-      media: (data.media ?? []).filter(item => item.versionIds.includes(version.id)),
+      media: forVersion(data.media ?? NO_MEDIA, version.id),
     }
   }
 

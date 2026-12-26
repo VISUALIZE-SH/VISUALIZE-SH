@@ -84,6 +84,10 @@ data/news.yaml ──(build:graph)──► public/graph.json news (News: newest
   with Outcomes, History and Figures tabs; Compare aligns two to four exact
   versions. Column order and evidence date live in the URL; rows export to CSV or
   JSON with source locators and gap states.
+  The first rows are built at once and the others follow a few at a time, nearest the
+  screen first (`src/components/intelligence/progressive.ts`); tables away from the
+  screen are not laid out. A link straight to Data shows the tables as soon as
+  `intelligence.json` arrives, and the therapy snapshots join when `graph.json` does.
 - **Graph rendering** (own canvas engine, no graph library): color/shape encode
   entity type and a dashed outline marks draft records. The whole map draws every
   entry once, on the island of its first recorded condition. Selecting an entry

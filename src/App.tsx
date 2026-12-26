@@ -30,7 +30,8 @@ const AtlasMap = lazy(loadAtlasMap)
 const AtlasEvidence = lazy(() => import('./components/intelligence/AtlasEvidence'))
 // The device illustration notes are large: only the workspaces that show them load them.
 const ProfileCatalog = lazy(() => import('./components/intelligence/ProfileCatalog'))
-const DataWorkspace = lazy(() => import('./components/intelligence/DataWorkspace'))
+const loadDataWorkspace = () => import('./components/intelligence/DataWorkspace')
+const DataWorkspace = lazy(loadDataWorkspace)
 const NewsWorkspace = lazy(() => import('./components/intelligence/NewsWorkspace'))
 const ALL_REGULATORY: RegulatoryStatus[] = ['approved', 'investigational', 'discontinued', 'unknown']
 const NO_HIGHLIGHTS = new Set<string>()
@@ -95,6 +96,12 @@ export default function App() {
       // Parsing the full records blocks the page for a moment, so the map is drawn first.
       const drawn = new Promise<void>(resolve => { mapDrawnRef.current = resolve; window.setTimeout(resolve, 5000) })
       void map.then(loaded => loaded ? drawn : undefined).then(loadRecords).then(loadEvidence)
+    } else if (workspace.mode === 'data') {
+      // The tables need the evidence; names for the filters come from the small index.
+      // The full records add the therapy snapshots at the end of the page.
+      void loadDataWorkspace().catch(() => undefined)
+      void loadAtlasIndex().then(index => setGraph(current => current ?? index)).catch(() => undefined)
+      void loadEvidence().then(loadRecords)
     } else {
       void loadRecords()
       void loadEvidence()
@@ -224,6 +231,7 @@ export default function App() {
     const entity = node.entity
     return entity.id === workspace.conditionId || (entity.type === 'therapy' && (entity.treats.includes(workspace.conditionId) || reviewedVisibleEdges.some(edge => edge.source === entity.id && edge.target === workspace.conditionId && ['treats', 'investigated_for'].includes(edge.relationship)))) || (entity.type === 'trial' && entity.conditions.includes(workspace.conditionId))
   }).map(node => node.id)), [nodes, reviewedVisibleEdges, workspace.conditionId])
+  const therapyNodes = useMemo(() => nodes.filter(node => node.entity.type === 'therapy' && conditionMatches.has(node.id)), [nodes, conditionMatches])
   // Graph visibility is a separate projection from the evidence scope above:
   // hiding a node must not silently remove an intelligence record. A chosen condition
   // is the subject of the map, not a filter on it.
@@ -425,14 +433,14 @@ export default function App() {
       </div>}
     </div> : <main className="workspace-content" id="workspace-main">
       <Suspense fallback={<p className="workspace-loading" role="status">Loading evidence…</p>}>
-        {evidenceError ? <div className="workspace-loading" role="alert"><h2>Evidence is unavailable</h2><p>{evidenceError}</p><button onClick={() => window.location.reload()}>Retry</button><button onClick={() => navigate({ mode: 'atlas', atlasView: 'graph' })}>Open Atlas</button></div>  : error ? <div className="workspace-loading">{recordsMissing}</div> : !scoped || !recordsLoaded ? <p className="workspace-loading" role="status">Loading evidence…</p> : <>
+        {evidenceError ? <div className="workspace-loading" role="alert"><h2>Evidence is unavailable</h2><p>{evidenceError}</p><button onClick={() => window.location.reload()}>Retry</button><button onClick={() => navigate({ mode: 'atlas', atlasView: 'graph' })}>Open Atlas</button></div>  : error ? <div className="workspace-loading">{recordsMissing}</div> : !scoped || (!recordsLoaded && workspace.mode !== 'data') ? <p className="workspace-loading" role="status">Loading evidence…</p> : <>
           {workspace.versionId && !selectedVersion && !(workspace.mode === 'data' && workspace.dataView === 'compare') && <p className="workspace-notice" role="status">Product not available in this context. Choose another or clear context.</p>}
           {workspace.mode === 'news' && <NewsWorkspace data={scoped} legacyNews={legacyNews} nodesById={nodesById} versionId={versionId} onOpenAtlas={id => openVersion(id)} onOpenAtlasTopic={openAtlasTopic} onOpenData={id => openVersion(id, 'data')} atlasTopics={atlasTopics} newsFrom={workspace.newsFrom} newsTo={workspace.newsTo} searchQuery={workspace.searchQuery}
             view={workspace.newsView} archiveCount={newsPages.archive.length} viewHref={newsView => `?${workspaceQuery({ ...workspace, newsView, nodeId: '' })}`} onViewChange={openNewsView} />}
-          {workspace.mode === 'data' && <>{workspace.dataView === 'compare' && compareNotice && <p className="workspace-notice" role="status">{compareNotice}</p>}<DataWorkspace data={scoped} catalogData={intelligence ?? scoped} therapyNodes={nodes.filter(node => node.entity.type === 'therapy' && conditionMatches.has(node.id))} nodesById={nodesById} conditionId={workspace.conditionId} versionId={versionId} onOpenAtlas={id => openVersion(id)} jurisdiction={workspace.jurisdiction} asOf={workspace.asOf} dataView={workspace.dataView} initialQuery={workspace.searchQuery} compareCategory={eligibleCompareCategory?.id ?? ''} compareVersionIds={compareVersionIds} compareConfigurationIds={compareConfigurationIds} onDataViewChange={handleDataViewChange} onCompareCategoryChange={handleCompareCategoryChange} onCompareVersionIdsChange={handleCompareVersionIdsChange} onCompareConfigurationIdsChange={handleCompareConfigurationIdsChange} /></>}
+          {workspace.mode === 'data' && <>{workspace.dataView === 'compare' && compareNotice && <p className="workspace-notice" role="status">{compareNotice}</p>}<DataWorkspace data={scoped} catalogData={intelligence ?? scoped} therapyNodes={recordsLoaded ? therapyNodes : null} nodesById={nodesById} conditionId={workspace.conditionId} versionId={versionId} onOpenAtlas={id => openVersion(id)} jurisdiction={workspace.jurisdiction} asOf={workspace.asOf} dataView={workspace.dataView} initialQuery={workspace.searchQuery} compareCategory={eligibleCompareCategory?.id ?? ''} compareVersionIds={compareVersionIds} compareConfigurationIds={compareConfigurationIds} onDataViewChange={handleDataViewChange} onCompareCategoryChange={handleCompareCategoryChange} onCompareVersionIdsChange={handleCompareVersionIdsChange} onCompareConfigurationIdsChange={handleCompareConfigurationIdsChange} /></>}
           {workspace.mode === 'atlas' && (versionId
             ? <AtlasEvidence data={scoped} versionId={versionId} onSelectVersion={id => openVersion(id)} onOpenData={id => openVersion(id, 'data')} onOpenTrial={openGraphNode} jurisdiction={workspace.jurisdiction} asOf={workspace.asOf} />
-            : <ProfileCatalog data={scoped} therapyNodes={nodes.filter((node) => node.entity.type === 'therapy' && conditionMatches.has(node.id))} nodesById={nodesById} onOpenVersion={id => openVersion(id)} onOpenNode={openGraphNode} />)}
+            : <ProfileCatalog data={scoped} therapyNodes={therapyNodes} nodesById={nodesById} onOpenVersion={id => openVersion(id)} onOpenNode={openGraphNode} />)}
         </>}
       </Suspense>
     </main>}

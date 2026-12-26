@@ -317,6 +317,10 @@
 .intel-spec-jump a:hover { border-color: var(--brand); color: var(--brand); }
 .intel-spec-jump span, .intel-spec-group h3 span { color: var(--text-3); font-size: var(--fs-11); font-weight: 600; }
 .intel-spec-group { min-width: 0; scroll-margin-top: 16px; }
+/* Tables away from the screen keep their height but are not laid out or painted. */
+@supports (content-visibility: auto) {
+  .intel-spec-group { content-visibility: auto; contain-intrinsic-size: auto 600px auto var(--intel-group-height, 600px); }
+}
 .intel-spec-group h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; color: var(--brand); font-size: var(--fs-14); font-weight: 700; }
 .intel-spec-scroll { width: fit-content; max-width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); overscroll-behavior-x: contain; }
 .intel-spec-table { table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: left; font-size: var(--fs-12); line-height: 1.35; }
