@@ -1,0 +1,61 @@
+# watchman-flx-delivery-removal-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-31"
+sources:
+  - id: src-fda-early-alert-watchman-flx-2026
+    title: "Early Alert: Boston Scientific Removes WATCHMAN FLX Left Atrial Appendage Closure Device with Delivery System"
+    url: >-
+      https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery
+    kind: regulatory
+    publisher: FDA
+    publishedAt:
+      value: "2026-12-29"
+      precision: day
+    retrievedAt: "2026-12-31"
+    access: public
+  - id: src-fda-watchman-flx-affected-list-2026
+    title: "WATCHMAN FLX early alert: full list of affected product"
+    url: https://www.fda.gov/media/197538/download?attachment
+    kind: regulatory
+    publisher: FDA
+    publishedAt:
+      value: "2026-12-29"
+      precision: day
+    retrievedAt: "2026-12-31"
+    access: public
+  - id: src-bsc-watchman-flx-fsn-2026
+    title: Urgent Field Safety Notice 97718432-FA (WATCHMAN FLX with Delivery System)
+    url: https://www.bfarm.de/SharedDocs/Kundeninfos/EN/11/2026/58625-26_kundeninfo_en.pdf?__blob=publicationFile
+    kind: regulatory
+    publisher: Boston Scientific, posted by BfArM
+    publishedAt:
+      value: "2026-12-17"
+      precision: day
+    retrievedAt: "2026-12-31"
+    access: public
+claims:
+  - id: claim-watchman-flx-delivery-removal-2026
+    versionId: ver-watchman-flx
+    category: evolution
+    key: watchman-flx-delivery-removal-2026
+    label: "FDA early alert: removal of specific delivery-system lots"
+    value: >-
+      FDA Early Alert (2026-12-29): Boston Scientific is removing specific lots of the WATCHMAN FLX LAA Closure Device
+      with Delivery System because pieces of the delivery-sheath inner liner may detach during use and could obstruct
+      vessels, with stroke among the possible consequences. No complaints had been attributed to it (company letter).
+      FDA's list has 1,222 batches: 1,196 labeled CE (20, 24, 27, 31 and 35 mm) and 26 labeled US (27 mm). The implant
+      itself, WATCHMAN FLX Pro and other WATCHMAN devices and access systems are not affected. FDA is still reviewing.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      FDA early alert, content current as of 2026-12-29; company letters dated 2026-12-17. The company says routine
+      manufacturing inspection found the anomaly.
+    limitation: Listed lots only. No unit count, event rate or recall class is published.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-fda-early-alert-watchman-flx-2026
+        locator: Affected Product; What to Do; Reason for Alert
+      - sourceId: src-fda-watchman-flx-affected-list-2026
+        locator: Sheet 1, Material and Batch columns
+      - sourceId: src-bsc-watchman-flx-fsn-2026
+        locator: "PDF page 1: reason, complaints, implanted patients"
+    reviewStatus: reviewed

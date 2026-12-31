@@ -1,0 +1,123 @@
+# momentis-mitris-resilia-one-year-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-31"
+sources:
+  - id: src-momentis-one-year-2026
+    title: >-
+      Safety and performance of a bovine pericardial mitral valve with a novel anti-calcification treatment: MOMENTIS
+      study 1-year outcomes.
+    url: https://doi.org/10.1016/j.jtcvs.2026.12.017
+    kind: publication
+    publisher: The Journal of Thoracic and Cardiovascular Surgery
+    publishedAt:
+      value: "2026-12-26"
+      precision: day
+    retrievedAt: "2026-12-31"
+    access: licensed
+    identifier: PMID 43243160
+    citation:
+      containerTitle: The Journal of Thoracic and Cardiovascular Surgery
+      doi: 10.1016/j.jtcvs.2026.12.017
+  - id: src-openfda-udi-mitris-11400m
+    title: "openFDA device identifier records: MITRIS RESILIA Mitral Valve, model 11400M"
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22MITRIS%22&limit=10
+    kind: regulatory
+    publisher: FDA (openFDA)
+    retrievedAt: "2026-12-31"
+    access: public
+bibliography:
+  - id: bib-momentis-one-year-2026
+    entityIds:
+      - dev-mitris-resilia
+    versionIds:
+      - ver-mitris-resilia
+    sourceRefs:
+      - sourceId: src-momentis-one-year-2026
+        locator: "Full text: Methods, Results, Tables 1-4 (journal pre-proof)"
+    reviewStatus: reviewed
+claims:
+  - id: claim-momentis-mitris-1y-1
+    versionId: ver-mitris-resilia
+    category: evidence
+    key: momentis-mitris-1y-1
+    label: "MOMENTIS: 1-year valve-related outcomes"
+    value: >-
+      Freedom from valve-related death or reintervention 99.4% (Kaplan-Meier; 350 of 352). Structural deterioration 0;
+      nonstructural dysfunction 1, treated by transcatheter valve-in-valve on day 12.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      MOMENTIS (NCT05526560), prospective single-arm post-market study; North American cohort of 23 sites, 352 attempted
+      and 351 implanted.
+    limitation: >-
+      No comparator; funded by Edwards, which took part in site selection, data management and analysis. One year cannot
+      show durability. The graphical abstract prints 99.7%; text and counts give 99.4%.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-momentis-one-year-2026
+        locator: Results, Primary safety outcomes; Table 4
+    reviewStatus: reviewed
+  - id: claim-momentis-mitris-1y-2
+    versionId: ver-mitris-resilia
+    category: evidence
+    key: momentis-mitris-1y-2
+    label: "MOMENTIS: 1-year clinical events"
+    value: >-
+      All-cause death 8.0% (26 of 326), cardiovascular death 3.7%, major bleeding 14.1%, thromboembolism 6.4%, stroke
+      4.6%, valve thrombosis 1.2%, endocarditis 0.3%. Death at 30 days 3.4% (12 of 352).
+    availability: reported
+    basis: directly_reported
+    context: >-
+      MOMENTIS (NCT05526560), prospective single-arm post-market study; North American cohort of 23 sites, 352 attempted
+      and 351 implanted.
+    limitation: >-
+      The 326 are patients with an event or at least 365 days of follow-up. 80.1% had concomitant procedures; predicted
+      mortality above 8% was excluded. No comparator; funded by Edwards, which took part in site selection, data
+      management and analysis. One year cannot show durability.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-momentis-one-year-2026
+        locator: Table 4 and footnotes; Methods, Patients
+    reviewStatus: reviewed
+  - id: claim-momentis-mitris-1y-3
+    versionId: ver-mitris-resilia
+    category: evidence
+    key: momentis-mitris-1y-3
+    label: "MOMENTIS: 1-year hemodynamics"
+    value: >-
+      Mean gradient 3.5 ± 1.3 mm Hg (n=274) and effective orifice area 1.9 ± 0.6 cm2 (n=262) at 1 year; 3.8 ± 1.4
+      (n=313) and 1.8 ± 0.5 (n=287) at discharge. No paravalvular leak; transvalvular leak mild or less in 99.3% (274 of
+      276).
+    availability: reported
+    basis: directly_reported
+    context: >-
+      MOMENTIS (NCT05526560), prospective single-arm post-market study; North American cohort of 23 sites, 352 attempted
+      and 351 implanted.
+    limitation: >-
+      Independent core laboratory, but echocardiograms are not paired and not all patients had usable studies. No
+      comparator; funded by Edwards, which took part in site selection, data management and analysis. One year cannot
+      show durability.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-momentis-one-year-2026
+        locator: Results, Performance Outcomes
+    reviewStatus: reviewed
+specs:
+  - version: ver-mitris-resilia
+    category: surgical-tissue-valves
+    source: src-momentis-one-year-2026
+    values:
+      leaflet-material:
+        value: Bovine pericardium (RESILIA tissue)
+        loc: Methods, Device
+      tissue-treatment:
+        value: "RESILIA: stable capping of free aldehydes and glycerolization; dry storage"
+        loc: Introduction, RESILIA tissue paragraph
+      frame-material:
+        value: Foldable nitinol stent posts
+        loc: Methods, Device
+        limitation: Wireform, support band and sewing-ring materials are not stated in this source.
+      available-sizes:
+        value: 25, 27, 29, 31, 33 mm
+        loc: "results[]: device_sizes for model 11400M"
+        source: src-openfda-udi-mitris-11400m
+        context: US device identifier records; 29 mm was the most used size in MOMENTIS (35.5%).

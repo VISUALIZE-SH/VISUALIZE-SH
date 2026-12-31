@@ -80,12 +80,13 @@
   pulse: 7
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250
       - https://doi.org/10.1161/CIR.0000000000001499
       - https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition
-    notes: The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read.
+      - https://doi.org/10.1161/CIR.0000000000001517
+    notes: The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read. On 2026-12-23 an expression of concern was posted on the 2026 guideline (not a retraction); the AHA and ACC are reviewing it.
 
 - id: cond-attr-cm
   type: condition
@@ -166,12 +167,14 @@
   abbreviation: "AR"
   category: "Aortic valve disease"
   anatomy: ["aortic valve", "aortic root", "left ventricle"]
-  description: "Diastolic backflow through an incompetent aortic valve causing LV volume overload; historically surgical, now with the first dedicated transcatheter device (JenaValve Trilogy) for symptomatic severe AR."
+  description: "Diastolic backflow through an incompetent aortic valve causing LV volume overload; historically surgical, now with the first dedicated transcatheter device (JenaValve Trilogy) for symptomatic severe AR. In September 2026 CMS opened a national coverage analysis of transcatheter valve replacement for this condition; a proposed Medicare decision is due in March 2027."
   pulse: 7
   curation:
     status: curated
-    lastUpdated: '2026-10-03'
-    sources: ['https://academic.oup.com/eurheartj/article/46/44/4635/8234488']
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://academic.oup.com/eurheartj/article/46/44/4635/8234488
+      - https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=324
 
 - id: cond-mr
   type: condition
@@ -205,12 +208,14 @@
   abbreviation: "TR"
   category: "Tricuspid valve disease"
   anatomy: ["tricuspid valve", "tricuspid annulus", "right atrium", "right ventricle"]
-  description: "Backflow through the tricuspid valve, frequently functional from annular dilation/right-heart remodeling; long undertreated, now addressed by transcatheter edge-to-edge repair (TriClip) and transcatheter replacement (EVOQUE)."
+  description: "Backflow through the tricuspid valve, frequently functional from annular dilation/right-heart remodeling; long undertreated, now addressed by transcatheter edge-to-edge repair (TriClip, PASCAL Precision) and transcatheter replacement (EVOQUE)."
   pulse: 9
   curation:
     status: curated
-    lastUpdated: '2026-10-03'
-    sources: ['https://academic.oup.com/eurheartj/article/46/44/4635/8234488']
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://academic.oup.com/eurheartj/article/46/44/4635/8234488
+      - https://api.fda.gov/device/pma.json?search=pma_number:P220003+AND+supplement_number:S029
 
 - id: cond-pv
   type: condition
