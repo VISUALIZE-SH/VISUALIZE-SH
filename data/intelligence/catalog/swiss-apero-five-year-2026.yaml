@@ -1,0 +1,53 @@
+# swiss-apero-five-year-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-31"
+sources:
+  - id: src-swiss-apero-5y
+    title: "Amulet vs Watchman FLX for Left Atrial Appendage Closure: A Randomized Clinical Trial."
+    url: https://doi.org/10.1001/jamacardio.2026.5843
+    kind: publication
+    publisher: JAMA Cardiology
+    publishedAt:
+      value: "2026-12-30"
+      precision: day
+    retrievedAt: "2026-12-31"
+    access: licensed
+    identifier: PMID 43257631
+    citation:
+      containerTitle: JAMA Cardiology
+      doi: 10.1001/jamacardio.2026.5843
+bibliography:
+  - id: bib-swiss-apero-5y
+    entityIds:
+      - dev-amulet
+      - dev-watchman-flx
+      - dev-watchman-original
+    versionIds:
+      - ver-amulet
+      - ver-watchman-flx
+      - ver-watchman-original
+    sourceRefs:
+      - sourceId: src-swiss-apero-5y
+        locator: "Full text: Methods, 5-year outcomes, landmark analysis, limitations, funding"
+    reviewStatus: reviewed
+claims:
+  - id: claim-swiss-apero-5y-amulet
+    versionId: ver-amulet
+    category: evidence
+    key: swiss-apero-5y
+    label: "SWISS-APERO: 5-year clinical outcomes"
+    value: >-
+      Cardiovascular death, stroke, TIA or systemic embolism at 5 years: 34.3% with Amulet and 44.7% with Watchman (33 v
+      46 events; HR 0.68, 95% CI 0.43-1.06). All-cause death 41.1% v 45.3%; major bleeding HR 0.87 (0.48-1.58). Years 3
+      to 5 alone: HR 1.03 (0.48-2.24).
+    availability: reported
+    basis: directly_reported
+    context: "SWISS-APERO (NCT03399851): 221 patients randomized at 8 European centers, Amulet 111 and Watchman 110."
+    limitation: >-
+      Not powered for clinical outcomes; shows neither superiority nor equivalence. 25 of 110 Watchman patients received
+      Watchman 2.5, so this is not a pure Amulet versus FLX estimate. Late follow-up was mostly by telephone. Partly
+      funded by Abbott.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-swiss-apero-5y
+        locator: "Full text: 5-year outcomes, landmark analysis, limitations"
+    reviewStatus: reviewed

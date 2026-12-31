@@ -32,7 +32,7 @@ test('family card defaults name an illustrated device version of the same family
     ['family-acurate', 'ver-no-such-version', /is not a Data version/],
     ['family-acurate', 'ver-trilogy', /belongs to family-trilogy/],
     ['family-no-such-family', 'ver-trilogy', /belongs to family-trilogy/],
-    ['family-evolut', 'ver-evolut-r', /is not an illustrated device version/],
+    ['family-watchman', 'ver-watchman-gen4', /is not an illustrated device version/],
     ['family-acoramidis', 'ver-attruby', /is not an illustrated device version/],
   ] as const) {
     const errors = familyDefaultErrors({ [familyId]: versionId }, versions)
@@ -42,7 +42,7 @@ test('family card defaults name an illustrated device version of the same family
 
   // Without an authored entry, or when the authored version is not in the list
   // shown, the card keeps the first illustrated device version in list order.
-  assert.equal(defaultIllustratedVersion('family-evolut', inFamily('family-evolut'))?.id, 'ver-evolut-fx')
+  assert.equal(defaultIllustratedVersion('family-watchman', inFamily('family-watchman'))?.id, 'ver-watchman-flx')
   assert.equal(defaultIllustratedVersion('family-acurate', inFamily('family-acurate').filter(version => version.id !== 'ver-acurate-neo2'))?.id, 'ver-acurate-neo-ta')
   assert.equal(defaultIllustratedVersion('family-acoramidis', inFamily('family-acoramidis')), undefined)
 })
@@ -52,8 +52,8 @@ test('approved illustrations and explicit gaps cover the exact device-version in
   const devices = data.versions.filter((version: { kind: string }) => version.kind === 'device').map((version: { id: string }) => version.id)
   const illustrated = registry.illustrations.map(item => item.versionId)
   const all = [...illustrated, ...registry.heldVersionIds]
-  assert.equal(illustrated.length, 486)
-  assert.equal(registry.heldVersionIds.length, 193)
+  assert.equal(illustrated.length, 488)
+  assert.equal(registry.heldVersionIds.length, 191)
   assert.equal(new Set(all).size, all.length, 'held and illustrated identities must be disjoint and unique')
   assert.deepEqual([...all].sort(), [...devices].sort())
   for (const id of registry.heldVersionIds) assert.equal(deviceIllustrationFor(id), undefined, `${id} must use a placeholder, even if legacy media exists`)
@@ -87,8 +87,8 @@ test('thumbnail SVGs match the published digests and visible illustration labels
 test('the 407 sketch sets retain all 1221 original drawing geometries and contain only public-facing labels', () => {
   const devices = registry.illustrations.filter(item => item.views)
   const therapies = therapyRegistry.illustrations.filter(item => item.views)
-  assert.equal(devices.length, 391)
-  assert.equal(therapies.length, 16)
+  assert.equal(devices.length, 393)
+  assert.equal(therapies.length, 17)
   const paths = new Set<string>()
   const labels = { oblique: 'OBLIQUE', front: 'FRONT / PROFILE', top: 'TOP / +Z REFERENCE' }
   for (const item of [...devices, ...therapies]) {
@@ -111,12 +111,12 @@ test('the 407 sketch sets retain all 1221 original drawing geometries and contai
       paths.add(view.assetPath)
     }
   }
-  assert.equal(paths.size, 1221)
+  assert.equal(paths.size, 1230)
 })
 
 test('profile artwork has three distinct assets for all 520 registered identities', () => {
   const records = [...registry.illustrations, ...therapyRegistry.illustrations]
-  assert.equal(records.length, 520)
+  assert.equal(records.length, 523)
   const allPaths = new Set<string>()
   const alternatePaths = new Set<string>()
   for (const item of records) {
@@ -139,6 +139,6 @@ test('profile artwork has three distinct assets for all 520 registered identitie
       alternatePaths.add(view.assetPath)
     }
   }
-  assert.equal(allPaths.size, 1560)
+  assert.equal(allPaths.size, 1569)
   assert.equal(alternatePaths.size, 226)
 })

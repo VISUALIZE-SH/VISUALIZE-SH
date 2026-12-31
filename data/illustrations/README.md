@@ -4,8 +4,8 @@
 SVG illustrations. The public registry carries source metadata, asset digests
 and substantive depiction limits. Review records are maintained privately.
 
-The registry includes 486 illustrated exact versions. 391 of these
-version entries and sixteen therapy snapshots include oblique, front and top
+The registry includes 488 illustrated exact versions. 393 of these
+version entries and seventeen therapy snapshots include oblique, front and top
 SVGs in `public/evidence/schematics/`. Their drawing fingerprints cover the
 geometry, layout and styling independently of publication labels. Readers can
 open the three views in the corresponding Data row. Each set carries the
@@ -14,7 +14,7 @@ When a Data version pools generations, such as a registry arm reporting two
 products together, the sketch shows each member side by side with a caption and
 asserts no implant mix.
 
-The 193 held versions have no illustration. Data shows the two-circle question
+The 191 held versions have no illustration. Data shows the two-circle question
 mark placeholder for these and any future unmapped device version, without using
 a related generation or legacy source figure. A failed image load also uses that
 placeholder. Existing documentary figures remain available in the Figures view.
@@ -29,7 +29,7 @@ source locators.
 
 ## Therapy snapshots
 
-`therapy-schematics.json` retains 34 original therapy illustrations. These map to
+`therapy-schematics.json` retains 35 original therapy illustrations. These map to
 graph therapy IDs, which currently have no exact-version records. They appear in
 the Data Specs **Therapy snapshots** table, with the pictured configuration,
 limitations and source links. They never substitute for exact-version artwork or

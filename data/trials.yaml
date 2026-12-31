@@ -428,18 +428,42 @@
   enrollment: 548
   year: 2026
   primaryEndpoint: "Change in KCCQ Clinical Summary Score and change in predicted peak VO2 from baseline to week 36"
-  outcomeSummary: "Topline results (announced 2026-05-05) showed aficamten met both dual primary endpoints (KCCQ-CSS and pVO2) at week 36 vs placebo in symptomatic non-obstructive HCM; full data (plus a MAPLE-HCM subgroup analysis) presented as late-breakers at ESC Congress 2026 (announced 2026-07-07)."
+  outcomeSummary: "517 adults with symptomatic nonobstructive HCM were randomized to aficamten (258) or placebo (259). At week 36 the KCCQ clinical summary score rose 11.4 v 8.4 points (difference 3.0, 95% CI 0.5-5.5; P=0.02) and peak oxygen uptake changed by 0.64 v -0.03 mL/kg/min (difference 0.67, 95% CI 0.22-1.11; P=0.003). LVEF fell below 50% in 27 (10.5%) v 2 (0.8%); 18 (7.0%) v 5 (1.9%) stopped treatment for adverse events, serious adverse events occurred in 20.2% v 14.7%, and serious heart failure events in 11 (4.3%) v 1 (0.4%). Three patients died, all on placebo. The trial was not powered for clinical outcomes. Funded by Cytokinetics."
   resultStatus: positive
-  references: ["https://clinicaltrials.gov/study/NCT06081894"]
+  references:
+    - https://clinicaltrials.gov/study/NCT06081894
+    - https://pubmed.ncbi.nlm.nih.gov/42663312/
+    - https://doi.org/10.1161/CIRCULATIONAHA.126.082026
   pulse: 8
+  primaryAnalysis:
+    status: reported
+    date: "2026-08-28"
+    precision: day
+    source: https://pubmed.ncbi.nlm.nih.gov/42663312/
+  enrollmentCounts:
+    - count: 548
+      basis: actual
+      asOf: "2026-11-24"
+      scope: Whole registry record
+      source: https://clinicaltrials.gov/study/NCT06081894
+    - count: 517
+      basis: randomized
+      asOf: "2026-08-28"
+      scope: "Primary paper: 258 aficamten, 259 placebo"
+      source: https://pubmed.ncbi.nlm.nih.gov/42663312/
+  links:
+    - label: Primary results (New England Journal of Medicine, 2026)
+      url: https://doi.org/10.1056/NEJMoa2603021
+    - label: Responder analysis, open access (Circulation, 2026)
+      url: https://doi.org/10.1161/CIRCULATIONAHA.126.082026
   curation:
     status: curated
-    lastUpdated: 2026-07-08
+    lastUpdated: "2026-12-31"
     sources:
-      - "https://clinicaltrials.gov/study/NCT06081894"
-      - "https://www.thecardiologyadvisor.com/news/aficamten-meets-primary-endpoints-in-phase-3-non-obstructive-hcm-trial/"
-      - "https://www.globenewswire.com/news-release/2026/07/07/3323061/35409/en/Cytokinetics-Announces-Three-Late-Breaking-Science-Abstracts-at-the-European-Society-of-Cardiology-ESC-Congress-2026.html"
-    notes: "First pivotal trial of a cardiac myosin inhibitor in non-obstructive HCM; if regulators are convinced, aficamten could become the first approved drug for nHCM. Human curator: refine outcomeSummary once full ESC 2026 data (Aug 28-31) are published."
+      - https://clinicaltrials.gov/study/NCT06081894
+      - https://pubmed.ncbi.nlm.nih.gov/42663312/
+      - https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13674601/fullTextXML
+    notes: "Primary results from the full paper. Blinded treatment could continue to week 72. The registry counts 548 participants: 517 randomized in the published cohort and 31 enrolled later in Japan, who are not in the paper. No registry results are posted."
 
 # ============================ ATTR-CM ====================================
 - id: trial-attr-act
@@ -1574,16 +1598,38 @@
   enrollment: 864
   year: 2024
   primaryEndpoint: "First 150 patients: major adverse events at 30 days; regurgitation moderate or less at 6 months; hierarchical KCCQ, NYHA class and walk distance at 6 months. Full 400 patients: hierarchical composite of death, tricuspid intervention, heart failure hospitalisation, KCCQ, NYHA class and walk distance at 1 year."
-  outcomeSummary: "FDA approval rested on the first 150 patients, and these results cover them only. Regurgitation was moderate or less at 6 months in 80 of 81 (98.8%) with EVOQUE versus 8 of 37 (21.6%) with medical therapy; the win ratio for quality of life and function was 4.6 (95% CI 2.6-8.0). Major adverse events at 30 days occurred in 26 of 95 (27.4%), including severe bleeding in 10.5%; 14 of 62 patients without a prior device (22.6%) needed a pacemaker."
+  outcomeSummary: "400 randomized patients (392 analyzed: 259 EVOQUE plus medical therapy, 133 medical therapy). The 1-year hierarchical composite favored EVOQUE (win ratio 2.02, 95% CI 1.56-2.62; p<0.001), driven mainly by symptoms and quality of life. At 1 year, Kaplan-Meier mortality was 13.2% vs 16.8% in the posted registry results (12.6% vs 15.2% in the journal report), and the win ratio for death and heart failure hospitalization was 1.2 (p=0.198); severe bleeding was 15.4% vs 5.3% (p=0.003) and new pacemaker 17.4% vs 2.3%. At 2 years, groups as randomized did not differ significantly in death (19.1% vs 25.3%), heart failure hospitalization (26.8% vs 32.2%) or their composite (36.0% vs 43.7%). 63.9% of eligible controls attempted crossover after 1 year; post hoc comparisons against non-crossover controls favored the valve and are open to bias. By 2 years, a new pacemaker or ICD was needed in 30.2% vs 15.0% of patients without a prior device, and severe bleeding was 19.7% vs 15.8% (p=0.409); the control rates include events after crossover. FDA approval rested on the first 150 patients: regurgitation was moderate or less at 6 months in 80 of 81 (98.8%) vs 8 of 37 (21.6%), the win ratio for quality of life and function was 4.6 (95% CI 2.6-8.0), and 30-day major adverse events occurred in 26 of 95 (27.4%)."
   resultStatus: positive
-  references: ["https://clinicaltrials.gov/search?term=TRISCEND+II+EVOQUE"]
+  references:
+    - https://clinicaltrials.gov/search?term=TRISCEND+II+EVOQUE
+    - PMID:39475399
+    - PMID:43251119
+    - https://clinicaltrials.gov/api/v2/studies/NCT04482062
   pulse: 8
+  primaryAnalysis:
+    status: reported
+    date: "2024-10-30"
+    precision: day
+    source: https://pubmed.ncbi.nlm.nih.gov/39475399/
+  enrollmentCounts:
+    - count: 864
+      basis: actual
+      asOf: "2026-12-28"
+      scope: Whole registry record, all cohorts; not the randomized count.
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04482062
+    - count: 400
+      basis: randomized
+      scope: "Randomized cohort: 267 EVOQUE plus medical therapy, 133 medical therapy."
+      source: https://doi.org/10.1016/j.jcin.2026.10.043
   curation:
     status: curated
-    lastUpdated: "2026-12-24"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT04482062
       - https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230013B.pdf
+      - https://clinicaltrials.gov/api/v2/studies/NCT04482062
+      - https://doi.org/10.1016/j.jcin.2026.10.043
+      - https://pubmed.ncbi.nlm.nih.gov/39475399/
 - id: trial-adaptr-fih
   type: trial
   name: "adapTR First-in-Human Study"
@@ -3634,7 +3680,7 @@
   name: PROTEA-PFO OUS
   nctId: NCT07698951
   phase: "Feasibility study (registry phase: not applicable)"
-  status: recruiting
+  status: active
   primaryAnalysis:
     status: not-reported
   conditions:
@@ -3653,12 +3699,10 @@
   resultStatus: ongoing
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT07698951
-    notes: >-
-      Registry record last updated 2026-07-13; start 2026-06-17 (actual); one site in Belgrade, Serbia; collaborator
-      SCIRENT Clinical Research and Science d.o.o. Enrollment is the estimated target, not patients treated.
+    notes: "Registry revision posted 2026-12-28: active, not recruiting; start 2026-06-17 (actual); two sites in Serbia (Dedinje, Belgrade, and the Institute for Cardiovascular Diseases of Vojvodina, Kamenitz); collaborator SCIRENT Clinical Research and Science d.o.o. Enrollment of 15 is still listed as estimated, not patients treated. No results posted."
 - id: trial-protea-pfo
   type: trial
   name: PROTEA-PFO
@@ -6068,27 +6112,22 @@
       source: https://clinicaltrials.gov/api/v2/studies/NCT06307262
   year: 2023
   primaryEndpoint: All-cause mortality at 5 years (registry-stated).
-  outcomeSummary: >-
-    Multicentre European registry led from LMU Klinikum. Published subanalyses include 699 T-TEER patients with
-    follow-up echo (smaller RV dimensions with lower FAC and TAPSE at a median 407 days; survivors with imaging only)
-    and 711 patients with invasive hemodynamics (PCWP of 20 mm Hg or more associated with worse outcomes). The
-    699-patient analysis pooled Abbott (48%) and PASCAL (52%) systems. Status is the registry's as of its 2024-03-15
-    update.
+  outcomeSummary: Multicentre European registry led from LMU Klinikum. Published subanalyses include 699 T-TEER patients with follow-up echo (smaller RV dimensions with lower FAC and TAPSE at a median 407 days; survivors with imaging only) and 711 patients with invasive hemodynamics (PCWP of 20 mm Hg or more associated with worse outcomes). The 699-patient analysis pooled Abbott (48%) and PASCAL (52%) systems. In 2,067 patients with mitral regurgitation graded before treatment, 2-year survival was 71.9% with grade 0-1+, 65.9% with 2+ and 61.9% with 3+ or 4+ (57 patients); adjusted hazard ratios for death were 1.45 (95% CI 1.01-2.08) and 2.23 (1.01-4.88). Status is the registry's as of its 2024-03-15 update.
   resultStatus: ongoing
   references:
     - https://doi.org/10.1161/JAHA.125.048944
     - https://doi.org/10.1161/CIRCINTERVENTIONS.125.015964
     - https://clinicaltrials.gov/study/NCT06307262
+    - https://doi.org/10.1016/j.jcin.2026.08.040
   curation:
     status: curated
-    lastUpdated: "2026-11-18"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT06307262
       - PMID:43018056
       - PMID:41235431
-    notes: >-
-      Registry revision 2024-03-15 and PubMed abstracts retrieved 2026-11-18. The registry lists one German site and a
-      2023 start, while papers include procedures from 2016 at 18 centres.
+      - PMID:43251122
+    notes: Registry revision 2024-03-15 and PubMed abstracts retrieved 2026-11-18. The registry lists one German site and a 2023 start, while papers include procedures from 2016 at 18 centres. The mitral regurgitation analysis covers 23 sites (2016 to 2024) and overlaps the earlier subanalyses; counts must not be added.
 - id: trial-nhlbi-mitral-cerclage-efs
   type: trial
   name: NHLBI transcatheter mitral cerclage early feasibility study (NCT03929913)
@@ -7356,25 +7395,20 @@
       asOf: "2026-09-15"
       source: https://clinicaltrials.gov/api/v2/studies/NCT06033274
   primaryEndpoint: Freedom from device-related complications at 30 days; reduction in tricuspid regurgitation severity at 30 days.
-  outcomeSummary: >-
-    Published observational comparison (abstract only): TRIPLACE TTVR cohort (n=395) versus Bronx-Valve medical-therapy
-    cohort (n=784); TTVR was associated with a lower 2-year risk of all-cause mortality or heart failure hospitalization
-    (ATO-HR 0.60, 95% CI 0.40-0.89); non-randomized design.
+  outcomeSummary: "Published observational comparison (abstract only): TRIPLACE TTVR cohort (n=395) versus Bronx-Valve medical-therapy cohort (n=784); TTVR was associated with a lower 2-year risk of all-cause mortality or heart failure hospitalization (ATO-HR 0.60, 95% CI 0.40-0.89); non-randomized design. Valve thrombosis analysis (retrospective, no core laboratory): 52 of 461 patients (11.3%) had thrombosis of the replacement valve at a median of 49 days, 73.1% subclinical, although 98% of the cohort left hospital on anticoagulation; among the 30% with CT, 38 of 138 (27.5%) had leaflet thickening; prior-year heart failure hospitalization was associated with it (adjusted OR 3.23, 95% CI 1.72-6.08). Severe bleeding was more frequent with thrombosis (13.5% vs 5.4%); mortality did not differ significantly (15.4% vs 12.5%)."
   resultStatus: ongoing
   references:
     - PMID:43076840
+    - PMID:43251117
   pulse: 2
   curation:
     status: curated
-    lastUpdated: "2026-11-27"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT06033274
       - PMID:43076840
-    notes: >-
-      Registry identity from the retained ClinicalTrials.gov record (last update 2026-09-15, no results posted). The
-      linked procedure node is generic TTVR because the registry and the abstract do not name a valve model. The outcome
-      summary is from the published abstract only and compares non-randomized cohorts. The TRIPLACE and TRIVALVE papers
-      share replacement patients; their counts must not be added.
+      - PMID:43251117
+    notes: Registry identity from the retained ClinicalTrials.gov record (last update 2026-09-15, no results posted). The linked procedure node is generic TTVR because the registry and the abstract do not name a valve model. The outcome summary is from the published abstract only and compares non-randomized cohorts. The TRIPLACE and TRIVALVE papers share replacement patients; their counts must not be added. The thrombosis analysis (461 patients with imaging follow-up) overlaps the comparison cohorts; counts must not be added.
 - id: trial-triscend-iii-eu
   type: trial
   name: TRISCEND III EU
@@ -24410,13 +24444,23 @@
       asOf: "2026-12-01"
       scope: Whole registry record
       source: https://clinicaltrials.gov/study/NCT03783429
+    - count: 1002
+      basis: randomized
+      asOf: "2023-12-08"
+      scope: All randomized patients
+      source: https://pubmed.ncbi.nlm.nih.gov/42108270/
+    - count: 1001
+      basis: analyzed
+      scope: Primary analysis (500 digoxin, 501 placebo)
+      source: https://pubmed.ncbi.nlm.nih.gov/42108270/
   year: 2026
   primaryEndpoint: Total worsening heart failure events or cardiovascular mortality.
-  outcomeSummary: Digoxin vs placebo rate ratio 0.81 (95% CI 0.61-1.07; P=0.133) for the primary composite.
+  outcomeSummary: "Digoxin vs placebo rate ratio 0.81 (95% CI 0.61-1.07; P=0.133) for the primary composite: 238 events in 500 patients vs 291 in 501, over a median 36.5 months. Cardiovascular death was similar (83 vs 88 patients; hazard ratio 0.93, 95% CI 0.69-1.26), as was death from any cause (118 vs 126). Treatment-related serious adverse events were reported in 40 vs 25 patients (rate ratio 1.53, 0.91-2.55). In a sex analysis there was no evidence of a difference: rate ratio 0.71 (0.38-1.32) in 284 women and 0.85 (0.63-1.14) in 717 men (P for interaction 0.61). In women, digoxin was associated with more diarrhea (14.0% vs 5.4%) and a tendency to more cardiovascular hospitalizations and urgent visits (rate ratio 1.72, 0.97-3.06)."
   resultStatus: negative
   references:
     - https://clinicaltrials.gov/study/NCT03783429
     - https://pubmed.ncbi.nlm.nih.gov/42108270/
+    - https://pubmed.ncbi.nlm.nih.gov/43244524/
   links:
     - label: "Low-dose digoxin in patients with heart failure with reduced or mildly reduced ejection fraction: a randomized…"
       url: https://pubmed.ncbi.nlm.nih.gov/42108270/
@@ -24428,10 +24472,11 @@
     source: https://clinicaltrials.gov/study/NCT03783429
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT03783429
       - https://pubmed.ncbi.nlm.nih.gov/42108270/
+      - https://pubmed.ncbi.nlm.nih.gov/43244524/
     notes: Registry revision posted 2026-12-01.
 - id: trial-decision-willem
   type: trial
@@ -26744,9 +26789,9 @@
     - rx-vicadrostat
     - rx-empagliflozin
   enrollmentCounts:
-    - count: 6712
+    - count: 6800
       basis: estimated
-      asOf: "2026-12-09"
+      asOf: "2026-12-28"
       scope: Whole registry record
       source: https://clinicaltrials.gov/study/NCT06424288
   primaryEndpoint: Time to cardiovascular death, heart failure hospitalization or urgent heart failure visit, up to 42 months.
@@ -26761,10 +26806,10 @@
     source: https://clinicaltrials.gov/study/NCT06424288
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT06424288
-    notes: Registry revision posted 2026-12-09.
+    notes: Registry revision posted 2026-12-28.
 - id: trial-easi-hf-reduced
   type: trial
   nctId: NCT06935370
@@ -40644,11 +40689,16 @@
     dateBasis: trial-start
     precision: day
     source: https://clinicaltrials.gov/study/NCT06128629
+  outcomeSummary: "No efficacy results are available. In a sponsor analysis of 615 participants from the phase 1, MAGNITUDE and MAGNITUDE-2 studies (516 from MAGNITUDE; phase 3 data blinded, to December 31, 2025), HLA-C*05:01 was associated with grade 3 or higher transaminase elevation: 7 of 74 carriers and 7 of 541 noncarriers. Five of the six grade 4 cases were in carriers, including the one death. The analysis does not establish causality."
+  links:
+    - label: HLA-C*05:01 and liver enzyme elevations after nex-z (JACC abstract, 2026)
+      url: https://doi.org/10.1016/j.jacc.2026.11.068
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT06128629
+      - https://doi.org/10.1016/j.jacc.2026.11.068
     notes: Registry revision posted 2026-11-04.
 - id: trial-manage-hf
   type: trial
@@ -50203,21 +50253,32 @@
       asOf: "2026-05-22"
       scope: Whole registry record
       source: https://clinicaltrials.gov/study/NCT05526560
+    - count: 351
+      basis: treated
+      asOf: "2026-12-26"
+      scope: North American patients implanted, 1-year report only
+      source: https://doi.org/10.1016/j.jtcvs.2026.12.017
   primaryEndpoint: Freedom from valve-related death or reintervention.
   resultStatus: ongoing
   references:
     - https://clinicaltrials.gov/study/NCT05526560
+    - https://pubmed.ncbi.nlm.nih.gov/43243160/
   timeline:
     date: "2023-01-11"
     event: Actual registry study start
     dateBasis: trial-start
     precision: day
     source: https://clinicaltrials.gov/study/NCT05526560
+  outcomeSummary: "One-year report in North American patients (352 attempted implants, 294 with a 1-year visit): freedom from valve-related death or reintervention 99.4%, no structural valve deterioration, all-cause mortality 8.0%, major bleeding 14.1%, stroke 4.6%, valve thrombosis 1.2%, mean gradient 3.5 mm Hg. One valve was exchanged during surgery and one valve-in-valve was needed on day 12 for leaflet restriction. Single arm without a comparator, funded by Edwards; follow-up continues to 10 years."
+  links:
+    - label: MOMENTIS 1-year outcomes (J Thorac Cardiovasc Surg, 2026)
+      url: https://doi.org/10.1016/j.jtcvs.2026.12.017
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT05526560
+      - https://doi.org/10.1016/j.jtcvs.2026.12.017
     notes: Registry revision posted 2026-05-22.
 - id: trial-nct05572710
   type: trial
@@ -50338,18 +50399,21 @@
   resultStatus: not-assessed
   references:
     - https://clinicaltrials.gov/study/NCT05671640
+    - https://doi.org/10.4244/EIJ-D-26-00786
   timeline:
     date: "2022-10-27"
     event: Actual registry study start
     dateBasis: trial-start
     precision: day
     source: https://clinicaltrials.gov/study/NCT05671640
+  outcomeSummary: A single-center study citing this registration reports 52 patients enrolled from October 2022 to December 2024, with no control group. The device was implanted in 50 (96.2%). By 12 months, 3 patients (5.8%) had a major adverse event, all strokes, and 3 had died, 2 of them from stroke. Regurgitation was moderate or less in 69.3% of 39 patients with 12-month echocardiography. The registry, last updated in January 2023, planned 10 participants, so the reported cohort is larger than the registered one.
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT05671640
-    notes: Registry revision posted 2023-01-04.
+      - https://doi.org/10.4244/EIJ-D-26-00786
+    notes: Registry revision posted 2023-01-04. The paper reports 52 patients against 10 registered; the difference is not explained in the sources read. The registry status stays unknown because the record has not been updated.
 - id: trial-nct05742906
   type: trial
   nctId: NCT05742906
@@ -53209,16 +53273,17 @@
       source: https://clinicaltrials.gov/study/NCT04601051
   year: 2024
   primaryEndpoint: Adverse events, safety tests, serum transthyretin change and pharmacokinetics (up to day 730)
-  outcomeSummary: >-
-    ATTR-CM cohort (36 patients with 12 months of follow-up): mean serum TTR change -89% at day 28 and -90% at month 12.
-    The primary objectives were safety and the effect on serum transthyretin.
+  outcomeSummary: "ATTR-CM cohort (36 patients with 12 months of follow-up): mean serum TTR change -89% at day 28 and -90% at month 12. The primary objectives were safety and the effect on serum transthyretin. A December 2026 conference abstract on this 36-patient cohort reports serum TTR of 194.8 µg/mL at baseline and 25.4 at month 24, with infusion reactions the most common treatment-related event. Its finding of lower mortality than in a matched cohort from one UK centre (7.3 v 13.3 per 100 patient-years; HR 0.45, 95% CI 0.23-0.88) is a post hoc, exploratory, non-randomized comparison."
   resultStatus: not-assessed
   references:
     - https://clinicaltrials.gov/study/NCT04601051
     - https://pubmed.ncbi.nlm.nih.gov/39555828/
+    - https://doi.org/10.1016/j.jacc.2026.11.065
   links:
     - label: CRISPR-Cas9 Gene Editing with Nexiguran Ziclumeran for ATTR Cardiomyopathy.
       url: https://pubmed.ncbi.nlm.nih.gov/39555828/
+    - label: 24-month follow-up abstract (JACC, 2026)
+      url: https://doi.org/10.1016/j.jacc.2026.11.065
   timeline:
     date: "2020-11-05"
     event: Actual registry study start
@@ -53227,10 +53292,11 @@
     source: https://clinicaltrials.gov/study/NCT04601051
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT04601051
       - https://pubmed.ncbi.nlm.nih.gov/39555828/
+      - https://doi.org/10.1016/j.jacc.2026.11.065
     notes: Registry revision posted 2026-01-30.
 - id: trial-observ-mitra
   type: trial
@@ -62006,7 +62072,7 @@
   nctId: NCT07622472
   name: REMODEL-HF
   phase: Randomized trial
-  status: not-yet-recruiting
+  status: recruiting
   conditions:
     - cond-hf
   therapies:
@@ -62014,7 +62080,7 @@
   enrollmentCounts:
     - count: 800
       basis: estimated
-      asOf: "2026-10-05"
+      asOf: "2026-12-28"
       scope: Whole registry record
       source: https://clinicaltrials.gov/study/NCT07622472
   primaryEndpoint: Hierarchical composite outcome (win ratio) at 90 days.
@@ -62023,16 +62089,16 @@
     - https://clinicaltrials.gov/study/NCT07622472
   timeline:
     date: "2026-10-01"
-    event: Estimated registry study start
+    event: Actual registry study start
     dateBasis: trial-start
     precision: day
     source: https://clinicaltrials.gov/study/NCT07622472
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT07622472
-    notes: Registry revision posted 2026-10-05.
+    notes: "Registry revision posted 2026-12-28: recruiting, with an actual start of 2026-10-01 and 800 estimated participants. Some listed sites were not yet recruiting. No results posted."
 - id: trial-remote-hf
   type: trial
   nctId: NCT05532046
@@ -64682,18 +64748,23 @@
   resultStatus: ongoing
   references:
     - https://clinicaltrials.gov/study/NCT07380490
+    - https://pubmed.ncbi.nlm.nih.gov/43245214/
   timeline:
     date: "2026-07-24"
     event: Actual registry study start
     dateBasis: trial-start
     precision: day
     source: https://clinicaltrials.gov/study/NCT07380490
+  links:
+    - label: SAFE-PFO rationale and design (EuroIntervention, 2026)
+      url: https://doi.org/10.4244/EIJ-D-26-00670
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT07380490
-    notes: Registry revision posted 2026-10-05.
+      - https://doi.org/10.4244/EIJ-D-26-00670
+    notes: "Registry revision posted 2026-10-05. Design paper (December 2026): single-blind, investigator-initiated non-inferiority trial planned at about 60 European centres; the comparator includes the Amplatzer PFO Occluder and the Amplatzer Talisman."
 - id: trial-safe-protect
   type: trial
   nctId: NCT04479722
@@ -66727,7 +66798,7 @@
   enrollmentCounts:
     - count: 200
       basis: estimated
-      asOf: "2026-12-15"
+      asOf: "2026-12-29"
       scope: Whole registry record
       source: https://clinicaltrials.gov/study/NCT07806149
   primaryEndpoint: Technical success, and freedom at 30 days from death, stroke and major structural complications.
@@ -66735,17 +66806,17 @@
   references:
     - https://clinicaltrials.gov/study/NCT07806149
   timeline:
-    date: "2026-12-20"
+    date: "2027-01-03"
     event: Estimated registry study start
     dateBasis: trial-start
     precision: day
     source: https://clinicaltrials.gov/study/NCT07806149
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT07806149
-    notes: Registry revision posted 2026-12-15.
+    notes: "Registry revision posted 2026-12-29: not yet recruiting; estimated start 2027-01-03; 200 estimated participants; eight US sites listed."
 - id: trial-shenqi-cep-rct
   type: trial
   nctId: NCT07627984
@@ -69468,25 +69539,31 @@
   therapies:
     - dev-amulet
     - dev-watchman-flx
+    - dev-watchman-original
   enrollmentCounts:
     - count: 200
       basis: estimated
       asOf: "2024-05-23"
       scope: Whole registry record
       source: https://clinicaltrials.gov/study/NCT03399851
+    - count: 221
+      basis: randomized
+      asOf: "2026-12-30"
+      scope: Randomized population in the 5-year report
+      source: https://doi.org/10.1001/jamacardio.2026.5843
   year: 2022
   primaryEndpoint: Residual patency of the appendage on CT at 45 days or justified crossover
-  outcomeSummary: >-
-    The primary end point occurred in 67.6% with Amulet and 70.0% with Watchman (risk ratio 0.97, p = 0.713); major
-    procedural complications were more frequent with Amulet (9.0% vs 2.7%). About a quarter of the Watchman group
-    received Watchman 2.5.
+  outcomeSummary: The primary end point occurred in 67.6% with Amulet and 70.0% with Watchman (risk ratio 0.97, p = 0.713); major procedural complications were more frequent with Amulet (9.0% vs 2.7%). About a quarter of the Watchman group received Watchman 2.5. At 5 years, cardiovascular death, stroke, TIA or systemic embolism was 34.3% with Amulet and 44.7% with Watchman (HR 0.68, 95% CI 0.43-1.06), all-cause death was 41.1% and 45.3%, and major bleeding did not differ significantly; the trial was not powered for clinical outcomes and was partly funded by Abbott.
   resultStatus: neutral
   references:
     - https://clinicaltrials.gov/study/NCT03399851
     - https://pubmed.ncbi.nlm.nih.gov/34747186/
+    - https://pubmed.ncbi.nlm.nih.gov/43257631/
   links:
     - label: "Amulet or Watchman Device for Percutaneous Left Atrial Appendage Closure: Primary Results of the SWISS-APERO…"
       url: https://pubmed.ncbi.nlm.nih.gov/34747186/
+    - label: SWISS-APERO 5-year report (JAMA Cardiology, 2026)
+      url: https://doi.org/10.1001/jamacardio.2026.5843
   timeline:
     date: "2018-06-19"
     event: Actual registry study start
@@ -69495,10 +69572,11 @@
     source: https://clinicaltrials.gov/study/NCT03399851
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/study/NCT03399851
       - https://pubmed.ncbi.nlm.nih.gov/34747186/
+      - https://doi.org/10.1001/jamacardio.2026.5843
     notes: Registry revision posted 2024-05-23.
 - id: trial-sympathectomy-chagas
   type: trial
@@ -75548,3 +75626,448 @@
     sources:
       - https://clinicaltrials.gov/study/NCT01251406
     notes: Registry revision posted 2025-02-10.
+
+- id: trial-clip-it
+  type: trial
+  name: CLIP-IT
+  nctId: NCT06203054
+  phase: "Postmarket study (registry phase: not applicable)"
+  status: active
+  primaryAnalysis:
+    status: reported
+    date: "2026-10-29"
+    precision: day
+    source: https://clinicaltrials.gov/api/v2/studies/NCT06203054
+  conditions:
+    - cond-af
+  therapies:
+    - dev-penditure
+  enrollmentCounts:
+    - count: 198
+      basis: actual
+      asOf: "2026-12-29"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT06203054
+      scope: Enrolled
+    - count: 150
+      basis: treated
+      asOf: "2026-12-29"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT06203054
+      scope: Implanted with the Penditure clip
+  primaryEndpoint: >-
+    Left atrial appendage exclusion on CT at 3 months (residual contrast communication of 3 mm or less), and
+    device-related serious adverse cardiac events at 30 days.
+  outcomeSummary: >-
+    Registry results: exclusion in 135 of 135 patients with a core-lab-analyzed 3-month CT (one-sided 95% lower bound
+    97.8%); no device-related serious adverse cardiac events at 30 days in 144 patients (95% upper bound 2.04%);
+    successful placement (stump under 10 mm, no tissue damage needing intervention) in 145 of 147. By 3 months, serious
+    adverse cardiac events of any cause were recorded in 59 of 150 implanted patients, most often atrial fibrillation
+    (28), and 5 had died. Single-arm study during other cardiac surgery, without hypothesis testing.
+  resultStatus: not-assessed
+  timeline:
+    date: "2024-02-26"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT06203054
+  references:
+    - https://clinicaltrials.gov/study/NCT06203054
+    - https://pubmed.ncbi.nlm.nih.gov/43192790/
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT06203054
+    notes: >-
+      Registry revision posted 2026-12-29; results first posted 2026-10-29. Single-arm study at US sites; follow-up is
+      planned to 36 months (estimated completion 2029-02). Of 198 enrolled, 48 were not implanted (31 physician
+      decision, 11 enrollment cap or exclusion, 5 withdrew, 1 death). Not all implanted patients had analyzed CT. Only
+      serious adverse cardiac events were collected.
+  links:
+    - label: CLIP-IT 3-month outcomes (Ann Thorac Surg, 2026)
+      url: https://doi.org/10.1016/j.athoracsur.2026.11.028
+- id: trial-dapa-attr
+  type: trial
+  name: DAPA-ATTR
+  phase: Phase 4 placebo-controlled trial
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-attr-cm
+  therapies:
+    - rx-dapagliflozin
+  enrollmentCounts:
+    - count: 30
+      basis: estimated
+      asOf: "2026-12-22"
+      source: https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00
+      scope: Planned participants in Denmark
+  primaryEndpoint: Pulmonary capillary wedge pressure at rest, by right heart catheterization.
+  resultStatus: ongoing
+  timeline:
+    date: "2026-12-01"
+    precision: day
+    dateBasis: trial-start
+    event: Estimated recruitment start in the EU registry
+    source: https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00
+  references:
+    - https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00
+    notes: >-
+      EU CT number 2026-528383-25-00; sponsor Region Midtjylland; authorised 2026-12-22. Recruitment had not started,
+      although the estimated start was 2026-12-01. Estimated end 2028-12-01. Treatment lasts up to 13 weeks.
+- id: trial-federica-hf
+  type: trial
+  name: FeDeriCA-HF
+  nctId: NCT08017568
+  phase: Phase 3 randomized trial
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hf
+  therapies:
+    - rx-dapagliflozin
+    - rx-eplerenone
+  enrollmentCounts:
+    - count: 1160
+      basis: estimated
+      asOf: "2026-12-29"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT08017568
+      scope: Whole registry record
+  primaryEndpoint: Total heart failure events (hospitalization or urgent visit) and cardiovascular death.
+  resultStatus: ongoing
+  timeline:
+    date: "2027-01-01"
+    precision: month
+    dateBasis: trial-start
+    event: Estimated registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT08017568
+  references:
+    - https://clinicaltrials.gov/study/NCT08017568
+    - https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-526510-90-00
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT08017568
+      - https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-526510-90-00
+    notes: >-
+      Registry record first posted 2026-12-29: not yet recruiting. Open-label; adults hospitalized for acute heart
+      failure with LVEF below 50%. The strategy arm starts one capsule of dapagliflozin 10 mg with bisoprolol (5 or 10
+      mg) and eplerenone (25 or 50 mg), or dapagliflozin with one of the two. The EU trial register shows authorization
+      in 10 member states in November 2026, with 87 planned EU sites. Sponsor Servier. No results posted.
+- id: trial-pfo-af
+  type: trial
+  name: PFO-AF
+  nctId: NCT04926142
+  phase: Observational cohort study
+  status: completed
+  primaryAnalysis:
+    status: reported
+    date: "2026-12-23"
+    precision: day
+    source: https://doi.org/10.1001/jamacardio.2026.5817
+  conditions:
+    - cond-pfo
+    - cond-af
+  therapies:
+    - proc-transcatheter-pfo-closure
+    - dev-amplatzer-pfo
+    - dev-occlutech-pfo
+    - dev-gore-cardioform-septal
+  enrollmentCounts:
+    - count: 250
+      basis: actual
+      asOf: "2026-10-22"
+      scope: Whole registry record
+      source: https://clinicaltrials.gov/api/v2/studies/NCT04926142
+    - count: 238
+      basis: treated
+      asOf: "2026-12-23"
+      scope: Patients who had PFO closure
+      source: https://doi.org/10.1001/jamacardio.2026.5817
+  year: 2026
+  primaryEndpoint: >-
+    Atrial fibrillation lasting at least 30 seconds within 2 months after closure, detected by implantable loop recorder
+    or ECG.
+  outcomeSummary: >-
+    AF occurred in 27.7% of 238 patients within 2 months and in 34.0% over 24 months; 5.0% had an episode of at least 24
+    hours and 1.7% had a first episode after 12 months. A left atrial disc over 25 mm was associated with AF (HR 1.93,
+    95% CI 1.20-3.09). One ischemic stroke recurred at month 14, and no major bleeding occurred. There was no control
+    group, so the share caused by closure is not known.
+  resultStatus: not-assessed
+  references:
+    - https://clinicaltrials.gov/study/NCT04926142
+    - https://pubmed.ncbi.nlm.nih.gov/43231475/
+  links:
+    - label: PFO-AF 24-month results (JAMA Cardiology, 2026)
+      url: https://doi.org/10.1001/jamacardio.2026.5817
+    - label: Open full text (PubMed Central)
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13900137/
+  timeline:
+    date: "2021-07-05"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT04926142
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT04926142
+      - https://doi.org/10.1001/jamacardio.2026.5817
+    notes: >-
+      Registry revision posted 2026-10-22; completed 2026-03-03; no results posted there. Occluder type was the
+      operator's choice. Partly funded by Medtronic, maker of the loop recorder; the paper says it had no role in
+      conduct.
+- id: trial-poly-hf
+  type: trial
+  name: POLY-HF
+  nctId: NCT04633005
+  phase: Phase 2 randomized trial
+  status: completed
+  primaryAnalysis:
+    status: reported
+    date: "2026-07-02"
+    precision: day
+    source: https://doi.org/10.1038/s41591-026-04504-5
+  conditions:
+    - cond-hfref
+  therapies:
+    - rx-metoprolol-succinate
+    - rx-spironolactone
+    - rx-empagliflozin
+  enrollmentCounts:
+    - count: 212
+      basis: actual
+      asOf: "2026-12-28"
+      source: https://clinicaltrials.gov/study/NCT04633005
+      scope: Whole registry record
+    - count: 212
+      basis: randomized
+      source: https://clinicaltrials.gov/study/NCT04633005
+      scope: 108 polypill, 104 enhanced usual care
+    - count: 187
+      basis: analyzed
+      source: https://doi.org/10.1038/s41591-026-04504-5
+      scope: Primary analysis, patients with 6-month MRI
+  year: 2026
+  primaryEndpoint: Left-ventricular ejection fraction on cardiac MRI at 6 months.
+  outcomeSummary: >-
+    Ejection fraction improved 3.3 percentage points more with the once-daily polypill than with enhanced usual care
+    (95% CI 0.2-6.4; P=0.039). The rate of heart failure hospitalizations or emergency visits was lower (adjusted rate
+    ratio 0.40, 0.18-0.88), a secondary result; NT-proBNP and 6-minute walk distance did not differ. One patient died in
+    each group, and serious adverse events affected 59 of 108 vs 70 of 104. Genitourinary infection and lightheadedness
+    were more frequent with the polypill. The trial was open-label, at two centers, and lasted 6 months.
+  resultStatus: positive
+  timeline:
+    date: "2021-11-15"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/study/NCT04633005
+  references:
+    - https://clinicaltrials.gov/study/NCT04633005
+    - https://doi.org/10.1038/s41591-026-04504-5
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT04633005
+      - https://doi.org/10.1038/s41591-026-04504-5
+    notes: >-
+      The polypill held metoprolol succinate 25 to 150 mg, spironolactone 12.5 mg and empagliflozin 10 mg. Sponsor
+      University of Texas Southwestern Medical Center; funded by the NIH. Registry results first posted 2026-12-28.
+- id: trial-solve-crt
+  type: trial
+  name: SOLVE-CRT
+  nctId: NCT02922036
+  phase: Pivotal trial, randomized part followed by single-arm part
+  status: active
+  primaryAnalysis:
+    status: reported
+    date: "2024-07-31"
+    precision: day
+    source: https://doi.org/10.1001/jamacardio.2024.2050
+  conditions:
+    - cond-hf
+  therapies:
+    - dev-wise-crt
+  enrollmentCounts:
+    - count: 300
+      basis: estimated
+      asOf: "2026-10-16"
+      source: https://clinicaltrials.gov/study/NCT02922036
+      scope: Whole registry record
+    - count: 183
+      basis: analyzed
+      source: https://doi.org/10.1001/jamacardio.2024.2050
+      scope: Safety analysis
+    - count: 100
+      basis: analyzed
+      source: https://doi.org/10.1001/jamacardio.2024.2050
+      scope: Primary efficacy analysis
+    - count: 99
+      basis: randomized
+      source: https://doi.org/10.1001/jamacardio.2024.2050
+      scope: Randomized after successful implant (47 treatment, 52 control), of 108 enrolled before the March 2020 pause
+  year: 2024
+  primaryEndpoint: Freedom from type I complications, and mean change in left-ventricular end-systolic volume, at 6 months.
+  outcomeSummary: >-
+    Both primary endpoints met their performance goals: 80.9% of 183 patients had no type I complication (goal 70%), and
+    mean left-ventricular end-systolic volume fell 16.4% (95% CI 11.7% to 21.0%; goal 9.3%) in 100 patients.
+    Complications included 7 cardiac perforations (3.8%) and 3 strokes (1.6%), 2 of them fatal; 10 patients (5.5%) died
+    by 6 months. The trial stopped early at an interim analysis for meeting its preset criteria. The comparison was with
+    fixed goals, so it does not show superiority over another treatment.
+  resultStatus: positive
+  timeline:
+    date: "2018-01-17"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/study/NCT02922036
+  references:
+    - https://clinicaltrials.gov/study/NCT02922036
+    - https://doi.org/10.1001/jamacardio.2024.2050
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT02922036
+      - https://doi.org/10.1001/jamacardio.2024.2050
+    notes: >-
+      Registry revision posted 2026-10-16: active, not recruiting, estimated primary completion November 2027. EBR
+      Systems funded the trial and took part in its design, conduct and analysis.
+- id: trial-stop-dhf
+  type: trial
+  name: STOP-DHF
+  nctId: NCT06641921
+  phase: Single-arm trial
+  status: completed
+  primaryAnalysis:
+    status: reported
+    date: "2026-12-07"
+    precision: day
+    source: https://doi.org/10.1016/j.jacc.2026.11.095
+  conditions:
+    - cond-hf
+  therapies:
+    - dev-seerlinq-heartcore
+  enrollmentCounts:
+    - count: 330
+      basis: actual
+      asOf: "2026-10-07"
+      source: https://clinicaltrials.gov/study/NCT06641921
+      scope: Whole registry record
+  year: 2026
+  primaryEndpoint: Heart failure hospitalization or death from any cause at 12 months, against a prespecified performance goal.
+  outcomeSummary: >-
+    At 12 months, heart failure hospitalizations or deaths were 9.09 per 100 patients against 16.93 in an insurance-data
+    comparator (RR 0.54, 95% CI 0.37-0.77); a second prespecified comparator gave a smaller difference (RR 0.66,
+    0.46-0.96). The difference came from hospitalizations; deaths were similar (6.67 vs 7.05 per 100). No patients were
+    randomized, so other differences between the groups may explain the result. Conference abstract only.
+  resultStatus: not-assessed
+  timeline:
+    date: "2024-05-01"
+    precision: day
+    dateBasis: trial-start
+    event: Actual registry study start
+    source: https://clinicaltrials.gov/study/NCT06641921
+  references:
+    - https://clinicaltrials.gov/study/NCT06641921
+    - https://doi.org/10.1016/j.jacc.2026.11.095
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT06641921
+      - https://doi.org/10.1016/j.jacc.2026.11.095
+    notes: >-
+      A protocol amendment moved the primary endpoint from 6 to 12 months. Funded by the insurer Dôvera, Seerlinq and a
+      Slovak state grant; authors include Seerlinq and insurer employees. No results posted on the registry.
+- id: trial-stratus-hcm
+  type: trial
+  name: STRATUS-HCM
+  nctId: NCT08016775
+  phase: Phase 3 randomized trial
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hcm
+  therapies:
+    - rx-edg-7500
+  enrollmentCounts:
+    - count: 600
+      basis: estimated
+      asOf: "2026-12-29"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT08016775
+      scope: Whole registry record; 400 nonobstructive and 200 obstructive HCM planned
+  primaryEndpoint: Change from baseline to week 24 in peak oxygen uptake.
+  resultStatus: ongoing
+  timeline:
+    date: "2027-01-15"
+    precision: day
+    dateBasis: trial-start
+    event: Estimated registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT08016775
+  references:
+    - https://clinicaltrials.gov/study/NCT08016775
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT08016775
+      - >-
+        https://investors.edgewisetx.com/news/news-details/2026/Edgewise-Therapeutics-Announces-Productive-End-of-Phase-2-Meeting-with-FDA-for-EDG-7500-in-HCM-Phase-3-Protocol-Features-Tolerability-Based-Dose-Escalation-Without-Safety-Echo-Monitoring/default.aspx
+    notes: >-
+      Registry record first posted 2026-12-29: not yet recruiting. 2:1 randomization to EDG-7500 or placebo for 24
+      weeks, then an extension of up to 5 years. Obstructive and nonobstructive cohorts are randomized and analyzed
+      separately. Estimated primary completion 2029-02-15. No results posted. The sponsor describes steps from 50 to 100
+      and 150 mg daily, four weeks apart, guided by tolerability; echocardiograms are done for efficacy but do not guide
+      dosing (release, 2026-11-05).
+- id: trial-trueheart-hcm
+  type: trial
+  name: TRUEHEART-HCM
+  nctId: NCT08014149
+  phase: Phase 2b randomized trial
+  status: not-yet-recruiting
+  primaryAnalysis:
+    status: not-reported
+  conditions:
+    - cond-hcm
+  therapies:
+    - rx-hrs-1893
+  enrollmentCounts:
+    - count: 50
+      basis: estimated
+      asOf: "2026-12-28"
+      source: https://clinicaltrials.gov/api/v2/studies/NCT08014149
+      scope: Whole registry record
+  primaryEndpoint: Change from baseline to week 24 in Valsalva left ventricular outflow tract gradient.
+  resultStatus: ongoing
+  timeline:
+    date: "2026-12-01"
+    precision: month
+    dateBasis: trial-start
+    event: Estimated registry study start
+    source: https://clinicaltrials.gov/api/v2/studies/NCT08014149
+  references:
+    - https://clinicaltrials.gov/study/NCT08014149
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://clinicaltrials.gov/api/v2/studies/NCT08014149
+      - >-
+        https://ir.braveheart.bio/news-releases/news-release-details/braveheart-bio-reports-third-quarter-2026-financial-results-and
+    notes: >-
+      Registry record first posted 2026-12-28: not yet recruiting. Sponsor Braveheart Bio; the compound is also called
+      HRS-1893. Estimated primary completion 2029-06. Fixed-dose study; the sponsor describes 40 mg twice daily without
+      titration visits and plans a start in the first half of 2027, while the registry estimates 2026-12. No results
+      posted.

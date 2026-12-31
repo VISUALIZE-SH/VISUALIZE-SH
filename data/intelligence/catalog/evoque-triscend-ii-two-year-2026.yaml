@@ -1,0 +1,145 @@
+# evoque-triscend-ii-two-year-2026: documentary citations and source-scoped evidence. See README.md.
+observedAt: "2026-12-31"
+sources:
+  - id: src-dec31-triscend2-2y
+    title: "2-Year Outcomes After Transcatheter Tricuspid Valve Replacement: The TRISCEND II Trial."
+    url: https://doi.org/10.1016/j.jcin.2026.10.043
+    kind: publication
+    publisher: "JACC: Cardiovascular Interventions (Elsevier)"
+    publishedAt:
+      value: "2026-12-28"
+      precision: day
+    retrievedAt: "2026-12-31"
+    access: licensed
+  - id: src-dec31-triscend2-1y
+    title: Transcatheter Valve Replacement in Severe Tricuspid Regurgitation
+    url: https://pubmed.ncbi.nlm.nih.gov/39475399/
+    kind: publication
+    publisher: New England Journal of Medicine
+    publishedAt:
+      value: "2024-10-30"
+      precision: day
+    retrievedAt: "2026-12-31"
+    access: public
+bibliography:
+  - id: bib-dec31-triscend2-2y
+    entityIds:
+      - dev-evoque
+    versionIds:
+      - ver-evoque
+    sourceRefs:
+      - sourceId: src-dec31-triscend2-2y
+        locator: "Full text: 2-year outcomes, crossover analyses, safety, echocardiography"
+    reviewStatus: reviewed
+  - id: bib-dec31-triscend2-1y
+    entityIds:
+      - dev-evoque
+    versionIds:
+      - ver-evoque
+    sourceRefs:
+      - sourceId: src-dec31-triscend2-1y
+        locator: PubMed abstract, Results
+    reviewStatus: reviewed
+claims:
+  - id: claim-dec31-triscend2-2y-1
+    versionId: ver-evoque
+    category: evidence
+    key: dec31-triscend2-2y-1
+    label: Randomized comparison at two years
+    value: >-
+      No significant difference by assigned group: death 19.1% vs 25.3% (P=0.192), heart failure hospitalization 26.8%
+      vs 32.2% (P=0.312), death or heart failure hospitalization 36.0% vs 43.7% (P=0.161).
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Thourani et al., JACC: Cardiovascular Interventions, 28 December 2026: TRISCEND II (NCT04482062), 400 patients
+      randomized 2:1; 392 in the modified intention-to-treat population (259 EVOQUE plus medical therapy, 133 medical
+      therapy). Control patients could cross over after 1 year.
+    limitation: >-
+      Kaplan-Meier estimates. The trial was powered for the 1-year composite, and 62 of 97 eligible controls (63.9%)
+      attempted crossover after 1 year.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-dec31-triscend2-2y
+        locator: Results, 2-year outcomes by assigned group
+    reviewStatus: reviewed
+  - id: claim-dec31-triscend2-2y-2
+    versionId: ver-evoque
+    category: evidence
+    key: dec31-triscend2-2y-2
+    label: Crossover comparison at two years
+    value: >-
+      EVOQUE vs controls who did not cross over: death 19.1% vs 44.9%; death or heart failure hospitalization 36.0% vs
+      57.4%.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Thourani et al., JACC: Cardiovascular Interventions, 28 December 2026: TRISCEND II (NCT04482062), 400 patients
+      randomized 2:1; 392 in the modified intention-to-treat population (259 EVOQUE plus medical therapy, 133 medical
+      therapy). Control patients could cross over after 1 year.
+    limitation: Post hoc and not randomized; the authors list immortal time, survivor bias and post-randomization confounding.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-dec31-triscend2-2y
+        locator: Results, crossover and sensitivity analyses; Limitations
+    reviewStatus: reviewed
+  - id: claim-dec31-triscend2-2y-3
+    versionId: ver-evoque
+    category: evidence
+    key: dec31-triscend2-2y-3
+    label: Regurgitation and quality of life at two years
+    value: Regurgitation mild or less in 94.9% of EVOQUE patients; KCCQ overall summary score up 17.8 points from baseline.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Thourani et al., JACC: Cardiovascular Interventions, 28 December 2026: TRISCEND II (NCT04482062), 400 patients
+      randomized 2:1; 392 in the modified intention-to-treat population (259 EVOQUE plus medical therapy, 133 medical
+      therapy). Control patients could cross over after 1 year.
+    limitation: Assessed in EVOQUE patients with 2-year data, not all treated patients.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-dec31-triscend2-2y
+        locator: Results, echocardiography and quality of life; PubMed abstract Results
+    reviewStatus: reviewed
+  - id: claim-dec31-triscend2-2y-4
+    versionId: ver-evoque
+    category: evidence
+    key: dec31-triscend2-2y-4
+    label: New pacemaker or defibrillator
+    value: 30.2% vs 15.0% of patients without a prior device by 2 years (27.8% vs 3.8% at 1 year).
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Thourani et al., JACC: Cardiovascular Interventions, 28 December 2026: TRISCEND II (NCT04482062), 400 patients
+      randomized 2:1; 392 in the modified intention-to-treat population (259 EVOQUE plus medical therapy, 133 medical
+      therapy). Control patients could cross over after 1 year.
+    limitation: Excludes patients who already had a device. The 2-year control rate includes events after crossover to EVOQUE.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-dec31-triscend2-2y
+        locator: Results, safety
+    reviewStatus: reviewed
+  - id: claim-dec31-triscend2-2y-5
+    versionId: ver-evoque
+    category: evidence
+    key: dec31-triscend2-2y-5
+    label: Severe bleeding and valve thrombosis
+    value: >-
+      Severe bleeding by 2 years 19.7% vs 15.8% (P=0.409). Valve thrombosis 3.9% at 1 year, with no further case in year
+      2.
+    availability: reported
+    basis: directly_reported
+    context: >-
+      Thourani et al., JACC: Cardiovascular Interventions, 28 December 2026: TRISCEND II (NCT04482062), 400 patients
+      randomized 2:1; 392 in the modified intention-to-treat population (259 EVOQUE plus medical therapy, 133 medical
+      therapy). Control patients could cross over after 1 year.
+    limitation: >-
+      Bleeding was higher with EVOQUE at 1 year (15.4% vs 5.3%). The 2-year control rate includes events after crossover
+      to EVOQUE.
+    observedAt: "2026-12-31"
+    sourceRefs:
+      - sourceId: src-dec31-triscend2-2y
+        locator: Results, safety
+      - sourceId: src-dec31-triscend2-1y
+        locator: PubMed abstract, Results
+    reviewStatus: reviewed

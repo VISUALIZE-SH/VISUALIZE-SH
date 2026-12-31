@@ -749,7 +749,7 @@
   company: co-boston-scientific
   treats: [cond-af]
   regulatoryStatus: approved
-  regulatoryDetail: "FDA approved (Watchman 2015; FLX 2020; FLX Pro 2023). Medicare covers percutaneous LAA closure with FDA-approved devices under coverage with evidence development (NCD 20.34, effective February 8, 2016)."
+  regulatoryDetail: "FDA approved (Watchman 2015; FLX 2020; FLX Pro 2023). Medicare covers percutaneous LAA closure with FDA-approved devices under coverage with evidence development (NCD 20.34, effective February 8, 2016). Safety note (FDA early alert, December 29, 2026): Boston Scientific is removing specific lots of the WATCHMAN FLX LAA Closure Device with Delivery System because pieces of the delivery-sheath inner liner may detach during use and could obstruct blood vessels, with stroke among the possible consequences; no complaints had been attributed to this, according to the company. The action covers the listed lots only; Boston Scientific says the implant itself, WATCHMAN FLX Pro and other WATCHMAN devices and access systems are not affected. Its European letter says routine manufacturing inspection found the problem and advises no additional management for previously treated patients. Of the 1,222 batches FDA lists, 26 are labeled US (27 mm) and the rest CE."
   timeline:
     date: "2020-07-21"
     precision: day
@@ -769,19 +769,23 @@
       source: "https://www.watchman.com/en-us-implanter/device/watchman-flx-pro.html"
       note: "WATCHMAN FLX Pro only; the standard FLX device is uncoated."
   links:
-    - label: "Product page"
-      url: "https://www.bostonscientific.com/en-EU/products/laac-system/watchman-flx.html"
+    - label: Product page
+      url: https://www.bostonscientific.com/en-EU/products/laac-system/watchman-flx.html
+    - label: FDA early alert on delivery-system lots (December 2026)
+      url: https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery
   pulse: 6
   description: "Boston Scientific transcatheter LAA occluder with a self-expanding nitinol frame and PET membrane for nonvalvular AF stroke prevention. FDA-approved FLX and later FLX Pro configurations, post-implant medication regimens and indication supplements have separate labeling. SIMPLAAFY studied FLX Pro only after successful uncomplicated implantation: reduced-dose NOAC for 3 months then aspirin, or aspirin alone, met 6 month noninferiority versus DAPT for 6 months then aspirin. These results do not transfer to standard FLX, complicated implants or other devices; 12 month outcomes remain pending."
   curation:
     status: curated
-    lastUpdated: "2026-12-24"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130013S035B.pdf
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130013S043
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130013S074
       - https://jamanetwork.com/journals/jama/fullarticle/10.1001/jama.2026.21361
       - https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=367&ncdver=1
+      - https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery
+      - https://www.bfarm.de/SharedDocs/Kundeninfos/EN/11/2026/58625-26_kundeninfo_en.pdf?__blob=publicationFile
     notes: "2026-10-03 audit: Adds a directly attributable source and date to the graph milestone. Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Replaces editorial guidance with concrete product context; later-generation findings are not transferred to earlier FLX devices. November 2 original-study evidence added with cohort/generation/regimen limits; historical regulatory fields retained, not newly verified or expanded."
 
 - id: dev-amulet
@@ -883,16 +887,17 @@
     - label: FDA Early Alert (December 2026)
       url: https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system
   lifecycleStatus: recalled
-  lifecycleDetail: "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue."
+  lifecycleDetail: "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue. FDA's recall record (Z-0711-2027, posted 2026-12-22) lists 150 units distributed to 11 US states. It states that movement or detachment may occur during surgery, during and after implant and after the procedure, and that Edwards recommends standard-of-care imaging follow-up for patients with an implanted clip to confirm placement."
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.medtechdive.com/news/edwards-wins-fda-clearance-for-laa-clip-setting-up-competition-with-atricu/823980/
       - https://www.massdevice.com/edwards-fda-nod-left-atrial-appendage-clip/
       - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254232.pdf
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K254232
       - https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system
+      - https://api.fda.gov/device/recall.json?search=cfres_id:224248
     notes: "2026-10-03 audit: FDA K254232 directly verifies June 26, 2026 clearance and Edwards product identity. The exact-generation FDA summary/IFU supports the implant materials; tool clearance does not itself demonstrate stroke-prevention outcomes."
 
 # --- Septal / congenital defect closure ---
@@ -1379,9 +1384,7 @@
     - cond-hcm
     - cond-hfpef
   regulatoryStatus: approved
-  regulatoryDetail: >-
-    Initial US approval in 2022; expanded September 30, 2026 to adults and pediatric patients ≥30 kg with symptomatic obstructive HCM. REMS
-    applies.
+  regulatoryDetail: Initial US approval in 2022; expanded September 30, 2026 to adults and pediatric patients ≥30 kg with symptomatic obstructive HCM. REMS applies. A labeling supplement approved December 18, 2026 added hypertension under postmarketing experience; these are voluntary reports, so frequency and causality are not established.
   timeline:
     date: "2022-01-01"
     precision: year
@@ -1402,7 +1405,7 @@
         https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-drug-improve-functional-capacity-and-symptoms-children-rare-inherited-heart
   curation:
     status: curated
-    lastUpdated: "2026-12-24"
+    lastUpdated: "2026-12-31"
     notes: "September 30, 2026 approval replaces the pending-PDUFA note. Adult and weight-based pediatric starting doses are separate in the current intelligence catalog. SCOUT-HCM studied adolescents ≥35 kg; the US label covers pediatric patients ≥30 kg. Drugs@FDA record (openFDA): NDA 214998 supplement 13, class Efficacy, approved 2026-09-30."
     sources:
       - https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=669c936b-3ee6-4e36-8a22-79dd11b1255b
@@ -1410,6 +1413,8 @@
       - https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-drug-improve-functional-capacity-and-symptoms-children-rare-inherited-heart
       - https://news.bms.com/news/details/2026/U-S--Food-and-Drug-Administration-Approves-Expanded-Indication-for-Bristol-Myers-Squibbs-CAMZYOS-mavacamten-for-the-Treatment-of-Symptomatic-Obstructive-Hypertrophic-Cardiomyopathy-oHCM-in-Adults-and-Pediatric-Patients/default.aspx
       - https://clinicaltrials.gov/study/NCT04766892
+      - https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=669c936b-3ee6-4e36-8a22-79dd11b1255b&type=zip&version=11
+      - https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA214998
 
 - id: rx-aficamten
   type: therapy
@@ -1429,27 +1434,18 @@
     notes: Timeline follows initial US drug approval; cardiac indication expansions are recorded separately in the intelligence catalog.
   mechanism: "Selective cardiac myosin inhibitor reducing LVOT gradients with a wider therapeutic window."
   pulse: 9
-  description: >-
-    Second cardiac myosin inhibitor approved for symptomatic obstructive HCM; also echo-guided dosing with a boxed heart-failure warning and
-    REMS.
+  description: Second cardiac myosin inhibitor approved for symptomatic obstructive HCM; also echo-guided dosing with a boxed heart-failure warning and REMS. In nonobstructive HCM, the phase 3 ACACIA-HCM trial met both primary endpoints at week 36, with LVEF below 50% in 10.5% v 0.8% on placebo; the US label (effective November 17, 2026) covers obstructive HCM only.
   links:
     - label: Primary evidence / product information
       url: https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=fd778507-1274-4d1a-a659-5431d55c543a&type=pdf
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
-    notes: >-
-      CONFIRMED: FDA approved 2025-12-19 under the brand name Myqorzo for symptomatic obstructive HCM (NYHA II-III), based on SEQUOIA-HCM (see
-      trial-sequoia-hcm). Also approved in China (NMPA, 2025-12-17) and the EU (European Commission, 2026-02-17); first EU commercial launch
-      (Germany) 2026-06-01. A second pivotal trial, ACACIA-HCM, met both primary endpoints in non-obstructive HCM (topline 2026-05-05); full
-      data plus a MAPLE-HCM subgroup analysis are slated as late-breaking presentations at ESC Congress 2026 (announced 2026-07-07). Sources:
-      https://ir.cytokinetics.com/press-releases/press-release-details/2025/Cytokinetics-Announces-FDA-Approval-of-MYQORZO-aficamten-for-the-Treatment-of-Adults-with-Symptomatic-Obstructive-Hypertrophic-Cardiomyopathy-to-Improve-Functional-Capacity-and-Symptoms/default.aspx
-      ; https://www.healio.com/news/cardiology/20251219/fda-approves-aficamten-for-adults-with-obstructive-hcm ;
-      https://www.globenewswire.com/news-release/2026/07/07/3323061/35409/en/Cytokinetics-Announces-Three-Late-Breaking-Science-Abstracts-at-the-European-Society-of-Cardiology-ESC-Congress-2026.html.
-      Applied 2026-09-23 in the cited source: name, regulatoryStatus, regulatoryDetail, and fda-approval timeline updated from the
-      Drugs@FDA NDA 219083 record. 2026-10-03 audit: Graph context and primary evidence links aligned with version records.
+    lastUpdated: "2026-12-31"
+    notes: "CONFIRMED: FDA approved 2025-12-19 under the brand name Myqorzo for symptomatic obstructive HCM (NYHA II-III), based on SEQUOIA-HCM (see trial-sequoia-hcm). Also approved in China (NMPA, 2025-12-17) and the EU (European Commission, 2026-02-17); first EU commercial launch (Germany) 2026-06-01. ACACIA-HCM in non-obstructive HCM was published on 2026-08-28 (see trial-acacia-hcm); the US label effective 2026-11-17 does not include it. Sources: https://ir.cytokinetics.com/press-releases/press-release-details/2025/Cytokinetics-Announces-FDA-Approval-of-MYQORZO-aficamten-for-the-Treatment-of-Adults-with-Symptomatic-Obstructive-Hypertrophic-Cardiomyopathy-to-Improve-Functional-Capacity-and-Symptoms/default.aspx ; https://www.healio.com/news/cardiology/20251219/fda-approves-aficamten-for-adults-with-obstructive-hcm ; https://www.globenewswire.com/news-release/2026/07/07/3323061/35409/en/Cytokinetics-Announces-Three-Late-Breaking-Science-Abstracts-at-the-European-Society-of-Cardiology-ESC-Congress-2026.html. Applied 2026-09-23 in the cited source: name, regulatoryStatus, regulatoryDetail, and fda-approval timeline updated from the Drugs@FDA NDA 219083 record. 2026-10-03 audit: Graph context and primary evidence links aligned with version records."
     sources:
       - https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=fd778507-1274-4d1a-a659-5431d55c543a&type=pdf
+      - https://pubmed.ncbi.nlm.nih.gov/42663312/
+      - https://api.fda.gov/drug/label.json?search=openfda.brand_name:myqorzo
 
 # --- ATTR-CM ---
 - id: rx-tafamidis
@@ -1491,7 +1487,7 @@
   company: co-bridgebio
   treats: [cond-attr-cm]
   regulatoryStatus: approved
-  regulatoryDetail: "FDA approved 2024 for ATTR-CM (ATTRibute-CM)."
+  regulatoryDetail: "FDA approved 2024 for ATTR-CM (ATTRibute-CM). A labeling supplement approved December 18, 2026 removed the drug-interaction section (UGT inducers, strong CYP3A inducers, CYP2C9 substrates) and added advice not to breastfeed."
   timeline:
     date: "2024-01-01"
     precision: year
@@ -1507,16 +1503,12 @@
       url: https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=display
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
-    notes: >-
-      New analyses (published Circulation: Heart Failure, 2026-07-02) report early and sustained kidney-protective effects in ATTR-CM: a
-      reversible eGFR dip plus reduced urinary albumin-to-creatinine ratio by Day 28, sustained through Month 30. Sources:
-      https://www.globenewswire.com/news-release/2026/07/02/3321249/0/en/Acoramidis-Associated-with-First-Ever-Early-and-Sustained-Direct-Kidney-Protective-Effects-in-ATTR-CM.html
-      ;
-      https://investor.bridgebio.com/news/news-details/2026/Acoramidis-Associated-with-First-Ever-Early-and-Sustained-Direct-Kidney-Protective-Effects-in-ATTR-CM/default.aspx.
-      2026-10-03 audit: Graph context and primary evidence links aligned with version records.
+    lastUpdated: "2026-12-31"
+    notes: "New analyses (published Circulation: Heart Failure, 2026-07-02) report early and sustained kidney-protective effects in ATTR-CM: a reversible eGFR dip plus reduced urinary albumin-to-creatinine ratio by Day 28, sustained through Month 30. Sources: https://www.globenewswire.com/news-release/2026/07/02/3321249/0/en/Acoramidis-Associated-with-First-Ever-Early-and-Sustained-Direct-Kidney-Protective-Effects-in-ATTR-CM.html ; https://investor.bridgebio.com/news/news-details/2026/Acoramidis-Associated-with-First-Ever-Early-and-Sustained-Direct-Kidney-Protective-Effects-in-ATTR-CM/default.aspx. 2026-10-03 audit: Graph context and primary evidence links aligned with version records."
     sources:
       - https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=display
+      - https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=zip&version=9
+      - https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA216540
 
 - id: rx-vutrisiran
   type: therapy
@@ -1789,20 +1781,21 @@
   regulatoryStatus: approved
   regulatoryDetail: "Established surgical standard of care for obstructive HCM at experienced centers."
   mechanism: "Surgical resection of hypertrophied basal septum to relieve LVOT obstruction."
-  description: >-
-    Surgical removal of hypertrophied septal muscle to relieve LV outflow tract obstruction in selected symptomatic obstructive HCM patients,
-    generally when symptoms persist despite medical treatment. Septal reduction should be performed by experienced HCM centers.
+  description: Surgical removal of hypertrophied septal muscle to relieve LV outflow tract obstruction in selected symptomatic obstructive HCM patients, generally when symptoms persist despite medical treatment. Septal reduction should be performed by experienced HCM centers. The 2026 AHA/ACC guideline linked here received an expression of concern on December 23, 2026; it is not a retraction, and a review is under way.
   links:
     - label: 2026 AHA/ACC HCM guideline
       url: https://doi.org/10.1161/CIR.0000000000001499
+    - label: Expression of concern on the 2026 guideline (December 2026)
+      url: https://doi.org/10.1161/CIR.0000000000001517
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250
       - https://doi.org/10.1161/CIR.0000000000001499
       - https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition
-    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read."
+      - https://doi.org/10.1161/CIR.0000000000001517
+    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read. On 2026-12-23 an expression of concern was posted on the 2026 guideline (not a retraction); the AHA and ACC are reviewing it."
 
 - id: proc-alcohol-septal-ablation
   type: therapy
@@ -1813,21 +1806,21 @@
   regulatoryStatus: approved
   regulatoryDetail: "Established percutaneous alternative to myectomy in selected patients."
   mechanism: "Catheter-delivered ethanol infarcts a septal perforator to thin the basal septum and reduce obstruction."
-  description: >-
-    Percutaneous ethanol injection into a suitable septal perforator induces a localized septal infarct to reduce LV outflow tract
-    obstruction. It is an option for selected symptomatic obstructive HCM patients, particularly when surgical risk is unacceptable; coronary
-    anatomy and experienced-center assessment are required.
+  description: Percutaneous ethanol injection into a suitable septal perforator induces a localized septal infarct to reduce LV outflow tract obstruction. It is an option for selected symptomatic obstructive HCM patients, particularly when surgical risk is unacceptable; coronary anatomy and experienced-center assessment are required. The 2026 AHA/ACC guideline linked here received an expression of concern on December 23, 2026; it is not a retraction, and a review is under way.
   links:
     - label: 2026 AHA/ACC HCM guideline
       url: https://doi.org/10.1161/CIR.0000000000001499
+    - label: Expression of concern on the 2026 guideline (December 2026)
+      url: https://doi.org/10.1161/CIR.0000000000001517
   curation:
     status: curated
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250
       - https://doi.org/10.1161/CIR.0000000000001499
       - https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition
-    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read."
+      - https://doi.org/10.1161/CIR.0000000000001517
+    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read. On 2026-12-23 an expression of concern was posted on the 2026 guideline (not a retraction); the AHA and ACC are reviewing it."
 
 # ============================ DIGITAL THERAPEUTICS =======================
 
@@ -2126,7 +2119,7 @@
   company: co-jenavalve
   treats: [cond-ar, cond-as]
   regulatoryStatus: approved
-  regulatoryDetail: "First transcatheter heart valve approved for symptomatic severe aortic regurgitation (FDA PMA P250024, 2026-03-17; CE mark for AR and AS)."
+  regulatoryDetail: "First transcatheter heart valve approved for symptomatic severe aortic regurgitation (FDA PMA P250024, 2026-03-17; CE mark for AR and AS). Medicare: CMS opened a national coverage analysis of TAVR for aortic regurgitation on September 10, 2026 (proposed decision due March 10, 2027). The national TAVR policy, NCD 20.32, does not address aortic regurgitation, so coverage is currently at the discretion of Medicare contractors."
   timeline:
     date: "2026-03-17"
     precision: day
@@ -2143,24 +2136,20 @@
       source: "https://jenavalve.com/trilogy-system/"
       note: "Treated with JenaValve's proprietary Jasmine tissue process."
   links:
-    - label: "Product page"
-      url: "https://jenavalve.com/trilogy-system/"
+    - label: Product page
+      url: https://jenavalve.com/trilogy-system/
+    - label: CMS coverage analysis, TAVR for aortic regurgitation
+      url: https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=324
   pulse: 8
   description: First transcatheter heart valve with a US indication for native aortic regurgitation, approved under PMA P250024.
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
-    notes: >-
-      2026-09-23: timeline corrected in the cited source to the FDA decision date 2026-03-17 (P250024; openFDA and SSED p.1). Earlier note:
-      press reports dated the approval 2026-03-23. Sources: https://www.tctmd.com/news/fda-approves-jenavalves-trilogy-aortic-regurgitation ;
-      https://citoday.com/news/fda-approves-jenavalves-trilogy-thv-system-for-symptomatic-severe-aortic-regurgitation. Additionally, a
-      2026-07-01 JenaValve release recapped New York Valves 2026 late-breakers: an ALIGN-AR sub-analysis on pacemaker-implantation predictors
-      (distinct from AS-oversizing mechanisms) and the JENA-VAD expanded-access registry (28 LVAD patients with severe AR treated with
-      Trilogy; zero major 30-day complications; 7.3% one-year mortality). Source:
-      https://www.globenewswire.com/news-release/2026/07/01/3320637/0/en/jenavalve-recaps-key-highlights-including-late-breaking-clinical-data-from-new-york-valves-2026.html.
-      2026-10-03 audit: Graph context and primary evidence links aligned with version records.
+    lastUpdated: "2026-12-31"
+    notes: "2026-09-23: timeline corrected in the cited source to the FDA decision date 2026-03-17 (P250024; openFDA and SSED p.1). Earlier note: press reports dated the approval 2026-03-23. Sources: https://www.tctmd.com/news/fda-approves-jenavalves-trilogy-aortic-regurgitation ; https://citoday.com/news/fda-approves-jenavalves-trilogy-thv-system-for-symptomatic-severe-aortic-regurgitation. Additionally, a 2026-07-01 JenaValve release recapped New York Valves 2026 late-breakers: an ALIGN-AR sub-analysis on pacemaker-implantation predictors (distinct from AS-oversizing mechanisms) and the JENA-VAD expanded-access registry (28 LVAD patients with severe AR treated with Trilogy; zero major 30-day complications; 7.3% one-year mortality). Source: https://www.globenewswire.com/news-release/2026/07/01/3320637/0/en/jenavalve-recaps-key-highlights-including-late-breaking-clinical-data-from-new-york-valves-2026.html. 2026-10-03 audit: Graph context and primary evidence links aligned with version records."
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf25/P250024B.pdf
+      - https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=324
+      - https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=N&ncaid=321
 
 # --- TMVR (transcatheter mitral valve replacement) ---
 - id: dev-tendyne
@@ -2744,21 +2733,17 @@
   regulatoryDetail: "Standard surgical therapy, classically annuloplasty during left-sided heart surgery; isolated tricuspid surgery carries higher operative risk."
   mechanism: "Surgical annuloplasty (ring) or prosthetic replacement of the tricuspid valve."
   pulse: 4
-  description: >-
-    Surgical annuloplasty (ring) or prosthetic replacement of the tricuspid valve. Standard surgical therapy, classically annuloplasty during
-    left-sided heart surgery; isolated tricuspid surgery carries higher operative risk.
+  description: Surgical annuloplasty (ring) or prosthetic replacement of the tricuspid valve. Standard surgical therapy, classically annuloplasty during left-sided heart surgery; isolated tricuspid surgery carries higher operative risk. In German hospital data for 2018 to 2023, in-hospital mortality was 9.5% after 1,324 isolated operations for tricuspid regurgitation.
   links:
     - label: 2025 ESC/EACTS valve guideline
       url: https://academic.oup.com/eurheartj/article/46/44/4635/8234488
   curation:
     status: curated
-    lastUpdated: "2026-10-03"
+    lastUpdated: "2026-12-31"
     sources:
       - https://academic.oup.com/eurheartj/article/46/44/4635/8234488
-    notes: >-
-      2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by
-      the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a
-      manufacturer or product marketing-authorization date.
+      - https://doi.org/10.1093/ehjvshd/xwag108
+    notes: "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date."
 
 - id: proc-bav
   type: therapy
@@ -3980,19 +3965,18 @@
   mechanism: Tricuspid transcatheter edge-to-edge repair clip system.
   materials: []
   materialsStatus: not_established
-  description: >-
-    Dedicated tricuspid repair system evaluated against medical therapy in TEER-CHINA. Materials and exact
-    participant clip configurations are unverified.
+  description: Dedicated tricuspid repair system evaluated against medical therapy in TEER-CHINA. Materials and exact participant clip configurations are unverified. A single-center, single-arm study of 52 patients reported implantation in 50 (96.2%), major adverse events in 3 (5.8%, all strokes) and 3 deaths (2 from stroke) by 12 months and moderate or less regurgitation in 69.3% of 39 patients with 12-month echocardiography.
   links:
     - label: TEER-CHINA design paper
       url: https://www.jacc.org/doi/10.1016/j.jacasi.2026.06.012
   curation:
     status: curated
-    lastUpdated: "2026-12-24"
+    lastUpdated: "2026-12-31"
     sources:
       - https://clinicaltrials.gov/api/v2/studies/NCT05556460
       - https://www.jacc.org/doi/10.1016/j.jacasi.2026.06.012
       - https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv
+      - https://doi.org/10.4244/EIJ-D-26-00786
     notes: Registry armsInterventionsModule; design paper Study device description/Figure1. No inherited mitral DragonFly materials, indications or approvals. Exact clip dimensions and Pro differences unknown.
 
 - id: rx-aftx-201
@@ -4423,15 +4407,14 @@
     - cond-tr
   regulatoryStatus: unknown
   regulatoryDetail: Procedure category; authorization and patient eligibility apply to specific devices and jurisdictions.
-  description: >-
-    Catheter-based tricuspid leaflet approximation; distinguish investigational PASCAL use from the cited
-    TriClip G4 decision.
+  description: Catheter-based tricuspid leaflet approximation. In the United States, FDA has approved TriClip and, since 2026-10-20, PASCAL Precision for symptomatic severe tricuspid regurgitation; each approval has its own indication and device scope.
   pulse: 5
   curation:
     status: curated
-    lastUpdated: "2026-10-15"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230007B.pdf
+      - https://api.fda.gov/device/pma.json?search=pma_number:P220003+AND+supplement_number:S029
     notes: "Procedure taxonomy addition; source locator: pp.1–2, II Indications for Use and V Device Description. No blanket device authorization inferred."
 - id: proc-tmvr
   type: therapy
@@ -4462,15 +4445,14 @@
     - cond-tr
   regulatoryStatus: unknown
   regulatoryDetail: Procedure category; authorization and patient eligibility apply to specific devices and jurisdictions.
-  description: >-
-    Catheter-based replacement of the native tricuspid valve; cited EVOQUE indication is symptomatic severe TR
-    despite optimal medical therapy.
+  description: Catheter-based replacement of the native tricuspid valve; cited EVOQUE indication is symptomatic severe TR despite optimal medical therapy. In the retrospective TRIPLACE registry (461 patients, several valve systems), valve thrombosis was found in 11.3% at a median of 49 days, mostly subclinical.
   pulse: 5
   curation:
     status: curated
-    lastUpdated: "2026-10-15"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230013B.pdf
+      - https://doi.org/10.1016/j.jcin.2026.10.040
     notes: "Procedure taxonomy addition; source locator: pp.1–2, II Indications for Use and V Device Description. No blanket device authorization inferred."
 - id: proc-laac
   type: therapy
@@ -4757,21 +4739,19 @@
   treats:
     - cond-hcm
   regulatoryStatus: investigational
-  regulatoryDetail: >-
-    Investigational: the company states EDG-7500 is not approved for use in HCM by any regulatory agency (website,
-    metadata modified 2026-04-20). A Phase 2 study is registered.
+  regulatoryDetail: "Investigational: the company states EDG-7500 is not approved for use in HCM by any regulatory agency (website, metadata modified 2026-04-20). A Phase 2 study and a Phase 3 study (STRATUS-HCM, posted 2026-12-29) are registered."
   mechanism: >-
     Sponsor-described: oral modulator of cardiac myosin intended to improve relaxation and filling while preserving
     systolic function.
-  description: Oral diastolic-selective cardiac sarcomere modulator being studied for symptomatic obstructive and nonobstructive hypertrophic cardiomyopathy in Phase 2 CIRRUS-HCM. A sponsor-affiliated original preclinical study describes RLC-dependent, calcium-sensitive myofibril ATPase modulation and prevention of diastolic impairment in a MYH7 R403Q swine model; these findings do not establish human efficacy.
+  description: Oral diastolic-selective cardiac sarcomere modulator being studied for symptomatic obstructive and nonobstructive hypertrophic cardiomyopathy in Phase 2 CIRRUS-HCM. A sponsor-affiliated original preclinical study describes RLC-dependent, calcium-sensitive myofibril ATPase modulation and prevention of diastolic impairment in a MYH7 R403Q swine model; these findings do not establish human efficacy. A phase 3 placebo-controlled study, STRATUS-HCM (NCT08016775), is registered with an estimated 600 participants and was not yet recruiting when posted on 2026-12-29.
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-31"
     sources:
-      - >-
-        https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42770301%20AND%20SRC:MED&resultType=core&format=json
+      - https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42770301%20AND%20SRC:MED&resultType=core&format=json
       - https://clinicaltrials.gov/api/v2/studies/NCT06347159
       - https://edgewisetx.com/science/edg-7500/
+      - https://clinicaltrials.gov/api/v2/studies/NCT08016775
 - id: rx-eln-128
   type: therapy
   therapyType: pharmaceutical
@@ -5422,20 +5402,28 @@
   treats:
     - cond-hf
   regulatoryStatus: approved
-  regulatoryDetail: "US FDA PMA P240028 approval (decision 2025-04-11, product code SEG), original indication reviewed. The five later supplement records were reviewed as metadata abstracts; full supplement labeling and other jurisdictions were not reviewed. Indication: adults 22 or older indicated for CRT, with or eligible for an implanted right ventricular pacing system, who are previously untreatable or high-risk upgrades; the indication does not name heart failure."
+  regulatoryDetail: "Safety correction, not a withdrawal (FDA recall Z-0759-2027, started November 11, 2026, posted December 22, 2026; open): diagnostic ultrasound, such as an echocardiogram, can make the implanted electrode pace inappropriately, which FDA says may result in serious adverse health consequences. It covers all electrode lots (586 units). The recorded action tells care teams about imaging precautions and lists no return or removal of the device. US FDA PMA P240028 approval (decision 2025-04-11, product code SEG), original indication reviewed. The five later supplement records were reviewed as metadata abstracts; full supplement labeling and other jurisdictions were not reviewed. Indication: adults 22 or older indicated for CRT, with or eligible for an implanted right ventricular pacing system, who are previously untreatable or high-risk upgrades; the indication does not name heart failure. Medicare: on November 18, 2026 CMS proposed coverage of leadless ultrasound-based CRT only within CMS-approved studies; no final decision was posted as of December 31, 2026."
   mechanism: The original FDA SSED describes a leadless electrode on the left-ventricular endocardium that converts ultrasound into electrical pacing. A subcutaneous battery and transmitter sense pacing from a co-implanted right-ventricular pacing system and coordinate left-ventricular stimulation; the system is not a standalone leadless pacemaker.
   description: Leadless left ventricular endocardial pacing system (Wireless Stimulation of the Endocardium) for cardiac resynchronization therapy, working with a co-implanted pacemaker or ICD. The FDA summary places it among heart-failure treatment alternatives and records Breakthrough Device status granted 2019-07-18. The original SOLVE-CRT report separates 183 safety participants from a 100-person efficacy population pooled across study phases. At six months, mean relative LVESV change was −16.4% (95% CI −21.0% to −11.7%), and 148 of 183 (80.9%) were free from Type I complications. These primary analyses used performance goals, not a concurrent randomized superiority comparison; no survival benefit is established.
   materials: []
+  links:
+    - label: FDA recall record Z-0759-2027 (December 2026)
+      url: https://api.fda.gov/device/recall.json?search=cfres_id:224239
+    - label: EBR Systems safety letter on ultrasound imaging (November 2026)
+      url: https://cdn.prod.website-files.com/65d294370422e51ac69ead31/6af494bc73924d6306202af5_LBL-10003%20Rev%20A%20Alternative%20Echo%20Protocol%2C%20Letter.pdf
+    - label: CMS proposed decision memo, leadless ultrasound-based CRT
+      url: https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=Y&NCAId=322
   curation:
     status: draft
-    lastUpdated: "2026-10-21"
+    lastUpdated: "2026-12-31"
     sources:
       - https://api.fda.gov/device/pma.json?search=pma_number:%22P240028%22+AND+supplement_number:%22%22
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/P240028B.pdf
       - https://www.ebrsystemsinc.com/
-    notes: >-
-      The approved indication is cardiac resynchronization therapy and does not name heart failure; the heart-failure
-      link follows the FDA summary context and company wording.
+      - https://api.fda.gov/device/recall.json?search=cfres_id:224239
+      - https://cdn.prod.website-files.com/65d294370422e51ac69ead31/6af494bc73924d6306202af5_LBL-10003%20Rev%20A%20Alternative%20Echo%20Protocol%2C%20Letter.pdf
+      - https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=Y&NCAId=322
+    notes: The approved indication is cardiac resynchronization therapy and does not name heart failure; the heart-failure link follows the FDA summary context and company wording.
 - id: dev-youngheartvalve-rejuvenate
   type: therapy
   therapyType: device
@@ -8796,20 +8784,39 @@
   regulatoryDetail: >-
     U.S. FDA P150048/S047. This is the named design decision. Later tricuspid TRIFORMIS authorization is a separate
     scoped decision.
-  description: >-
-    FDA supplement P150048/S047 names MITRIS RESILIA and documents changes to the wireform, sewing ring, valve holder
-    and handle.
-  materials: []
+  description: FDA supplement P150048/S047 names MITRIS RESILIA and documents changes to the wireform, sewing ring, valve holder and handle. The valve (Model 11400M) builds on the PERIMOUNT platform, with RESILIA bovine pericardial leaflets, foldable nitinol stent posts and a saddle-shaped sewing cuff; FDA lists 25, 27, 29, 31 and 33 mm sizes, all MR Conditional. In the single-arm, Edwards-funded MOMENTIS study (352 North American patients with an attempted implant, 351 implanted), 1-year freedom from valve-related death or reintervention was 99.4% with no structural valve deterioration; all-cause mortality was 8.0%, major bleeding 14.1% and valve thrombosis 1.2%. Long-term durability is not yet shown.
+  materials:
+    - name: Bovine pericardium
+      role: Valve leaflets (RESILIA anti-calcification tissue)
+      category: leaflet
+      source: https://doi.org/10.1016/j.jtcvs.2026.12.017
+    - name: Nitinol
+      role: Foldable stent posts
+      category: frame
+      source: https://doi.org/10.1016/j.jtcvs.2026.12.017
   materialsStatus: not_established
+  mechanism: Stented bovine pericardial valve sewn into the mitral position; the cuff sits toward the atrium and the posts are low, to limit protrusion into the ventricle.
+  timeline:
+    date: "2022-03-16"
+    precision: day
+    dateBasis: fda-approval
+    event: FDA approval of PMA supplement P150048/S047 (MITRIS RESILIA design changes)
+    source: https://api.fda.gov/device/pma.json?search=pma_number:P150048+AND+supplement_number:S047
+    notes: US design supplement; the Data record lists a first Canadian licence on 2021-05-07.
   curation:
     status: curated
-    lastUpdated: "2026-11-23"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150048S047
-    notes: This is the named design decision. Later tricuspid TRIFORMIS authorization is a separate scoped decision.
+      - https://doi.org/10.1016/j.jtcvs.2026.12.017
+      - https://api.fda.gov/device/udi.json?search=brand_name:%22MITRIS%22&limit=10
+      - https://api.fda.gov/device/pma.json?search=pma_number:P150048+AND+supplement_number:S047
+    notes: This is the named design decision. Later tricuspid TRIFORMIS authorization is a separate scoped decision. Leaflet tissue and stent-post material are from the MOMENTIS paper; wireform, band and sewing-ring materials are not established. Sizes and MR status are from FDA device identifier records.
   links:
     - label: FDA device record
       url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150048S047
+    - label: MOMENTIS 1-year outcomes (J Thorac Cardiovasc Surg, 2026)
+      url: https://doi.org/10.1016/j.jtcvs.2026.12.017
 - id: dev-on-x-aortic
   type: therapy
   therapyType: device
@@ -19791,12 +19798,7 @@
   regulatoryStatus: investigational
   regulatoryDetail: Investigational. Marketing approval for this use is not verified in a regulator record.
   mechanism: Inhibits cardiac myosin ATPase activity to reduce excessive contraction.
-  description: >-
-    Oral selective cardiac myosin inhibitor from Hengrui; Braveheart Bio holds the rights outside Greater China, where
-    the compound is called BHB-1893. In the 52-week extension of the phase 2 study in obstructive hypertrophic
-    cardiomyopathy, the companies reported a Valsalva outflow gradient below 30 mmHg in 33 of 42 patients. Phase 3
-    studies are registered in obstructive disease (against placebo, and against metoprolol in LIONHEART-HCM) and in
-    non-obstructive disease (NOBLEHEART-HCM), with a phase 2 study in HFpEF.
+  description: Oral selective cardiac myosin inhibitor from Hengrui; Braveheart Bio holds the rights outside Greater China, where the compound is called BHB-1893. In the 52-week extension of the phase 2 study in obstructive hypertrophic cardiomyopathy, the companies reported a Valsalva outflow gradient below 30 mmHg in 33 of 42 patients. Phase 3 studies are registered in obstructive disease (against placebo, and against metoprolol in LIONHEART-HCM) and in non-obstructive disease (NOBLEHEART-HCM), with a phase 2 study in HFpEF. A placebo-controlled, fixed-dose phase 2b study in obstructive disease, TRUEHEART-HCM (NCT08014149; 50 participants estimated), was posted on 2026-12-28 and was not yet recruiting.
   links:
     - label: "Jiangsu Hengrui: license agreement for HRS-1893 with Braveheart Bio"
       url: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500075.pdf
@@ -19812,17 +19814,17 @@
       url: https://pubmed.ncbi.nlm.nih.gov/42160017/
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500075.pdf
       - https://clinicaltrials.gov/study/NCT07021976
       - https://clinicaltrials.gov/study/NCT07269717
       - https://pubmed.ncbi.nlm.nih.gov/42160017/
-      - >-
-        https://ir.braveheart.bio/news-releases/news-release-details/hengrui-pharma-and-braveheart-bio-present-data-52-week-open
+      - https://ir.braveheart.bio/news-releases/news-release-details/hengrui-pharma-and-braveheart-bio-present-data-52-week-open
       - https://clinicaltrials.gov/study/NCT07755904
       - https://clinicaltrials.gov/study/NCT07946107
       - https://www.braveheart.bio/science
+      - https://clinicaltrials.gov/api/v2/studies/NCT08014149
     notes: Facts are limited to the configurations, jurisdictions and dates in the cited records.
 - id: rx-hrs9531
   type: therapy
@@ -24766,33 +24768,28 @@
     Investigational. Marketing approval for this use is not verified in a regulator record. The FDA placed the phase 3
     trial on hold in October 2025; Intellia reported the hold lifted in early 2026.
   mechanism: CRISPR-Cas9 gene editing that lowers serum transthyretin after a single intravenous infusion.
-  description: >-
-    Single-infusion CRISPR gene editing therapy in the phase 3 MAGNITUDE study for ATTR cardiomyopathy. The FDA held the
-    trial from October 2025 after a case of severe liver toxicity in a patient who later died, and lifted the hold in
-    early 2026.
+  description: Single-infusion CRISPR gene editing therapy in the phase 3 MAGNITUDE study for ATTR cardiomyopathy. The FDA held the trial from October 2025 after a case of severe liver toxicity in a patient who later died, and lifted the hold in early 2026. A December 2026 sponsor analysis linked the HLA-C*05:01 allele to delayed grade 3 or higher transaminase elevations (7 of 74 carriers, 7 of 541 noncarriers). This does not establish causality.
   links:
     - label: CRISPR-Cas9 Gene Editing with Nexiguran Ziclumeran for ATTR Cardiomyopathy.
       url: https://pubmed.ncbi.nlm.nih.gov/39555828/
     - label: "NCT06128629 · MAGNITUDE: A Phase 3 Study of NTLA-2001 in Participants With Transthyretin Amyloidosis With…"
       url: https://clinicaltrials.gov/study/NCT06128629
     - label: Intellia Therapeutics third quarter 2025 update
-      url: >-
-        https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-third-quarter-2025-financial
+      url: https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-third-quarter-2025-financial
     - label: Intellia Therapeutics fourth quarter and full year 2025 update
-      url: >-
-        https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fourth-quarter-and-full-year-8
+      url: https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fourth-quarter-and-full-year-8
+    - label: HLA-C*05:01 and liver enzyme elevations after nex-z (JACC abstract, 2026)
+      url: https://doi.org/10.1016/j.jacc.2026.11.068
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://pubmed.ncbi.nlm.nih.gov/39555828/
       - https://clinicaltrials.gov/study/NCT06128629
-      - >-
-        https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-third-quarter-2025-financial
-      - >-
-        https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fourth-quarter-and-full-year-8
-      - >-
-        https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-first-quarter-2026-financial
+      - https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-third-quarter-2025-financial
+      - https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fourth-quarter-and-full-year-8
+      - https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-first-quarter-2026-financial
+      - https://doi.org/10.1016/j.jacc.2026.11.068
     notes: Facts are limited to the configurations, jurisdictions and dates in the cited records.
 - id: rx-ninerafaxstat
   type: therapy
@@ -30665,18 +30662,21 @@
   regulatoryStatus: unknown
   regulatoryDetail: Procedure; authorization applies to the devices used and the country, not to the technique.
   mechanism: An occluder implanted by catheter closes the foramen ovale.
-  description: Device closure for secondary stroke prevention in selected patients.
+  description: "Device closure for secondary stroke prevention in selected patients. Atrial fibrillation can follow the procedure: with continuous loop-recorder monitoring in the PFO-AF cohort (238 patients, 2026), episodes of at least 30 seconds were found in 27.7% within 2 months and 34.0% within 24 months, and episodes of at least 24 hours in 5.0%. That study had no control group."
   links:
     - label: "Cryptogenic Stroke and High-Risk Patent Foramen Ovale: The DEFENSE-PFO Trial."
       url: https://pubmed.ncbi.nlm.nih.gov/29544871/
     - label: Percutaneous closure of patent foramen ovale to prevent recurrent cerebral embolic events (HealthTech guidance…
       url: https://www.nice.org.uk/guidance/htg325/chapter/1-recommendations
+    - label: "PFO-AF: atrial fibrillation after closure over 24 months (JAMA Cardiology, 2026)"
+      url: https://doi.org/10.1001/jamacardio.2026.5817
   curation:
     status: curated
-    lastUpdated: "2026-12-26"
+    lastUpdated: "2026-12-31"
     sources:
       - https://pubmed.ncbi.nlm.nih.gov/29544871/
       - https://www.nice.org.uk/guidance/htg325/chapter/1-recommendations
+      - https://doi.org/10.1001/jamacardio.2026.5817
     notes: Facts are limited to the configurations, jurisdictions and dates in the cited records.
 - id: proc-transcatheter-pvl-closure
   type: therapy
@@ -33232,3 +33232,76 @@
     sources:
       - https://pubmed.ncbi.nlm.nih.gov/22917460/
     notes: Facts are limited to the configurations, jurisdictions and dates in the cited records.
+
+- id: dev-onevalvetric
+  type: therapy
+  therapyType: device
+  name: OneValveTric
+  subtype: Transcatheter tricuspid valve replacement
+  company: co-neoolife
+  treats:
+    - cond-tr
+  regulatoryStatus: investigational
+  regulatoryDetail: >-
+    Preclinical in the cited paper: bench tests, two cadaver pig hearts and three pigs followed for 24 hours. No human
+    use or marketing authorization is reported there.
+  mechanism: >-
+    Self-expanding hourglass frame anchored at the tricuspid annulus, with a retained catheter whose central channel is
+    meant to carry a pacing lead without crossing the leaflets.
+  materials:
+    - name: Nitinol
+      role: Laser-cut self-expanding frame
+      category: frame
+      source: https://doi.org/10.3389/fcvm.2026.2023911
+    - name: Thermoplastic polyurethane
+      role: Fibrous leaflets and outer sealing layer
+      category: leaflet
+      source: https://doi.org/10.3389/fcvm.2026.2023911
+  description: >-
+    Prototype polymer-leaflet tricuspid valve, 40 mm at the waist, designed for delivery through the axillary or jugular
+    vein. In three pigs the surgically placed valve worked for 24 hours; one shifted by 5 mm and clot formed beside the
+    sealing cuff in all three. Catheter delivery through a vein, pacing and durability were not tested in this study.
+  links:
+    - label: Preclinical paper, Frontiers in Cardiovascular Medicine 2026
+      url: https://doi.org/10.3389/fcvm.2026.2023911
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://doi.org/10.3389/fcvm.2026.2023911
+    notes: >-
+      Facts are limited to the 40 mm prototype in the paper of 2026-12-11. The company funded the publication and
+      several authors have financial interests in it.
+- id: dev-seerlinq-heartcore
+  type: therapy
+  therapyType: device
+  subtype: Noninvasive filling-pressure monitor (finger sensor)
+  name: Seerlinq HeartCore
+  company: co-seerlinq
+  treats:
+    - cond-hf
+  regulatoryStatus: unknown
+  regulatoryDetail: No regulatory record was reviewed. A company-sponsored single-arm trial in Slovakia (NCT06641921) is complete.
+  mechanism: >-
+    A finger sensor records the pulse wave while the patient stands and then lies down. Software uses the change to
+    classify left-ventricular filling pressure as normal or elevated, and trends are sent to the care team.
+  description: >-
+    Home monitoring system meant to flag rising filling pressure in heart failure before symptoms. In a company-authored
+    study of 92 patients it separated normal from elevated pressure with an area under the curve of 0.85 against
+    echocardiography. Its larger 330-patient trial had no randomized control.
+  materials: []
+  materialsStatus: not_established
+  links:
+    - label: "Method paper, JACC: Basic to Translational Science 2025"
+      url: https://doi.org/10.1016/j.jacbts.2025.01.008
+    - label: ClinicalTrials.gov record NCT06641921
+      url: https://clinicaltrials.gov/study/NCT06641921
+  curation:
+    status: curated
+    lastUpdated: "2026-12-31"
+    sources:
+      - https://doi.org/10.1016/j.jacbts.2025.01.008
+      - https://clinicaltrials.gov/api/v2/studies/NCT06641921
+    notes: >-
+      The method paper was written by Seerlinq employees and funded by Seerlinq. CE certification stated in a conference
+      abstract was not checked against a primary record.

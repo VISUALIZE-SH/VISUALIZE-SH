@@ -30,8 +30,8 @@ test('drawing fingerprints exclude label copy while retaining geometry, layout, 
 })
 
 test('all graph-level illustrations retain their drawing integrity and exact identities', () => {
-  assert.equal(registry.illustrations.length, 34)
-  assert.equal(new Set(registry.illustrations.map(item => item.entityId)).size, 34)
+  assert.equal(registry.illustrations.length, 35)
+  assert.equal(new Set(registry.illustrations.map(item => item.entityId)).size, 35)
   // Illustration identity checks must survive later authored profile additions.
   const rows = therapySnapshots({ ...data, versions: [] }, nodes)
   for (const item of registry.illustrations) {
@@ -144,7 +144,7 @@ test('Profiles displays exact sketches and keeps illustrated therapy snapshots s
       return block
     }
     const artworkFamilies = new Set(data.versions.filter(version => deviceIllustrationFor(version.id)).map(version => version.familyId))
-    assert.equal((profile.match(/class="profile-card-schematic"/g) ?? []).length, artworkFamilies.size + 34)
+    assert.equal((profile.match(/class="profile-card-schematic"/g) ?? []).length, artworkFamilies.size + 35)
     for (const [family, image] of [['family-accucinch', 'ver-accucinch'], ['family-acurate', 'ver-acurate-neo2'], ['family-adaptr', 'ver-adaptr']]) {
       assert.ok(card(family).includes(`${image}-orthographic.svg`))
       assert.ok(card(family).indexOf('profile-card-schematic') < card(family).indexOf('profile-card-description'))

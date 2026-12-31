@@ -1,23 +1,599 @@
 {
   "meta": {
-    "generatedAt": "2026-12-26T12:37:05.450Z",
-    "lastUpdated": "2026-12-26",
+    "generatedAt": "2026-12-31T18:02:49.605Z",
+    "lastUpdated": "2026-12-31",
     "counts": {
       "condition": 28,
-      "device": 643,
+      "device": 645,
       "pharmaceutical": 248,
       "procedure": 47,
       "digital": 72,
-      "company": 460,
-      "trial": 2046
+      "company": 461,
+      "trial": 2055
     },
     "draftCount": 143,
-    "total": 3544,
-    "newsCount": 415,
-    "latestNewsDate": "2026-12-22",
-    "newsArchiveCount": 115
+    "total": 3556,
+    "newsCount": 447,
+    "latestNewsDate": "2026-12-30",
+    "newsArchiveCount": 147
   },
   "news": [
+    {
+      "id": "news-2026-12-30-ocean-mitral-leaflet-calcification-m-teer",
+      "publishedAt": "2026-12-30",
+      "title": "OCEAN-Mitral: grasping-zone leaflet calcification was linked to worse 2-year outcome after M-TEER, but not to less MR reduction",
+      "summary": "Among 3,503 MitraClip patients in Japan, 188 (5.4%) had leaflet calcification in the grasping zone on transesophageal echocardiography. Residual MR at discharge was similar, but death, heart failure hospitalization or mitral reintervention at 2 years was 50.3% v 36.9% (adjusted HR 1.34, 95% CI 1.05-1.71). The excess was mainly non-cardiac death, and a complete-case analysis was not significant (HR 1.30, 0.97-1.73). The study was retrospective, calcification was site-read and not graded, and 1-year follow-up data existed for 102 of the 188.",
+      "sourceName": "International Journal of Cardiology",
+      "sourceUrl": "https://doi.org/10.1016/j.ijcard.2026.135203",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43258665 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43258665/"
+        }
+      ],
+      "topicTags": [
+        "Mitral TEER",
+        "Leaflet calcification",
+        "Registry"
+      ],
+      "relevantNodeIds": [
+        "proc-mitral-teer",
+        "dev-mitraclip",
+        "cond-mr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-30-swiss-apero-five-year-amulet-watchman",
+      "publishedAt": "2026-12-30",
+      "title": "SWISS-APERO at 5 years: no significant difference between Amulet and Watchman in cardiovascular death, stroke, TIA or embolism",
+      "summary": "In 221 randomized patients, the 5-year composite of cardiovascular death, stroke, TIA or systemic embolism was 34.3% with Amulet and 44.7% with Watchman (HR 0.68, 95% CI 0.43-1.06); deaths were 41.1% vs 45.3%, and major bleeding did not differ significantly. The numerical gap seen at 3 years narrowed (years 3-5: HR 1.03, 0.48-2.24). The trial was not powered for clinical outcomes and shows neither superiority nor equivalence. In the Watchman arm, 25 of 110 patients received the older Watchman 2.5. Abbott partly funded the trial.",
+      "sourceName": "JAMA Cardiology",
+      "sourceUrl": "https://doi.org/10.1001/jamacardio.2026.5843",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43257631 (title only)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43257631/"
+        }
+      ],
+      "topicTags": [
+        "Left atrial appendage closure",
+        "Randomized trial",
+        "Long-term follow-up"
+      ],
+      "relevantNodeIds": [
+        "trial-swiss-apero",
+        "dev-amulet",
+        "dev-watchman-flx",
+        "dev-watchman-original",
+        "proc-laac",
+        "cond-af"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-29-federica-hf-fixed-dose-combination-registration",
+      "publishedAt": "2026-12-29",
+      "title": "FeDeriCA-HF registers a phase 3 trial of combination pills against usual care after acute heart failure",
+      "summary": "Servier registered FeDeriCA-HF (NCT08017568), a randomized, open-label, event-driven phase 3 trial in adults hospitalized for acute heart failure with LVEF below 50%. Dapagliflozin, bisoprolol and eplerenone combined in one capsule, or two of them, are compared with usual care. It estimates 1,160 participants; the primary outcome is total heart failure events and cardiovascular death. The EU trial register shows authorization in 10 countries in November 2026. The US registry listed it as not yet recruiting, and there are no results.",
+      "sourceName": "ClinicalTrials.gov",
+      "sourceUrl": "https://clinicaltrials.gov/api/v2/studies/NCT08017568",
+      "additionalSources": [
+        {
+          "label": "EU Clinical Trials Information System record",
+          "url": "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-526510-90-00"
+        }
+      ],
+      "topicTags": [
+        "Heart failure",
+        "Trial registration",
+        "GDMT"
+      ],
+      "relevantNodeIds": [
+        "cond-hf",
+        "rx-dapagliflozin",
+        "rx-eplerenone",
+        "trial-federica-hf"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-29-germany-tricuspid-surgery-transcatheter-trends-2018-2023",
+      "publishedAt": "2026-12-29",
+      "title": "German hospital data: transcatheter tricuspid procedures rose from 476 to 4,156 a year between 2018 and 2023",
+      "summary": "German billing data show transcatheter tricuspid procedures rising from 476 in 2018 to 4,156 in 2023, while all tricuspid surgery, 80.4% of it combined with other heart surgery, fell from 3,042 to 2,648. Isolated surgery for regurgitation stayed level (236 in 2018, 252 in 2023). In-hospital mortality after isolated treatment of regurgitation was 1.4% with transcatheter procedures vs 9.5% with surgery (0.9% vs 10.3% in 1,200 matched pairs), but the matched groups still differed in age, kidney disease and prior surgery, and outcomes after discharge are unknown. From 2021, 92.3% of isolated transcatheter procedures were edge-to-edge repair.",
+      "sourceName": "European Heart Journal - Valvular and Structural Heart Disease",
+      "sourceUrl": "https://doi.org/10.1093/ehjvshd/xwag108",
+      "topicTags": [
+        "Tricuspid regurgitation",
+        "Tricuspid surgery",
+        "Transcatheter therapy",
+        "Health services"
+      ],
+      "relevantNodeIds": [
+        "cond-tr",
+        "proc-tv-surgery",
+        "proc-tricuspid-teer"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-29-intuity-elite-perceval-plus-annulus-referenced-outcomes",
+      "publishedAt": "2026-12-29",
+      "title": "INTUITY Elite and Perceval PLUS gave similar early valve results in 647 patients, with more paravalvular leak after INTUITY",
+      "summary": "In a retrospective comparison of 647 consecutive surgical aortic valve patients, device success, not counting deaths, did not differ significantly between INTUITY Elite (89.3% of 309) and Perceval PLUS (93.2% of 338; P=0.093). Paravalvular leak above trace was more frequent with INTUITY Elite (5.5% vs 2.4%; P=0.043), while pacemaker rates were similar (6.1% vs 5.9%). Mean gradients were 11.3 vs 12.1 mmHg and severe prosthesis-patient mismatch 2.9% vs 2.4%. No significant interaction with CT-measured annulus size was found. Patients were not randomized, and the abstract reports neither deaths nor follow-up length.",
+      "sourceName": "The Thoracic and Cardiovascular Surgeon",
+      "sourceUrl": "https://doi.org/10.1055/a-3039-6744",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43254061",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43254061/"
+        }
+      ],
+      "topicTags": [
+        "Surgical AVR",
+        "Rapid-deployment valve",
+        "Paravalvular leak"
+      ],
+      "relevantNodeIds": [
+        "dev-edwards-intuity",
+        "dev-perceval-plus",
+        "cond-as"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-29-stratus-hcm-phase-3-edg-7500-registration",
+      "publishedAt": "2026-12-29",
+      "title": "STRATUS-HCM registers a phase 3 study of EDG-7500 in obstructive and nonobstructive HCM",
+      "summary": "Edgewise Therapeutics registered STRATUS-HCM (NCT08016775), a randomized, double-blind, placebo-controlled phase 3 study of investigational EDG-7500 in symptomatic HCM. It estimates 600 adults (400 nonobstructive, 200 obstructive), randomized 2:1 and analyzed separately, with change in peak oxygen uptake at week 24 as the primary outcome. The company says dose steps from 50 to 150 mg will follow tolerability, with no echocardiogram needed to guide dosing. The study was not yet recruiting; estimated start is January 2027. No results exist.",
+      "sourceName": "ClinicalTrials.gov",
+      "sourceUrl": "https://clinicaltrials.gov/api/v2/studies/NCT08016775",
+      "additionalSources": [
+        {
+          "label": "Edgewise release on the phase 3 protocol (November 5, 2026)",
+          "url": "https://investors.edgewisetx.com/news/news-details/2026/Edgewise-Therapeutics-Announces-Productive-End-of-Phase-2-Meeting-with-FDA-for-EDG-7500-in-HCM-Phase-3-Protocol-Features-Tolerability-Based-Dose-Escalation-Without-Safety-Echo-Monitoring/default.aspx"
+        }
+      ],
+      "topicTags": [
+        "HCM",
+        "Trial registration",
+        "EDG-7500"
+      ],
+      "relevantNodeIds": [
+        "rx-edg-7500",
+        "co-edgewise-therapeutics",
+        "cond-hcm",
+        "trial-stratus-hcm"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-29-watchman-flx-delivery-system-lot-removal-early-alert",
+      "publishedAt": "2026-12-29",
+      "title": "Boston Scientific removes specific WATCHMAN FLX delivery-system lots over possible sheath-liner fragments; FDA posts early alert",
+      "summary": "Boston Scientific is removing specific lots of the WATCHMAN FLX closure device with delivery system because small, hard-to-detect pieces of the delivery sheath's inner liner may detach during use and could block vessels or cause a stroke, FDA's early alert says. The company says the implant itself, WATCHMAN FLX Pro and other WATCHMAN devices are not affected. Its European letter says routine manufacturing inspection found the anomaly, reports no attributed complaints and advises no extra management for treated patients. Of 1,222 listed batches, 26 are labeled US (27 mm) and the rest CE. FDA is still reviewing.",
+      "sourceName": "FDA",
+      "sourceUrl": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery",
+      "additionalSources": [
+        {
+          "label": "FDA list of affected lots",
+          "url": "https://www.fda.gov/media/197538/download?attachment"
+        },
+        {
+          "label": "Company field safety notice for Europe (BfArM)",
+          "url": "https://www.bfarm.de/SharedDocs/Kundeninfos/EN/11/2026/58625-26_kundeninfo_en.pdf?__blob=publicationFile"
+        }
+      ],
+      "topicTags": [
+        "LAA closure",
+        "Recall",
+        "Device safety"
+      ],
+      "relevantNodeIds": [
+        "dev-watchman-flx",
+        "co-boston-scientific",
+        "cond-af"
+      ],
+      "lifecycleStatus": "recalled",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-28-decision-low-dose-digoxin-women-men",
+      "publishedAt": "2026-12-28",
+      "title": "DECISION sex analysis: no evidence that low-dose digoxin effect in heart failure differs between women and men",
+      "summary": "A prespecified DECISION analysis found no evidence of a sex difference in the effect of low-dose digoxin on worsening heart failure events and cardiovascular death: rate ratio 0.71 (95% CI 0.38-1.32) in 284 women and 0.85 (0.63-1.14) in 717 men (P for interaction 0.61). Women on digoxin had more diarrhea (14.0% v 5.4% on placebo) and tended to have more cardiovascular admissions and urgent visits (rate ratio 1.72, 0.97-3.06). Few women were enrolled, so a difference cannot be ruled out, and the trial's primary result was not significant (0.81, 0.61-1.07).",
+      "sourceName": "European Journal of Heart Failure",
+      "sourceUrl": "https://doi.org/10.1093/ejhf/xuag354",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43244524 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43244524/"
+        },
+        {
+          "label": "DECISION main trial paper, Nature Medicine 2026 (open access)",
+          "url": "https://doi.org/10.1038/s41591-026-04406-6"
+        }
+      ],
+      "topicTags": [
+        "Heart failure",
+        "Digoxin",
+        "Sex differences"
+      ],
+      "relevantNodeIds": [
+        "trial-decision-digoxin",
+        "rx-digoxin",
+        "cond-hfref"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-28-eurotr-concomitant-mitral-regurgitation-tricuspid-teer",
+      "publishedAt": "2026-12-28",
+      "title": "EuroTR: more concomitant mitral regurgitation was linked to lower 2-year survival after tricuspid edge-to-edge repair",
+      "summary": "In 2,067 EuroTR registry patients with mitral regurgitation (MR) graded before tricuspid edge-to-edge repair, 2-year survival was 71.9% with MR grade 0-1+, 65.9% with 2+ and 61.9% with 3+ or 4+ (only 57 patients, 95% CI 42.3-81.5%). The link held after adjustment (hazard ratio for death 1.45 and 2.23). Residual tricuspid regurgitation of 2+ or more was also more frequent with higher MR (53.8%, 60.8% and 69.2%). The study was retrospective, with no core laboratory and MR cause unknown; it does not show that treating MR would help.",
+      "sourceName": "JACC: Cardiovascular Interventions",
+      "sourceUrl": "https://doi.org/10.1016/j.jcin.2026.08.040",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43251122 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43251122/"
+        },
+        {
+          "label": "EuroTR registry NCT06307262",
+          "url": "https://clinicaltrials.gov/study/NCT06307262"
+        }
+      ],
+      "topicTags": [
+        "Tricuspid regurgitation",
+        "Mitral regurgitation",
+        "TEER",
+        "Registry"
+      ],
+      "relevantNodeIds": [
+        "trial-eurotr",
+        "proc-tricuspid-teer",
+        "dev-triclip",
+        "dev-pascal",
+        "cond-tr",
+        "cond-mr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-28-lead-extraction-after-ttvr-four-patients",
+      "publishedAt": "2026-12-28",
+      "title": "Pacing lead extraction after transcatheter tricuspid valve replacement succeeded in 2 of 4 attempted cases",
+      "summary": "At one US hospital, pacing leads trapped by a transcatheter tricuspid valve were fully removed in 2 of 4 attempted patients, both with an EVOQUE valve; one needed a mechanical rotating sheath. A third EVOQUE lead was abandoned, and that patient needed drainage of a pericardial effusion. A lead held between the frames of a valve-in-valve could not be removed. No valve moved and no patient died. Four selected cases, none with a defibrillator lead, cannot establish how safe extraction is.",
+      "sourceName": "Journal of Cardiovascular Electrophysiology",
+      "sourceUrl": "https://doi.org/10.1111/jce.70573",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43245368 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43245368/"
+        }
+      ],
+      "topicTags": [
+        "TTVR",
+        "EVOQUE",
+        "Lead extraction",
+        "Case series"
+      ],
+      "relevantNodeIds": [
+        "dev-evoque",
+        "proc-ttvr",
+        "cond-tr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-28-triplace-valve-thrombosis-after-ttvr",
+      "publishedAt": "2026-12-28",
+      "title": "Valve thrombosis was found in 11.3% of patients after transcatheter tricuspid valve replacement in the TRIPLACE registry",
+      "summary": "Among 461 patients in the retrospective TRIPLACE registry, 52 (11.3%) developed thrombosis of a transcatheter tricuspid replacement valve, at a median of 49 days, although 98% of the cohort left hospital on anticoagulation. Most cases (73.1%) were subclinical; 9 appeared after 1 year. Gradients fell after antithrombotic treatment was intensified in 31 patients, without a control group. Severe bleeding was more frequent with thrombosis (13.5% vs 5.4%); mortality did not differ significantly. There was no core laboratory and only 30% had CT, so incidence depends on imaging.",
+      "sourceName": "JACC: Cardiovascular Interventions",
+      "sourceUrl": "https://doi.org/10.1016/j.jcin.2026.10.040",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43251117 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43251117/"
+        },
+        {
+          "label": "TRIPLACE registry NCT06033274",
+          "url": "https://clinicaltrials.gov/study/NCT06033274"
+        }
+      ],
+      "topicTags": [
+        "Tricuspid regurgitation",
+        "TTVR",
+        "Valve thrombosis",
+        "Registry"
+      ],
+      "relevantNodeIds": [
+        "trial-triplace-registry",
+        "proc-ttvr",
+        "cond-tr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-28-triscend-ii-two-year-evoque-randomized-results",
+      "publishedAt": "2026-12-28",
+      "title": "TRISCEND II at 2 years: no significant difference in death or heart failure hospitalization between randomized groups",
+      "summary": "In the 400-patient TRISCEND II trial of EVOQUE tricuspid valve replacement, 2-year death rates did not differ significantly by assigned group (19.1% vs 25.3% with medical therapy alone), nor did death or heart failure hospitalization (36.0% vs 43.7%). The 1-year primary composite favored the valve. A new pacemaker or defibrillator was needed in 30.2% vs 15.0% of patients without one; the control rate was 3.8% at 1 year, before most crossovers. Regurgitation was mild or less in 94.9% with the valve. Of eligible controls, 63.9% attempted crossover after 1 year; post hoc comparisons favoring the valve are open to bias. Edwards funded the trial.",
+      "sourceName": "JACC: Cardiovascular Interventions",
+      "sourceUrl": "https://doi.org/10.1016/j.jcin.2026.10.043",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43251119 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43251119/"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT04482062",
+          "url": "https://clinicaltrials.gov/study/NCT04482062"
+        },
+        {
+          "label": "1-year primary results, NEJM (PubMed 39475399, abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39475399/"
+        }
+      ],
+      "topicTags": [
+        "Tricuspid regurgitation",
+        "TTVR",
+        "EVOQUE",
+        "Randomized trial"
+      ],
+      "relevantNodeIds": [
+        "trial-triscend-2",
+        "dev-evoque",
+        "co-edwards",
+        "cond-tr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-28-trueheart-hcm-bhb-1893-phase-2b-registration",
+      "publishedAt": "2026-12-28",
+      "title": "TRUEHEART-HCM registers a placebo-controlled phase 2b study of fixed-dose BHB-1893 in obstructive HCM",
+      "summary": "Braveheart Bio registered TRUEHEART-HCM (NCT08014149), a randomized, double-blind phase 2b study of fixed-dose, twice-daily investigational BHB-1893 versus placebo in symptomatic obstructive HCM. It estimates 50 participants, with change in the Valsalva left ventricular outflow tract gradient at week 24 as the primary outcome. The company describes a 40 mg dose with no titration visits, on top of standard care. The study was not yet recruiting; no results exist.",
+      "sourceName": "ClinicalTrials.gov",
+      "sourceUrl": "https://clinicaltrials.gov/api/v2/studies/NCT08014149",
+      "additionalSources": [
+        {
+          "label": "Braveheart Bio third-quarter 2026 update",
+          "url": "https://ir.braveheart.bio/news-releases/news-release-details/braveheart-bio-reports-third-quarter-2026-financial-results-and"
+        }
+      ],
+      "topicTags": [
+        "HCM",
+        "Trial registration",
+        "Myosin inhibitors"
+      ],
+      "relevantNodeIds": [
+        "rx-hrs-1893",
+        "cond-hcm",
+        "trial-trueheart-hcm"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-26-early-anticoagulation-bioprosthetic-avr-mvr-ehr-cohort",
+      "publishedAt": "2026-12-26",
+      "title": "Early anticoagulation after bioprosthetic valve surgery was associated with lower 1-year mortality, but not clearly after isolated aortic replacement",
+      "summary": "In matched US health-record cohorts without prior atrial fibrillation, an anticoagulant prescribed within 7 days was associated with lower 1-year mortality after aortic (3.17% v 4.99%) and mitral (5.21% v 13.6%) replacement. The aortic association was not significant without concomitant procedures (HR 0.85, 95% CI 0.59-1.21) or after excluding deaths within 30 days. Major bleeding at 90 days doubled after aortic replacement (3.99% v 1.99%). Patients who started treatment between day 8 and 1 year were excluded, so selection and survival-time bias may explain part of the gap.",
+      "sourceName": "The Annals of Thoracic Surgery",
+      "sourceUrl": "https://doi.org/10.1016/j.athoracsur.2026.12.007",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43243174 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43243174/"
+        }
+      ],
+      "topicTags": [
+        "Surgical valve replacement",
+        "Anticoagulation",
+        "Observational study"
+      ],
+      "relevantNodeIds": [
+        "proc-savr",
+        "proc-mv-surgery",
+        "cond-as",
+        "cond-mr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-26-momentis-mitris-resilia-mitral-one-year",
+      "publishedAt": "2026-12-26",
+      "title": "MOMENTIS 1-year: MITRIS RESILIA mitral valve showed 99.4% freedom from valve-related death or reintervention",
+      "summary": "In the North American part of the single-arm post-market MOMENTIS study, 352 patients had an attempted MITRIS RESILIA mitral implant and 294 completed 1 year. Freedom from valve-related death or reintervention was 99.4%, with no structural deterioration. All-cause mortality was 8.0%, major bleeding 14.1%, stroke 4.6% and valve thrombosis 1.2%. One valve was exchanged during surgery for central regurgitation and one needed a transcatheter valve-in-valve on day 12. There is no comparator, and 1 year cannot show whether the anti-calcification treatment extends durability. Edwards funded the study.",
+      "sourceName": "The Journal of Thoracic and Cardiovascular Surgery",
+      "sourceUrl": "https://doi.org/10.1016/j.jtcvs.2026.12.017",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43243160 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43243160/"
+        }
+      ],
+      "topicTags": [
+        "Surgical mitral valve replacement",
+        "Bioprosthetic valve",
+        "Post-market study"
+      ],
+      "relevantNodeIds": [
+        "dev-mitris-resilia",
+        "trial-nct05526560",
+        "cond-mr",
+        "cond-ms",
+        "proc-mv-surgery",
+        "co-edwards"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-23-aha-acc-hcm-guideline-expression-of-concern",
+      "publishedAt": "2026-12-23",
+      "title": "Expression of concern posted on the 2026 AHA/ACC hypertrophic cardiomyopathy guideline",
+      "summary": "The 2026 multisociety hypertrophic cardiomyopathy guideline now carries an expression of concern, which is not a retraction. The AHA and ACC say an administrative error during reaffirmation, without involvement of journal editors or writing committee members, resulted in publication. Questions were raised about whether it adequately incorporates recent evidence, particularly on cardiac myosin inhibitors, and whether it communicates the scope of the reaffirmation. A confidential review is under way; next steps will follow it.",
+      "sourceName": "Circulation",
+      "sourceUrl": "https://doi.org/10.1161/CIR.0000000000001517",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43233291 (Circulation notice)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43233291/"
+        },
+        {
+          "label": "JACC expression of concern",
+          "url": "https://doi.org/10.1016/j.jacc.2026.12.020"
+        }
+      ],
+      "topicTags": [
+        "Hypertrophic cardiomyopathy",
+        "Guideline",
+        "Cardiac myosin inhibitors"
+      ],
+      "relevantNodeIds": [
+        "cond-hcm",
+        "rx-mavacamten",
+        "rx-aficamten",
+        "proc-septal-myectomy",
+        "proc-alcohol-septal-ablation"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-23-balloon-versus-self-expanding-tavr-instrumental-variable",
+      "publishedAt": "2026-12-23",
+      "title": "Balloon-expandable TAVR linked to fewer 30-day events than self-expanding where provider preference set the valve; no 1-year efficacy difference detected",
+      "summary": "In 2,996 transfemoral TAVR patients at 8 US hospitals, instrumental-variable estimates applied to the roughly 43% whose valve type depended on provider preference. In them, balloon-expandable valves had fewer 30-day safety events (25.4 points, 95% CI 15.6-35.7), a composite that counts new pacemakers, but a higher mean gradient (+2.0 mm Hg); 1-year clinical efficacy did not differ. A separate weighted analysis found higher 1-year mortality with balloon-expandable valves, which the authors suspect is residual confounding. The data are observational, the assumptions cannot be proven, and the estimate far exceeds the crude gap (20.1% v 28.0%).",
+      "sourceName": "Circulation: Cardiovascular Interventions",
+      "sourceUrl": "https://doi.org/10.1161/CIRCINTERVENTIONS.126.017159",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43230671 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43230671/"
+        }
+      ],
+      "topicTags": [
+        "TAVR",
+        "Aortic stenosis",
+        "Comparative effectiveness"
+      ],
+      "relevantNodeIds": [
+        "proc-tavi",
+        "cond-as",
+        "dev-sapien-3",
+        "dev-evolut"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-23-pfo-af-atrial-fibrillation-after-pfo-closure-loop-recorder",
+      "publishedAt": "2026-12-23",
+      "title": "PFO-AF: loop recorders found atrial fibrillation in 34% of patients within 24 months of PFO closure, mostly early",
+      "summary": "Among 238 patients closed after PFO-related stroke, loop recorders found AF lasting at least 30 seconds in 27.7% within 2 months and 34.0% over 24 months; episodes of at least 24 hours occurred in 5.0%. Only 1.7% had a first episode after 12 months. A left atrial disc over 25 mm was associated with AF (HR 1.93, 95% CI 1.20-3.09), possibly as a proxy for septal anatomy. One patient, not anticoagulated after a 6-minute episode, had a stroke at month 14. The study had no control group and cannot settle who needs anticoagulation. Medtronic, maker of the recorder, partly funded it.",
+      "sourceName": "JAMA Cardiology",
+      "sourceUrl": "https://doi.org/10.1001/jamacardio.2026.5817",
+      "additionalSources": [
+        {
+          "label": "Open full text (PubMed Central, PMC13900137)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13900137/"
+        },
+        {
+          "label": "PubMed record PMID 43231475 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43231475/"
+        },
+        {
+          "label": "Trial record (NCT04926142)",
+          "url": "https://clinicaltrials.gov/study/NCT04926142"
+        }
+      ],
+      "topicTags": [
+        "Patent foramen ovale",
+        "Atrial fibrillation",
+        "Cardiac monitoring"
+      ],
+      "relevantNodeIds": [
+        "cond-pfo",
+        "cond-af",
+        "proc-transcatheter-pfo-closure",
+        "dev-amplatzer-pfo",
+        "dev-occlutech-pfo",
+        "dev-gore-cardioform-septal",
+        "trial-pfo-af"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-22-dapa-attr-dapagliflozin-attr-cm-eu-authorisation",
+      "publishedAt": "2026-12-22",
+      "title": "DAPA-ATTR: Denmark authorises a placebo-controlled test of dapagliflozin on filling pressures in ATTR cardiac amyloidosis",
+      "summary": "DAPA-ATTR (EU CT 2026-528383-25-00), a phase 4 study sponsored by Region Midtjylland in Denmark, was authorised to test dapagliflozin 10 mg daily for up to 13 weeks against placebo in transthyretin cardiac amyloidosis. The primary endpoint is resting pulmonary capillary wedge pressure by right heart catheterization, with a target reduction of at least 10%; 30 participants are planned. Diabetes, current SGLT2 inhibitor use and eGFR below 25 are exclusions. Recruitment had not started, and the study is not designed for clinical outcomes.",
+      "sourceName": "EU Clinical Trials Information System",
+      "sourceUrl": "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00",
+      "topicTags": [
+        "ATTR-CM",
+        "Dapagliflozin",
+        "Trial registration"
+      ],
+      "relevantNodeIds": [
+        "cond-attr-cm",
+        "rx-dapagliflozin",
+        "trial-dapa-attr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-22-giotto-tricuspid-regurgitation-change-after-mitral-teer",
+      "publishedAt": "2026-12-22",
+      "title": "GIOTTO: tricuspid regurgitation that worsened by 1 year after mitral TEER was linked to worse later outcomes",
+      "summary": "In 812 GIOTTO registry patients with tricuspid regurgitation and a 1-year echocardiogram after successful mitral edge-to-edge repair, regurgitation improved in 25.4%, was stable in 57.4% and worsened in 17.2%. Among 619 patients event-free at that point, worsening was associated with later death or heart failure hospitalization (adjusted HR 1.68 vs stable, 95% CI 1.04-2.72; 36.4% vs 23.2% at 2 years). Improvement by 1 year and status at 30 days were not associated with outcome. Only patients who reached the 1-year echocardiogram were studied, so the result does not show that treating the tricuspid valve helps.",
+      "sourceName": "Journal of Clinical Medicine",
+      "sourceUrl": "https://doi.org/10.3390/jcm0004693920",
+      "topicTags": [
+        "Mitral TEER",
+        "Tricuspid regurgitation",
+        "Registry"
+      ],
+      "relevantNodeIds": [
+        "trial-giotto",
+        "cond-mr",
+        "cond-tr",
+        "proc-mitral-teer"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-22-mavacamten-aficamten-nonobstructive-hcm-indirect-comparison",
+      "publishedAt": "2026-12-22",
+      "title": "Indirect comparison finds no clear efficacy difference between aficamten and mavacamten in nonobstructive HCM",
+      "summary": "A placebo-anchored comparison of ACACIA-HCM (517 patients) and ODYSSEY-HCM (580) put aficamten 0.30 KCCQ points (95% CI -3.49 to 4.09) and 0.20 mL/kg/min peak oxygen uptake (-0.47 to 0.87) above mavacamten, neither significant. Only ACACIA-HCM met its goals, but that does not show that one drug works better. Ejection fraction fell below 50% in 62 of 288 patients on mavacamten (placebo 5 of 290) and 27 of 258 on aficamten (placebo 2 of 258); the authors say the safety data cannot be reliably compared. Intervals are wide, outcomes were read at weeks 36 and 48, and equivalence is not shown.",
+      "sourceName": "European Journal of Heart Failure",
+      "sourceUrl": "https://doi.org/10.1093/ejhf/xuag367",
+      "additionalSources": [
+        {
+          "label": "ACACIA-HCM primary paper (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42663312/"
+        },
+        {
+          "label": "ODYSSEY-HCM primary paper (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40888717/"
+        }
+      ],
+      "topicTags": [
+        "Hypertrophic cardiomyopathy",
+        "Cardiac myosin inhibitor",
+        "Indirect comparison"
+      ],
+      "relevantNodeIds": [
+        "cond-hcm",
+        "rx-aficamten",
+        "rx-mavacamten",
+        "trial-acacia-hcm",
+        "trial-odyssey-hcm"
+      ],
+      "reviewStatus": "reviewed"
+    },
     {
       "id": "news-2026-12-22-triblaze-sts-triformis-registry-registration",
       "publishedAt": "2026-12-22",
@@ -36,6 +612,36 @@
         "cond-tr",
         "trial-triblaze-sts",
         "dev-triformis-resilia"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-22-wise-crt-electrode-diagnostic-ultrasound-recall",
+      "publishedAt": "2026-12-22",
+      "title": "FDA posts recall (correction, not removal) of WiSE CRT electrodes: diagnostic ultrasound can trigger inappropriate pacing",
+      "summary": "FDA's recall database lists all lots of EBR Systems' WiSE CRT electrode (586 units, US and Europe). Diagnostic ultrasound, such as an echocardiogram, can make the implanted electrode pace at the wrong time. In a November 11 letter, EBR warns this may lead to ventricular fibrillation or death and counts 17 reported events among 586 implanted patients (2.9%), one of them fatal; these complaint-based figures do not give the risk per exam. The company calls it a correction and asks for no return or explant. Precautions include ECG monitoring, a defibrillator in the room and the lowest power that gives an adequate image. The recall is open.",
+      "sourceName": "U.S. Food and Drug Administration (openFDA)",
+      "sourceUrl": "https://api.fda.gov/device/recall.json?search=cfres_id:224239",
+      "additionalSources": [
+        {
+          "label": "EBR Systems safety letter, November 11, 2026",
+          "url": "https://cdn.prod.website-files.com/65d294370422e51ac69ead31/6af494bc73924d6306202af5_LBL-10003%20Rev%20A%20Alternative%20Echo%20Protocol%2C%20Letter.pdf"
+        },
+        {
+          "label": "EBR Systems product literature page (eIFU)",
+          "url": "https://www.ebrsystemsinc.com/resources"
+        }
+      ],
+      "topicTags": [
+        "Recall",
+        "Leadless pacing",
+        "CRT",
+        "Echocardiography"
+      ],
+      "relevantNodeIds": [
+        "dev-wise-crt",
+        "co-ebr-systems",
+        "cond-hf"
       ],
       "reviewStatus": "reviewed"
     },
@@ -61,6 +667,38 @@
       "reviewStatus": "reviewed"
     },
     {
+      "id": "news-2026-12-21-dragonfly-t-tricuspid-repair-one-year-single-arm",
+      "publishedAt": "2026-12-21",
+      "title": "DragonFly-T tricuspid repair: one-year results of a 52-patient single-arm study",
+      "summary": "In a single-center, single-arm study of the DragonFly-T tricuspid edge-to-edge repair system (Valgen Medtech), the device was implanted in 50 of 52 patients, with procedural success in 44 (84.6%). By 12 months, three patients (5.8%) had a major adverse event, all strokes, and three had died, two from stroke. Among 39 patients with 12-month echocardiography, 69.3% had moderate or less tricuspid regurgitation; walk distance did not change. No control group, and missing echocardiograms limit the durability reading.",
+      "sourceName": "EuroIntervention",
+      "sourceUrl": "https://doi.org/10.4244/EIJ-D-26-00786",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43245218 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43245218/"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT05671640",
+          "url": "https://clinicaltrials.gov/study/NCT05671640"
+        }
+      ],
+      "topicTags": [
+        "Tricuspid regurgitation",
+        "TEER",
+        "DragonFly-T",
+        "Single-arm study"
+      ],
+      "relevantNodeIds": [
+        "dev-dragonfly-t",
+        "co-valgen-medtech",
+        "trial-nct05671640",
+        "proc-tricuspid-teer",
+        "cond-tr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
       "id": "news-2026-12-21-echofocus-measure-pediatric-congenital-echo-ai",
       "publishedAt": "2026-12-21",
       "title": "EchoFocus-Measure: AI reads pediatric and congenital echocardiograms for 18 measurements and 10 assessments",
@@ -80,6 +718,55 @@
       ],
       "relevantNodeIds": [
         "cond-mr"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-21-esc-2026-heart-failure-guideline-correction",
+      "publishedAt": "2026-12-21",
+      "title": "ESC corrects its 2026 heart failure guideline, including an evidence level, ferritin units and aortic stenosis wording",
+      "summary": "The European Heart Journal corrected the 2026 ESC heart failure guideline. The first evidence level in Recommendation Table 11 changes from A to C; an EPHESUS sentence now reads signs of heart failure or diabetes (previously \"and\"); the ferritin range is given as 20-100 ng/mL; the IV iron statement no longer names ferric carboxymaltose; and a key message on severe aortic stenosis now says high-gradient where it said low-flow low-gradient. Readers using the original text should check it against the notice.",
+      "sourceName": "European Heart Journal",
+      "sourceUrl": "https://doi.org/10.1093/eurheartj/ehag1025",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43222010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43222010/"
+        }
+      ],
+      "topicTags": [
+        "Heart failure",
+        "Guidelines",
+        "Correction"
+      ],
+      "relevantNodeIds": [
+        "cond-hf",
+        "cond-hfref",
+        "cond-hfpef"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-21-ocean-laac-closure-af-like-phenotype-risk-score",
+      "publishedAt": "2026-12-21",
+      "title": "OCEAN-LAAC: 82% of Japanese appendage-closure patients resembled the CLOSURE-AF population, and a clinical score split their risk",
+      "summary": "In 2,031 registry patients, 82.4% met a CLOSURE-AF-like profile and had more death, stroke or bleeding at 3 years than CHAMPION-AF-like patients (38.1% v 23.7%; adjusted HR 1.36, 95% CI 1.01-1.78). Among them, two or more of anemia, low albumin, frailty and functional impairment marked a high-risk group (HR 2.07, 1.42-3.02); those with fewer had outcomes close to the CHAMPION-AF-like group. The phenotypes were applied retrospectively, the comparison is observational, and only the abstract was read.",
+      "sourceName": "EuroIntervention",
+      "sourceUrl": "https://doi.org/10.4244/EIJ-D-26-00807",
+      "additionalSources": [
+        {
+          "label": "PubMed record PMID 43245217 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43245217/"
+        }
+      ],
+      "topicTags": [
+        "Left atrial appendage closure",
+        "Patient selection",
+        "Registry"
+      ],
+      "relevantNodeIds": [
+        "proc-laac",
+        "cond-af"
       ],
       "reviewStatus": "reviewed"
     },
@@ -108,6 +795,39 @@
       "relevantNodeIds": [
         "proc-savr",
         "cond-as"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-18-acoramidis-label-interaction-restrictions-removed-breastfeeding",
+      "publishedAt": "2026-12-18",
+      "title": "US acoramidis label drops its drug-interaction restrictions and now advises against breastfeeding",
+      "summary": "The US label for acoramidis (Attruby) no longer advises avoiding UGT inducers and strong CYP3A inducers or monitoring sensitive CYP2C9 substrates. It now reports no clinically relevant interaction in healthy-volunteer studies with phenytoin and tolbutamide, and advises against breastfeeding, citing the drug's presence in rat milk. FDA approved the labeling supplement on December 18; the indication is unchanged. This comes from comparing label versions; the FDA approval letter was not read.",
+      "sourceName": "DailyMed",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=display",
+      "additionalSources": [
+        {
+          "label": "openFDA Drugs@FDA record, NDA216540",
+          "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA216540"
+        },
+        {
+          "label": "Label version 9 (SPL file)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=zip&version=9"
+        },
+        {
+          "label": "Label version 8 (SPL file)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=zip&version=8"
+        }
+      ],
+      "topicTags": [
+        "ATTR cardiomyopathy",
+        "Drug label",
+        "Drug safety"
+      ],
+      "relevantNodeIds": [
+        "rx-acoramidis",
+        "co-bridgebio",
+        "cond-attr-cm"
       ],
       "reviewStatus": "reviewed"
     },
@@ -526,7 +1246,7 @@
       "id": "news-2026-12-14-aha-acc-hcm-guideline-reaffirmation-myosin-inhibitor-class",
       "publishedAt": "2026-12-14",
       "title": "2026 AHA/ACC HCM guideline reaffirms the 2024 recommendations, with one addition on cardiac myosin inhibitors",
-      "summary": "The ACC reports that the 2026 multisociety hypertrophic cardiomyopathy guideline reaffirms and supersedes the 2024 version, with one addition on the cardiac myosin inhibitor class. In the guideline, a take-home message says the class \"can be beneficial\" in symptomatic obstructive HCM. If obstructive symptoms persist despite beta-blockers or non-dihydropyridine calcium channel blockers, adding a myosin inhibitor (adults only), disopyramide or septal reduction is a Class 1 recommendation, evidence level B-R.",
+      "summary": "Update December 23: an expression of concern was posted on this guideline; it is not a retraction. The ACC had reported that the 2026 multisociety hypertrophic cardiomyopathy guideline reaffirms and supersedes the 2024 version, with one addition on the cardiac myosin inhibitor class. A take-home message says the class \"can be beneficial\" in symptomatic obstructive HCM. If obstructive symptoms persist despite beta-blockers or non-dihydropyridine calcium channel blockers, adding a myosin inhibitor (adults only), disopyramide or septal reduction is Class 1, level B-R.",
       "sourceName": "American College of Cardiology",
       "sourceUrl": "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition",
       "additionalSources": [
@@ -537,6 +1257,10 @@
         {
           "label": "Guideline full text (Circulation)",
           "url": "https://doi.org/10.1161/CIR.0000000000001499"
+        },
+        {
+          "label": "Expression of concern (Circulation)",
+          "url": "https://doi.org/10.1161/CIR.0000000000001517"
         }
       ],
       "topicTags": [
@@ -791,6 +1515,36 @@
         "dev-watchman-flx",
         "proc-laac",
         "cond-af"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-11-polymeric-tricuspid-valve-pacing-access-preclinical",
+      "publishedAt": "2026-12-11",
+      "title": "Polymer-leaflet transcatheter tricuspid valve with a pacing lead channel: bench and 24-hour pig data",
+      "summary": "A prototype transcatheter tricuspid valve with polyurethane leaflets and a lumen for a pacing lead (Neoolife) functioned for 24 hours in three pigs with no more than mild regurgitation and no visible leaflet thrombus, but one valve partly shifted (5 mm) and clot formed by the sealing cuff in all three. Bench mean gradient was 0.4 mmHg. The valve was placed surgically into a narrowed annulus; transvenous delivery and pacing were not tested, and 24 hours cannot show durability or thrombosis risk. The company sponsored the study.",
+      "sourceName": "Frontiers in Cardiovascular Medicine",
+      "sourceUrl": "https://doi.org/10.3389/fcvm.2026.2023911",
+      "additionalSources": [
+        {
+          "label": "PubMed record 43249899 (abstract)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43249899/"
+        },
+        {
+          "label": "Open full text (Europe PMC, PMC13916073)",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13916073/fullTextXML"
+        }
+      ],
+      "topicTags": [
+        "Tricuspid valve replacement",
+        "Polymeric leaflets",
+        "Preclinical",
+        "Device engineering"
+      ],
+      "relevantNodeIds": [
+        "cond-tr",
+        "dev-onevalvetric",
+        "co-neoolife"
       ],
       "reviewStatus": "reviewed"
     },
@@ -1315,6 +2069,89 @@
         "trial-cardio-ttransform",
         "cond-attr-cm",
         "co-astrazeneca"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-07-nex-z-attr-cm-phase-1-24-months",
+      "publishedAt": "2026-12-07",
+      "title": "Nex-z gene editing in ATTR cardiomyopathy: transthyretin still suppressed at 24 months in a 36-patient phase 1 cohort",
+      "summary": "In an open-label phase 1 study of 36 patients with ATTR cardiomyopathy, serum transthyretin was 194.8 µg/mL before one infusion of nexiguran ziclumeran (nex-z) and 25.4 at 24 months; NT-proBNP was 1.1-fold of baseline (95% CI 0.9-1.4). Infusion reactions were the most common treatment-related event. A post hoc comparison with 1,751 matched patients at one UK centre found fewer deaths (7.3 v 13.3 per 100 patient-years; HR 0.45, 95% CI 0.23-0.88). It was not randomized, the treated group is small, and authors include Intellia employees. Conference abstract only.",
+      "sourceName": "Journal of the American College of Cardiology",
+      "sourceUrl": "https://doi.org/10.1016/j.jacc.2026.11.065",
+      "additionalSources": [
+        {
+          "label": "Intellia release on the earlier data cut (November 2025)",
+          "url": "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-presents-positive-longer-term-phase-1-data"
+        }
+      ],
+      "topicTags": [
+        "Cardiac amyloidosis",
+        "Gene editing",
+        "Phase 1"
+      ],
+      "relevantNodeIds": [
+        "rx-nex-z",
+        "trial-ntla2001-phase1",
+        "co-intellia",
+        "cond-attr-cm"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-07-nex-z-hla-c0501-transaminase-elevations",
+      "publishedAt": "2026-12-07",
+      "title": "Sponsor analysis links the HLA-C*05:01 allele to delayed liver enzyme elevations after nex-z gene editing",
+      "summary": "In 615 participants from the phase 1 and two phase 3 studies of nexiguran ziclumeran (nex-z), HLA-C*05:01 was associated with grade 3 or higher transaminase elevation 2 to 5 weeks after dosing (odds ratio 7.9, 95% CI 2.8-22.6). It occurred in 7 of 74 carriers and 7 of 541 noncarriers. Five of the six grade 4 cases, including the one death, were in carriers. Most carriers had no such event, the data include placebo recipients, and causality is not established. Intellia is adding HLA typing at all sites. This is a sponsor presentation.",
+      "sourceName": "Intellia Therapeutics",
+      "sourceUrl": "https://www.intelliatx.com/wp-content/uploads/CVCT-2026_Nex-z-HLA_Intellia-Therapeutics.pdf",
+      "additionalSources": [
+        {
+          "label": "Conference abstract (JACC, 2026)",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.068"
+        }
+      ],
+      "topicTags": [
+        "Cardiac amyloidosis",
+        "Gene editing",
+        "Drug safety"
+      ],
+      "relevantNodeIds": [
+        "rx-nex-z",
+        "trial-magnitude",
+        "trial-ntla2001-phase1",
+        "co-intellia",
+        "cond-attr-cm"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-12-07-stop-dhf-seerlinq-heartcore-12-months",
+      "publishedAt": "2026-12-07",
+      "title": "STOP-DHF: finger-sensor filling-pressure monitoring was linked to fewer heart failure admissions than an insurance-data comparator, with similar mortality",
+      "summary": "In a single-arm study of 330 Slovak patients using the Seerlinq HeartCore finger sensor to guide care, heart failure admissions or deaths at 12 months were 9.1 per 100 patients vs 16.9 in an insurance-data comparator (RR 0.54, 95% CI 0.37-0.77); a second preset comparator gave RR 0.66 (0.46-0.96). The gap came from admissions (8 in total); deaths were similar (6.67 vs 7.05 per 100). Symptomatic hypotension occurred in 16 patients (4.8%). No patients were randomized, and a protocol amendment moved the primary endpoint from 6 to 12 months. The insurer Dôvera, Seerlinq and a Slovak state grant funded it. Conference abstract only.",
+      "sourceName": "Journal of the American College of Cardiology",
+      "sourceUrl": "https://doi.org/10.1016/j.jacc.2026.11.095",
+      "additionalSources": [
+        {
+          "label": "ClinicalTrials.gov record NCT06641921",
+          "url": "https://clinicaltrials.gov/study/NCT06641921"
+        },
+        {
+          "label": "PubMed record PMID 43219039",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43219039/"
+        }
+      ],
+      "topicTags": [
+        "Heart failure",
+        "Remote monitoring",
+        "Digital health"
+      ],
+      "relevantNodeIds": [
+        "co-seerlinq",
+        "cond-hf",
+        "trial-stop-dhf",
+        "dev-seerlinq-heartcore"
       ],
       "reviewStatus": "reviewed"
     },
@@ -2758,6 +3595,31 @@
       ],
       "relevantNodeIds": [
         "cond-hfref"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "news-2026-11-18-cms-proposed-coverage-leadless-ultrasound-crt",
+      "publishedAt": "2026-11-18",
+      "title": "CMS proposes to cover leadless ultrasound-based CRT only in approved studies",
+      "summary": "CMS proposed Medicare coverage of leadless ultrasound-based cardiac resynchronization therapy only for patients in a CMS-approved study. WiSE CRT is the only FDA-approved device of this type. Patients would need heart failure indicated for CRT and either a failed conventional lead or a high-risk upgrade. Studies would need an active comparator and at least 24 months of follow-up for death, alone or combined with heart failure hospitalization. CMS found no completed randomized trial and judged the evidence insufficient. Comments closed December 18; a final decision is expected by February 16, 2027.",
+      "sourceName": "Centers for Medicare & Medicaid Services",
+      "sourceUrl": "https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=Y&NCAId=322",
+      "additionalSources": [
+        {
+          "label": "CMS tracking sheet, CAG-00471N (comment period and expected completion date)",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=322"
+        }
+      ],
+      "topicTags": [
+        "Medicare-coverage",
+        "CRT",
+        "Leadless pacing"
+      ],
+      "relevantNodeIds": [
+        "dev-wise-crt",
+        "co-ebr-systems",
+        "cond-hf"
       ],
       "reviewStatus": "reviewed"
     },
@@ -7201,6 +8063,31 @@
       "reviewStatus": "reviewed"
     },
     {
+      "id": "news-2026-09-10-cms-opens-tavr-aortic-regurgitation-coverage-analysis",
+      "publishedAt": "2026-09-10",
+      "title": "CMS opens a national coverage analysis of TAVR for aortic regurgitation",
+      "summary": "CMS opened its own review of Medicare coverage for transcatheter aortic valve replacement in aortic regurgitation, citing public comments and the March 2026 FDA approval of the Trilogy valve. The revised TAVR policy issued the same day covers aortic stenosis and does not address regurgitation, so coverage is left to regional Medicare contractors for now. A proposed decision is due by March 10, 2027, and completion is expected by June 8, 2027. The analysis does not itself change coverage.",
+      "sourceName": "Centers for Medicare & Medicaid Services",
+      "sourceUrl": "https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=324",
+      "additionalSources": [
+        {
+          "label": "CMS final decision memo, TAVR (NCD 20.32), September 10, 2026",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=N&ncaid=321"
+        }
+      ],
+      "topicTags": [
+        "TAVR",
+        "Aortic regurgitation",
+        "Medicare-coverage"
+      ],
+      "relevantNodeIds": [
+        "cond-ar",
+        "proc-tavi",
+        "dev-trilogy"
+      ],
+      "reviewStatus": "reviewed"
+    },
+    {
       "id": "news-2026-09-10-pediavalve-tissue-engineered-pediatric-pulmonary-valve",
       "publishedAt": "2026-09-10",
       "title": "PEDIAVALVE project reports decellularized pulmonary valves sized for small children",
@@ -9303,7 +10190,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 155,
+          "degree": 157,
           "pulse": 7,
           "entity": {
             "id": "cond-af",
@@ -9336,7 +10223,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 84,
+          "degree": 85,
           "pulse": 0,
           "entity": {
             "id": "cond-pfo",
@@ -9466,7 +10353,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 117,
+          "degree": 119,
           "pulse": 7,
           "entity": {
             "id": "cond-hcm",
@@ -9483,13 +10370,14 @@
             "pulse": 7,
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-22",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250",
                 "https://doi.org/10.1161/CIR.0000000000001499",
-                "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition"
+                "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition",
+                "https://doi.org/10.1161/CIR.0000000000001517"
               ],
-              "notes": "The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read."
+              "notes": "The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read. On 2026-12-23 an expression of concern was posted on the 2026 guideline (not a retraction); the AHA and ACC are reviewing it."
             }
           }
         }
@@ -9503,7 +10391,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 71,
+          "degree": 72,
           "pulse": 8,
           "entity": {
             "id": "cond-attr-cm",
@@ -9536,7 +10424,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 456,
+          "degree": 457,
           "pulse": 5,
           "entity": {
             "id": "cond-hfref",
@@ -9685,13 +10573,14 @@
               "aortic root",
               "left ventricle"
             ],
-            "description": "Diastolic backflow through an incompetent aortic valve causing LV volume overload; historically surgical, now with the first dedicated transcatheter device (JenaValve Trilogy) for symptomatic severe AR.",
+            "description": "Diastolic backflow through an incompetent aortic valve causing LV volume overload; historically surgical, now with the first dedicated transcatheter device (JenaValve Trilogy) for symptomatic severe AR. In September 2026 CMS opened a national coverage analysis of transcatheter valve replacement for this condition; a proposed Medicare decision is due in March 2027.",
             "pulse": 7,
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-03",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://academic.oup.com/eurheartj/article/46/44/4635/8234488"
+                "https://academic.oup.com/eurheartj/article/46/44/4635/8234488",
+                "https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=324"
               ]
             }
           }
@@ -9775,7 +10664,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 203,
+          "degree": 204,
           "pulse": 9,
           "entity": {
             "id": "cond-tr",
@@ -9789,13 +10678,14 @@
               "right atrium",
               "right ventricle"
             ],
-            "description": "Backflow through the tricuspid valve, frequently functional from annular dilation/right-heart remodeling; long undertreated, now addressed by transcatheter edge-to-edge repair (TriClip) and transcatheter replacement (EVOQUE).",
+            "description": "Backflow through the tricuspid valve, frequently functional from annular dilation/right-heart remodeling; long undertreated, now addressed by transcatheter edge-to-edge repair (TriClip, PASCAL Precision) and transcatheter replacement (EVOQUE).",
             "pulse": 9,
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-03",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://academic.oup.com/eurheartj/article/46/44/4635/8234488"
+                "https://academic.oup.com/eurheartj/article/46/44/4635/8234488",
+                "https://api.fda.gov/device/pma.json?search=pma_number:P220003+AND+supplement_number:S029"
               ]
             }
           }
@@ -9945,7 +10835,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 409,
+          "degree": 413,
           "pulse": 0,
           "entity": {
             "id": "cond-hf",
@@ -10304,7 +11194,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 19,
+          "degree": 20,
           "pulse": 0,
           "timelineDate": "2015-03-13",
           "entity": {
@@ -11586,7 +12476,7 @@
               "cond-af"
             ],
             "regulatoryStatus": "approved",
-            "regulatoryDetail": "FDA approved (Watchman 2015; FLX 2020; FLX Pro 2023). Medicare covers percutaneous LAA closure with FDA-approved devices under coverage with evidence development (NCD 20.34, effective February 8, 2016).",
+            "regulatoryDetail": "FDA approved (Watchman 2015; FLX 2020; FLX Pro 2023). Medicare covers percutaneous LAA closure with FDA-approved devices under coverage with evidence development (NCD 20.34, effective February 8, 2016). Safety note (FDA early alert, December 29, 2026): Boston Scientific is removing specific lots of the WATCHMAN FLX LAA Closure Device with Delivery System because pieces of the delivery-sheath inner liner may detach during use and could obstruct blood vessels, with stroke among the possible consequences; no complaints had been attributed to this, according to the company. The action covers the listed lots only; Boston Scientific says the implant itself, WATCHMAN FLX Pro and other WATCHMAN devices and access systems are not affected. Its European letter says routine manufacturing inspection found the problem and advises no additional management for previously treated patients. Of the 1,222 batches FDA lists, 26 are labeled US (27 mm) and the rest CE.",
             "timeline": {
               "date": "2020-07-21",
               "precision": "day",
@@ -11621,19 +12511,25 @@
               {
                 "label": "Product page",
                 "url": "https://www.bostonscientific.com/en-EU/products/laac-system/watchman-flx.html"
+              },
+              {
+                "label": "FDA early alert on delivery-system lots (December 2026)",
+                "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery"
               }
             ],
             "pulse": 6,
             "description": "Boston Scientific transcatheter LAA occluder with a self-expanding nitinol frame and PET membrane for nonvalvular AF stroke prevention. FDA-approved FLX and later FLX Pro configurations, post-implant medication regimens and indication supplements have separate labeling. SIMPLAAFY studied FLX Pro only after successful uncomplicated implantation: reduced-dose NOAC for 3 months then aspirin, or aspirin alone, met 6 month noninferiority versus DAPT for 6 months then aspirin. These results do not transfer to standard FLX, complicated implants or other devices; 12 month outcomes remain pending.",
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-24",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130013S035B.pdf",
                 "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130013S043",
                 "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P130013S074",
                 "https://jamanetwork.com/journals/jama/fullarticle/10.1001/jama.2026.21361",
-                "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=367&ncdver=1"
+                "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=367&ncdver=1",
+                "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery",
+                "https://www.bfarm.de/SharedDocs/Kundeninfos/EN/11/2026/58625-26_kundeninfo_en.pdf?__blob=publicationFile"
               ],
               "notes": "2026-10-03 audit: Adds a directly attributable source and date to the graph milestone. Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Replaces editorial guidance with concrete product context; later-generation findings are not transferred to earlier FLX devices. November 2 original-study evidence added with cohort/generation/regimen limits; historical regulatory fields retained, not newly verified or expanded."
             }
@@ -11848,16 +12744,17 @@
               }
             ],
             "lifecycleStatus": "recalled",
-            "lifecycleDetail": "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue.",
+            "lifecycleDetail": "FDA Early Alert (2026-12-15): by letter of 2026-11-24, Edwards asked customers to stop using and quarantine all ECLIPTIS systems (all lots; models ECS135, ECS140, ECS145, ECS150) because the clip displaced during procedures or detached afterwards. Edwards reported no serious injuries or deaths as of 2026-11-16. FDA is still reviewing the issue. FDA's recall record (Z-0711-2027, posted 2026-12-22) lists 150 units distributed to 11 US states. It states that movement or detachment may occur during surgery, during and after implant and after the procedure, and that Edwards recommends standard-of-care imaging follow-up for patients with an implanted clip to confirm placement.",
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-22",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://www.medtechdive.com/news/edwards-wins-fda-clearance-for-laa-clip-setting-up-competition-with-atricu/823980/",
                 "https://www.massdevice.com/edwards-fda-nod-left-atrial-appendage-clip/",
                 "https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254232.pdf",
                 "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K254232",
-                "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system"
+                "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system",
+                "https://api.fda.gov/device/recall.json?search=cfres_id:224248"
               ],
               "notes": "2026-10-03 audit: FDA K254232 directly verifies June 26, 2026 clearance and Edwards product identity. The exact-generation FDA summary/IFU supports the implant materials; tool clearance does not itself demonstrate stroke-prevention outcomes."
             }
@@ -11873,7 +12770,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 13,
+          "degree": 14,
           "pulse": 0,
           "timelineDate": "2016-10-28",
           "entity": {
@@ -11938,7 +12835,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 10,
+          "degree": 11,
           "pulse": 0,
           "timelineDate": "2015-04-30",
           "entity": {
@@ -12746,7 +13643,7 @@
               "cond-hfpef"
             ],
             "regulatoryStatus": "approved",
-            "regulatoryDetail": "Initial US approval in 2022; expanded September 30, 2026 to adults and pediatric patients ≥30 kg with symptomatic obstructive HCM. REMS applies.",
+            "regulatoryDetail": "Initial US approval in 2022; expanded September 30, 2026 to adults and pediatric patients ≥30 kg with symptomatic obstructive HCM. REMS applies. A labeling supplement approved December 18, 2026 added hypertension under postmarketing experience; these are voluntary reports, so frequency and causality are not established.",
             "timeline": {
               "date": "2022-01-01",
               "precision": "year",
@@ -12770,14 +13667,16 @@
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-24",
+              "lastUpdated": "2026-12-31",
               "notes": "September 30, 2026 approval replaces the pending-PDUFA note. Adult and weight-based pediatric starting doses are separate in the current intelligence catalog. SCOUT-HCM studied adolescents ≥35 kg; the US label covers pediatric patients ≥30 kg. Drugs@FDA record (openFDA): NDA 214998 supplement 13, class Efficacy, approved 2026-09-30.",
               "sources": [
                 "https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=669c936b-3ee6-4e36-8a22-79dd11b1255b",
                 "https://packageinserts.bms.com/pi/pi_camzyos.pdf",
                 "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-first-drug-improve-functional-capacity-and-symptoms-children-rare-inherited-heart",
                 "https://news.bms.com/news/details/2026/U-S--Food-and-Drug-Administration-Approves-Expanded-Indication-for-Bristol-Myers-Squibbs-CAMZYOS-mavacamten-for-the-Treatment-of-Symptomatic-Obstructive-Hypertrophic-Cardiomyopathy-oHCM-in-Adults-and-Pediatric-Patients/default.aspx",
-                "https://clinicaltrials.gov/study/NCT04766892"
+                "https://clinicaltrials.gov/study/NCT04766892",
+                "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=669c936b-3ee6-4e36-8a22-79dd11b1255b&type=zip&version=11",
+                "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA214998"
               ]
             }
           }
@@ -12817,7 +13716,7 @@
             },
             "mechanism": "Selective cardiac myosin inhibitor reducing LVOT gradients with a wider therapeutic window.",
             "pulse": 9,
-            "description": "Second cardiac myosin inhibitor approved for symptomatic obstructive HCM; also echo-guided dosing with a boxed heart-failure warning and REMS.",
+            "description": "Second cardiac myosin inhibitor approved for symptomatic obstructive HCM; also echo-guided dosing with a boxed heart-failure warning and REMS. In nonobstructive HCM, the phase 3 ACACIA-HCM trial met both primary endpoints at week 36, with LVEF below 50% in 10.5% v 0.8% on placebo; the US label (effective November 17, 2026) covers obstructive HCM only.",
             "links": [
               {
                 "label": "Primary evidence / product information",
@@ -12826,10 +13725,12 @@
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-03",
-              "notes": "CONFIRMED: FDA approved 2025-12-19 under the brand name Myqorzo for symptomatic obstructive HCM (NYHA II-III), based on SEQUOIA-HCM (see trial-sequoia-hcm). Also approved in China (NMPA, 2025-12-17) and the EU (European Commission, 2026-02-17); first EU commercial launch (Germany) 2026-06-01. A second pivotal trial, ACACIA-HCM, met both primary endpoints in non-obstructive HCM (topline 2026-05-05); full data plus a MAPLE-HCM subgroup analysis are slated as late-breaking presentations at ESC Congress 2026 (announced 2026-07-07). Sources: https://ir.cytokinetics.com/press-releases/press-release-details/2025/Cytokinetics-Announces-FDA-Approval-of-MYQORZO-aficamten-for-the-Treatment-of-Adults-with-Symptomatic-Obstructive-Hypertrophic-Cardiomyopathy-to-Improve-Functional-Capacity-and-Symptoms/default.aspx ; https://www.healio.com/news/cardiology/20251219/fda-approves-aficamten-for-adults-with-obstructive-hcm ; https://www.globenewswire.com/news-release/2026/07/07/3323061/35409/en/Cytokinetics-Announces-Three-Late-Breaking-Science-Abstracts-at-the-European-Society-of-Cardiology-ESC-Congress-2026.html. Applied 2026-09-23 in the cited source: name, regulatoryStatus, regulatoryDetail, and fda-approval timeline updated from the Drugs@FDA NDA 219083 record. 2026-10-03 audit: Graph context and primary evidence links aligned with version records.",
+              "lastUpdated": "2026-12-31",
+              "notes": "CONFIRMED: FDA approved 2025-12-19 under the brand name Myqorzo for symptomatic obstructive HCM (NYHA II-III), based on SEQUOIA-HCM (see trial-sequoia-hcm). Also approved in China (NMPA, 2025-12-17) and the EU (European Commission, 2026-02-17); first EU commercial launch (Germany) 2026-06-01. ACACIA-HCM in non-obstructive HCM was published on 2026-08-28 (see trial-acacia-hcm); the US label effective 2026-11-17 does not include it. Sources: https://ir.cytokinetics.com/press-releases/press-release-details/2025/Cytokinetics-Announces-FDA-Approval-of-MYQORZO-aficamten-for-the-Treatment-of-Adults-with-Symptomatic-Obstructive-Hypertrophic-Cardiomyopathy-to-Improve-Functional-Capacity-and-Symptoms/default.aspx ; https://www.healio.com/news/cardiology/20251219/fda-approves-aficamten-for-adults-with-obstructive-hcm ; https://www.globenewswire.com/news-release/2026/07/07/3323061/35409/en/Cytokinetics-Announces-Three-Late-Breaking-Science-Abstracts-at-the-European-Society-of-Cardiology-ESC-Congress-2026.html. Applied 2026-09-23 in the cited source: name, regulatoryStatus, regulatoryDetail, and fda-approval timeline updated from the Drugs@FDA NDA 219083 record. 2026-10-03 audit: Graph context and primary evidence links aligned with version records.",
               "sources": [
-                "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=fd778507-1274-4d1a-a659-5431d55c543a&type=pdf"
+                "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=fd778507-1274-4d1a-a659-5431d55c543a&type=pdf",
+                "https://pubmed.ncbi.nlm.nih.gov/42663312/",
+                "https://api.fda.gov/drug/label.json?search=openfda.brand_name:myqorzo"
               ]
             }
           }
@@ -12910,7 +13811,7 @@
               "cond-attr-cm"
             ],
             "regulatoryStatus": "approved",
-            "regulatoryDetail": "FDA approved 2024 for ATTR-CM (ATTRibute-CM).",
+            "regulatoryDetail": "FDA approved 2024 for ATTR-CM (ATTRibute-CM). A labeling supplement approved December 18, 2026 removed the drug-interaction section (UGT inducers, strong CYP3A inducers, CYP2C9 substrates) and added advice not to breastfeed.",
             "timeline": {
               "date": "2024-01-01",
               "precision": "year",
@@ -12930,10 +13831,12 @@
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-03",
+              "lastUpdated": "2026-12-31",
               "notes": "New analyses (published Circulation: Heart Failure, 2026-07-02) report early and sustained kidney-protective effects in ATTR-CM: a reversible eGFR dip plus reduced urinary albumin-to-creatinine ratio by Day 28, sustained through Month 30. Sources: https://www.globenewswire.com/news-release/2026/07/02/3321249/0/en/Acoramidis-Associated-with-First-Ever-Early-and-Sustained-Direct-Kidney-Protective-Effects-in-ATTR-CM.html ; https://investor.bridgebio.com/news/news-details/2026/Acoramidis-Associated-with-First-Ever-Early-and-Sustained-Direct-Kidney-Protective-Effects-in-ATTR-CM/default.aspx. 2026-10-03 audit: Graph context and primary evidence links aligned with version records.",
               "sources": [
-                "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=display"
+                "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=display",
+                "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38&type=zip&version=9",
+                "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA216540"
               ]
             }
           }
@@ -13052,7 +13955,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 14,
+          "degree": 16,
           "pulse": 5,
           "timelineDate": "2014-01-01",
           "entity": {
@@ -13105,7 +14008,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 14,
+          "degree": 15,
           "pulse": 5,
           "timelineDate": "2014-01-01",
           "entity": {
@@ -13382,22 +14285,27 @@
             "regulatoryStatus": "approved",
             "regulatoryDetail": "Established surgical standard of care for obstructive HCM at experienced centers.",
             "mechanism": "Surgical resection of hypertrophied basal septum to relieve LVOT obstruction.",
-            "description": "Surgical removal of hypertrophied septal muscle to relieve LV outflow tract obstruction in selected symptomatic obstructive HCM patients, generally when symptoms persist despite medical treatment. Septal reduction should be performed by experienced HCM centers.",
+            "description": "Surgical removal of hypertrophied septal muscle to relieve LV outflow tract obstruction in selected symptomatic obstructive HCM patients, generally when symptoms persist despite medical treatment. Septal reduction should be performed by experienced HCM centers. The 2026 AHA/ACC guideline linked here received an expression of concern on December 23, 2026; it is not a retraction, and a review is under way.",
             "links": [
               {
                 "label": "2026 AHA/ACC HCM guideline",
                 "url": "https://doi.org/10.1161/CIR.0000000000001499"
+              },
+              {
+                "label": "Expression of concern on the 2026 guideline (December 2026)",
+                "url": "https://doi.org/10.1161/CIR.0000000000001517"
               }
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-22",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250",
                 "https://doi.org/10.1161/CIR.0000000000001499",
-                "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition"
+                "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition",
+                "https://doi.org/10.1161/CIR.0000000000001517"
               ],
-              "notes": "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read."
+              "notes": "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read. On 2026-12-23 an expression of concern was posted on the 2026 guideline (not a retraction); the AHA and ACC are reviewing it."
             }
           }
         }
@@ -13425,22 +14333,27 @@
             "regulatoryStatus": "approved",
             "regulatoryDetail": "Established percutaneous alternative to myectomy in selected patients.",
             "mechanism": "Catheter-delivered ethanol infarcts a septal perforator to thin the basal septum and reduce obstruction.",
-            "description": "Percutaneous ethanol injection into a suitable septal perforator induces a localized septal infarct to reduce LV outflow tract obstruction. It is an option for selected symptomatic obstructive HCM patients, particularly when surgical risk is unacceptable; coronary anatomy and experienced-center assessment are required.",
+            "description": "Percutaneous ethanol injection into a suitable septal perforator induces a localized septal infarct to reduce LV outflow tract obstruction. It is an option for selected symptomatic obstructive HCM patients, particularly when surgical risk is unacceptable; coronary anatomy and experienced-center assessment are required. The 2026 AHA/ACC guideline linked here received an expression of concern on December 23, 2026; it is not a retraction, and a review is under way.",
             "links": [
               {
                 "label": "2026 AHA/ACC HCM guideline",
                 "url": "https://doi.org/10.1161/CIR.0000000000001499"
+              },
+              {
+                "label": "Expression of concern on the 2026 guideline (December 2026)",
+                "url": "https://doi.org/10.1161/CIR.0000000000001517"
               }
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-22",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250",
                 "https://doi.org/10.1161/CIR.0000000000001499",
-                "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition"
+                "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/12/14/17/03/ACC-AHA-Reaffirms-HCM-Guideline-With-One-Addition",
+                "https://doi.org/10.1161/CIR.0000000000001517"
               ],
-              "notes": "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read."
+              "notes": "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date. The 2026 AHA/ACC guideline (2026-12-14) reaffirms and supersedes the 2024 guideline; per the ACC summary its one addition recognizes the cardiac myosin inhibitor class and existing recommendations are otherwise unchanged. The 2026 full text was not read. On 2026-12-23 an expression of concern was posted on the 2026 guideline (not a retraction); the AHA and ACC are reviewing it."
             }
           }
         }
@@ -13868,7 +14781,7 @@
               "cond-as"
             ],
             "regulatoryStatus": "approved",
-            "regulatoryDetail": "First transcatheter heart valve approved for symptomatic severe aortic regurgitation (FDA PMA P250024, 2026-03-17; CE mark for AR and AS).",
+            "regulatoryDetail": "First transcatheter heart valve approved for symptomatic severe aortic regurgitation (FDA PMA P250024, 2026-03-17; CE mark for AR and AS). Medicare: CMS opened a national coverage analysis of TAVR for aortic regurgitation on September 10, 2026 (proposed decision due March 10, 2027). The national TAVR policy, NCD 20.32, does not address aortic regurgitation, so coverage is currently at the discretion of Medicare contractors.",
             "timeline": {
               "date": "2026-03-17",
               "precision": "day",
@@ -13897,16 +14810,22 @@
               {
                 "label": "Product page",
                 "url": "https://jenavalve.com/trilogy-system/"
+              },
+              {
+                "label": "CMS coverage analysis, TAVR for aortic regurgitation",
+                "url": "https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=324"
               }
             ],
             "pulse": 8,
             "description": "First transcatheter heart valve with a US indication for native aortic regurgitation, approved under PMA P250024.",
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-03",
+              "lastUpdated": "2026-12-31",
               "notes": "2026-09-23: timeline corrected in the cited source to the FDA decision date 2026-03-17 (P250024; openFDA and SSED p.1). Earlier note: press reports dated the approval 2026-03-23. Sources: https://www.tctmd.com/news/fda-approves-jenavalves-trilogy-aortic-regurgitation ; https://citoday.com/news/fda-approves-jenavalves-trilogy-thv-system-for-symptomatic-severe-aortic-regurgitation. Additionally, a 2026-07-01 JenaValve release recapped New York Valves 2026 late-breakers: an ALIGN-AR sub-analysis on pacemaker-implantation predictors (distinct from AS-oversizing mechanisms) and the JENA-VAD expanded-access registry (28 LVAD patients with severe AR treated with Trilogy; zero major 30-day complications; 7.3% one-year mortality). Source: https://www.globenewswire.com/news-release/2026/07/01/3320637/0/en/jenavalve-recaps-key-highlights-including-late-breaking-clinical-data-from-new-york-valves-2026.html. 2026-10-03 audit: Graph context and primary evidence links aligned with version records.",
               "sources": [
-                "https://www.accessdata.fda.gov/cdrh_docs/pdf25/P250024B.pdf"
+                "https://www.accessdata.fda.gov/cdrh_docs/pdf25/P250024B.pdf",
+                "https://www.cms.gov/medicare-coverage-database/view/ncacal-tracking-sheet.aspx?ncaid=324",
+                "https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=N&ncaid=321"
               ]
             }
           }
@@ -14921,7 +15840,7 @@
             "regulatoryDetail": "Standard surgical therapy, classically annuloplasty during left-sided heart surgery; isolated tricuspid surgery carries higher operative risk.",
             "mechanism": "Surgical annuloplasty (ring) or prosthetic replacement of the tricuspid valve.",
             "pulse": 4,
-            "description": "Surgical annuloplasty (ring) or prosthetic replacement of the tricuspid valve. Standard surgical therapy, classically annuloplasty during left-sided heart surgery; isolated tricuspid surgery carries higher operative risk.",
+            "description": "Surgical annuloplasty (ring) or prosthetic replacement of the tricuspid valve. Standard surgical therapy, classically annuloplasty during left-sided heart surgery; isolated tricuspid surgery carries higher operative risk. In German hospital data for 2018 to 2023, in-hospital mortality was 9.5% after 1,324 isolated operations for tricuspid regurgitation.",
             "links": [
               {
                 "label": "2025 ESC/EACTS valve guideline",
@@ -14930,9 +15849,10 @@
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-03",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://academic.oup.com/eurheartj/article/46/44/4635/8234488"
+                "https://academic.oup.com/eurheartj/article/46/44/4635/8234488",
+                "https://doi.org/10.1093/ehjvshd/xwag108"
               ],
               "notes": "2026-10-03 audit: Graph context and primary evidence links aligned with version records. 2026-10-03 audit: Clinical role is described by the guideline; the graph status approved denotes an established procedure, not an FDA product approval. Procedures do not have a manufacturer or product marketing-authorization date."
             }
@@ -16881,7 +17801,7 @@
             "mechanism": "Tricuspid transcatheter edge-to-edge repair clip system.",
             "materials": [],
             "materialsStatus": "not_established",
-            "description": "Dedicated tricuspid repair system evaluated against medical therapy in TEER-CHINA. Materials and exact participant clip configurations are unverified.",
+            "description": "Dedicated tricuspid repair system evaluated against medical therapy in TEER-CHINA. Materials and exact participant clip configurations are unverified. A single-center, single-arm study of 52 patients reported implantation in 50 (96.2%), major adverse events in 3 (5.8%, all strokes) and 3 deaths (2 from stroke) by 12 months and moderate or less regurgitation in 69.3% of 39 patients with 12-month echocardiography.",
             "links": [
               {
                 "label": "TEER-CHINA design paper",
@@ -16890,11 +17810,12 @@
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-24",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/api/v2/studies/NCT05556460",
                 "https://www.jacc.org/doi/10.1016/j.jacasi.2026.06.012",
-                "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv"
+                "https://dados.anvisa.gov.br/dados/TA_PRODUTO_SAUDE_SITE.csv",
+                "https://doi.org/10.4244/EIJ-D-26-00786"
               ],
               "notes": "Registry armsInterventionsModule; design paper Study device description/Figure1. No inherited mitral DragonFly materials, indications or approvals. Exact clip dimensions and Pro differences unknown."
             }
@@ -17556,13 +18477,14 @@
             ],
             "regulatoryStatus": "unknown",
             "regulatoryDetail": "Procedure category; authorization and patient eligibility apply to specific devices and jurisdictions.",
-            "description": "Catheter-based tricuspid leaflet approximation; distinguish investigational PASCAL use from the cited TriClip G4 decision.",
+            "description": "Catheter-based tricuspid leaflet approximation. In the United States, FDA has approved TriClip and, since 2026-10-20, PASCAL Precision for symptomatic severe tricuspid regurgitation; each approval has its own indication and device scope.",
             "pulse": 5,
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-15",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230007B.pdf"
+                "https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230007B.pdf",
+                "https://api.fda.gov/device/pma.json?search=pma_number:P220003+AND+supplement_number:S029"
               ],
               "notes": "Procedure taxonomy addition; source locator: pp.1–2, II Indications for Use and V Device Description. No blanket device authorization inferred."
             }
@@ -17627,13 +18549,14 @@
             ],
             "regulatoryStatus": "unknown",
             "regulatoryDetail": "Procedure category; authorization and patient eligibility apply to specific devices and jurisdictions.",
-            "description": "Catheter-based replacement of the native tricuspid valve; cited EVOQUE indication is symptomatic severe TR despite optimal medical therapy.",
+            "description": "Catheter-based replacement of the native tricuspid valve; cited EVOQUE indication is symptomatic severe TR despite optimal medical therapy. In the retrospective TRIPLACE registry (461 patients, several valve systems), valve thrombosis was found in 11.3% at a median of 49 days, mostly subclinical.",
             "pulse": 5,
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-10-15",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230013B.pdf"
+                "https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230013B.pdf",
+                "https://doi.org/10.1016/j.jcin.2026.10.040"
               ],
               "notes": "Procedure taxonomy addition; source locator: pp.1–2, II Indications for Use and V Device Description. No blanket device authorization inferred."
             }
@@ -18074,7 +18997,7 @@
           "isDraft": true,
           "isHalted": false,
           "isRetired": false,
-          "degree": 3,
+          "degree": 4,
           "pulse": 0,
           "entity": {
             "id": "rx-edg-7500",
@@ -18087,16 +19010,17 @@
               "cond-hcm"
             ],
             "regulatoryStatus": "investigational",
-            "regulatoryDetail": "Investigational: the company states EDG-7500 is not approved for use in HCM by any regulatory agency (website, metadata modified 2026-04-20). A Phase 2 study is registered.",
+            "regulatoryDetail": "Investigational: the company states EDG-7500 is not approved for use in HCM by any regulatory agency (website, metadata modified 2026-04-20). A Phase 2 study and a Phase 3 study (STRATUS-HCM, posted 2026-12-29) are registered.",
             "mechanism": "Sponsor-described: oral modulator of cardiac myosin intended to improve relaxation and filling while preserving systolic function.",
-            "description": "Oral diastolic-selective cardiac sarcomere modulator being studied for symptomatic obstructive and nonobstructive hypertrophic cardiomyopathy in Phase 2 CIRRUS-HCM. A sponsor-affiliated original preclinical study describes RLC-dependent, calcium-sensitive myofibril ATPase modulation and prevention of diastolic impairment in a MYH7 R403Q swine model; these findings do not establish human efficacy.",
+            "description": "Oral diastolic-selective cardiac sarcomere modulator being studied for symptomatic obstructive and nonobstructive hypertrophic cardiomyopathy in Phase 2 CIRRUS-HCM. A sponsor-affiliated original preclinical study describes RLC-dependent, calcium-sensitive myofibril ATPase modulation and prevention of diastolic impairment in a MYH7 R403Q swine model; these findings do not establish human efficacy. A phase 3 placebo-controlled study, STRATUS-HCM (NCT08016775), is registered with an estimated 600 participants and was not yet recruiting when posted on 2026-12-29.",
             "curation": {
               "status": "draft",
-              "lastUpdated": "2026-10-21",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42770301%20AND%20SRC:MED&resultType=core&format=json",
                 "https://clinicaltrials.gov/api/v2/studies/NCT06347159",
-                "https://edgewisetx.com/science/edg-7500/"
+                "https://edgewisetx.com/science/edg-7500/",
+                "https://clinicaltrials.gov/api/v2/studies/NCT08016775"
               ]
             }
           }
@@ -19022,7 +19946,7 @@
           "isDraft": true,
           "isHalted": false,
           "isRetired": false,
-          "degree": 2,
+          "degree": 3,
           "pulse": 0,
           "entity": {
             "id": "dev-wise-crt",
@@ -19035,17 +19959,34 @@
               "cond-hf"
             ],
             "regulatoryStatus": "approved",
-            "regulatoryDetail": "US FDA PMA P240028 approval (decision 2025-04-11, product code SEG), original indication reviewed. The five later supplement records were reviewed as metadata abstracts; full supplement labeling and other jurisdictions were not reviewed. Indication: adults 22 or older indicated for CRT, with or eligible for an implanted right ventricular pacing system, who are previously untreatable or high-risk upgrades; the indication does not name heart failure.",
+            "regulatoryDetail": "Safety correction, not a withdrawal (FDA recall Z-0759-2027, started November 11, 2026, posted December 22, 2026; open): diagnostic ultrasound, such as an echocardiogram, can make the implanted electrode pace inappropriately, which FDA says may result in serious adverse health consequences. It covers all electrode lots (586 units). The recorded action tells care teams about imaging precautions and lists no return or removal of the device. US FDA PMA P240028 approval (decision 2025-04-11, product code SEG), original indication reviewed. The five later supplement records were reviewed as metadata abstracts; full supplement labeling and other jurisdictions were not reviewed. Indication: adults 22 or older indicated for CRT, with or eligible for an implanted right ventricular pacing system, who are previously untreatable or high-risk upgrades; the indication does not name heart failure. Medicare: on November 18, 2026 CMS proposed coverage of leadless ultrasound-based CRT only within CMS-approved studies; no final decision was posted as of December 31, 2026.",
             "mechanism": "The original FDA SSED describes a leadless electrode on the left-ventricular endocardium that converts ultrasound into electrical pacing. A subcutaneous battery and transmitter sense pacing from a co-implanted right-ventricular pacing system and coordinate left-ventricular stimulation; the system is not a standalone leadless pacemaker.",
             "description": "Leadless left ventricular endocardial pacing system (Wireless Stimulation of the Endocardium) for cardiac resynchronization therapy, working with a co-implanted pacemaker or ICD. The FDA summary places it among heart-failure treatment alternatives and records Breakthrough Device status granted 2019-07-18. The original SOLVE-CRT report separates 183 safety participants from a 100-person efficacy population pooled across study phases. At six months, mean relative LVESV change was −16.4% (95% CI −21.0% to −11.7%), and 148 of 183 (80.9%) were free from Type I complications. These primary analyses used performance goals, not a concurrent randomized superiority comparison; no survival benefit is established.",
             "materials": [],
+            "links": [
+              {
+                "label": "FDA recall record Z-0759-2027 (December 2026)",
+                "url": "https://api.fda.gov/device/recall.json?search=cfres_id:224239"
+              },
+              {
+                "label": "EBR Systems safety letter on ultrasound imaging (November 2026)",
+                "url": "https://cdn.prod.website-files.com/65d294370422e51ac69ead31/6af494bc73924d6306202af5_LBL-10003%20Rev%20A%20Alternative%20Echo%20Protocol%2C%20Letter.pdf"
+              },
+              {
+                "label": "CMS proposed decision memo, leadless ultrasound-based CRT",
+                "url": "https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=Y&NCAId=322"
+              }
+            ],
             "curation": {
               "status": "draft",
-              "lastUpdated": "2026-10-21",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://api.fda.gov/device/pma.json?search=pma_number:%22P240028%22+AND+supplement_number:%22%22",
                 "https://www.accessdata.fda.gov/cdrh_docs/pdf24/P240028B.pdf",
-                "https://www.ebrsystemsinc.com/"
+                "https://www.ebrsystemsinc.com/",
+                "https://api.fda.gov/device/recall.json?search=cfres_id:224239",
+                "https://cdn.prod.website-files.com/65d294370422e51ac69ead31/6af494bc73924d6306202af5_LBL-10003%20Rev%20A%20Alternative%20Echo%20Protocol%2C%20Letter.pdf",
+                "https://www.cms.gov/medicare-coverage-database/view/ncacal-decision-memo.aspx?proposed=Y&NCAId=322"
               ],
               "notes": "The approved indication is cardiac resynchronization therapy and does not name heart failure; the heart-failure link follows the FDA summary context and company wording."
             }
@@ -24180,6 +25121,7 @@
           "isRetired": false,
           "degree": 6,
           "pulse": 0,
+          "timelineDate": "2022-03-16",
           "entity": {
             "id": "dev-mitris-resilia",
             "type": "therapy",
@@ -24193,21 +25135,50 @@
             "subtype": "Surgical mitral tissue valve",
             "regulatoryStatus": "approved",
             "regulatoryDetail": "U.S. FDA P150048/S047. This is the named design decision. Later tricuspid TRIFORMIS authorization is a separate scoped decision.",
-            "description": "FDA supplement P150048/S047 names MITRIS RESILIA and documents changes to the wireform, sewing ring, valve holder and handle.",
-            "materials": [],
+            "description": "FDA supplement P150048/S047 names MITRIS RESILIA and documents changes to the wireform, sewing ring, valve holder and handle. The valve (Model 11400M) builds on the PERIMOUNT platform, with RESILIA bovine pericardial leaflets, foldable nitinol stent posts and a saddle-shaped sewing cuff; FDA lists 25, 27, 29, 31 and 33 mm sizes, all MR Conditional. In the single-arm, Edwards-funded MOMENTIS study (352 North American patients with an attempted implant, 351 implanted), 1-year freedom from valve-related death or reintervention was 99.4% with no structural valve deterioration; all-cause mortality was 8.0%, major bleeding 14.1% and valve thrombosis 1.2%. Long-term durability is not yet shown.",
+            "materials": [
+              {
+                "name": "Bovine pericardium",
+                "role": "Valve leaflets (RESILIA anti-calcification tissue)",
+                "category": "leaflet",
+                "source": "https://doi.org/10.1016/j.jtcvs.2026.12.017"
+              },
+              {
+                "name": "Nitinol",
+                "role": "Foldable stent posts",
+                "category": "frame",
+                "source": "https://doi.org/10.1016/j.jtcvs.2026.12.017"
+              }
+            ],
             "materialsStatus": "not_established",
+            "mechanism": "Stented bovine pericardial valve sewn into the mitral position; the cuff sits toward the atrium and the posts are low, to limit protrusion into the ventricle.",
+            "timeline": {
+              "date": "2022-03-16",
+              "precision": "day",
+              "dateBasis": "fda-approval",
+              "event": "FDA approval of PMA supplement P150048/S047 (MITRIS RESILIA design changes)",
+              "source": "https://api.fda.gov/device/pma.json?search=pma_number:P150048+AND+supplement_number:S047",
+              "notes": "US design supplement; the Data record lists a first Canadian licence on 2021-05-07."
+            },
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-11-23",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150048S047"
+                "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150048S047",
+                "https://doi.org/10.1016/j.jtcvs.2026.12.017",
+                "https://api.fda.gov/device/udi.json?search=brand_name:%22MITRIS%22&limit=10",
+                "https://api.fda.gov/device/pma.json?search=pma_number:P150048+AND+supplement_number:S047"
               ],
-              "notes": "This is the named design decision. Later tricuspid TRIFORMIS authorization is a separate scoped decision."
+              "notes": "This is the named design decision. Later tricuspid TRIFORMIS authorization is a separate scoped decision. Leaflet tissue and stent-post material are from the MOMENTIS paper; wireform, band and sewing-ring materials are not established. Sizes and MR status are from FDA device identifier records."
             },
             "links": [
               {
                 "label": "FDA device record",
                 "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P150048S047"
+              },
+              {
+                "label": "MOMENTIS 1-year outcomes (J Thorac Cardiovasc Surg, 2026)",
+                "url": "https://doi.org/10.1016/j.jtcvs.2026.12.017"
               }
             ]
           }
@@ -25440,7 +26411,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 2,
+          "degree": 3,
           "pulse": 0,
           "timelineDate": "2023-08-30",
           "entity": {
@@ -38412,7 +39383,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 4,
+          "degree": 5,
           "pulse": 0,
           "timelineDate": "2003-10-07",
           "entity": {
@@ -41810,7 +42781,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 11,
+          "degree": 12,
           "pulse": 0,
           "entity": {
             "id": "rx-hrs-1893",
@@ -41826,7 +42797,7 @@
             "regulatoryStatus": "investigational",
             "regulatoryDetail": "Investigational. Marketing approval for this use is not verified in a regulator record.",
             "mechanism": "Inhibits cardiac myosin ATPase activity to reduce excessive contraction.",
-            "description": "Oral selective cardiac myosin inhibitor from Hengrui; Braveheart Bio holds the rights outside Greater China, where the compound is called BHB-1893. In the 52-week extension of the phase 2 study in obstructive hypertrophic cardiomyopathy, the companies reported a Valsalva outflow gradient below 30 mmHg in 33 of 42 patients. Phase 3 studies are registered in obstructive disease (against placebo, and against metoprolol in LIONHEART-HCM) and in non-obstructive disease (NOBLEHEART-HCM), with a phase 2 study in HFpEF.",
+            "description": "Oral selective cardiac myosin inhibitor from Hengrui; Braveheart Bio holds the rights outside Greater China, where the compound is called BHB-1893. In the 52-week extension of the phase 2 study in obstructive hypertrophic cardiomyopathy, the companies reported a Valsalva outflow gradient below 30 mmHg in 33 of 42 patients. Phase 3 studies are registered in obstructive disease (against placebo, and against metoprolol in LIONHEART-HCM) and in non-obstructive disease (NOBLEHEART-HCM), with a phase 2 study in HFpEF. A placebo-controlled, fixed-dose phase 2b study in obstructive disease, TRUEHEART-HCM (NCT08014149; 50 participants estimated), was posted on 2026-12-28 and was not yet recruiting.",
             "links": [
               {
                 "label": "Jiangsu Hengrui: license agreement for HRS-1893 with Braveheart Bio",
@@ -41847,7 +42818,7 @@
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500075.pdf",
                 "https://clinicaltrials.gov/study/NCT07021976",
@@ -41856,7 +42827,8 @@
                 "https://ir.braveheart.bio/news-releases/news-release-details/hengrui-pharma-and-braveheart-bio-present-data-52-week-open",
                 "https://clinicaltrials.gov/study/NCT07755904",
                 "https://clinicaltrials.gov/study/NCT07946107",
-                "https://www.braveheart.bio/science"
+                "https://www.braveheart.bio/science",
+                "https://clinicaltrials.gov/api/v2/studies/NCT08014149"
               ],
               "notes": "Facts are limited to the configurations, jurisdictions and dates in the cited records."
             }
@@ -47484,7 +48456,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 2,
+          "degree": 3,
           "pulse": 0,
           "entity": {
             "id": "rx-metoprolol-succinate",
@@ -49825,7 +50797,7 @@
             "regulatoryStatus": "investigational",
             "regulatoryDetail": "Investigational. Marketing approval for this use is not verified in a regulator record. The FDA placed the phase 3 trial on hold in October 2025; Intellia reported the hold lifted in early 2026.",
             "mechanism": "CRISPR-Cas9 gene editing that lowers serum transthyretin after a single intravenous infusion.",
-            "description": "Single-infusion CRISPR gene editing therapy in the phase 3 MAGNITUDE study for ATTR cardiomyopathy. The FDA held the trial from October 2025 after a case of severe liver toxicity in a patient who later died, and lifted the hold in early 2026.",
+            "description": "Single-infusion CRISPR gene editing therapy in the phase 3 MAGNITUDE study for ATTR cardiomyopathy. The FDA held the trial from October 2025 after a case of severe liver toxicity in a patient who later died, and lifted the hold in early 2026. A December 2026 sponsor analysis linked the HLA-C*05:01 allele to delayed grade 3 or higher transaminase elevations (7 of 74 carriers, 7 of 541 noncarriers). This does not establish causality.",
             "links": [
               {
                 "label": "CRISPR-Cas9 Gene Editing with Nexiguran Ziclumeran for ATTR Cardiomyopathy.",
@@ -49842,17 +50814,22 @@
               {
                 "label": "Intellia Therapeutics fourth quarter and full year 2025 update",
                 "url": "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fourth-quarter-and-full-year-8"
+              },
+              {
+                "label": "HLA-C*05:01 and liver enzyme elevations after nex-z (JACC abstract, 2026)",
+                "url": "https://doi.org/10.1016/j.jacc.2026.11.068"
               }
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://pubmed.ncbi.nlm.nih.gov/39555828/",
                 "https://clinicaltrials.gov/study/NCT06128629",
                 "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-third-quarter-2025-financial",
                 "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fourth-quarter-and-full-year-8",
-                "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-first-quarter-2026-financial"
+                "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-first-quarter-2026-financial",
+                "https://doi.org/10.1016/j.jacc.2026.11.068"
               ],
               "notes": "Facts are limited to the configurations, jurisdictions and dates in the cited records."
             }
@@ -51118,7 +52095,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 4,
+          "degree": 5,
           "pulse": 0,
           "entity": {
             "id": "dev-occlutech-pfo",
@@ -57141,7 +58118,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 9,
+          "degree": 10,
           "pulse": 0,
           "entity": {
             "id": "rx-spironolactone",
@@ -59445,7 +60422,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 10,
+          "degree": 11,
           "pulse": 0,
           "entity": {
             "id": "proc-transcatheter-pfo-closure",
@@ -59459,7 +60436,7 @@
             "regulatoryStatus": "unknown",
             "regulatoryDetail": "Procedure; authorization applies to the devices used and the country, not to the technique.",
             "mechanism": "An occluder implanted by catheter closes the foramen ovale.",
-            "description": "Device closure for secondary stroke prevention in selected patients.",
+            "description": "Device closure for secondary stroke prevention in selected patients. Atrial fibrillation can follow the procedure: with continuous loop-recorder monitoring in the PFO-AF cohort (238 patients, 2026), episodes of at least 30 seconds were found in 27.7% within 2 months and 34.0% within 24 months, and episodes of at least 24 hours in 5.0%. That study had no control group.",
             "links": [
               {
                 "label": "Cryptogenic Stroke and High-Risk Patent Foramen Ovale: The DEFENSE-PFO Trial.",
@@ -59468,14 +60445,19 @@
               {
                 "label": "Percutaneous closure of patent foramen ovale to prevent recurrent cerebral embolic events (HealthTech guidance…",
                 "url": "https://www.nice.org.uk/guidance/htg325/chapter/1-recommendations"
+              },
+              {
+                "label": "PFO-AF: atrial fibrillation after closure over 24 months (JAMA Cardiology, 2026)",
+                "url": "https://doi.org/10.1001/jamacardio.2026.5817"
               }
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://pubmed.ncbi.nlm.nih.gov/29544871/",
-                "https://www.nice.org.uk/guidance/htg325/chapter/1-recommendations"
+                "https://www.nice.org.uk/guidance/htg325/chapter/1-recommendations",
+                "https://doi.org/10.1001/jamacardio.2026.5817"
               ],
               "notes": "Facts are limited to the configurations, jurisdictions and dates in the cited records."
             }
@@ -63711,6 +64693,111 @@
                 "https://pubmed.ncbi.nlm.nih.gov/22917460/"
               ],
               "notes": "Facts are limited to the configurations, jurisdictions and dates in the cited records."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "dev-onevalvetric",
+          "label": "OneValveTric",
+          "group": "device",
+          "category": "Transcatheter tricuspid valve replacement",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "entity": {
+            "id": "dev-onevalvetric",
+            "type": "therapy",
+            "therapyType": "device",
+            "name": "OneValveTric",
+            "subtype": "Transcatheter tricuspid valve replacement",
+            "company": "co-neoolife",
+            "treats": [
+              "cond-tr"
+            ],
+            "regulatoryStatus": "investigational",
+            "regulatoryDetail": "Preclinical in the cited paper: bench tests, two cadaver pig hearts and three pigs followed for 24 hours. No human use or marketing authorization is reported there.",
+            "mechanism": "Self-expanding hourglass frame anchored at the tricuspid annulus, with a retained catheter whose central channel is meant to carry a pacing lead without crossing the leaflets.",
+            "materials": [
+              {
+                "name": "Nitinol",
+                "role": "Laser-cut self-expanding frame",
+                "category": "frame",
+                "source": "https://doi.org/10.3389/fcvm.2026.2023911"
+              },
+              {
+                "name": "Thermoplastic polyurethane",
+                "role": "Fibrous leaflets and outer sealing layer",
+                "category": "leaflet",
+                "source": "https://doi.org/10.3389/fcvm.2026.2023911"
+              }
+            ],
+            "description": "Prototype polymer-leaflet tricuspid valve, 40 mm at the waist, designed for delivery through the axillary or jugular vein. In three pigs the surgically placed valve worked for 24 hours; one shifted by 5 mm and clot formed beside the sealing cuff in all three. Catheter delivery through a vein, pacing and durability were not tested in this study.",
+            "links": [
+              {
+                "label": "Preclinical paper, Frontiers in Cardiovascular Medicine 2026",
+                "url": "https://doi.org/10.3389/fcvm.2026.2023911"
+              }
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://doi.org/10.3389/fcvm.2026.2023911"
+              ],
+              "notes": "Facts are limited to the 40 mm prototype in the paper of 2026-12-11. The company funded the publication and several authors have financial interests in it."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "dev-seerlinq-heartcore",
+          "label": "Seerlinq HeartCore",
+          "group": "device",
+          "category": "Noninvasive filling-pressure monitor (finger sensor)",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 3,
+          "pulse": 0,
+          "entity": {
+            "id": "dev-seerlinq-heartcore",
+            "type": "therapy",
+            "therapyType": "device",
+            "subtype": "Noninvasive filling-pressure monitor (finger sensor)",
+            "name": "Seerlinq HeartCore",
+            "company": "co-seerlinq",
+            "treats": [
+              "cond-hf"
+            ],
+            "regulatoryStatus": "unknown",
+            "regulatoryDetail": "No regulatory record was reviewed. A company-sponsored single-arm trial in Slovakia (NCT06641921) is complete.",
+            "mechanism": "A finger sensor records the pulse wave while the patient stands and then lies down. Software uses the change to classify left-ventricular filling pressure as normal or elevated, and trends are sent to the care team.",
+            "description": "Home monitoring system meant to flag rising filling pressure in heart failure before symptoms. In a company-authored study of 92 patients it separated normal from elevated pressure with an area under the curve of 0.85 against echocardiography. Its larger 330-patient trial had no randomized control.",
+            "materials": [],
+            "materialsStatus": "not_established",
+            "links": [
+              {
+                "label": "Method paper, JACC: Basic to Translational Science 2025",
+                "url": "https://doi.org/10.1016/j.jacbts.2025.01.008"
+              },
+              {
+                "label": "ClinicalTrials.gov record NCT06641921",
+                "url": "https://clinicaltrials.gov/study/NCT06641921"
+              }
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://doi.org/10.1016/j.jacbts.2025.01.008",
+                "https://clinicaltrials.gov/api/v2/studies/NCT06641921"
+              ],
+              "notes": "The method paper was written by Seerlinq employees and funded by Seerlinq. CE certification stated in a conference abstract was not checked against a primary record."
             }
           }
         }
@@ -68178,7 +69265,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 0,
+          "degree": 1,
           "pulse": 0,
           "entity": {
             "id": "co-seerlinq",
@@ -76414,6 +77501,33 @@
       },
       {
         "data": {
+          "id": "co-neoolife",
+          "label": "Neoolife",
+          "group": "company",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 1,
+          "pulse": 0,
+          "entity": {
+            "id": "co-neoolife",
+            "type": "company",
+            "name": "Neoolife",
+            "hq": "Pittsburgh, Pennsylvania, USA",
+            "description": "Developer of OneValveTric, a preclinical transcatheter tricuspid valve with polyurethane leaflets and a channel for a pacing lead.",
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://doi.org/10.3389/fcvm.2026.2023911"
+              ],
+              "notes": "Location and role come from the paper. The company website and legal records were not opened."
+            }
+          }
+        }
+      },
+      {
+        "data": {
           "id": "trial-siegel-star",
           "label": "STAR (SIEGEL TAVR)",
           "group": "trial",
@@ -77231,21 +78345,55 @@
             "enrollment": 548,
             "year": 2026,
             "primaryEndpoint": "Change in KCCQ Clinical Summary Score and change in predicted peak VO2 from baseline to week 36",
-            "outcomeSummary": "Topline results (announced 2026-05-05) showed aficamten met both dual primary endpoints (KCCQ-CSS and pVO2) at week 36 vs placebo in symptomatic non-obstructive HCM; full data (plus a MAPLE-HCM subgroup analysis) presented as late-breakers at ESC Congress 2026 (announced 2026-07-07).",
+            "outcomeSummary": "517 adults with symptomatic nonobstructive HCM were randomized to aficamten (258) or placebo (259). At week 36 the KCCQ clinical summary score rose 11.4 v 8.4 points (difference 3.0, 95% CI 0.5-5.5; P=0.02) and peak oxygen uptake changed by 0.64 v -0.03 mL/kg/min (difference 0.67, 95% CI 0.22-1.11; P=0.003). LVEF fell below 50% in 27 (10.5%) v 2 (0.8%); 18 (7.0%) v 5 (1.9%) stopped treatment for adverse events, serious adverse events occurred in 20.2% v 14.7%, and serious heart failure events in 11 (4.3%) v 1 (0.4%). Three patients died, all on placebo. The trial was not powered for clinical outcomes. Funded by Cytokinetics.",
             "resultStatus": "positive",
             "references": [
-              "https://clinicaltrials.gov/study/NCT06081894"
+              "https://clinicaltrials.gov/study/NCT06081894",
+              "https://pubmed.ncbi.nlm.nih.gov/42663312/",
+              "https://doi.org/10.1161/CIRCULATIONAHA.126.082026"
             ],
             "pulse": 8,
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2026-08-28",
+              "precision": "day",
+              "source": "https://pubmed.ncbi.nlm.nih.gov/42663312/"
+            },
+            "enrollmentCounts": [
+              {
+                "count": 548,
+                "basis": "actual",
+                "asOf": "2026-11-24",
+                "scope": "Whole registry record",
+                "source": "https://clinicaltrials.gov/study/NCT06081894"
+              },
+              {
+                "count": 517,
+                "basis": "randomized",
+                "asOf": "2026-08-28",
+                "scope": "Primary paper: 258 aficamten, 259 placebo",
+                "source": "https://pubmed.ncbi.nlm.nih.gov/42663312/"
+              }
+            ],
+            "links": [
+              {
+                "label": "Primary results (New England Journal of Medicine, 2026)",
+                "url": "https://doi.org/10.1056/NEJMoa2603021"
+              },
+              {
+                "label": "Responder analysis, open access (Circulation, 2026)",
+                "url": "https://doi.org/10.1161/CIRCULATIONAHA.126.082026"
+              }
+            ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-07-08",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT06081894",
-                "https://www.thecardiologyadvisor.com/news/aficamten-meets-primary-endpoints-in-phase-3-non-obstructive-hcm-trial/",
-                "https://www.globenewswire.com/news-release/2026/07/07/3323061/35409/en/Cytokinetics-Announces-Three-Late-Breaking-Science-Abstracts-at-the-European-Society-of-Cardiology-ESC-Congress-2026.html"
+                "https://pubmed.ncbi.nlm.nih.gov/42663312/",
+                "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13674601/fullTextXML"
               ],
-              "notes": "First pivotal trial of a cardiac myosin inhibitor in non-obstructive HCM; if regulators are convinced, aficamten could become the first approved drug for nHCM. Human curator: refine outcomeSummary once full ESC 2026 data (Aug 28-31) are published."
+              "notes": "Primary results from the full paper. Blinded treatment could continue to week 72. The registry counts 548 participants: 517 randomized in the published cohort and 31 enrolled later in Japan, who are not in the paper. No registry results are posted."
             }
           }
         }
@@ -79337,18 +80485,45 @@
             "enrollment": 864,
             "year": 2024,
             "primaryEndpoint": "First 150 patients: major adverse events at 30 days; regurgitation moderate or less at 6 months; hierarchical KCCQ, NYHA class and walk distance at 6 months. Full 400 patients: hierarchical composite of death, tricuspid intervention, heart failure hospitalisation, KCCQ, NYHA class and walk distance at 1 year.",
-            "outcomeSummary": "FDA approval rested on the first 150 patients, and these results cover them only. Regurgitation was moderate or less at 6 months in 80 of 81 (98.8%) with EVOQUE versus 8 of 37 (21.6%) with medical therapy; the win ratio for quality of life and function was 4.6 (95% CI 2.6-8.0). Major adverse events at 30 days occurred in 26 of 95 (27.4%), including severe bleeding in 10.5%; 14 of 62 patients without a prior device (22.6%) needed a pacemaker.",
+            "outcomeSummary": "400 randomized patients (392 analyzed: 259 EVOQUE plus medical therapy, 133 medical therapy). The 1-year hierarchical composite favored EVOQUE (win ratio 2.02, 95% CI 1.56-2.62; p<0.001), driven mainly by symptoms and quality of life. At 1 year, Kaplan-Meier mortality was 13.2% vs 16.8% in the posted registry results (12.6% vs 15.2% in the journal report), and the win ratio for death and heart failure hospitalization was 1.2 (p=0.198); severe bleeding was 15.4% vs 5.3% (p=0.003) and new pacemaker 17.4% vs 2.3%. At 2 years, groups as randomized did not differ significantly in death (19.1% vs 25.3%), heart failure hospitalization (26.8% vs 32.2%) or their composite (36.0% vs 43.7%). 63.9% of eligible controls attempted crossover after 1 year; post hoc comparisons against non-crossover controls favored the valve and are open to bias. By 2 years, a new pacemaker or ICD was needed in 30.2% vs 15.0% of patients without a prior device, and severe bleeding was 19.7% vs 15.8% (p=0.409); the control rates include events after crossover. FDA approval rested on the first 150 patients: regurgitation was moderate or less at 6 months in 80 of 81 (98.8%) vs 8 of 37 (21.6%), the win ratio for quality of life and function was 4.6 (95% CI 2.6-8.0), and 30-day major adverse events occurred in 26 of 95 (27.4%).",
             "resultStatus": "positive",
             "references": [
-              "https://clinicaltrials.gov/search?term=TRISCEND+II+EVOQUE"
+              "https://clinicaltrials.gov/search?term=TRISCEND+II+EVOQUE",
+              "PMID:39475399",
+              "PMID:43251119",
+              "https://clinicaltrials.gov/api/v2/studies/NCT04482062"
             ],
             "pulse": 8,
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2024-10-30",
+              "precision": "day",
+              "source": "https://pubmed.ncbi.nlm.nih.gov/39475399/"
+            },
+            "enrollmentCounts": [
+              {
+                "count": 864,
+                "basis": "actual",
+                "asOf": "2026-12-28",
+                "scope": "Whole registry record, all cohorts; not the randomized count.",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT04482062"
+              },
+              {
+                "count": 400,
+                "basis": "randomized",
+                "scope": "Randomized cohort: 267 EVOQUE plus medical therapy, 133 medical therapy.",
+                "source": "https://doi.org/10.1016/j.jcin.2026.10.043"
+              }
+            ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-24",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT04482062",
-                "https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230013B.pdf"
+                "https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230013B.pdf",
+                "https://clinicaltrials.gov/api/v2/studies/NCT04482062",
+                "https://doi.org/10.1016/j.jcin.2026.10.043",
+                "https://pubmed.ncbi.nlm.nih.gov/39475399/"
               ]
             }
           }
@@ -82772,7 +83947,7 @@
             "name": "PROTEA-PFO OUS",
             "nctId": "NCT07698951",
             "phase": "Feasibility study (registry phase: not applicable)",
-            "status": "recruiting",
+            "status": "active",
             "primaryAnalysis": {
               "status": "not-reported"
             },
@@ -82795,11 +83970,11 @@
             "resultStatus": "ongoing",
             "curation": {
               "status": "draft",
-              "lastUpdated": "2026-10-21",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/api/v2/studies/NCT07698951"
               ],
-              "notes": "Registry record last updated 2026-07-13; start 2026-06-17 (actual); one site in Belgrade, Serbia; collaborator SCIRENT Clinical Research and Science d.o.o. Enrollment is the estimated target, not patients treated."
+              "notes": "Registry revision posted 2026-12-28: active, not recruiting; start 2026-06-17 (actual); two sites in Serbia (Dedinje, Belgrade, and the Institute for Cardiovascular Diseases of Vojvodina, Kamenitz); collaborator SCIRENT Clinical Research and Science d.o.o. Enrollment of 15 is still listed as estimated, not patients treated. No results posted."
             }
           }
         }
@@ -86591,22 +87766,24 @@
             ],
             "year": 2023,
             "primaryEndpoint": "All-cause mortality at 5 years (registry-stated).",
-            "outcomeSummary": "Multicentre European registry led from LMU Klinikum. Published subanalyses include 699 T-TEER patients with follow-up echo (smaller RV dimensions with lower FAC and TAPSE at a median 407 days; survivors with imaging only) and 711 patients with invasive hemodynamics (PCWP of 20 mm Hg or more associated with worse outcomes). The 699-patient analysis pooled Abbott (48%) and PASCAL (52%) systems. Status is the registry's as of its 2024-03-15 update.",
+            "outcomeSummary": "Multicentre European registry led from LMU Klinikum. Published subanalyses include 699 T-TEER patients with follow-up echo (smaller RV dimensions with lower FAC and TAPSE at a median 407 days; survivors with imaging only) and 711 patients with invasive hemodynamics (PCWP of 20 mm Hg or more associated with worse outcomes). The 699-patient analysis pooled Abbott (48%) and PASCAL (52%) systems. In 2,067 patients with mitral regurgitation graded before treatment, 2-year survival was 71.9% with grade 0-1+, 65.9% with 2+ and 61.9% with 3+ or 4+ (57 patients); adjusted hazard ratios for death were 1.45 (95% CI 1.01-2.08) and 2.23 (1.01-4.88). Status is the registry's as of its 2024-03-15 update.",
             "resultStatus": "ongoing",
             "references": [
               "https://doi.org/10.1161/JAHA.125.048944",
               "https://doi.org/10.1161/CIRCINTERVENTIONS.125.015964",
-              "https://clinicaltrials.gov/study/NCT06307262"
+              "https://clinicaltrials.gov/study/NCT06307262",
+              "https://doi.org/10.1016/j.jcin.2026.08.040"
             ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-11-18",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/api/v2/studies/NCT06307262",
                 "PMID:43018056",
-                "PMID:41235431"
+                "PMID:41235431",
+                "PMID:43251122"
               ],
-              "notes": "Registry revision 2024-03-15 and PubMed abstracts retrieved 2026-11-18. The registry lists one German site and a 2023 start, while papers include procedures from 2016 at 18 centres."
+              "notes": "Registry revision 2024-03-15 and PubMed abstracts retrieved 2026-11-18. The registry lists one German site and a 2023 start, while papers include procedures from 2016 at 18 centres. The mitral regurgitation analysis covers 23 sites (2016 to 2024) and overlaps the earlier subanalyses; counts must not be added."
             }
           }
         }
@@ -88714,20 +89891,22 @@
               }
             ],
             "primaryEndpoint": "Freedom from device-related complications at 30 days; reduction in tricuspid regurgitation severity at 30 days.",
-            "outcomeSummary": "Published observational comparison (abstract only): TRIPLACE TTVR cohort (n=395) versus Bronx-Valve medical-therapy cohort (n=784); TTVR was associated with a lower 2-year risk of all-cause mortality or heart failure hospitalization (ATO-HR 0.60, 95% CI 0.40-0.89); non-randomized design.",
+            "outcomeSummary": "Published observational comparison (abstract only): TRIPLACE TTVR cohort (n=395) versus Bronx-Valve medical-therapy cohort (n=784); TTVR was associated with a lower 2-year risk of all-cause mortality or heart failure hospitalization (ATO-HR 0.60, 95% CI 0.40-0.89); non-randomized design. Valve thrombosis analysis (retrospective, no core laboratory): 52 of 461 patients (11.3%) had thrombosis of the replacement valve at a median of 49 days, 73.1% subclinical, although 98% of the cohort left hospital on anticoagulation; among the 30% with CT, 38 of 138 (27.5%) had leaflet thickening; prior-year heart failure hospitalization was associated with it (adjusted OR 3.23, 95% CI 1.72-6.08). Severe bleeding was more frequent with thrombosis (13.5% vs 5.4%); mortality did not differ significantly (15.4% vs 12.5%).",
             "resultStatus": "ongoing",
             "references": [
-              "PMID:43076840"
+              "PMID:43076840",
+              "PMID:43251117"
             ],
             "pulse": 2,
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-11-27",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/api/v2/studies/NCT06033274",
-                "PMID:43076840"
+                "PMID:43076840",
+                "PMID:43251117"
               ],
-              "notes": "Registry identity from the retained ClinicalTrials.gov record (last update 2026-09-15, no results posted). The linked procedure node is generic TTVR because the registry and the abstract do not name a valve model. The outcome summary is from the published abstract only and compares non-randomized cohorts. The TRIPLACE and TRIVALVE papers share replacement patients; their counts must not be added."
+              "notes": "Registry identity from the retained ClinicalTrials.gov record (last update 2026-09-15, no results posted). The linked procedure node is generic TTVR because the registry and the abstract do not name a valve model. The outcome summary is from the published abstract only and compares non-randomized cohorts. The TRIPLACE and TRIVALVE papers share replacement patients; their counts must not be added. The thrombosis analysis (461 patients with imaging follow-up) overlaps the comparison cohorts; counts must not be added."
             }
           }
         }
@@ -116276,15 +117455,29 @@
                 "asOf": "2026-12-01",
                 "scope": "Whole registry record",
                 "source": "https://clinicaltrials.gov/study/NCT03783429"
+              },
+              {
+                "count": 1002,
+                "basis": "randomized",
+                "asOf": "2023-12-08",
+                "scope": "All randomized patients",
+                "source": "https://pubmed.ncbi.nlm.nih.gov/42108270/"
+              },
+              {
+                "count": 1001,
+                "basis": "analyzed",
+                "scope": "Primary analysis (500 digoxin, 501 placebo)",
+                "source": "https://pubmed.ncbi.nlm.nih.gov/42108270/"
               }
             ],
             "year": 2026,
             "primaryEndpoint": "Total worsening heart failure events or cardiovascular mortality.",
-            "outcomeSummary": "Digoxin vs placebo rate ratio 0.81 (95% CI 0.61-1.07; P=0.133) for the primary composite.",
+            "outcomeSummary": "Digoxin vs placebo rate ratio 0.81 (95% CI 0.61-1.07; P=0.133) for the primary composite: 238 events in 500 patients vs 291 in 501, over a median 36.5 months. Cardiovascular death was similar (83 vs 88 patients; hazard ratio 0.93, 95% CI 0.69-1.26), as was death from any cause (118 vs 126). Treatment-related serious adverse events were reported in 40 vs 25 patients (rate ratio 1.53, 0.91-2.55). In a sex analysis there was no evidence of a difference: rate ratio 0.71 (0.38-1.32) in 284 women and 0.85 (0.63-1.14) in 717 men (P for interaction 0.61). In women, digoxin was associated with more diarrhea (14.0% vs 5.4%) and a tendency to more cardiovascular hospitalizations and urgent visits (rate ratio 1.72, 0.97-3.06).",
             "resultStatus": "negative",
             "references": [
               "https://clinicaltrials.gov/study/NCT03783429",
-              "https://pubmed.ncbi.nlm.nih.gov/42108270/"
+              "https://pubmed.ncbi.nlm.nih.gov/42108270/",
+              "https://pubmed.ncbi.nlm.nih.gov/43244524/"
             ],
             "links": [
               {
@@ -116301,10 +117494,11 @@
             },
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT03783429",
-                "https://pubmed.ncbi.nlm.nih.gov/42108270/"
+                "https://pubmed.ncbi.nlm.nih.gov/42108270/",
+                "https://pubmed.ncbi.nlm.nih.gov/43244524/"
               ],
               "notes": "Registry revision posted 2026-12-01."
             }
@@ -120030,9 +121224,9 @@
             ],
             "enrollmentCounts": [
               {
-                "count": 6712,
+                "count": 6800,
                 "basis": "estimated",
-                "asOf": "2026-12-09",
+                "asOf": "2026-12-28",
                 "scope": "Whole registry record",
                 "source": "https://clinicaltrials.gov/study/NCT06424288"
               }
@@ -120051,11 +121245,11 @@
             },
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT06424288"
               ],
-              "notes": "Registry revision posted 2026-12-09."
+              "notes": "Registry revision posted 2026-12-28."
             }
           }
         }
@@ -142602,11 +143796,19 @@
               "precision": "day",
               "source": "https://clinicaltrials.gov/study/NCT06128629"
             },
+            "outcomeSummary": "No efficacy results are available. In a sponsor analysis of 615 participants from the phase 1, MAGNITUDE and MAGNITUDE-2 studies (516 from MAGNITUDE; phase 3 data blinded, to December 31, 2025), HLA-C*05:01 was associated with grade 3 or higher transaminase elevation: 7 of 74 carriers and 7 of 541 noncarriers. Five of the six grade 4 cases were in carriers, including the one death. The analysis does not establish causality.",
+            "links": [
+              {
+                "label": "HLA-C*05:01 and liver enzyme elevations after nex-z (JACC abstract, 2026)",
+                "url": "https://doi.org/10.1016/j.jacc.2026.11.068"
+              }
+            ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://clinicaltrials.gov/study/NCT06128629"
+                "https://clinicaltrials.gov/study/NCT06128629",
+                "https://doi.org/10.1016/j.jacc.2026.11.068"
               ],
               "notes": "Registry revision posted 2026-11-04."
             }
@@ -158090,12 +159292,20 @@
                 "asOf": "2026-05-22",
                 "scope": "Whole registry record",
                 "source": "https://clinicaltrials.gov/study/NCT05526560"
+              },
+              {
+                "count": 351,
+                "basis": "treated",
+                "asOf": "2026-12-26",
+                "scope": "North American patients implanted, 1-year report only",
+                "source": "https://doi.org/10.1016/j.jtcvs.2026.12.017"
               }
             ],
             "primaryEndpoint": "Freedom from valve-related death or reintervention.",
             "resultStatus": "ongoing",
             "references": [
-              "https://clinicaltrials.gov/study/NCT05526560"
+              "https://clinicaltrials.gov/study/NCT05526560",
+              "https://pubmed.ncbi.nlm.nih.gov/43243160/"
             ],
             "timeline": {
               "date": "2023-01-11",
@@ -158104,11 +159314,19 @@
               "precision": "day",
               "source": "https://clinicaltrials.gov/study/NCT05526560"
             },
+            "outcomeSummary": "One-year report in North American patients (352 attempted implants, 294 with a 1-year visit): freedom from valve-related death or reintervention 99.4%, no structural valve deterioration, all-cause mortality 8.0%, major bleeding 14.1%, stroke 4.6%, valve thrombosis 1.2%, mean gradient 3.5 mm Hg. One valve was exchanged during surgery and one valve-in-valve was needed on day 12 for leaflet restriction. Single arm without a comparator, funded by Edwards; follow-up continues to 10 years.",
+            "links": [
+              {
+                "label": "MOMENTIS 1-year outcomes (J Thorac Cardiovasc Surg, 2026)",
+                "url": "https://doi.org/10.1016/j.jtcvs.2026.12.017"
+              }
+            ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://clinicaltrials.gov/study/NCT05526560"
+                "https://clinicaltrials.gov/study/NCT05526560",
+                "https://doi.org/10.1016/j.jtcvs.2026.12.017"
               ],
               "notes": "Registry revision posted 2026-05-22."
             }
@@ -158322,7 +159540,8 @@
             "primaryEndpoint": "Major adverse events (30 days)",
             "resultStatus": "not-assessed",
             "references": [
-              "https://clinicaltrials.gov/study/NCT05671640"
+              "https://clinicaltrials.gov/study/NCT05671640",
+              "https://doi.org/10.4244/EIJ-D-26-00786"
             ],
             "timeline": {
               "date": "2022-10-27",
@@ -158331,13 +159550,15 @@
               "precision": "day",
               "source": "https://clinicaltrials.gov/study/NCT05671640"
             },
+            "outcomeSummary": "A single-center study citing this registration reports 52 patients enrolled from October 2022 to December 2024, with no control group. The device was implanted in 50 (96.2%). By 12 months, 3 patients (5.8%) had a major adverse event, all strokes, and 3 had died, 2 of them from stroke. Regurgitation was moderate or less in 69.3% of 39 patients with 12-month echocardiography. The registry, last updated in January 2023, planned 10 participants, so the reported cohort is larger than the registered one.",
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://clinicaltrials.gov/study/NCT05671640"
+                "https://clinicaltrials.gov/study/NCT05671640",
+                "https://doi.org/10.4244/EIJ-D-26-00786"
               ],
-              "notes": "Registry revision posted 2023-01-04."
+              "notes": "Registry revision posted 2023-01-04. The paper reports 52 patients against 10 registered; the difference is not explained in the sources read. The registry status stays unknown because the record has not been updated."
             }
           }
         }
@@ -163087,16 +164308,21 @@
             ],
             "year": 2024,
             "primaryEndpoint": "Adverse events, safety tests, serum transthyretin change and pharmacokinetics (up to day 730)",
-            "outcomeSummary": "ATTR-CM cohort (36 patients with 12 months of follow-up): mean serum TTR change -89% at day 28 and -90% at month 12. The primary objectives were safety and the effect on serum transthyretin.",
+            "outcomeSummary": "ATTR-CM cohort (36 patients with 12 months of follow-up): mean serum TTR change -89% at day 28 and -90% at month 12. The primary objectives were safety and the effect on serum transthyretin. A December 2026 conference abstract on this 36-patient cohort reports serum TTR of 194.8 µg/mL at baseline and 25.4 at month 24, with infusion reactions the most common treatment-related event. Its finding of lower mortality than in a matched cohort from one UK centre (7.3 v 13.3 per 100 patient-years; HR 0.45, 95% CI 0.23-0.88) is a post hoc, exploratory, non-randomized comparison.",
             "resultStatus": "not-assessed",
             "references": [
               "https://clinicaltrials.gov/study/NCT04601051",
-              "https://pubmed.ncbi.nlm.nih.gov/39555828/"
+              "https://pubmed.ncbi.nlm.nih.gov/39555828/",
+              "https://doi.org/10.1016/j.jacc.2026.11.065"
             ],
             "links": [
               {
                 "label": "CRISPR-Cas9 Gene Editing with Nexiguran Ziclumeran for ATTR Cardiomyopathy.",
                 "url": "https://pubmed.ncbi.nlm.nih.gov/39555828/"
+              },
+              {
+                "label": "24-month follow-up abstract (JACC, 2026)",
+                "url": "https://doi.org/10.1016/j.jacc.2026.11.065"
               }
             ],
             "timeline": {
@@ -163108,10 +164334,11 @@
             },
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT04601051",
-                "https://pubmed.ncbi.nlm.nih.gov/39555828/"
+                "https://pubmed.ncbi.nlm.nih.gov/39555828/",
+                "https://doi.org/10.1016/j.jacc.2026.11.065"
               ],
               "notes": "Registry revision posted 2026-01-30."
             }
@@ -177277,7 +178504,7 @@
             "nctId": "NCT07622472",
             "name": "REMODEL-HF",
             "phase": "Randomized trial",
-            "status": "not-yet-recruiting",
+            "status": "recruiting",
             "conditions": [
               "cond-hf"
             ],
@@ -177288,7 +178515,7 @@
               {
                 "count": 800,
                 "basis": "estimated",
-                "asOf": "2026-10-05",
+                "asOf": "2026-12-28",
                 "scope": "Whole registry record",
                 "source": "https://clinicaltrials.gov/study/NCT07622472"
               }
@@ -177300,18 +178527,18 @@
             ],
             "timeline": {
               "date": "2026-10-01",
-              "event": "Estimated registry study start",
+              "event": "Actual registry study start",
               "dateBasis": "trial-start",
               "precision": "day",
               "source": "https://clinicaltrials.gov/study/NCT07622472"
             },
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT07622472"
               ],
-              "notes": "Registry revision posted 2026-10-05."
+              "notes": "Registry revision posted 2026-12-28: recruiting, with an actual start of 2026-10-01 and 800 estimated participants. Some listed sites were not yet recruiting. No results posted."
             }
           }
         }
@@ -181691,7 +182918,8 @@
             "primaryEndpoint": "Recurrent ischemic stroke, transient ischemic attack or death from any cause at 12 months",
             "resultStatus": "ongoing",
             "references": [
-              "https://clinicaltrials.gov/study/NCT07380490"
+              "https://clinicaltrials.gov/study/NCT07380490",
+              "https://pubmed.ncbi.nlm.nih.gov/43245214/"
             ],
             "timeline": {
               "date": "2026-07-24",
@@ -181700,13 +182928,20 @@
               "precision": "day",
               "source": "https://clinicaltrials.gov/study/NCT07380490"
             },
+            "links": [
+              {
+                "label": "SAFE-PFO rationale and design (EuroIntervention, 2026)",
+                "url": "https://doi.org/10.4244/EIJ-D-26-00670"
+              }
+            ],
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
-                "https://clinicaltrials.gov/study/NCT07380490"
+                "https://clinicaltrials.gov/study/NCT07380490",
+                "https://doi.org/10.4244/EIJ-D-26-00670"
               ],
-              "notes": "Registry revision posted 2026-10-05."
+              "notes": "Registry revision posted 2026-10-05. Design paper (December 2026): single-blind, investigator-initiated non-inferiority trial planned at about 60 European centres; the comparator includes the Amplatzer PFO Occluder and the Amplatzer Talisman."
             }
           }
         }
@@ -184934,7 +186169,7 @@
           "isRetired": false,
           "degree": 2,
           "pulse": 0,
-          "timelineDate": "2026-12-20",
+          "timelineDate": "2027-01-03",
           "entity": {
             "id": "trial-sesame-multicenter",
             "type": "trial",
@@ -184952,7 +186187,7 @@
               {
                 "count": 200,
                 "basis": "estimated",
-                "asOf": "2026-12-15",
+                "asOf": "2026-12-29",
                 "scope": "Whole registry record",
                 "source": "https://clinicaltrials.gov/study/NCT07806149"
               }
@@ -184963,7 +186198,7 @@
               "https://clinicaltrials.gov/study/NCT07806149"
             ],
             "timeline": {
-              "date": "2026-12-20",
+              "date": "2027-01-03",
               "event": "Estimated registry study start",
               "dateBasis": "trial-start",
               "precision": "day",
@@ -184971,11 +186206,11 @@
             },
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT07806149"
               ],
-              "notes": "Registry revision posted 2026-12-15."
+              "notes": "Registry revision posted 2026-12-29: not yet recruiting; estimated start 2027-01-03; 200 estimated participants; eight US sites listed."
             }
           }
         }
@@ -189413,7 +190648,7 @@
           "isDraft": false,
           "isHalted": false,
           "isRetired": false,
-          "degree": 3,
+          "degree": 4,
           "pulse": 0,
           "timelineDate": "2018-06-19",
           "entity": {
@@ -189428,7 +190663,8 @@
             ],
             "therapies": [
               "dev-amulet",
-              "dev-watchman-flx"
+              "dev-watchman-flx",
+              "dev-watchman-original"
             ],
             "enrollmentCounts": [
               {
@@ -189437,20 +190673,32 @@
                 "asOf": "2024-05-23",
                 "scope": "Whole registry record",
                 "source": "https://clinicaltrials.gov/study/NCT03399851"
+              },
+              {
+                "count": 221,
+                "basis": "randomized",
+                "asOf": "2026-12-30",
+                "scope": "Randomized population in the 5-year report",
+                "source": "https://doi.org/10.1001/jamacardio.2026.5843"
               }
             ],
             "year": 2022,
             "primaryEndpoint": "Residual patency of the appendage on CT at 45 days or justified crossover",
-            "outcomeSummary": "The primary end point occurred in 67.6% with Amulet and 70.0% with Watchman (risk ratio 0.97, p = 0.713); major procedural complications were more frequent with Amulet (9.0% vs 2.7%). About a quarter of the Watchman group received Watchman 2.5.",
+            "outcomeSummary": "The primary end point occurred in 67.6% with Amulet and 70.0% with Watchman (risk ratio 0.97, p = 0.713); major procedural complications were more frequent with Amulet (9.0% vs 2.7%). About a quarter of the Watchman group received Watchman 2.5. At 5 years, cardiovascular death, stroke, TIA or systemic embolism was 34.3% with Amulet and 44.7% with Watchman (HR 0.68, 95% CI 0.43-1.06), all-cause death was 41.1% and 45.3%, and major bleeding did not differ significantly; the trial was not powered for clinical outcomes and was partly funded by Abbott.",
             "resultStatus": "neutral",
             "references": [
               "https://clinicaltrials.gov/study/NCT03399851",
-              "https://pubmed.ncbi.nlm.nih.gov/34747186/"
+              "https://pubmed.ncbi.nlm.nih.gov/34747186/",
+              "https://pubmed.ncbi.nlm.nih.gov/43257631/"
             ],
             "links": [
               {
                 "label": "Amulet or Watchman Device for Percutaneous Left Atrial Appendage Closure: Primary Results of the SWISS-APERO…",
                 "url": "https://pubmed.ncbi.nlm.nih.gov/34747186/"
+              },
+              {
+                "label": "SWISS-APERO 5-year report (JAMA Cardiology, 2026)",
+                "url": "https://doi.org/10.1001/jamacardio.2026.5843"
               }
             ],
             "timeline": {
@@ -189462,10 +190710,11 @@
             },
             "curation": {
               "status": "curated",
-              "lastUpdated": "2026-12-26",
+              "lastUpdated": "2026-12-31",
               "sources": [
                 "https://clinicaltrials.gov/study/NCT03399851",
-                "https://pubmed.ncbi.nlm.nih.gov/34747186/"
+                "https://pubmed.ncbi.nlm.nih.gov/34747186/",
+                "https://doi.org/10.1001/jamacardio.2026.5843"
               ],
               "notes": "Registry revision posted 2024-05-23."
             }
@@ -199325,6 +200574,640 @@
                 "https://clinicaltrials.gov/study/NCT01251406"
               ],
               "notes": "Registry revision posted 2025-02-10."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-clip-it",
+          "label": "CLIP-IT",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "timelineDate": "2024-02-26",
+          "entity": {
+            "id": "trial-clip-it",
+            "type": "trial",
+            "name": "CLIP-IT",
+            "nctId": "NCT06203054",
+            "phase": "Postmarket study (registry phase: not applicable)",
+            "status": "active",
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2026-10-29",
+              "precision": "day",
+              "source": "https://clinicaltrials.gov/api/v2/studies/NCT06203054"
+            },
+            "conditions": [
+              "cond-af"
+            ],
+            "therapies": [
+              "dev-penditure"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 198,
+                "basis": "actual",
+                "asOf": "2026-12-29",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT06203054",
+                "scope": "Enrolled"
+              },
+              {
+                "count": 150,
+                "basis": "treated",
+                "asOf": "2026-12-29",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT06203054",
+                "scope": "Implanted with the Penditure clip"
+              }
+            ],
+            "primaryEndpoint": "Left atrial appendage exclusion on CT at 3 months (residual contrast communication of 3 mm or less), and device-related serious adverse cardiac events at 30 days.",
+            "outcomeSummary": "Registry results: exclusion in 135 of 135 patients with a core-lab-analyzed 3-month CT (one-sided 95% lower bound 97.8%); no device-related serious adverse cardiac events at 30 days in 144 patients (95% upper bound 2.04%); successful placement (stump under 10 mm, no tissue damage needing intervention) in 145 of 147. By 3 months, serious adverse cardiac events of any cause were recorded in 59 of 150 implanted patients, most often atrial fibrillation (28), and 5 had died. Single-arm study during other cardiac surgery, without hypothesis testing.",
+            "resultStatus": "not-assessed",
+            "timeline": {
+              "date": "2024-02-26",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Actual registry study start",
+              "source": "https://clinicaltrials.gov/api/v2/studies/NCT06203054"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT06203054",
+              "https://pubmed.ncbi.nlm.nih.gov/43192790/"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT06203054"
+              ],
+              "notes": "Registry revision posted 2026-12-29; results first posted 2026-10-29. Single-arm study at US sites; follow-up is planned to 36 months (estimated completion 2029-02). Of 198 enrolled, 48 were not implanted (31 physician decision, 11 enrollment cap or exclusion, 5 withdrew, 1 death). Not all implanted patients had analyzed CT. Only serious adverse cardiac events were collected."
+            },
+            "links": [
+              {
+                "label": "CLIP-IT 3-month outcomes (Ann Thorac Surg, 2026)",
+                "url": "https://doi.org/10.1016/j.athoracsur.2026.11.028"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-dapa-attr",
+          "label": "DAPA-ATTR",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "timelineDate": "2026-12-01",
+          "entity": {
+            "id": "trial-dapa-attr",
+            "type": "trial",
+            "name": "DAPA-ATTR",
+            "phase": "Phase 4 placebo-controlled trial",
+            "status": "not-yet-recruiting",
+            "primaryAnalysis": {
+              "status": "not-reported"
+            },
+            "conditions": [
+              "cond-attr-cm"
+            ],
+            "therapies": [
+              "rx-dapagliflozin"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 30,
+                "basis": "estimated",
+                "asOf": "2026-12-22",
+                "source": "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00",
+                "scope": "Planned participants in Denmark"
+              }
+            ],
+            "primaryEndpoint": "Pulmonary capillary wedge pressure at rest, by right heart catheterization.",
+            "resultStatus": "ongoing",
+            "timeline": {
+              "date": "2026-12-01",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Estimated recruitment start in the EU registry",
+              "source": "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00"
+            },
+            "references": [
+              "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-528383-25-00"
+              ],
+              "notes": "EU CT number 2026-528383-25-00; sponsor Region Midtjylland; authorised 2026-12-22. Recruitment had not started, although the estimated start was 2026-12-01. Estimated end 2028-12-01. Treatment lasts up to 13 weeks."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-federica-hf",
+          "label": "FeDeriCA-HF",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 3,
+          "pulse": 0,
+          "timelineDate": "2027-01-01",
+          "entity": {
+            "id": "trial-federica-hf",
+            "type": "trial",
+            "name": "FeDeriCA-HF",
+            "nctId": "NCT08017568",
+            "phase": "Phase 3 randomized trial",
+            "status": "not-yet-recruiting",
+            "primaryAnalysis": {
+              "status": "not-reported"
+            },
+            "conditions": [
+              "cond-hf"
+            ],
+            "therapies": [
+              "rx-dapagliflozin",
+              "rx-eplerenone"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 1160,
+                "basis": "estimated",
+                "asOf": "2026-12-29",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT08017568",
+                "scope": "Whole registry record"
+              }
+            ],
+            "primaryEndpoint": "Total heart failure events (hospitalization or urgent visit) and cardiovascular death.",
+            "resultStatus": "ongoing",
+            "timeline": {
+              "date": "2027-01-01",
+              "precision": "month",
+              "dateBasis": "trial-start",
+              "event": "Estimated registry study start",
+              "source": "https://clinicaltrials.gov/api/v2/studies/NCT08017568"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT08017568",
+              "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-526510-90-00"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT08017568",
+                "https://euclinicaltrials.eu/ctis-public-api/retrieve/2026-526510-90-00"
+              ],
+              "notes": "Registry record first posted 2026-12-29: not yet recruiting. Open-label; adults hospitalized for acute heart failure with LVEF below 50%. The strategy arm starts one capsule of dapagliflozin 10 mg with bisoprolol (5 or 10 mg) and eplerenone (25 or 50 mg), or dapagliflozin with one of the two. The EU trial register shows authorization in 10 member states in November 2026, with 87 planned EU sites. Sponsor Servier. No results posted."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-pfo-af",
+          "label": "PFO-AF",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 6,
+          "pulse": 0,
+          "timelineDate": "2021-07-05",
+          "entity": {
+            "id": "trial-pfo-af",
+            "type": "trial",
+            "name": "PFO-AF",
+            "nctId": "NCT04926142",
+            "phase": "Observational cohort study",
+            "status": "completed",
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2026-12-23",
+              "precision": "day",
+              "source": "https://doi.org/10.1001/jamacardio.2026.5817"
+            },
+            "conditions": [
+              "cond-pfo",
+              "cond-af"
+            ],
+            "therapies": [
+              "proc-transcatheter-pfo-closure",
+              "dev-amplatzer-pfo",
+              "dev-occlutech-pfo",
+              "dev-gore-cardioform-septal"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 250,
+                "basis": "actual",
+                "asOf": "2026-10-22",
+                "scope": "Whole registry record",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT04926142"
+              },
+              {
+                "count": 238,
+                "basis": "treated",
+                "asOf": "2026-12-23",
+                "scope": "Patients who had PFO closure",
+                "source": "https://doi.org/10.1001/jamacardio.2026.5817"
+              }
+            ],
+            "year": 2026,
+            "primaryEndpoint": "Atrial fibrillation lasting at least 30 seconds within 2 months after closure, detected by implantable loop recorder or ECG.",
+            "outcomeSummary": "AF occurred in 27.7% of 238 patients within 2 months and in 34.0% over 24 months; 5.0% had an episode of at least 24 hours and 1.7% had a first episode after 12 months. A left atrial disc over 25 mm was associated with AF (HR 1.93, 95% CI 1.20-3.09). One ischemic stroke recurred at month 14, and no major bleeding occurred. There was no control group, so the share caused by closure is not known.",
+            "resultStatus": "not-assessed",
+            "references": [
+              "https://clinicaltrials.gov/study/NCT04926142",
+              "https://pubmed.ncbi.nlm.nih.gov/43231475/"
+            ],
+            "links": [
+              {
+                "label": "PFO-AF 24-month results (JAMA Cardiology, 2026)",
+                "url": "https://doi.org/10.1001/jamacardio.2026.5817"
+              },
+              {
+                "label": "Open full text (PubMed Central)",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13900137/"
+              }
+            ],
+            "timeline": {
+              "date": "2021-07-05",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Actual registry study start",
+              "source": "https://clinicaltrials.gov/api/v2/studies/NCT04926142"
+            },
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT04926142",
+                "https://doi.org/10.1001/jamacardio.2026.5817"
+              ],
+              "notes": "Registry revision posted 2026-10-22; completed 2026-03-03; no results posted there. Occluder type was the operator's choice. Partly funded by Medtronic, maker of the loop recorder; the paper says it had no role in conduct."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-poly-hf",
+          "label": "POLY-HF",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 4,
+          "pulse": 0,
+          "timelineDate": "2021-11-15",
+          "entity": {
+            "id": "trial-poly-hf",
+            "type": "trial",
+            "name": "POLY-HF",
+            "nctId": "NCT04633005",
+            "phase": "Phase 2 randomized trial",
+            "status": "completed",
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2026-07-02",
+              "precision": "day",
+              "source": "https://doi.org/10.1038/s41591-026-04504-5"
+            },
+            "conditions": [
+              "cond-hfref"
+            ],
+            "therapies": [
+              "rx-metoprolol-succinate",
+              "rx-spironolactone",
+              "rx-empagliflozin"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 212,
+                "basis": "actual",
+                "asOf": "2026-12-28",
+                "source": "https://clinicaltrials.gov/study/NCT04633005",
+                "scope": "Whole registry record"
+              },
+              {
+                "count": 212,
+                "basis": "randomized",
+                "source": "https://clinicaltrials.gov/study/NCT04633005",
+                "scope": "108 polypill, 104 enhanced usual care"
+              },
+              {
+                "count": 187,
+                "basis": "analyzed",
+                "source": "https://doi.org/10.1038/s41591-026-04504-5",
+                "scope": "Primary analysis, patients with 6-month MRI"
+              }
+            ],
+            "year": 2026,
+            "primaryEndpoint": "Left-ventricular ejection fraction on cardiac MRI at 6 months.",
+            "outcomeSummary": "Ejection fraction improved 3.3 percentage points more with the once-daily polypill than with enhanced usual care (95% CI 0.2-6.4; P=0.039). The rate of heart failure hospitalizations or emergency visits was lower (adjusted rate ratio 0.40, 0.18-0.88), a secondary result; NT-proBNP and 6-minute walk distance did not differ. One patient died in each group, and serious adverse events affected 59 of 108 vs 70 of 104. Genitourinary infection and lightheadedness were more frequent with the polypill. The trial was open-label, at two centers, and lasted 6 months.",
+            "resultStatus": "positive",
+            "timeline": {
+              "date": "2021-11-15",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Actual registry study start",
+              "source": "https://clinicaltrials.gov/study/NCT04633005"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT04633005",
+              "https://doi.org/10.1038/s41591-026-04504-5"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT04633005",
+                "https://doi.org/10.1038/s41591-026-04504-5"
+              ],
+              "notes": "The polypill held metoprolol succinate 25 to 150 mg, spironolactone 12.5 mg and empagliflozin 10 mg. Sponsor University of Texas Southwestern Medical Center; funded by the NIH. Registry results first posted 2026-12-28."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-solve-crt",
+          "label": "SOLVE-CRT",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "timelineDate": "2018-01-17",
+          "entity": {
+            "id": "trial-solve-crt",
+            "type": "trial",
+            "name": "SOLVE-CRT",
+            "nctId": "NCT02922036",
+            "phase": "Pivotal trial, randomized part followed by single-arm part",
+            "status": "active",
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2024-07-31",
+              "precision": "day",
+              "source": "https://doi.org/10.1001/jamacardio.2024.2050"
+            },
+            "conditions": [
+              "cond-hf"
+            ],
+            "therapies": [
+              "dev-wise-crt"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 300,
+                "basis": "estimated",
+                "asOf": "2026-10-16",
+                "source": "https://clinicaltrials.gov/study/NCT02922036",
+                "scope": "Whole registry record"
+              },
+              {
+                "count": 183,
+                "basis": "analyzed",
+                "source": "https://doi.org/10.1001/jamacardio.2024.2050",
+                "scope": "Safety analysis"
+              },
+              {
+                "count": 100,
+                "basis": "analyzed",
+                "source": "https://doi.org/10.1001/jamacardio.2024.2050",
+                "scope": "Primary efficacy analysis"
+              },
+              {
+                "count": 99,
+                "basis": "randomized",
+                "source": "https://doi.org/10.1001/jamacardio.2024.2050",
+                "scope": "Randomized after successful implant (47 treatment, 52 control), of 108 enrolled before the March 2020 pause"
+              }
+            ],
+            "year": 2024,
+            "primaryEndpoint": "Freedom from type I complications, and mean change in left-ventricular end-systolic volume, at 6 months.",
+            "outcomeSummary": "Both primary endpoints met their performance goals: 80.9% of 183 patients had no type I complication (goal 70%), and mean left-ventricular end-systolic volume fell 16.4% (95% CI 11.7% to 21.0%; goal 9.3%) in 100 patients. Complications included 7 cardiac perforations (3.8%) and 3 strokes (1.6%), 2 of them fatal; 10 patients (5.5%) died by 6 months. The trial stopped early at an interim analysis for meeting its preset criteria. The comparison was with fixed goals, so it does not show superiority over another treatment.",
+            "resultStatus": "positive",
+            "timeline": {
+              "date": "2018-01-17",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Actual registry study start",
+              "source": "https://clinicaltrials.gov/study/NCT02922036"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT02922036",
+              "https://doi.org/10.1001/jamacardio.2024.2050"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT02922036",
+                "https://doi.org/10.1001/jamacardio.2024.2050"
+              ],
+              "notes": "Registry revision posted 2026-10-16: active, not recruiting, estimated primary completion November 2027. EBR Systems funded the trial and took part in its design, conduct and analysis."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-stop-dhf",
+          "label": "STOP-DHF",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "timelineDate": "2024-05-01",
+          "entity": {
+            "id": "trial-stop-dhf",
+            "type": "trial",
+            "name": "STOP-DHF",
+            "nctId": "NCT06641921",
+            "phase": "Single-arm trial",
+            "status": "completed",
+            "primaryAnalysis": {
+              "status": "reported",
+              "date": "2026-12-07",
+              "precision": "day",
+              "source": "https://doi.org/10.1016/j.jacc.2026.11.095"
+            },
+            "conditions": [
+              "cond-hf"
+            ],
+            "therapies": [
+              "dev-seerlinq-heartcore"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 330,
+                "basis": "actual",
+                "asOf": "2026-10-07",
+                "source": "https://clinicaltrials.gov/study/NCT06641921",
+                "scope": "Whole registry record"
+              }
+            ],
+            "year": 2026,
+            "primaryEndpoint": "Heart failure hospitalization or death from any cause at 12 months, against a prespecified performance goal.",
+            "outcomeSummary": "At 12 months, heart failure hospitalizations or deaths were 9.09 per 100 patients against 16.93 in an insurance-data comparator (RR 0.54, 95% CI 0.37-0.77); a second prespecified comparator gave a smaller difference (RR 0.66, 0.46-0.96). The difference came from hospitalizations; deaths were similar (6.67 vs 7.05 per 100). No patients were randomized, so other differences between the groups may explain the result. Conference abstract only.",
+            "resultStatus": "not-assessed",
+            "timeline": {
+              "date": "2024-05-01",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Actual registry study start",
+              "source": "https://clinicaltrials.gov/study/NCT06641921"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT06641921",
+              "https://doi.org/10.1016/j.jacc.2026.11.095"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT06641921",
+                "https://doi.org/10.1016/j.jacc.2026.11.095"
+              ],
+              "notes": "A protocol amendment moved the primary endpoint from 6 to 12 months. Funded by the insurer Dôvera, Seerlinq and a Slovak state grant; authors include Seerlinq and insurer employees. No results posted on the registry."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-stratus-hcm",
+          "label": "STRATUS-HCM",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "timelineDate": "2027-01-15",
+          "entity": {
+            "id": "trial-stratus-hcm",
+            "type": "trial",
+            "name": "STRATUS-HCM",
+            "nctId": "NCT08016775",
+            "phase": "Phase 3 randomized trial",
+            "status": "not-yet-recruiting",
+            "primaryAnalysis": {
+              "status": "not-reported"
+            },
+            "conditions": [
+              "cond-hcm"
+            ],
+            "therapies": [
+              "rx-edg-7500"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 600,
+                "basis": "estimated",
+                "asOf": "2026-12-29",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT08016775",
+                "scope": "Whole registry record; 400 nonobstructive and 200 obstructive HCM planned"
+              }
+            ],
+            "primaryEndpoint": "Change from baseline to week 24 in peak oxygen uptake.",
+            "resultStatus": "ongoing",
+            "timeline": {
+              "date": "2027-01-15",
+              "precision": "day",
+              "dateBasis": "trial-start",
+              "event": "Estimated registry study start",
+              "source": "https://clinicaltrials.gov/api/v2/studies/NCT08016775"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT08016775"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT08016775",
+                "https://investors.edgewisetx.com/news/news-details/2026/Edgewise-Therapeutics-Announces-Productive-End-of-Phase-2-Meeting-with-FDA-for-EDG-7500-in-HCM-Phase-3-Protocol-Features-Tolerability-Based-Dose-Escalation-Without-Safety-Echo-Monitoring/default.aspx"
+              ],
+              "notes": "Registry record first posted 2026-12-29: not yet recruiting. 2:1 randomization to EDG-7500 or placebo for 24 weeks, then an extension of up to 5 years. Obstructive and nonobstructive cohorts are randomized and analyzed separately. Estimated primary completion 2029-02-15. No results posted. The sponsor describes steps from 50 to 100 and 150 mg daily, four weeks apart, guided by tolerability; echocardiograms are done for efficacy but do not guide dosing (release, 2026-11-05)."
+            }
+          }
+        }
+      },
+      {
+        "data": {
+          "id": "trial-trueheart-hcm",
+          "label": "TRUEHEART-HCM",
+          "group": "trial",
+          "isDraft": false,
+          "isHalted": false,
+          "isRetired": false,
+          "degree": 2,
+          "pulse": 0,
+          "timelineDate": "2026-12-01",
+          "entity": {
+            "id": "trial-trueheart-hcm",
+            "type": "trial",
+            "name": "TRUEHEART-HCM",
+            "nctId": "NCT08014149",
+            "phase": "Phase 2b randomized trial",
+            "status": "not-yet-recruiting",
+            "primaryAnalysis": {
+              "status": "not-reported"
+            },
+            "conditions": [
+              "cond-hcm"
+            ],
+            "therapies": [
+              "rx-hrs-1893"
+            ],
+            "enrollmentCounts": [
+              {
+                "count": 50,
+                "basis": "estimated",
+                "asOf": "2026-12-28",
+                "source": "https://clinicaltrials.gov/api/v2/studies/NCT08014149",
+                "scope": "Whole registry record"
+              }
+            ],
+            "primaryEndpoint": "Change from baseline to week 24 in Valsalva left ventricular outflow tract gradient.",
+            "resultStatus": "ongoing",
+            "timeline": {
+              "date": "2026-12-01",
+              "precision": "month",
+              "dateBasis": "trial-start",
+              "event": "Estimated registry study start",
+              "source": "https://clinicaltrials.gov/api/v2/studies/NCT08014149"
+            },
+            "references": [
+              "https://clinicaltrials.gov/study/NCT08014149"
+            ],
+            "curation": {
+              "status": "curated",
+              "lastUpdated": "2026-12-31",
+              "sources": [
+                "https://clinicaltrials.gov/api/v2/studies/NCT08014149",
+                "https://ir.braveheart.bio/news-releases/news-release-details/braveheart-bio-reports-third-quarter-2026-financial-results-and"
+              ],
+              "notes": "Registry record first posted 2026-12-28: not yet recruiting. Sponsor Braveheart Bio; the compound is also called HRS-1893. Estimated primary completion 2029-06. Fixed-dose study; the sponsor describes 40 mg twice daily without titration visits and plans a start in the first half of 2027, while the registry estimates 2026-12. No results posted."
             }
           }
         }
@@ -216392,6 +218275,38 @@
           "id": "dev-zurich-tehv-tavi__treats__cond-as",
           "source": "dev-zurich-tehv-tavi",
           "target": "cond-as",
+          "relationship": "treats"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-onevalvetric__made_by__co-neoolife",
+          "source": "dev-onevalvetric",
+          "target": "co-neoolife",
+          "relationship": "made_by"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-onevalvetric__treats__cond-tr",
+          "source": "dev-onevalvetric",
+          "target": "cond-tr",
+          "relationship": "treats"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-seerlinq-heartcore__made_by__co-seerlinq",
+          "source": "dev-seerlinq-heartcore",
+          "target": "co-seerlinq",
+          "relationship": "made_by"
+        }
+      },
+      {
+        "data": {
+          "id": "dev-seerlinq-heartcore__treats__cond-hf",
+          "source": "dev-seerlinq-heartcore",
+          "target": "cond-hf",
           "relationship": "treats"
         }
       },
@@ -249677,6 +251592,14 @@
       },
       {
         "data": {
+          "id": "trial-swiss-apero__evaluates__dev-watchman-original",
+          "source": "trial-swiss-apero",
+          "target": "dev-watchman-original",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
           "id": "trial-swiss-apero__studies__cond-af",
           "source": "trial-swiss-apero",
           "target": "cond-af",
@@ -252616,6 +254539,206 @@
           "id": "trial-zs-01-210__studies__cond-hfref",
           "source": "trial-zs-01-210",
           "target": "cond-hfref",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-clip-it__evaluates__dev-penditure",
+          "source": "trial-clip-it",
+          "target": "dev-penditure",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-clip-it__studies__cond-af",
+          "source": "trial-clip-it",
+          "target": "cond-af",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-dapa-attr__evaluates__rx-dapagliflozin",
+          "source": "trial-dapa-attr",
+          "target": "rx-dapagliflozin",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-dapa-attr__studies__cond-attr-cm",
+          "source": "trial-dapa-attr",
+          "target": "cond-attr-cm",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-federica-hf__evaluates__rx-dapagliflozin",
+          "source": "trial-federica-hf",
+          "target": "rx-dapagliflozin",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-federica-hf__evaluates__rx-eplerenone",
+          "source": "trial-federica-hf",
+          "target": "rx-eplerenone",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-federica-hf__studies__cond-hf",
+          "source": "trial-federica-hf",
+          "target": "cond-hf",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-pfo-af__evaluates__proc-transcatheter-pfo-closure",
+          "source": "trial-pfo-af",
+          "target": "proc-transcatheter-pfo-closure",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-pfo-af__evaluates__dev-amplatzer-pfo",
+          "source": "trial-pfo-af",
+          "target": "dev-amplatzer-pfo",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-pfo-af__evaluates__dev-occlutech-pfo",
+          "source": "trial-pfo-af",
+          "target": "dev-occlutech-pfo",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-pfo-af__evaluates__dev-gore-cardioform-septal",
+          "source": "trial-pfo-af",
+          "target": "dev-gore-cardioform-septal",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-pfo-af__studies__cond-pfo",
+          "source": "trial-pfo-af",
+          "target": "cond-pfo",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-pfo-af__studies__cond-af",
+          "source": "trial-pfo-af",
+          "target": "cond-af",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-poly-hf__evaluates__rx-metoprolol-succinate",
+          "source": "trial-poly-hf",
+          "target": "rx-metoprolol-succinate",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-poly-hf__evaluates__rx-spironolactone",
+          "source": "trial-poly-hf",
+          "target": "rx-spironolactone",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-poly-hf__evaluates__rx-empagliflozin",
+          "source": "trial-poly-hf",
+          "target": "rx-empagliflozin",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-poly-hf__studies__cond-hfref",
+          "source": "trial-poly-hf",
+          "target": "cond-hfref",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-solve-crt__evaluates__dev-wise-crt",
+          "source": "trial-solve-crt",
+          "target": "dev-wise-crt",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-solve-crt__studies__cond-hf",
+          "source": "trial-solve-crt",
+          "target": "cond-hf",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-stop-dhf__evaluates__dev-seerlinq-heartcore",
+          "source": "trial-stop-dhf",
+          "target": "dev-seerlinq-heartcore",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-stop-dhf__studies__cond-hf",
+          "source": "trial-stop-dhf",
+          "target": "cond-hf",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-stratus-hcm__evaluates__rx-edg-7500",
+          "source": "trial-stratus-hcm",
+          "target": "rx-edg-7500",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-stratus-hcm__studies__cond-hcm",
+          "source": "trial-stratus-hcm",
+          "target": "cond-hcm",
+          "relationship": "studies"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-trueheart-hcm__evaluates__rx-hrs-1893",
+          "source": "trial-trueheart-hcm",
+          "target": "rx-hrs-1893",
+          "relationship": "evaluates"
+        }
+      },
+      {
+        "data": {
+          "id": "trial-trueheart-hcm__studies__cond-hcm",
+          "source": "trial-trueheart-hcm",
+          "target": "cond-hcm",
           "relationship": "studies"
         }
       },
